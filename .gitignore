@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# 临时与草稿
+*.tmp
+*.bak
+~$*
+scratch/
+
+# 数据集与中间产物（不入库）
+data/
+*.zip
+.venv/
+__pycache__/
+node_modules/
+out/
+*.mp4
+*.mov
+
+# 超大文件（仅缓存类，可再生）
