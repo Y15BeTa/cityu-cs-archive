@@ -18,13 +18,17 @@
 
 ## 课程收录情况
 
-| 课程 | 课程名称 | 已收录 | 待补 |
-| --- | --- | --- | --- |
-| CS5187 | Vision and Image | 试题回忆（md ＋ 原图 PDF ＋ 文字版 PDF）、考场回忆 | 复习提纲 |
-| CS5222 | Computer Networks & Internets | 期末回忆版（题型与考场经验） | 复习提纲 |
-| CS5351 | Software Engineering | 期末回忆版（题型与考场经验） | — |
-| CS5481 | Data Engineering | 期末回忆版（题型与考场经验） | — |
-| CS6382 | Algorithm Analysis and Game Theory | 期中回忆版（范围、结构与备考建议） | 期末回忆版 |
+每门课一个目录，结构按该课实际的材料形态组织，所以五门的子目录并不完全相同。
+
+| 课程 | 课程名称 | 目录结构 |
+| --- | --- | --- |
+| CS5187 | Vision and Image | `Lecture/` 讲义 · `Tutorial/` 导修 · `Assignment1,2/` 作业与代码 · `Project/` 大作业 · `期末考试/` 试题回忆（含原图与文字版） · `往年试卷/` · `学习笔记/` · `开卷材料/` · `课程纲领/` |
+| CS5222 | Computer Networks & Internets | `Lecture/` 讲义 · `Tutorial/` 导修 · `Assignment 1–3/` · `Wireshark assignment/` · `Research Report/` 调研报告 · `教材与配套解答/` · `往年试卷/` · `学习笔记/` · `开卷材料/` · `课程纲领/` |
+| CS5351 | Software Engineering | `Lecture/` 讲义（含分卷） · `Quiz/` 课上测验 · `Exam/` · `assignment/` P1、P2 · `Project/` 小组项目与提交物 · `course files/` 课程补充材料 · `往年试卷/` · `学习笔记/` · `开卷材料/` · `课程纲领/` |
+| CS5481 | Data Engineering | `lecture/` 讲义 · `tutorial/` 导修 · `hw1, hw2/` 作业 · `Project/` 小组项目 · `往年试卷/` · `学习笔记/` · `课程纲领/` |
+| CS6382 | Algorithm Analysis and Game Theory | `Lecture/` 讲义 · `作业/` · `期中考试/` 期中回忆 · `往年试卷/` 与 `往年习题与解答/` · `习题汇编/` 自编练习 · `复习日志/` · `学习笔记/` · `课程纲领/` |
+
+每门课根目录都有 `个人课程评价.md`（整门课的回顾、感受与考场情况），以及一张同名的 `个人课程评价_预览.png`（手机竖版卡片）。
 
 ## 方法指南（_guides/）
 
