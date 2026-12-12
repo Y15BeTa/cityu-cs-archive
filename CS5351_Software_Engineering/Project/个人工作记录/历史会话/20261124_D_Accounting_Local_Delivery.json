@@ -1,0 +1,246 @@
+{
+  "head": "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+  "parent": "aa9283d1928299d0c50ae55272477cc52c593834",
+  "main": "6235c33d460b48d1ff11a10624d1bcd5919ea4f0",
+  "path": "/Users/user/Documents/CS5351/Project/PaperTrace-D-accounting-delivery",
+  "branch": "codex/d-accounting-delivery",
+  "open_pr_dependencies": {
+    "D32": "6a98c9c7b2069c8329237c15e82bdbf60097c5c7",
+    "B34": "a9440e6767e9ba90642dbe5cf2bb46a526125540"
+  },
+  "approved_test_tree": "f9495f0abb2e24f8fa05b51585cad24545f2f923",
+  "paths": [
+    "docs/ai-use-log.yaml",
+    "docs/architecture/adr/001-architecture.md",
+    "docs/team/designs/module-D/20261122-d-validated-token-implementation.md",
+    "docs/team/designs/module-D/20261123-d-c-adapter-implementation.md",
+    "docs/team/designs/module-D/20261123-d-release-gate-implementation.md",
+    "docs/team/designs/module-D/20261124-d-generation-accounting-implementation.md",
+    "src/papertrace/answer/__init__.py",
+    "src/papertrace/answer/b_gateway_adapter.py",
+    "src/papertrace/answer/c_adapter.py",
+    "src/papertrace/answer/eligibility.py",
+    "src/papertrace/answer/errors.py",
+    "src/papertrace/answer/generation.py",
+    "src/papertrace/answer/model.py",
+    "src/papertrace/answer/release.py",
+    "src/papertrace/answer/service.py",
+    "src/papertrace/retrieval/__init__.py",
+    "src/papertrace/retrieval/gateway.py",
+    "src/papertrace/retrieval/service.py",
+    "src/papertrace/retrieval/view.py"
+  ],
+  "ai_entries": 47,
+  "source_blobs": {
+    "src/papertrace/answer/__init__.py": "55e6db94ed3327d3472af387c5f85055026fcbc0",
+    "src/papertrace/answer/c_adapter.py": "ad7e55d6d2e33c786ba89d1ab9151b0e15ad74a9",
+    "src/papertrace/answer/eligibility.py": "11e62e9aee9614f15293b17cc5006cb6f017e012",
+    "src/papertrace/answer/errors.py": "456a807399eb7ac1f89a1548915b0b6e1470f63e",
+    "src/papertrace/answer/model.py": "87fa9c906d84661f94e353ce433afbe3aeb2b577",
+    "src/papertrace/answer/release.py": "f7effc9ac33842e25265f059d911834369be4ea9",
+    "src/papertrace/answer/service.py": "e83a054ecdff73824784b66d67e5f12048409baa",
+    "src/papertrace/retrieval/__init__.py": "ca44e1117058cf6796f8d6b9568a2ad269743ebd",
+    "src/papertrace/retrieval/gateway.py": "5e4f77a7944a4ff3fa59ad46bf43a76515533ae9",
+    "src/papertrace/retrieval/service.py": "f34740774f04696dbadace0b77a92f16ec138a23",
+    "src/papertrace/retrieval/view.py": "bfa4287c99b9c74bbbaf98a6c9dbe98ebcdbb81b",
+    "src/papertrace/answer/generation.py": "e6c9722d458360706f219a7de3673621b56c5ee4",
+    "src/papertrace/answer/b_gateway_adapter.py": "bcb03fdde858f8313a05f2650121fd467cb81211"
+  },
+  "pushed": true,
+  "verified_at": "2026-11-23T16:12:15.018547+00:00",
+  "initial_checks_without_built_upstream_version": {
+    "schema": {
+      "args": [
+        "scripts/gates.py",
+        "--base",
+        "6235c33d460b48d1ff11a10624d1bcd5919ea4f0",
+        "--head",
+        "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+        "--gate",
+        "schema"
+      ],
+      "exit": 0,
+      "stdout": "{\"exit_code\": 0, \"full_course_status\": {\"ai-log\": \"NOT_RUN\", \"regression\": \"NOT_RUN\", \"schema\": \"PASS\", \"semantic\": \"NOT_RUN\", \"static\": \"NOT_RUN\", \"test-approval\": \"NOT_RUN\"}, \"remote_enforcement\": \"NOT_DEPLOYED_OR_VERIFIED\", \"results\": [{\"details\": {\"errors\": [], \"limitation\": \"Does not prove implementation of fit criteria or human approval\", \"requirement_count\": 27}, \"gate\": \"schema\", \"status\": \"PASS\", \"summary\": \"Registry structural validation\"}], \"schema_version\": 1, \"scope\": \"initialization\", \"status\": \"PASS\", \"target\": {\"base\": \"6235c33d460b48d1ff11a10624d1bcd5919ea4f0\", \"head\": \"c36ad0bffb5b7e7d0465e0b7309e14d2098c400d\", \"upstream_baseline\": \"c692d0dfeac4a0296599f7fe21a253a58b7ac12a\"}}\n",
+      "stderr": ""
+    },
+    "ai_log": {
+      "args": [
+        "scripts/gates.py",
+        "--base",
+        "6235c33d460b48d1ff11a10624d1bcd5919ea4f0",
+        "--head",
+        "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+        "--gate",
+        "ai-log"
+      ],
+      "exit": 0,
+      "stdout": "{\"exit_code\": 0, \"full_course_status\": {\"ai-log\": \"PASS\", \"regression\": \"NOT_RUN\", \"schema\": \"NOT_RUN\", \"semantic\": \"NOT_RUN\", \"static\": \"NOT_RUN\", \"test-approval\": \"NOT_RUN\"}, \"remote_enforcement\": \"NOT_DEPLOYED_OR_VERIFIED\", \"results\": [{\"details\": {\"changed_paths\": [\"src/papertrace/answer/__init__.py\", \"src/papertrace/answer/b_gateway_adapter.py\", \"src/papertrace/answer/c_adapter.py\", \"src/papertrace/answer/eligibility.py\", \"src/papertrace/answer/errors.py\", \"src/papertrace/answer/generation.py\", \"src/papertrace/answer/model.py\", \"src/papertrace/answer/release.py\", \"src/papertrace/answer/service.py\", \"src/papertrace/retrieval/__init__.py\", \"src/papertrace/retrieval/gateway.py\", \"src/papertrace/retrieval/service.py\", \"src/papertrace/retrieval/view.py\", \"test/fixtures/answer/synthetic-corpus-a.txt\", \"test/fixtures/answer/synthetic-corpus-b.txt\", \"test/offline/test_answer.py\", \"test/offline/test_answer_c_integration.py\", \"test/offline/test_answer_generation.py\", \"test/offline/test_answer_release.py\", \"test/offline/test_answer_validated_tokens.py\", \"test/offline/test_d_generation_accounting.py\"], \"limitation\": \"Structural disclosure evidence, not proof of authorship or genuine human approval\", \"new_entries\": 35}, \"gate\": \"ai-log\", \"status\": \"PASS\", \"summary\": \"New semantic AI-use disclosure found\"}], \"schema_version\": 1, \"scope\": \"initialization\", \"status\": \"PASS\", \"target\": {\"base\": \"6235c33d460b48d1ff11a10624d1bcd5919ea4f0\", \"head\": \"c36ad0bffb5b7e7d0465e0b7309e14d2098c400d\", \"upstream_baseline\": \"c692d0dfeac4a0296599f7fe21a253a58b7ac12a\"}}\n",
+      "stderr": ""
+    },
+    "target_ruff": {
+      "args": [
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "--config",
+        "papertrace.ruff.toml",
+        "src/papertrace",
+        "test/offline/test_d_generation_accounting.py",
+        "test/offline/test_answer.py",
+        "test/offline/test_answer_c_integration.py",
+        "test/offline/test_answer_generation.py",
+        "test/offline/test_answer_release.py",
+        "test/offline/test_answer_validated_tokens.py",
+        "test/offline/test_review.py"
+      ],
+      "exit": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    "target_runtime": {
+      "args": [
+        "-m",
+        "pytest",
+        "-p",
+        "pytest_socket",
+        "-p",
+        "no:cacheprovider",
+        "-c",
+        "papertrace.pytest.ini",
+        "-q",
+        "--tb=short",
+        "test/offline/test_d_generation_accounting.py",
+        "test/offline/test_answer.py",
+        "test/offline/test_answer_c_integration.py",
+        "test/offline/test_answer_generation.py",
+        "test/offline/test_answer_release.py",
+        "test/offline/test_answer_validated_tokens.py",
+        "test/offline/test_review.py"
+      ],
+      "exit": 1,
+      "stdout": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n.............................FFF........................................ [ 85%]\n.....................................                                    [100%]\n=================================== FAILURES ===================================\n__________ test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap] __________\ntest/offline/test_answer_generation.py:2201: in test_gn_d11_l2b_cap_is_checked_on_the_final_prompt\n    fixture = build_l2b_service(\ntest/offline/test_answer_generation.py:2153: in build_l2b_service\n    require_paperqa()\ntest/offline/test_answer_generation.py:159: in require_paperqa\n    module = import_module(\"paperqa.types\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../../../.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n<frozen importlib._bootstrap_external>:763: in exec_module\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\nsrc/paperqa/__init__.py:13: in <module>\n    from paperqa.agents import ask\nsrc/paperqa/agents/__init__.py:14: in <module>\n    from paperqa.settings import ParsingSettings, Settings, get_settings\nsrc/paperqa/settings.py:66: in <module>\n    from paperqa.readers import PDFParserFn\nsrc/paperqa/readers.py:17: in <module>\n    from paperqa.types import (\nsrc/paperqa/types.py:50: in <module>\n    from paperqa.version import __version__ as pqa_version\nE   ModuleNotFoundError: No module named 'paperqa.version'\n_________ test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap] _________\ntest/offline/test_answer_generation.py:2201: in test_gn_d11_l2b_cap_is_checked_on_the_final_prompt\n    fixture = build_l2b_service(\ntest/offline/test_answer_generation.py:2153: in build_l2b_service\n    require_paperqa()\ntest/offline/test_answer_generation.py:159: in require_paperqa\n    module = import_module(\"paperqa.types\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../../../.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n<frozen importlib._bootstrap_external>:763: in exec_module\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\nsrc/paperqa/__init__.py:13: in <module>\n    from paperqa.agents import ask\nsrc/paperqa/agents/__init__.py:14: in <module>\n    from paperqa.settings import ParsingSettings, Settings, get_settings\nsrc/paperqa/settings.py:66: in <module>\n    from paperqa.readers import PDFParserFn\nsrc/paperqa/readers.py:17: in <module>\n    from paperqa.types import (\nsrc/paperqa/types.py:50: in <module>\n    from paperqa.version import __version__ as pqa_version\nE   ModuleNotFoundError: No module named 'paperqa.version'\n_______ test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs ________\ntest/offline/test_answer_generation.py:2259: in test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs\n    fixture = build_l2b_service(\ntest/offline/test_answer_generation.py:2153: in build_l2b_service\n    require_paperqa()\ntest/offline/test_answer_generation.py:159: in require_paperqa\n    module = import_module(\"paperqa.types\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../../../.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n<frozen importlib._bootstrap_external>:763: in exec_module\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\nsrc/paperqa/__init__.py:13: in <module>\n    from paperqa.agents import ask\nsrc/paperqa/agents/__init__.py:14: in <module>\n    from paperqa.settings import ParsingSettings, Settings, get_settings\nsrc/paperqa/settings.py:66: in <module>\n    from paperqa.readers import PDFParserFn\nsrc/paperqa/readers.py:17: in <module>\n    from paperqa.types import (\nsrc/paperqa/types.py:50: in <module>\n    from paperqa.version import __version__ as pqa_version\nE   ModuleNotFoundError: No module named 'paperqa.version'\n=========================== short test summary info ============================\nFAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap]\nFAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap]\nFAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs\n3 failed, 250 passed in 5.65s\n",
+      "stderr": ""
+    },
+    "runtime_smoke": {
+      "args": [
+        "-m",
+        "pytest",
+        "-p",
+        "pytest_socket",
+        "-p",
+        "no:cacheprovider",
+        "-c",
+        "papertrace.pytest.ini",
+        "-q",
+        "--tb=short",
+        "test/integration/test_paperqa_smoke.py"
+      ],
+      "exit": 1,
+      "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________ test_offline_paperqa_smoke_proves_positive_and_empty_cases __________\ntest/integration/test_paperqa_smoke.py:40: in test_offline_paperqa_smoke_proves_positive_and_empty_cases\n    assert result.returncode == 0, result.stderr or result.stdout\nE   AssertionError: Traceback (most recent call last):\nE       File \"/Users/user/Documents/CS5351/Project/PaperTrace-D-accounting-delivery/scripts/paperqa_smoke.py\", line 42, in <module>\nE         from paperqa import Docs, Settings  # noqa: E402\nE         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/Users/user/Documents/CS5351/Project/PaperTrace-D-accounting-delivery/src/paperqa/__init__.py\", line 13, in <module>\nE         from paperqa.agents import ask\nE       File \"/Users/user/Documents/CS5351/Project/PaperTrace-D-accounting-delivery/src/paperqa/agents/__init__.py\", line 14, in <module>\nE         from paperqa.settings import ParsingSettings, Settings, get_settings\nE       File \"/Users/user/Documents/CS5351/Project/PaperTrace-D-accounting-delivery/src/paperqa/settings.py\", line 66, in <module>\nE         from paperqa.readers import PDFParserFn\nE       File \"/Users/user/Documents/CS5351/Project/PaperTrace-D-accounting-delivery/src/paperqa/readers.py\", line 17, in <module>\nE         from paperqa.types import (\nE         ...<6 lines>...\nE         )\nE       File \"/Users/user/Documents/CS5351/Project/PaperTrace-D-accounting-delivery/src/paperqa/types.py\", line 50, in <module>\nE         from paperqa.version import __version__ as pqa_version\nE     ModuleNotFoundError: No module named 'paperqa.version'\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/bin...   from paperqa.version import __version__ as pqa_version\\nModuleNotFoundError: No module named \\'paperqa.version\\'\\n').returncode\n=========================== short test summary info ============================\nFAILED test/integration/test_paperqa_smoke.py::test_offline_paperqa_smoke_proves_positive_and_empty_cases\n1 failed in 5.11s\n",
+      "stderr": ""
+    }
+  },
+  "checks": {
+    "schema": {
+      "args": [
+        "scripts/gates.py",
+        "--base",
+        "6235c33d460b48d1ff11a10624d1bcd5919ea4f0",
+        "--head",
+        "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+        "--gate",
+        "schema"
+      ],
+      "exit": 0,
+      "stdout": "{\"exit_code\": 0, \"full_course_status\": {\"ai-log\": \"NOT_RUN\", \"regression\": \"NOT_RUN\", \"schema\": \"PASS\", \"semantic\": \"NOT_RUN\", \"static\": \"NOT_RUN\", \"test-approval\": \"NOT_RUN\"}, \"remote_enforcement\": \"NOT_DEPLOYED_OR_VERIFIED\", \"results\": [{\"details\": {\"errors\": [], \"limitation\": \"Does not prove implementation of fit criteria or human approval\", \"requirement_count\": 27}, \"gate\": \"schema\", \"status\": \"PASS\", \"summary\": \"Registry structural validation\"}], \"schema_version\": 1, \"scope\": \"initialization\", \"status\": \"PASS\", \"target\": {\"base\": \"6235c33d460b48d1ff11a10624d1bcd5919ea4f0\", \"head\": \"c36ad0bffb5b7e7d0465e0b7309e14d2098c400d\", \"upstream_baseline\": \"c692d0dfeac4a0296599f7fe21a253a58b7ac12a\"}}\n",
+      "stderr": ""
+    },
+    "ai_log": {
+      "args": [
+        "scripts/gates.py",
+        "--base",
+        "6235c33d460b48d1ff11a10624d1bcd5919ea4f0",
+        "--head",
+        "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+        "--gate",
+        "ai-log"
+      ],
+      "exit": 0,
+      "stdout": "{\"exit_code\": 0, \"full_course_status\": {\"ai-log\": \"PASS\", \"regression\": \"NOT_RUN\", \"schema\": \"NOT_RUN\", \"semantic\": \"NOT_RUN\", \"static\": \"NOT_RUN\", \"test-approval\": \"NOT_RUN\"}, \"remote_enforcement\": \"NOT_DEPLOYED_OR_VERIFIED\", \"results\": [{\"details\": {\"changed_paths\": [\"src/papertrace/answer/__init__.py\", \"src/papertrace/answer/b_gateway_adapter.py\", \"src/papertrace/answer/c_adapter.py\", \"src/papertrace/answer/eligibility.py\", \"src/papertrace/answer/errors.py\", \"src/papertrace/answer/generation.py\", \"src/papertrace/answer/model.py\", \"src/papertrace/answer/release.py\", \"src/papertrace/answer/service.py\", \"src/papertrace/retrieval/__init__.py\", \"src/papertrace/retrieval/gateway.py\", \"src/papertrace/retrieval/service.py\", \"src/papertrace/retrieval/view.py\", \"test/fixtures/answer/synthetic-corpus-a.txt\", \"test/fixtures/answer/synthetic-corpus-b.txt\", \"test/offline/test_answer.py\", \"test/offline/test_answer_c_integration.py\", \"test/offline/test_answer_generation.py\", \"test/offline/test_answer_release.py\", \"test/offline/test_answer_validated_tokens.py\", \"test/offline/test_d_generation_accounting.py\"], \"limitation\": \"Structural disclosure evidence, not proof of authorship or genuine human approval\", \"new_entries\": 35}, \"gate\": \"ai-log\", \"status\": \"PASS\", \"summary\": \"New semantic AI-use disclosure found\"}], \"schema_version\": 1, \"scope\": \"initialization\", \"status\": \"PASS\", \"target\": {\"base\": \"6235c33d460b48d1ff11a10624d1bcd5919ea4f0\", \"head\": \"c36ad0bffb5b7e7d0465e0b7309e14d2098c400d\", \"upstream_baseline\": \"c692d0dfeac4a0296599f7fe21a253a58b7ac12a\"}}\n",
+      "stderr": ""
+    },
+    "target_ruff": {
+      "args": [
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "--config",
+        "papertrace.ruff.toml",
+        "src/papertrace",
+        "test/offline/test_d_generation_accounting.py",
+        "test/offline/test_answer.py",
+        "test/offline/test_answer_c_integration.py",
+        "test/offline/test_answer_generation.py",
+        "test/offline/test_answer_release.py",
+        "test/offline/test_answer_validated_tokens.py",
+        "test/offline/test_review.py"
+      ],
+      "exit": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    "target_runtime": {
+      "args": [
+        "-m",
+        "pytest",
+        "-p",
+        "pytest_socket",
+        "-p",
+        "no:cacheprovider",
+        "-c",
+        "papertrace.pytest.ini",
+        "-q",
+        "--tb=short",
+        "test/offline/test_d_generation_accounting.py",
+        "test/offline/test_answer.py",
+        "test/offline/test_answer_c_integration.py",
+        "test/offline/test_answer_generation.py",
+        "test/offline/test_answer_release.py",
+        "test/offline/test_answer_validated_tokens.py",
+        "test/offline/test_review.py"
+      ],
+      "exit": 0,
+      "stdout": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n.....................................                                    [100%]\n253 passed in 4.50s\n",
+      "stderr": ""
+    },
+    "runtime_smoke": {
+      "args": [
+        "-m",
+        "pytest",
+        "-p",
+        "pytest_socket",
+        "-p",
+        "no:cacheprovider",
+        "-c",
+        "papertrace.pytest.ini",
+        "-q",
+        "--tb=short",
+        "test/integration/test_paperqa_smoke.py"
+      ],
+      "exit": 0,
+      "stdout": ".                                                                        [100%]\n1 passed in 4.73s\n",
+      "stderr": ""
+    }
+  },
+  "runtime_version_metadata": "Generated by an earlier wheel build from frozen upstream c692d0dfeac4a0296599f7fe21a253a58b7ac12a and copied only into this temporary verification snapshot.",
+  "pr": {
+    "baseRefName": "main",
+    "headRefOid": "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+    "isDraft": true,
+    "number": 43,
+    "state": "OPEN",
+    "url": "https://github.com/537Lab/PaperTrace/pull/43"
+  }
+}

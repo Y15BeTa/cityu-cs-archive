@@ -1,0 +1,137 @@
+Module D — resolve PR #15 collection and configured-lint review findings
+
+Role: papertrace-build-D, TEST PREPARATION ONLY.
+Continue the existing authorized test-preparation scope. This is a focused revision
+of the existing test proposal, not a new source-implementation task. Do not produce
+another general Plan or implement the token fix.
+
+1. Working location and preflight
+
+Work only in:
+/Users/user/Documents/CS5351/Project/PaperTrace-D-token-tests
+
+Read applicable AGENTS.md, Prompt.md, .agent/rules.md, .opencode/rules.md and the
+existing D design record below. Follow their permission boundaries. Expected HEAD:
+0fa0d01e4d3ddf26ffdc8200f86c1f53e51e23a6. Record actual HEAD and git status first;
+stop on an unexpected identity or conflicting new edits instead of resetting them.
+
+There are two existing local configuration modifications and two untracked authored
+test/design files. Preserve both configuration modifications byte-for-byte. Do not
+change branches, create worktrees, install dependencies or change permissions.
+
+Only these two existing files may be edited:
+- test/offline/test_answer_validated_tokens.py
+- docs/team/designs/module-D/20261122-d-validated-token-reuse.md
+
+Starting SHA256 identities:
+- test: d7385138a954d3f4d0c877f0681c1757093b3ec4a75ad6867de98981c8550a7c
+- design: f7e6ffa5b93ef175b78a9adce6419509db4cbf83be60776f86a9031322573da3
+
+Read-only references: test/offline/test_answer.py, src/papertrace/answer/,
+src/papertrace/contracts.py, papertrace.pytest.ini and papertrace.ruff.toml.
+Do not edit existing tests, fixtures, source, contracts, CI/gates, dependencies,
+shared AI-use log, governance/permission configuration or other modules.
+
+2. Exact review findings
+
+Published test proposal PR #15 has head:
+01b02a14b9eb5588a765fbe2e90b35e75c130e53
+The reviewer requested changes on that head. There is no independent approval
+for the new test proposal. Review reference (context only; do not use network):
+https://github.com/537Lab/PaperTrace/pull/15#pullrequestreview-6010033453
+
+Finding 1: On the main-based test-only branch, papertrace.answer does not exist.
+The new file imports it at module scope, aborting full offline collection. Missing
+implementation must instead become an ordinary failure during test execution.
+
+Finding 2: The new import block has its own configured Ruff I001 on the test-only
+branch. It must be corrected, separately from the existing public-script I001.
+An explicit first-party override is a diagnostic, not a passing configured check.
+
+3. Required test revision
+
+Preserve all five test functions / 23 parameterized cases, their case IDs, inputs,
+expected values and behavioral assertions. Preserve the independent getter
+counters, A-then-B tokens, invalid-first cases, membership/refusal/empty-output
+checks and contract round trips. Keep all six parameter-table self-checks useful
+without requiring D source. Do not weaken assertions or fix the product source.
+
+Resolve D symbols lazily inside runtime helpers or test execution, comparable to
+the local lazy answer(name) resolver in test_answer.py. Do not import that test
+helper; this file must remain independently runnable. Avoid runtime annotations,
+decorators or module-level assignments that import or evaluate unavailable D types.
+
+Only the exact absent papertrace.answer module may be reported as an explicit
+missing-implementation assertion RED. Other missing dependencies and import-time
+errors inside an existing module must propagate; do not broadly catch ImportError
+or manufacture a fallback implementation. Missing public symbols must fail clearly.
+Do not use skip, importorskip, xfail, stubs, sys.modules substitution, autouse skips,
+noqa or configuration overrides to make missing implementation appear successful.
+
+The normal configured Ruff command must work with and without D source. Resolve
+the import/lazy-resolution structure without changing Ruff or pytest configuration.
+
+4. Existing-interpreter checks
+
+Use the already installed interpreter; do not install anything:
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python
+
+From the token-tests checkout run with that interpreter:
+- -m pytest -c papertrace.pytest.ini --collect-only -q test/offline/test_answer_validated_tokens.py
+- -m pytest -c papertrace.pytest.ini -q test/offline/test_answer_validated_tokens.py
+- -m pytest -c papertrace.pytest.ini -q test/offline/test_answer.py
+- -m pytest -c papertrace.pytest.ini -q test/offline
+- -m pytest -c papertrace.pytest.ini -q test/offline --ignore=test/offline/test_answer_validated_tokens.py
+- -m ruff check --config papertrace.ruff.toml test/offline/test_answer.py test/offline/test_answer_validated_tokens.py
+- -m ruff check --config papertrace.ruff.toml src/papertrace test/offline scripts
+- -m mypy --config-file mypy.ini src/papertrace
+- scripts/gates.py --gate schema
+
+Record actual commands, exit codes, collection/errors and failure node IDs. The
+unfixed D implementation previously produced 12 behavioral failures / 11 passes
+in the new file and 33 passes in the old D file. Verify this again; do not paste
+historical results as current evidence. The 11 include six parameter-table checks,
+not eleven product-behavior successes. The six read-count failures stop at the
+revision assertion; do not claim the later digest-count assertion was reached.
+
+Compare the full-suite run with the baseline excluding the new file. Attribute
+local configuration differences and sandbox ps failures separately; do not label
+every failure as expected token RED or inherited upstream failure. Do not run live
+tests, full upstream suites, real semantic evaluation or PaperTrace model calls.
+If a command is denied, report NOT_RUN and the denial; do not broaden permissions.
+
+Also check whitespace for the two untracked files (no-index exit 1 without
+diagnostics means files differ, not that whitespace failed). Reconfirm source,
+old tests, fixtures and both existing local configurations are unchanged.
+
+5. Design record and disclosure
+
+Keep the design record in English and preserve the separately attributed earlier
+results. Add a dated revision section describing the two review findings, the
+runtime resolution change and actual new local checks. Do not describe the public
+branch's collection interruption as an acceptable completed proposal state.
+
+The supervisor will separately copy the reviewed two-file revision to the
+main-based publication branch, confirm full collection succeeds there, execute the
+suite to distinguish ordinary missing-D assertion RED from collection errors, and
+run configured Ruff there. Do not modify that checkout yourself. Mark these
+no-D/publication-base checks NOT_RUN until the supervisor actually performs them.
+
+Keep host paths, personal details and conversational approval quotes out of the
+public design record. Provide a factual draft AI-use disclosure in your final
+report, including actual provider/model identity if available and uncertainty if
+not. Do not invent timestamps, session IDs or independent approval. Do not edit
+the shared log in this task; the supervisor will maintain it during publication.
+
+6. Stop and return
+
+Return: exact changed paths and hashes, concise diff explanation, commands/results,
+failed node IDs and classification, protected-file/config identity checks, and
+explicit remaining NOT_RUN items. Do not commit, stage, push, open/review/merge a PR,
+send messages or update shared documents. Do not implement c_adapter, generation,
+publication or the token source fix. Stop for supervisor verification.
+
+Only after corrected tests are published and independently Approved at their new
+exact head may separately authorized source work begin. The later implementation
+must preserve the approved test ancestry/blobs and use a replacement implementation
+PR created after approval. Existing PR #13 is not that replacement.

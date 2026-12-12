@@ -1,0 +1,16 @@
+{
+  "e_commit": "871ecd0a456fa7cf99138a81171adc6ae7bbfa84",
+  "draft": "draft",
+  "release": "blocked",
+  "reason": [
+    "PUBLICATION_COMMIT_UNAVAILABLE"
+  ],
+  "review_revision": 1,
+  "review_digest": "08d2a97e45e07b3e17a79d42cf721fa186527c1aeff03253c4dec79ca8d83595",
+  "review_events": 1,
+  "zero_events_projection_passed": true,
+  "corrupt_ledger_propagated": true,
+  "saved_and_reopened": true,
+  "default_json_and_markdown_passed": true,
+  "product_model_calls": 0
+}

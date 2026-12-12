@@ -1,0 +1,98 @@
+{
+  "checked_at": "2026-11-25 03:44 HKT",
+  "request": {
+    "event": "APPROVE",
+    "commit_id": "8070044c8f8290ee0dda6a91a0fb47baa12cf02a",
+    "body": "Approve the bounded artifact-transport and offline request-planning implementation at exact HEAD `8070044c8f8290ee0dda6a91a0fb47baa12cf02a`, following my earlier technical review on this same revision.\n\nThe archived independent verification records 86 passing offline tests across test_semantic_execution_proposal.py, test_semantic_evidence.py and test_semantic_changes.py, plus scoped Ruff PASS. The approved #51 test and plan blobs are unchanged. This action records approval of that already reviewed source scope; no new test execution is claimed in this approval-only follow-up.\n\nKeep this PR Draft, OPEN and UNMERGED. Gate 1's evaluator/schema classification issue still requires separately reviewed #56 adoption and a fresh remote result; link the genuine supervised OpenCode adoption record before adoption. The trusted-base schema change also requires deliberate adoption. Full regression, integrated fixed-ID B/D model-boundary capture and authorized real evaluation remain separate pending acceptance work. The 18 planned envelopes are not observations of provider requests, ratings or real model quality. This approval does not authorize live calls or spending.\n\nCodex submitted this AI-assisted review through Y15BeTa at the account holder's explicit request. No author files, gate settings or thresholds were modified."
+  },
+  "response": {
+    "id": 6046177504,
+    "node_id": "PRR_kwDOVtJ17M8AAAABaGFY4A",
+    "user": {
+      "login": "Y15BeTa",
+      "id": 46642467,
+      "node_id": "MDQ6VXNlcjQ2NjQyNDY3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/46642467?u=732555a7b7095288d3fcb8163ce05452266fa369&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Y15BeTa",
+      "html_url": "https://github.com/Y15BeTa",
+      "followers_url": "https://api.github.com/users/Y15BeTa/followers",
+      "following_url": "https://api.github.com/users/Y15BeTa/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Y15BeTa/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Y15BeTa/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Y15BeTa/subscriptions",
+      "organizations_url": "https://api.github.com/users/Y15BeTa/orgs",
+      "repos_url": "https://api.github.com/users/Y15BeTa/repos",
+      "events_url": "https://api.github.com/users/Y15BeTa/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Y15BeTa/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Approve the bounded artifact-transport and offline request-planning implementation at exact HEAD `8070044c8f8290ee0dda6a91a0fb47baa12cf02a`, following my earlier technical review on this same revision.\n\nThe archived independent verification records 86 passing offline tests across test_semantic_execution_proposal.py, test_semantic_evidence.py and test_semantic_changes.py, plus scoped Ruff PASS. The approved #51 test and plan blobs are unchanged. This action records approval of that already reviewed source scope; no new test execution is claimed in this approval-only follow-up.\n\nKeep this PR Draft, OPEN and UNMERGED. Gate 1's evaluator/schema classification issue still requires separately reviewed #56 adoption and a fresh remote result; link the genuine supervised OpenCode adoption record before adoption. The trusted-base schema change also requires deliberate adoption. Full regression, integrated fixed-ID B/D model-boundary capture and authorized real evaluation remain separate pending acceptance work. The 18 planned envelopes are not observations of provider requests, ratings or real model quality. This approval does not authorize live calls or spending.\n\nCodex submitted this AI-assisted review through Y15BeTa at the account holder's explicit request. No author files, gate settings or thresholds were modified.",
+    "state": "APPROVED",
+    "html_url": "https://github.com/537Lab/PaperTrace/pull/53#pullrequestreview-6046177504",
+    "pull_request_url": "https://api.github.com/repos/537Lab/PaperTrace/pulls/53",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/537Lab/PaperTrace/pull/53#pullrequestreview-6046177504"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/537Lab/PaperTrace/pulls/53"
+      }
+    },
+    "submitted_at": "2026-11-24T19:44:45Z",
+    "commit_id": "8070044c8f8290ee0dda6a91a0fb47baa12cf02a"
+  },
+  "review_readback": {
+    "id": 6046177504,
+    "node_id": "PRR_kwDOVtJ17M8AAAABaGFY4A",
+    "user": {
+      "login": "Y15BeTa",
+      "id": 46642467,
+      "node_id": "MDQ6VXNlcjQ2NjQyNDY3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/46642467?u=732555a7b7095288d3fcb8163ce05452266fa369&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Y15BeTa",
+      "html_url": "https://github.com/Y15BeTa",
+      "followers_url": "https://api.github.com/users/Y15BeTa/followers",
+      "following_url": "https://api.github.com/users/Y15BeTa/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Y15BeTa/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Y15BeTa/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Y15BeTa/subscriptions",
+      "organizations_url": "https://api.github.com/users/Y15BeTa/orgs",
+      "repos_url": "https://api.github.com/users/Y15BeTa/repos",
+      "events_url": "https://api.github.com/users/Y15BeTa/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Y15BeTa/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Approve the bounded artifact-transport and offline request-planning implementation at exact HEAD `8070044c8f8290ee0dda6a91a0fb47baa12cf02a`, following my earlier technical review on this same revision.\n\nThe archived independent verification records 86 passing offline tests across test_semantic_execution_proposal.py, test_semantic_evidence.py and test_semantic_changes.py, plus scoped Ruff PASS. The approved #51 test and plan blobs are unchanged. This action records approval of that already reviewed source scope; no new test execution is claimed in this approval-only follow-up.\n\nKeep this PR Draft, OPEN and UNMERGED. Gate 1's evaluator/schema classification issue still requires separately reviewed #56 adoption and a fresh remote result; link the genuine supervised OpenCode adoption record before adoption. The trusted-base schema change also requires deliberate adoption. Full regression, integrated fixed-ID B/D model-boundary capture and authorized real evaluation remain separate pending acceptance work. The 18 planned envelopes are not observations of provider requests, ratings or real model quality. This approval does not authorize live calls or spending.\n\nCodex submitted this AI-assisted review through Y15BeTa at the account holder's explicit request. No author files, gate settings or thresholds were modified.",
+    "state": "APPROVED",
+    "html_url": "https://github.com/537Lab/PaperTrace/pull/53#pullrequestreview-6046177504",
+    "pull_request_url": "https://api.github.com/repos/537Lab/PaperTrace/pulls/53",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/537Lab/PaperTrace/pull/53#pullrequestreview-6046177504"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/537Lab/PaperTrace/pulls/53"
+      }
+    },
+    "submitted_at": "2026-11-24T19:44:45Z",
+    "commit_id": "8070044c8f8290ee0dda6a91a0fb47baa12cf02a"
+  },
+  "pr_after": {
+    "head": "8070044c8f8290ee0dda6a91a0fb47baa12cf02a",
+    "state": "open",
+    "draft": true,
+    "merged": false
+  }
+}

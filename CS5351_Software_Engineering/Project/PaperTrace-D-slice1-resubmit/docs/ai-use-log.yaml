@@ -1,0 +1,324 @@
+schema_version: 1
+entries:
+- entry_id: INIT-20261113-01
+  timestamp: '2026-11-13T11:42:18.324716+00:00'
+  tool: Hermes Agent Desktop (initialization assistance, not OpenCode student session)
+  model: gpt-6.1-sol (runtime-reported, no separate provider verification)
+  purpose: 课程原文核对、独立Git基线、架构与团队材料、共享契约和离线测试基础
+  scope:
+  - docs
+  - shared-contracts
+  - offline-test-and-CI-foundation
+  status: initialization-assisted-not-student-approved
+  approvals: []
+  verification:
+  - 真实执行日志保存在artifacts/verification；具体通过与未执行以最终状态报告为准
+  limitations:
+  - 本轮未调用PaperQA2模型或读取提供商凭据
+  - 本轮未替学生进行测试/计划批准
+  - 本轮不是学生OpenCode监督会话或个人贡献
+  - 保护文件写入工具曾返回确认超时，但只读回查AGENTS.md实际已存在；未重试写入，未将其视为学生人工批准
+  - 五模块业务待成员开发，GitHub创建/推送/分支保护待授权
+- entry_id: INIT-20261113-02
+  timestamp: '2026-11-13T12:14:15Z'
+  tool: Hermes delegate_task / parent verification
+  model: gpt-6-luna (runtime-selected subagent); gpt-6.1-sol (parent)
+  purpose: 对指定团队文档做一次只读一致性复核；核实并修复C/D初始审核revision的陈旧说明
+  scope:
+  - docs/team/module-C.md
+  - docs/team/module-D.md
+  - docs/reviews/initialization-document-review.md
+  status: completed-ai-review-not-human-approval
+  approvals: []
+  verification:
+  - 子任务已完成，实际任务元数据model=gpt-6-luna；主控逐项核对发现
+  - 直接pytest退出0，170 passed；Ruff及mypy通过；源码冻结与46项必需文件核对通过
+  limitations:
+  - AI文档审查不是学生事前测试批准、PR人工APPROVE或D5会话
+  - 仅指定文档范围；未进行PaperQA2真实模型评估、GitHub写入或完整上游回归
+  - 编码/审查助手推理消耗其渠道额度；COST-01零调用仅指产品初始化验证和离线测试
+- entry_id: UNBLOCK-20261114-01
+  timestamp: '2026-11-14T10:40:02.555991+00:00'
+  tool: Hermes Agent Desktop with parallel implementation and independent AI verification
+  model: gpt-6.1-sol (parent runtime-reported); delegated model identities not independently verified
+  purpose: 修复开发权限、实现GitHub证据和完整回归校验、验证固定PaperQA2离线接口、简化团队入口
+  scope:
+  - development-governance-and-OpenCode-configuration
+  - executable-CI-evidence-verifiers-and-regression-runner
+  - offline-PaperQA2-technical-smoke-not-business-implementation
+  - team-onboarding-and-module-taskbooks
+  status: engineering-repair-not-student-approval
+  approvals:
+  - 用户授权PaperTrace项目范围修复、依赖安装、专用分支提交及PR；不是课程学生事前测试批准
+  verification:
+  - 原始170项初始化离线测试复跑通过；原上游核心、包、测试、pyproject和uv.lock无diff
+  - 门禁与完整回归执行器定向正负测试真实运行，结果以本轮artifacts及最终验收为准
+  - 具体OpenCode模拟、PaperQA2真实对象离线链路、GitHub检查与未完成条件分别记录，不混称
+  limitations:
+  - 不替学生开发A–E正式业务、不签署学生测试或计划批准、不冒充D5正式OpenCode贡献
+  - 不读取私人模型凭据、不进行未获准收费或私人数据调用；mock输出不是真实语义质量评估
+  - CI可见状态不等于分支保护强制生效；私有仓库保护API仍返回套餐限制403
+- entry_id: CLOSEOUT-20261114-01
+  timestamp: '2026-11-14T13:19:37.142685+00:00'
+  tool: Hermes Agent Desktop with bounded configuration helper and independent AI review
+  model: gpt-6.1-sol (parent runtime-reported); gpt-6-luna (delegation metadata, not separate provider attestation)
+  purpose: 续接931cea6，仅收尾语义验证器的请求材料、实际运行依赖绑定及Gate4准确触发
+  scope:
+  - scripts/semantic_evidence.py
+  - scripts/semantic_changes.py
+  - scripts/gate_evidence.py-trusted-helper-list
+  - semantic-schema-contract-and-positive-negative-regressions
+  status: engineering-repair-not-student-approval
+  approvals:
+  - 用户授权继续本地专用分支修复、验证、推送和创建人工审核PR；不得合并main
+  verification:
+  - 请求替换及改锁重绑定head误放行、无关工具配置误触发均先复现，再做正负回归
+  - 全部团队离线299 passed、0 skip；原250项保留；PaperQA2离线集成1 passed
+  - Ruff和mypy通过；静态门禁与schema通过；实际隔离runtime的83包与锁逐包核对通过
+  - 独立复核与最终提交对应证据见artifacts/verification/closeout-semantic.json，不以本日志冒充审核批准
+  limitations:
+  - 不代写A–E正式功能，不代签学生测试/计划批准，不把mock工具会话当D5或真实模型质量
+  - 未调用任何产品模型或使用私人模型凭据；完整上游此前真实FAIL及9个未授权live不改写
+  - 新门禁采纳、真实学生审批、模型预算及独立评分仍需真实人员；不自批bootstrap
+- entry_id: FINAL-CI-20261114-01
+  timestamp: '2026-11-14T14:30:21.251883+00:00'
+  tool: Hermes Agent Desktop with bounded read-only Scout and Verifier
+  model: gpt-6.1-sol (parent runtime-reported); gpt-6-luna (delegation metadata)
+  purpose: 核验并修复PR和main push事件职责，保留真实审批回放，明确一次人工采纳与五人开工入口
+  scope:
+  - Actions-event-context-and-native-merged-PR-evidence-replay
+  - existing-bootstrap-and-team-start-documents
+  status: engineering-closeout-not-human-approval
+  approvals:
+  - 用户授权现有分支/PR收尾；明确禁止合并main、伪造学生批准、未授权费用
+  verification:
+  - 最小旧workflow及验证器路径复现push缺PR号，再加正常PR/main、撤销/未批准变更/异常事件与原生API形状正负测试
+  - 全部团队离线332 passed、0 skip；保留299项；PaperQA2离线smoke1 passed；Ruff/mypy通过
+  - 实际bash选择器、CLI上下文与合并后语义材料回放均有合成Git历史测试；独立AI复核见本轮验证artifact
+  limitations:
+  - 未实施真实main合并；合并后CI仅离线事件模拟，不冒称已在远端main运行通过
+  - 不代写A–E业务；真实Plan/测试/PR审核/D5过程及课程共享起点接受边界须学生/教师完成
+  - 原full上游FAIL/限时、9 live未授权、真实模型质量未评估和私有保护限制保持不变
+  - 不自设bootstrap PASS或取消六门；本轮不使用产品模型凭据/收费调用
+- entry_id: C-TEST-20261116-01
+  timestamp: '2026-11-16T04:16:10+00:00'
+  tool: OpenCode 2.0.12 agent papertrace-build-C
+  model: deepseek/deepseek-v4-flash
+  purpose: 只为模块 C 准备离线测试和合成 fixture，不实现审核源码
+  scope:
+  - test/offline/test_review.py
+  - test/fixtures/review
+  status: test-preparation-awaiting-non-author-approval
+  approvals:
+  - 学生李宇轩于 2026-11-16 指示按已批准计划继续，范围只限测试准备；不是另一位学生的 GitHub 测试批准
+  verification:
+  - OpenCode 会话 ses_e1d73cf71ffeUeHwhiDtLbKqE9 写入上述测试和 fixture
+  - 命令 .venv/bin/python -m pytest -c papertrace.pytest.ini test/offline 退出码 1
+  - test_review.py 24 项失败，断言为 papertrace.review 不存在
+  - 同次运行 326 passed、2 skipped；另外 4 个非 C 失败未改对应文件
+  limitations:
+  - 未创建 src/papertrace/review，本记录不授权实现
+  - 没有非作者对具体测试 commit 的 GitHub Approve
+  - 未把 24 项预期红灯改成通过，也未处理同次运行里 4 个既有失败
+- entry_id: C-LINT-20261116-01
+  timestamp: '2026-11-16T12:59:07+00:00'
+  tool: OpenCode 2.0.12 agent papertrace-build-C
+  model: deepseek/deepseek-v4-flash
+  purpose: 只修正模块 C 测试里一处 ruff B905，不实现审核源码
+  scope:
+  - test/offline/test_review.py
+  status: test-preparation-awaiting-non-author-approval
+  approvals:
+  - 学生李宇轩于 2026-11-16 指示继续处理静态检查失败；不是另一位学生的 GitHub 测试批准
+  verification:
+  - OpenCode 会话 ses_e1b8f7f0dffeX2cj0a3kWCsFpS 只把 zip 调用改为 strict=False
+  - git diff 仅 test/offline/test_review.py 一行
+  - .venv/bin/python -m ruff check --config papertrace.ruff.toml test/offline/test_review.py 退出码 0
+  limitations:
+  - 未写 src/papertrace/review，本记录不授权实现
+  - 没有非作者对具体测试 commit 的 GitHub Approve
+  - 24 项预期红灯保持不变
+- entry_id: C-SRC-20261117-01
+  timestamp: '2026-11-17T13:40:00+00:00'
+  tool: OpenCode 2.0.12 agent papertrace-build-C
+  model: deepseek/deepseek-v4-flash
+  purpose: 在非作者批准测试 PR #2 之后，实现模块 C 追加审核账本
+  scope:
+  - src/papertrace/review
+  - docs/team/designs/module-C/review-ledger.md
+  - docs/architecture/adr/003-review-ledger.md
+  status: implementation-awaiting-second-review
+  approvals:
+  - yafeili39-arch 在 GitHub PR #2 对当前测试改动给出 Approve，review id 5923403535，具有写权限，不是作者 Andylee56-cyber
+  - 学生李宇轩于 2026-11-17 指示在该批准后继续实现；这不是实现 PR 的第二次批准
+  verification:
+  - OpenCode 会话 ses_e164aedf1ffe7nvZuzS2o3GVQg 写入 src/papertrace/review 与设计记录
+  - .venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_review.py 结果 24 passed
+  - .venv/bin/python -m mypy --config-file mypy.ini src/papertrace 无错误
+  - 全量 test/offline 为 350 passed、2 skipped、4 failed；4 个失败来自本次未修改的既有文件
+  limitations:
+  - ADR-003 只是为了让实现 PR 引用架构决定，不是第二次人工批准
+  - ruff 仍报既有 scripts/paperqa_smoke.py 的 I001，本轮未改该文件
+  - 测试 PR #2 保持打开，不合并
+- entry_id: C-SRC-20261117-02
+  timestamp: '2026-11-17T15:55:00+00:00'
+  tool: OpenCode 2.0.12 agent papertrace-build-C
+  model: deepseek/deepseek-v4-flash
+  purpose: 非法 reviewer_ref 或 question_id 在拒绝时不得留下空账本文件
+  scope:
+  - src/papertrace/review/service.py
+  status: implementation-awaiting-second-review
+  approvals:
+  - 沿用 yafeili39-arch 对测试 PR #2 的 Approve，review id 5923403535
+  - 学生李宇轩于 2026-11-17 要求按同学意见补上写入前校验；这不是实现 PR 的批准
+  verification:
+  - not-a-reviewer 在打开文件前抛出 ValueError，目录里没有 jsonl
+  - not-a-question 在打开文件前抛出 ReviewScopeError，目录里没有 jsonl
+  - test/offline/test_review.py 仍为 24 passed
+  - ruff 与 mypy 检查 src/papertrace/review 通过
+  limitations:
+  - 未修改已批准的 test/offline/test_review.py。改动该文件会使 test-approval 变为 approved-test-or-plan-file-changed-after-approval
+  - 实现 PR 仍等待另一位同学批准最新提交
+- entry_id: C-SRC-20261118-01
+  timestamp: '2026-11-18T04:10:00+00:00'
+  tool: Cursor
+  model: grok-4.7
+  purpose: 空账本清理必须在仍持有锁时完成，避免并发写入时删掉另一个请求正在使用的账本
+  scope:
+  - src/papertrace/review/service.py
+  status: implementation-awaiting-second-review
+  approvals:
+  - 沿用 yafeili39-arch 对测试 PR #2 的 Approve，review id 5923403535
+  - 学生李宇轩于 2026-11-18 要求核实同学提出的并发清理问题；这不是实现 PR 的批准
+  verification:
+  - 30 轮两个进程同时写入同一问题，失败 0；成功写入的 jsonl 都还在
+  - not-a-reviewer 仍抛出 ValueError，目录里没有 jsonl
+  - not-a-question 仍抛出 ReviewScopeError，目录里没有 jsonl
+  - test/offline/test_review.py 仍为 24 passed
+  - 按 papertrace.ruff.toml 与 mypy.ini 检查 src/papertrace/review 通过
+  limitations:
+  - 未修改已批准的 test/offline/test_review.py
+  - 并发检查是本地脚本，没有写进仓库
+  - 实现 PR 仍等待另一位同学批准这次新提交
+- entry_id: C-SRC-20261119-01
+  timestamp: '2026-11-19T09:20:00+00:00'
+  tool: Cursor
+  model: grok-4.7
+  purpose: 原测试批准人账号被删除后，按 537Lab 对 3339b75 的新批准，重新提交同一份模块 C 实现
+  scope:
+  - src/papertrace/review/service.py
+  - src/papertrace/review/view.py
+  - src/papertrace/review/__init__.py
+  - docs/architecture/adr/003-review-ledger.md
+  - docs/team/designs/module-C/review-ledger.md
+  status: implementation-awaiting-second-review
+  approvals:
+  - 537Lab 于 2026-11-19T09:13:17Z 批准测试 PR #2 的提交 3339b75a6b87e3463465bf4b6a896723e02ab4f2，review id 5972210357
+  - 学生李宇轩于 2026-11-19 要求在该批准之后重新提交实现；这不是实现 PR 的批准
+  verification:
+  - 审核源码与 cb1e6b7ad0161768a61421b34d5c8199fe5cf61a 相同
+  - 未修改已批准的 test/offline/test_review.py
+  limitations:
+  - 这不是新的功能改动
+  - 新的实现 PR 仍等待另一位没有编写这些源码的同学批准最新提交
+- entry_id: C-SRC-20261120-01
+  timestamp: '2026-11-20T14:20:00+00:00'
+  tool: Cursor
+  model: grok-4.7
+  purpose: PR #7 合并后测试 PR #2 被标成已合并，main 回放失败。PR #10 已把实现从 main 撤下，现按该合并时间之后重新提交同一份模块 C 源码
+  scope:
+  - src/papertrace/review/service.py
+  - src/papertrace/review/view.py
+  - src/papertrace/review/__init__.py
+  status: implementation-awaiting-second-review
+  approvals:
+  - 537Lab 于 2026-11-19T09:13:17Z 批准测试 PR #2 的提交 3339b75a6b87e3463465bf4b6a896723e02ab4f2，review id 5972210357
+  - 学生李宇轩于 2026-11-20 要求在测试 PR 已合并之后重新提交实现；这不是实现 PR 的批准
+  verification:
+  - 三份审核源码与 91d703d1d27c50d63674012e0cfe61c61e715e37 相同
+  - 未修改已批准的 test/offline/test_review.py 和 test/fixtures/review
+  limitations:
+  - 这不是新的功能改动
+  - 新的实现 PR 仍等待另一位没有编写这些源码的同学批准最新提交
+- entry_id: D1-TESTPREP-20261117-01
+  timestamp: '2026-11-17T06:07:18Z'
+  tool: OpenCode desktop session, agent role papertrace-build-D (test-preparation stage)
+  model: deepseek-flash (provider deepseek; runtime label "DeepSeek V4.1 Flash 1017", not independently verified)
+  purpose: 模块D切片1（获准资格门与生成前拒答）的离线测试、合成fixtures与设计记录；不实现src
+  scope:
+  - test/offline/test_answer.py
+  - test/fixtures/answer/synthetic-corpus-a.txt
+  - test/fixtures/answer/synthetic-corpus-b.txt
+  - docs/team/designs/module-D/20261117-d-abstain-pre-generation-gate.md
+  status: test-preparation-complete-awaiting-independent-test-commit-approval
+  approvals:
+  - 学生2026-11-17自包含消息批准“仅模块D测试准备”范围；不构成测试commit批准或源码实现批准
+  verification:
+  - 本地实测（.venv, CPython 3.14.8, requirements-init.lock）：单文件 32 failed / 1 passed；全套离线 32 failed / 331 passed / 2 skipped
+  - 32 个失败全部是“proposed module papertrace.answer is not implemented”的预期缺失实现断言，无 collection error
+  - ruff 1 个既有错误位于未修改的 scripts/paperqa_smoke.py（I001）；mypy 0；schema PASS
+  limitations:
+  - 不是非实现者的GitHub Approve，不证明测试已被人工批准
+  - 未写src/，未改共享契约/依赖/CI/权限/共享fixture/共享日志
+  - 下游断言在实现前仍未验证
+  - 本条于 2026-11-19 应 reviewer 要求追加到共享日志；本披露不构成任何批准存在的证据
+- entry_id: D1-IMPL-20261118-01
+  timestamp: '2026-11-17T16:47:39Z'  # 本机时间 2026-11-18 (UTC+8)
+  tool: OpenCode desktop session, agent role papertrace-build-D (source implementation stage)
+  model: deepseek-flash (provider deepseek; runtime label "DeepSeek V4.1 Flash 1017", not independently verified)
+  purpose: 实现模块D切片1：读取审核投影、资格校验与生成前拒答；不实现生成/发布
+  scope:
+  - src/papertrace/answer/__init__.py
+  - src/papertrace/answer/model.py
+  - src/papertrace/answer/errors.py
+  - src/papertrace/answer/eligibility.py
+  - src/papertrace/answer/service.py
+  - docs/team/designs/module-D/20261117-d-abstain-pre-generation-gate.md
+  status: implementation-complete-awaiting-pr-review-not-merged
+  student_decisions:
+  - 学生批准本模块测试准备范围（2026-11-17），随后批准 CPython 3.14 venv 与 requirements-init.lock 安装
+  - 学生确认李亚飞已批准测试提案 PR #3；本条只按学生转述记录，未补造 review URL/截图
+  - 学生批准切片1实现范围，并要求保留未提交的 .DS_Store 删除、不纳入提交
+  approvals:
+  - '测试commit批准：GitHub reviews.totalCount = 0 且 PR timeline 无 review 事件，未记录任何非作者对 29b2133 的 Approve；该说法仅来自学生口头转述'
+  - 实现范围：学生2026-11-18消息；不构成 merge 批准
+  verification:
+  - '.venv/bin/python -m pytest ... test/offline/test_answer.py → exit 0；33 passed'
+  - '.venv/bin/python -m pytest ... test/offline → exit 0；363 passed, 2 skipped（skip 为既有 OpenCode 可执行文件缺失）'
+  - 'ruff（D 文件单独运行）→ exit 0；全局运行仍因未修改的 scripts/paperqa_smoke.py I001 失败'
+  - 'mypy src/papertrace → exit 0，7 source files'
+  - 'scripts/gates.py --gate schema → exit 0，PASS'
+  limitations:
+  - 未调用产品模型；未新增网络调用（仅先前获批的解释器/依赖下载）
+  - 真实 C 集成未验证：C PR #4 仍 open，投影映射为候选接口
+  - 生成、引用解析、freshness/token、预算与发布门均未实现
+  - 静态导入扫描只是补充观察，不证明零出站尝试
+  - 本条于 2026-11-19 应 reviewer 要求追加到共享日志；本披露不构成任何批准存在的证据
+- entry_id: D1-DELIVERY-20261121-01
+  timestamp: '2026-11-20T21:33:57+00:00'
+  tool: Codex desktop, local Git orchestration and byte-for-byte re-application
+  model: GPT-6 (session instruction; runtime identifier not independently attested)
+  purpose: Prepare the already implemented D slice 1 for re-submission after the visible test approval; preserve approved blobs and historical disclosures
+  scope:
+  - src/papertrace/answer/
+  - docs/team/designs/module-D/20261121-d-slice1-delivery-supplement.md
+  - docs/ai-use-log.yaml
+  status: local-delivery-preparation-not-published-awaiting-independent-review
+  approvals:
+  - The student explicitly authorized isolated local preparation, local commits and offline verification in this chat on 2026-11-21 HKT; no push, PR creation, merge, gate changes or product-model calls
+  - 'GitHub reviews API verified 537Lab APPROVED test PR #3 head 29b2133829666c25b42688ae7e5b42ac6130cbd8 at 2026-11-19T04:03:57Z; the old implementation predates that visible approval'
+  human_intervention:
+  - The student reviewed successive repair plans and then explicitly authorized the final limited local execution
+  - Codex preserved both old D disclosures and all current-main records; old review-visibility observations are not rewritten
+  verification:
+  - D slice-1 pytest exited 0 with 33 passed; full team offline pytest exited 0 with 387 passed and 2 skipped because OpenCode is unavailable
+  - mypy exited 0 for 10 source files; schema exited 0 PASS; AI-use-log gate exited 0 PASS with 3 additional entries relative to base
+  - Full static gate exited 1 solely on inherited scripts/paperqa_smoke.py:37 I001; types, dependencies, frozen baseline, architecture, contract API, secret heuristic and permissions passed
+  - Test-approval gate exited 2 BLOCKED with missing-pr-number; no new PR or independent review is claimed
+  - Five source files match c3817ae byte-for-byte; all four approved PR3 file blobs and all 12 main disclosure entries were verified unchanged
+  - Real product semantic evaluation, full upstream/live regression and remote PR checks were not run; the two skipped runtime cases remain unverified
+  limitations:
+  - The original source is re-applied from c3817ae676eb7c7a0ee8790b42c04232c19212e6; this does not establish that it was originally written after test approval
+  - This Codex delivery repair is not a student OpenCode implementation session, D5 evidence or a human Approve
+  - Applicable ADR confirmation, independent review of the new head and post-merge replay handling remain outstanding
+  - No product-model calls, no new functionality and no C-to-D integration tests

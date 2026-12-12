@@ -1,0 +1,128 @@
+{
+ "segment": "S6",
+ "total": 56.577,
+ "sentences": [
+  {
+   "sentence_id": "S6-01",
+   "text": "Module D decides which approved evidence may reach the answer model, and whether a draft may proceed to release.",
+   "start": 0.0,
+   "end": 9.429
+  },
+  {
+   "sentence_id": "S6-02",
+   "text": "It reads the review ledger for this question and this snapshot.",
+   "start": 9.429,
+   "end": 14.889
+  },
+  {
+   "sentence_id": "S6-03",
+   "text": "If the approved set is empty, D abstains before generation.",
+   "start": 14.889,
+   "end": 19.851
+  },
+  {
+   "sentence_id": "S6-04",
+   "text": "So there is no answer call, and no attempt count: not zero attempts, but no call to count.",
+   "start": 19.851,
+   "end": 28.785
+  },
+  {
+   "sentence_id": "S6-05",
+   "text": "That distinction matters later, because we keep one, zero and unknown as three different values.",
+   "start": 28.785,
+   "end": 36.229
+  },
+  {
+   "sentence_id": "S6-06",
+   "text": "If the evidence is eligible, D asks the gateway, then validates the response shape, the sent list, the citation mapping and the attempt count, and rechecks the review tokens.",
+   "start": 36.229,
+   "end": 50.621
+  },
+  {
+   "sentence_id": "S6-07",
+   "text": "The panel is a standalone entry point, not wired into E persistence.",
+   "start": 50.621,
+   "end": 56.577
+  }
+ ],
+ "cues": [
+  {
+   "sentence_id": "S6-01",
+   "text": "Module D decides which approved evidence may reach the answer model,",
+   "start": 0.0,
+   "end": 5.736
+  },
+  {
+   "sentence_id": "S6-01",
+   "text": "and whether a draft may proceed to release.",
+   "start": 5.776,
+   "end": 9.389
+  },
+  {
+   "sentence_id": "S6-02",
+   "text": "It reads the review ledger for this question and this snapshot.",
+   "start": 9.429,
+   "end": 14.849
+  },
+  {
+   "sentence_id": "S6-03",
+   "text": "If the approved set is empty, D abstains before generation.",
+   "start": 14.889,
+   "end": 19.811
+  },
+  {
+   "sentence_id": "S6-04",
+   "text": "So there is no answer call, and no attempt count: not zero attempts,",
+   "start": 19.851,
+   "end": 26.637
+  },
+  {
+   "sentence_id": "S6-04",
+   "text": "but no call to count.",
+   "start": 26.677,
+   "end": 28.745
+  },
+  {
+   "sentence_id": "S6-05",
+   "text": "That distinction matters later, because we keep one,",
+   "start": 28.785,
+   "end": 32.82
+  },
+  {
+   "sentence_id": "S6-05",
+   "text": "zero and unknown as three different values.",
+   "start": 32.86,
+   "end": 36.189
+  },
+  {
+   "sentence_id": "S6-06",
+   "text": "If the evidence is eligible, D asks the gateway,",
+   "start": 36.229,
+   "end": 40.229
+  },
+  {
+   "sentence_id": "S6-06",
+   "text": "then validates the response shape, the sent list,",
+   "start": 40.269,
+   "end": 44.353
+  },
+  {
+   "sentence_id": "S6-06",
+   "text": "the citation mapping and the attempt count,",
+   "start": 44.393,
+   "end": 47.972
+  },
+  {
+   "sentence_id": "S6-06",
+   "text": "and rechecks the review tokens.",
+   "start": 48.012,
+   "end": 50.581
+  },
+  {
+   "sentence_id": "S6-07",
+   "text": "The panel is a standalone entry point, not wired into E persistence.",
+   "start": 50.621,
+   "end": 56.537
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "repository": "537Lab/PaperTrace",
+  "branch": "main",
+  "observed_date": "2026-11-25",
+  "source": "GitHub owner interface",
+  "rule_url": "https://github.com/537Lab/PaperTrace/settings/branch_protection_rules/86833375",
+  "required_pull_request_reviews": true,
+  "required_status_checks": {
+    "strict": true,
+    "contexts": ["test-approval", "static-analysis", "schema", "ai-use-log"]
+  },
+  "administrator_enforcement": false
+}

@@ -1,0 +1,52 @@
+{
+  "environment": {
+    "python_pydantic_pytest": "3.14.8 2.14.3 9.2.0",
+    "runner": "6235c33d460b48d1ff11a10624d1bcd5919ea4f0",
+    "networking": "pytest-socket network disabled",
+    "opencode_cli": "not configured for this paired run"
+  },
+  "runs": {
+    "main": {
+      "head": "6235c33d460b48d1ff11a10624d1bcd5919ea4f0",
+      "status": "FAIL",
+      "outcomes": {
+        "failed": 0,
+        "passed": 354,
+        "skipped": 2,
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "collected": 356,
+      "failure_and_skip_summaries": [
+        "SKIPPED [1] test/offline/test_opencode_workflow.py:264: OpenCode executable is not installed",
+        "SKIPPED [1] test/offline/test_opencode_workflow.py:396: OpenCode executable is not installed"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 57.86,
+      "runner_reason": "Both native OpenCode workflow tests skipped, which is a suite failure under the strict runner."
+    },
+    "pr43": {
+      "head": "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+      "status": "FAIL",
+      "outcomes": {
+        "failed": 3,
+        "passed": 580,
+        "skipped": 2,
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "collected": 585,
+      "failure_and_skip_summaries": [
+        "SKIPPED [1] test/offline/test_opencode_workflow.py:264: OpenCode executable is not installed",
+        "SKIPPED [1] test/offline/test_opencode_workflow.py:396: OpenCode executable is not installed",
+        "FAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap]",
+        "FAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap]",
+        "FAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 59.13,
+      "failure_cause": "All three failed at importing the frozen runtime because the initialization interpreter has no lmi."
+    }
+  },
+  "classification_limit": "Local candidate/base comparison. Remote result has no available node diagnostics."
+}

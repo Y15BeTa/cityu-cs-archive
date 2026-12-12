@@ -1,0 +1,180 @@
+# Module D generation — focused two-file test revision
+STATUS: READY FOR papertrace-build-D. Existing student authorization covers this
+routine test/design revision. Do not start another Plan turn or request the
+same two-file permission again. This is not GitHub approval or src authorization.
+
+## Checkout and protected identity
+
+Work ONLY in:
+  /Users/user/Documents/CS5351/Project/PaperTrace-D-generation-tests
+Branch: codex/d-generation-tests
+HEAD/D19: 3d536aa2382f3c4b803dd2b7caf0dd1fe95aed82
+Approved B16 donor: 7a66e600d6238bd4fb6c89188c9f870ba403cbbb
+
+The four untracked retrieval source files are supervisor-restored exact
+approved dependencies. They are READ ONLY. Two setup configs are supervisor-local.
+Do not touch them, create/switch/reset worktrees, restore sources, or change Git.
+
+EDIT ONLY these existing unapproved draft files:
+  test/offline/test_answer_generation.py
+  docs/team/designs/module-D/20261123-d-generation-collaborator-plan.md
+
+Reviewed input identities:
+- Test: 2052 lines, SHA256
+  faf842614491ad730d38f538c3a9fada09854c888c77621c7ba02e5c749c3132
+- Design: 435 lines, SHA256
+  4f03070c6d96f70527564808ce1a53683ba3b6c843b2b883433208a90fd0dc41
+
+Read the applicable project rules and these two files. Use only existing
+read permissions. Preserve all src, 56 prior D tests, fixtures, contracts,
+architecture/ADR, shared AI-use log, CI, dependencies, exports and permission
+files. No third file, commits, pushes, PR/review/merge, installs, credentials,
+product/live/paid models, external directories, plugins/MCP, subagents,
+symlinks, arbitrary Python shell or denied-command retry. Native file edits only.
+The supervisor handles source-free packaging/publication later.
+
+## Already independently verified — do not reinvent history
+
+- The 343 protected tracked files, four B donor blobs and both setup hashes
+  match the supervisor setup identity.
+- D19+B16 new target: 111 collected, 108 availability failures and 3 passes,
+  no collection errors/skips. Missing generation accounts for 89 failures;
+  missing b_gateway_adapter accounts for 19.
+- Source-free PR20 f26e4fc2768de44da556b204295c2dfa2b94f10c plus the same two
+  files: 111 collected, 110 availability failures / 1 static pass, no errors/skips.
+  The two legacy controls cannot pass when the D module is absent.
+- New-file Ruff and direct untracked-file whitespace scans PASS.
+- Actual import paperqa.types, with sockets disabled, fails with
+  ModuleNotFoundError(name="lmi"). find_spec("paperqa") alone is insufficient.
+  This is a separately observed prerequisite blocker, not a rewrite of the
+  measured 108 availability failures. L2b behavior remains NOT_REACHED.
+- A direct real B16 Gateway + observing fake factory probe confirmed that
+  run_generation removes an unselected ID from reported_sent before returning.
+  That proves lost metadata visibility; it does not prove actual text leakage.
+- Prior author-reported full/paired 112/409/2 and 4/406/2 remain a separate run.
+  Do not label them supervisor-repeated; new revision results are initially NOT_RUN.
+
+## Six focused revisions; retain all other substantive coverage
+
+1. ADD the required two-aliases-to-one-evidence POSITIVE control.
+   A valid single sent evidence has two DISTINCT alias keys (e.g. b1 and b2),
+   both referring to that evidence, both cited in raw text. It must succeed,
+   preserve the two alias mappings, and deduplicate AnswerDraft cited IDs to one.
+   Cover the D coordinator with the observing port and public-B adapter
+   conversion with a crafted legitimate B GenerationResult.
+   Keep all duplicate/conflicting alias-KEY negatives. Repeated alias TARGETS
+   are valid; repeated KEYS are invalid. Parser-only b1/b2 tables do not prove this.
+
+2. MEASURE real session identity at reachable boundaries.
+   _FakeDocs.aquery currently records only fields, while the repeated-run test
+   compares Docs identity. That does not detect reuse of the same PQASession.
+   Retain actual session references in the test recorder, and assert distinct
+   session objects across the two real-bridge invocations. If claiming distinct
+   B factory-returned session wrappers, record those actual returned objects in
+   _RecordingModelFactory and compare them too.
+   Keep payload/no-pending-text/Docs/counting assertions. Do not substitute
+   disconnected construction counters or claim these assertions were reached
+   while generation or upstream prerequisites are missing.
+
+3. RECONCILE unknown/ambiguous diagnostic semantics.
+   Current design says raw_unknown_keys = extracted keys absent from aliases,
+   but ambiguous-key has raw "(b7)", no aliases, ambiguous=("b7",), and expects ().
+   Define an explicit consistent partition: resolved keys, reported ambiguous
+   keys, and genuinely unknown extracted keys; unknown/ambiguous must be disjoint
+   and reconciled against raw extraction. Retain ambiguous raw keys in
+   outcome.result diagnostics even when excluded from raw_unknown_keys.
+   Update definitions and relevant assertions together. Include a focused
+   inconsistent/overlapping-category negative and its valid ambiguous control.
+   Never discard unknown/ambiguous data to turn an invalid result into success.
+   Preserve existing unknown-key, unreconciled-key, and duplicate-key negatives.
+
+4. CHECK actual L2b prerequisites and report the dependency blocker honestly.
+   Replace the discovery-only claim with a runtime actual import of the needed
+   paperqa.types API before claiming the prerequisite is usable.
+   Preserve normal source-free collection. Only the precise intended module/
+   ancestor absence can be classified as an availability assertion. Unexpected
+   transitive ModuleNotFoundError(name="lmi") must remain visible and be classified
+   as a runtime dependency/environment blocker, not a D behavior RED or an
+   availability success. Do not catch broad ImportError as "no approved evidence".
+   Do not install lmi or any other package, change the interpreter, or introduce
+   sys.modules/sys.path production substitution. Any such dependency repair is
+   outside this scope; leave L2b BLOCKED/NOT_REACHED when the import fails.
+   Historical measurements remain historical: do not pretend the earlier 108
+   failures had already reached this newly corrected check.
+
+5. REMOVE the disconnected legacy spy, retain legacy behavior coverage.
+   GN-D-09 constructs RecordingPort but never injects it into AnswerService.
+   Its empty requests assertion cannot measure that service's generation path.
+   Remove that unused spy and the vacuous claim; preserve both existing legacy
+   prepare output/token/scope assertions and their projection-read checks.
+   State what these controls observe. Do not weaken or edit either approved
+   legacy test file or modify AnswerService merely to attach a test spy.
+
+6. CORRECT the next-step/publication stop in the design.
+   B citation grammar owner confirmation is still pending. The real B sent
+   metadata normalization conflict remains open. After this revision, stop for
+   supervisor review and owner confirmation BEFORE freezing/publishing the
+   generation test commit. Do not claim PR20's C-integration approval covers it.
+   No B/source/shared-contract change is authorized here.
+   The design git-status table must distinguish command timing from the final
+   two-file delivery, rather than implying the design record was absent at handoff.
+   Keep actual AI/session disclosure; no invented IDs/timestamps/provider identity.
+   Model identity may be self-reported only, with no unmeasured zero-cost claims.
+
+## Existing policy/API and scope stay unchanged
+
+Opt-in/draft-only AnswerGenerationService remains separate from AnswerService.
+No generation source exists. Invalid typed construction raises ValidationError
+before run. Keep strict caps 12000/9000/2000, exact False/None switches,
+selected subset approved, sent subset selected, cited subset sent, original
+exception propagation, one call/no fallback, first-read token reuse, post-call
+review-token freshness and all paired controls.
+No usage/release/save fields. A-pointer freshness, publication atomicity,
+compression/window certification and real semantic evaluation remain deferred.
+INV-05 belongs to E; no claim of coverage here.
+The parenthesized citation grammar remains a PROPOSAL pending B owner confirmation.
+Do not change it unilaterally to hide the observed B contract limitations.
+
+## Verification — exact already-approved commands
+
+Use the existing executable, from this checkout. No local .venv exists.
+git status --short
+git diff --check
+git diff --stat
+git diff --name-only
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini --collect-only -q test/offline/test_answer_generation.py
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_answer_generation.py
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_answer.py test/offline/test_answer_validated_tokens.py
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline --ignore=test/offline/test_answer_generation.py
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --config papertrace.ruff.toml test/offline/test_answer_generation.py
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --config papertrace.ruff.toml src/papertrace/answer src/papertrace/retrieval test/offline/test_answer.py test/offline/test_answer_validated_tokens.py
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --config papertrace.ruff.toml src/papertrace test/offline scripts
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m mypy --config-file mypy.ini src/papertrace
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python scripts/gates.py --gate schema
+
+
+Run the revised target/collection, old D56, full offline and paired-ignore,
+new-file and configured Ruff, mypy and schema. Report actual counts and exit
+codes, including any runtime missing-lmi prerequisite failures.
+Do not suppress environment/configuration failures, skip/xfail new cases,
+delete/relax assertions or narrow the suite to obtain green output.
+--disable-socket is already in papertrace.pytest.ini.
+No --fix, installs, arbitrary shell scripts or extra flags outside the allowlist.
+If a command is denied, leave it to the supervisor; do not repeat or widen scope.
+git diff --check does not cover untracked files; state the limit honestly.
+The supervisor will verify both new-file bytes/whitespace and both snapshots again.
+
+## Return and stop
+
+Return:
+- exactly the two revised files and a short mapping to the six points;
+- actual commands/results, with availability, runtime prerequisites, reached
+  behavior, paired baseline and NOT_RUN separated;
+- whether each L2b/session assertion was reached (no inference from fixture setup);
+- remaining B-owner questions and truthful AI/tool/session disclosure.
+
+Do not claim all prior 111 test IDs are unchanged if cases were added or assertions
+corrected; describe the intentional delta. Preserve the original substantive cases.
+Stop at LOCAL TEST REVISION. No src implementation or publication authorization.
+

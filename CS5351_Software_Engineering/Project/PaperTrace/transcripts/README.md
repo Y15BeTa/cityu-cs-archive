@@ -1,0 +1,5 @@
+# Real OpenCode sessions (D5 pending member completion)
+
+There is currently no student session here. This round's initialization is recorded in the AI-use log and acceptance files and must not be renamed into a student transcript. Under the more thorough reading, each functional owner keeps one complete raw OpenCode session and annotates a copy with the real student's interruptions/redirections/approvals/rejections and reasons; raw and annotated are kept separate and index each other by hash. Before the first implementation, save the prompt, the approved test version and the plan approval time; do not reconstruct it afterwards as a "verbatim original record".
+
+The real names/student IDs in the final course file names are provided by the students themselves and are not pre-filled in the shared initialization files. The reading of five in the Project p2 overview versus one/from scratch in p6 D5 still needs teacher confirmation; keeping five complete original records avoids omitting individual responsibility, but it cannot be claimed on our own that the teacher has confirmed it.

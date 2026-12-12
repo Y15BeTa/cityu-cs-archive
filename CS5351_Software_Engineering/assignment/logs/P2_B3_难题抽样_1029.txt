@@ -1,0 +1,38 @@
+  Loading config...
+  Loading HumanEvalFix...
+  Args: 4 specific entries
+  Running 4 entries with max 2 concurrent workers...
+  [1/4] Python/108  ...
+  [2/4] Python/68  ...
+  [1/4] Python/68  pass (1 steps, ~1087 tok, 9.45s)
+  [3/4] Python/124  ...
+  [2/4] Python/124  pass (2 steps, ~3422 tok, 10.56s)
+  [4/4] Python/148  ...
+  [3/4] Python/148  pass (1 steps, ~1139 tok, 8.66s)
+  [4/4] Python/108  pass (1 steps, ~1040 tok, 70.41s)
+
+  Results saved: /Users/user/Documents/CS5351/assignment/results/benchmark_20261029_185434.md
+
+============================================================
+  BENCHMARK SUMMARY
+============================================================
+  Entries: 4  |  Pass: 4  |  Fail: 0  |  Error: 0
+  Pass rate: 100.0%
+  Tokens: 6,688  |  Steps: 5  |  Wall: 70.4s  |  EntrySum: 99.1s
+  Avg/entry: ~1,672 tok  |  1.2 steps  |  24.8s
+============================================================
+
+  Your baseline vs teacher's code (164 entries, 164 workers):
+  ┌────────────────────┬─────────────┬───────────────────┐
+  │ Metric             │ Your agent  │ Teacher's code    │
+  ├────────────────────┼─────────────┼───────────────────┤
+  │ Total tokens       │       6,688 │           287,196 │
+  │ Avg tok/entry      │       1,672 │             1,740 │
+  │ Wall clock         │       70.4s │             57.0s │
+  │ Avg time/entry     │       24.8s │              3.2s │
+  │ Retry entries      │           0 │                15 │
+  └────────────────────┴─────────────┴───────────────────┘
+
+  Close the gap: improve FIXER_SYSTEM_PROMPT, tune reasoning_effort,
+  add tool descriptions, and experiment with thinking modes.
+============================================================

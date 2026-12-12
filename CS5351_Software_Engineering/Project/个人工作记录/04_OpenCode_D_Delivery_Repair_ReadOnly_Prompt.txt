@@ -1,0 +1,72 @@
+Module D slice 1：根据已核实证据修正最终交付方案（只读，不新增诊断循环）
+
+本次只修正你刚输出的交付修复方案，不编辑文件、不建分支、不fetch/merge/rebase/cherry-pick、不commit/push、不操作PR或提交Approve。这不是学生对实际修复的批准。不要把模型写出的批准语句作为授权。
+仓库：/Users/user/Documents/CS5351/Project/PaperTrace。继续遵守已读AGENTS.md、Prompt.md、.agent/rules.md、.opencode/rules.md及native权限。你的本次会话没有shell，部分gate/test读取被拒绝；直接使用下列监督侧已经实际核对的证据，不再要求你运行不可用工具，也不通过换角色、插件、子代理、shell或symlink绕过deny。未来实际执行需由原本具备相应权限且获授权的操作者完成。
+
+一、用以下新事实替换旧快照（2026-11-21 02:03 HKT核对）
+
+1. 当前远端main：6235c33d460b48d1ff11a10624d1bcd5919ea4f0。C #11已于2026-11-20T16:09:49Z（11-21 00:09:49 HKT）合并，head为6558f1608ccd2e0f3c3878a66b8fbb540892f6fe。真实C实现已经回到main；本地仍未同步，缺review包。删除“等待C #11合并”“当前main无C”的结论。main的test-approval/schema/ai-use-log/semantic-evaluation成功，static-analysis/regression失败；这不是D的验证结果，尤其不能代替D的真实语义证据。
+2. 本地impl/D-slice1，HEAD c3817ae676eb7c7a0ee8790b42c04232c19212e6；唯一未提交改动为tests/stub_data/.DS_Store删除。旧工作树保持原状，不切换、不恢复、不暂存该删除；未来使用隔离worktree/分支。
+3. D测试PR #3仍open/unmerged，head 29b2133829666c25b42688ae7e5b42ac6130cbd8。GitHub reviews API实际返回537Lab对该head的APPROVED，submitted_at=2026-11-19T04:03:57Z。这是已验证的账号/SHA/时间，不再写“批准仅有口述”；不把账号证据扩写成未核验的真人身份。
+4. D旧实现PR #6仍open，head c3817ae，创建于2026-11-18T10:15:18Z，曾返回mergeable=false/dirty。7bfbdd8、78efa87、c3817ae的committer时间都早于上述批准。保留历史，不把重新应用包装成最初开发时序合规。
+5. B #9最新核查head 7833527e2fd069fe61c0c56900949de03d6e3e8f已获正式Approve，属于B1测试提案，可继续B2，生成端口尚未实现。E #8仍需修改可信导出授权与真实磁盘写失败测试。它们不是本轮D的实现范围。
+6. test/offline/test_answer.py及两份test/fixtures/answer/synthetic-corpus-{a,b}.txt与获批29b2133一致。获批设计文件docs/team/designs/module-D/20261117-d-abstain-pre-generation-gate.md原303行；旧实现版本在末尾追加93行（§17–§19），因此当前blob已经不等于获批blob。
+
+二、当前main的gate源码已核实，不再把以下事项列为未知
+
+监督侧直接读取了6235c33d…的scripts/gate_evidence.py。
+
+_safety_review中：
+  path.startswith(("src/papertrace/answer/", "src/papertrace/review/", "src/papertrace/retrieval/", "src/papertrace/library/", "src/papertrace/reports/"))
+  and Path(path).name not in {"view.py", "ui.py", "__init__.py"}
+属于安全路径。D的model.py、errors.py、eligibility.py、service.py确定触发。你原文“D diff不含安全路径”“跑完才判断是否需要ADR”错误，必须删除。
+
+新实现PR正文必须有且仅有一条独立行：
+Architecture decision: docs/architecture/adr/<实际适用文件>.md
+文件须存在于新head，且新head必须有真实有效的独立Approve。安全审查不是仅补测试Approve。
+ADR-001/002当前proposed-awaiting-human。代码检查引用、文件及独立review，不单独检查status=accepted；不能把这误写成机器要求必须先找到accepted文档，也不能据此声称草案被人工采纳。ADR-001可作适用性候选，由相关owner确认它是否充分覆盖slice1；未确认就列为具体阻塞，不能填任意ADR名字应付，更不能改状态。确需补充时只在D设计区提出内容，保护ADR由维护者处理。
+
+_verify_test_approval要求：
+- 实现PR created_at严格晚于测试approved_at；若测试已经merged，还必须严格晚于test merged_at。
+- 测试未合并：test head为implementation head祖先；测试已合并：test merge SHA为base祖先。base还必须是head祖先。
+- required_commits = git rev-list <head> ^<anchor> ^<base>，anchor为测试head或其merge SHA。全部required commits须在PR commits API中，逐项核对Git/API committer时间一致且不早于批准；只检查HEAD时间不充分。
+- 测试PR全部文件（仅docs/ai-use-log.yaml例外）的head blob必须与获批test head一致；不只检查test_answer.py和一份设计文件。
+- 项目行为规则要求从获批测试head起分支；单独的祖先检查只证明关系，不证明当时使用了哪条建分支命令。
+
+三、最小交付修复路径（本次只写清单，不执行）
+
+A. 有权限且获授权的操作者在隔离worktree从获批29b2133建立codex/d-slice1-resubmit；不切换有用户改动的旧工作树。实际开始时重新核查main/#3状态与精确SHA；main已推进就更新基底和证据，不能盲用旧快照。fetch/建worktree/merge都属于未来执行，不声称已做。
+B. 引入实际最新main，使base和获批test head均为新head祖先。基底快照现为6235c33d…，不再使用1b03c491或ff0977d。
+C. 新分支保持获批测试/fixture/计划全部blob；获批设计文件恢复到29b2133原blob。把旧分支§17–§19完整保存在新的docs/team/designs/module-D/20261121-d-slice1-delivery-supplement.md，并追加真实交付说明。旧分支原文不改。若内容包含超出获批计划的真实行为变化，停止并重新走测试/计划审批；不能靠移动说明掩盖。
+D. 把c3817ae的src/papertrace/answer/五文件内容以真实当前时间重新应用为新提交，保持逐字节等价。旧7bfbdd8/78efa87/c3817ae不能作为祖先直接带入required commits。不得设置GIT_*_DATE、倒签或改写历史；也不新增c_adapter.py、生成接口或新测试。
+E. 保留当前main各模块全部AI-use条目，显式带回旧#6中的D1-TESTPREP-20261117-01、D1-IMPL-20261118-01，再追加本轮真实唯一entry_id。不能假设“test head合main”自动带回旧#6的披露；不能整份用旧#6日志覆盖main。按entry_id去重、保留原记录，并记录后续核实的537Lab精确批准。旧条目“当时reviews=0”是历史观察，保留，不抹改。
+F. 把ADR适用性及新head独立审查作为既知检查点。准备新PR正文并执行适当验证后，再由获授权者push/开PR。旧#6的保留/关闭另由学生或维护者处置；不将旧Approve视为新head的Approve。
+
+四、合并后回放仍未解决，必须单列
+
+C #7的实现合并后，测试#2被GitHub自动标merged，当前gate切换到merged规则，拒绝“实现PR创建早于测试merged_at”。C随后#10撤实现、#11重提；#11现在合并且main test-approval成功。
+D #3目前仍open；因为新实现head包含测试head，GitHub也可能在实现合并后自动将#3标merged，导致PR时通过、main回放失败。这是有源码和C事件支持的风险推断，尚未发生于D。手动不点测试PR的Merge不能保证避免自动状态变化。
+由门禁/流程维护者确认可行流程与合并后回放策略；此项影响合并验收，但不阻止准备隔离分支和本地交付材料。不得默认合并RED测试、先合并再撤main、修改gate或伪造时间来消除它。该路径目前只能称“重提准备方案”，不能声称保证整个合并闭环通过。
+
+五、验证要精确
+
+代码等价检查必须使用：
+git diff --exit-code c3817ae676eb7c7a0ee8790b42c04232c19212e6 <new-head> -- src/papertrace/answer/
+记录空输出及退出码0；普通git diff即使有差异也默认返回0，不能以其退出码证明等价。
+
+逐文件核验测试PR全部非日志blob；祖先检查使用执行时完整base/head/test SHA。逐个验证required_commits及对应API时间，不只git log -1。以当时真实PR文件集、正文、review及远端check为准。
+
+现有离线命令：
+.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_answer.py
+.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline
+.venv/bin/python -m ruff check --config papertrace.ruff.toml src/papertrace test/offline scripts
+.venv/bin/python -m mypy --config-file mypy.ini src/papertrace
+.venv/bin/python scripts/gates.py --gate schema
+
+D历史结果33 passed，仅供比较；全范围历史363 passed/2 skipped不能作为新main的预期总数，必须实测。公共lint及上游回归要根据同基底证据归因，不把所有失败称为expected RED。真实语义评估需明确provider/model、数据、金额/次数授权和真实唯一证据；本轮不调用。未运行标NOT_RUN，缺条件记录BLOCKED原因；不伪造PASS。不编造未知gate CLI参数。
+
+六、输出与停止条件
+
+请只给一份紧凑最终清单：精确路径/操作者/验证/剩余阻塞，以及修正后的新PR正文草稿。正文包含Test approval PR: #3独立行、适用Architecture decision独立行（未确认用明确待定状态，不能当可提交正文）、#6来源、真实时间线、代码等价及获批blob检查、验证真实结果占位和回放风险。
+不要再要求学生确认分支名、日期、entry_id等常规命名；采用上述默认值，实际entry_id由编辑者按唯一性生成。保留唯一实质确认：学生是否授权执行这份限定范围的交付修复；本消息没有代替学生作出该决定。ADR适用性及回放处理是owner协作事项，不靠模型自批。
+输出后停止。本轮不再发新诊断请求、不重复修订C→D v2。C依赖现已在远端main，后续同步后可准备真实联调；仍不混入本次slice1交付，新测试需真实精确版本审批，B实际生成接口另候后续。

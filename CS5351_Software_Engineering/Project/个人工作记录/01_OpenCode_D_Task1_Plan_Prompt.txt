@@ -1,0 +1,21 @@
+I am the student responsible for Module D. This is my first supervised OpenCode session for this module.
+
+Read AGENTS.md first and follow its required reading order, including Prompt.md, the Module D task specification, the shared contracts, and the relevant integration requirements.
+
+This session is limited to planning one small behavior:
+
+When there is no valid human-approved evidence for the current question and corpus snapshot, the system must abstain from answering without calling the generation port, initializing a model client, or attempting any SDK or HTTP request.
+
+Do not modify files, install dependencies, invoke the product's LLM, commit, or push.
+
+Please provide:
+1. A brief explanation of this behavior and the existing code relevant to it. Distinguish implemented functionality from proposed designs.
+2. The smallest offline test plan using synthetic data that conforms to the shared contracts, without waiting for Modules B or C to be implemented.
+3. The test inputs, expected outputs, and observations needed to prove zero generation-port calls, model-client initializations, SDK attempts, and HTTP attempts. Identify anything the proposed test cannot prove.
+4. The exact files you need to read and propose changing later, with the applicable requirement and invariant IDs.
+5. Any missing interface agreements that require confirmation from other module owners. Do not invent existing interfaces or approvals.
+6. How to preserve this original session and later human interventions according to the repository rules.
+
+Write the plan in English, followed by a short Chinese explanation.
+
+Output the plan only, then stop and wait for my review. This prompt does not authorize test creation or source-code implementation.

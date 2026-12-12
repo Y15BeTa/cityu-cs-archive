@@ -1,0 +1,74 @@
+{
+ "segment": "S1",
+ "total": 23.605,
+ "sentences": [
+  {
+   "sentence_id": "S1-01",
+   "text": "This is PaperTrace: evidence accountability on top of Paper Q A 2.",
+   "start": 1.214,
+   "end": 5.007
+  },
+  {
+   "sentence_id": "S1-02",
+   "text": "The question we answer is narrow and checkable: when an answer cites a paper, can you show which version was read, who approved it, and exactly what text reached the model?",
+   "start": 5.007,
+   "end": 14.805
+  },
+  {
+   "sentence_id": "S1-03",
+   "text": "Five modules carry that chain, one boundary each.",
+   "start": 14.805,
+   "end": 17.333
+  },
+  {
+   "sentence_id": "S1-04",
+   "text": "Everything we claim in the next nine minutes is something you can open, in the repository, at a commit.",
+   "start": 17.333,
+   "end": 23.338
+  }
+ ],
+ "cues": [
+  {
+   "sentence_id": "S1-01",
+   "text": "This is PaperTrace: evidence accountability on top of Paper Q A 2.",
+   "start": 1.214,
+   "end": 4.967
+  },
+  {
+   "sentence_id": "S1-02",
+   "text": "The question we answer is narrow and checkable:",
+   "start": 5.007,
+   "end": 7.676
+  },
+  {
+   "sentence_id": "S1-02",
+   "text": "when an answer cites a paper, can you show which version was read,",
+   "start": 7.716,
+   "end": 11.48
+  },
+  {
+   "sentence_id": "S1-02",
+   "text": "who approved it, and exactly what text reached the model?",
+   "start": 11.52,
+   "end": 14.765
+  },
+  {
+   "sentence_id": "S1-03",
+   "text": "Five modules carry that chain, one boundary each.",
+   "start": 14.805,
+   "end": 17.293
+  },
+  {
+   "sentence_id": "S1-04",
+   "text": "Everything we claim in the next nine minutes is something you can open,",
+   "start": 17.333,
+   "end": 21.473
+  },
+  {
+   "sentence_id": "S1-04",
+   "text": "in the repository, at a commit.",
+   "start": 21.513,
+   "end": 23.298
+  }
+ ]
+}

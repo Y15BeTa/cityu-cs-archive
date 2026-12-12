@@ -1,0 +1,4 @@
+Using Python 3.14.8 environment at: /var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-baseline-detached-7ky2lfnq/venv
+Resolved 1 package in 0.91ms
+Installed 1 package in 1ms
+ + pytest-socket==0.8.1

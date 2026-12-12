@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>CS5351 Quiz — Revised Answers</title><style>body{font:16px/1.55 system-ui;max-width:1200px;margin:40px auto;padding:0 24px;color:#182332}table{border-collapse:collapse;width:100%;margin:20px 0;font-size:14px}caption{text-align:left;font-weight:bold;margin-bottom:8px}th,td{border:1px solid #9aa8b5;padding:10px;vertical-align:top}th{background:#eaf0f6;text-align:left}pre{white-space:pre-wrap;background:#f2f5f8;padding:18px}h1,h2{color:#173f68}.note{background:#fff4da;padding:16px}section{margin-top:48px}</style>
+<h1>CS5351 Quiz — Targeted Revisions</h1>
+<p class="note">使用说明：按 Canvas 页面位置编号。第 8、9、10 题为整题替换；第 5、6 题仅替换指定段落。保留第 1 题原始 AI 输出。第 2、3、4、7 题无需为措辞而重写。以下 ADD 暂沿用原答案的 concern allocation，提交前请核对老师白板。所有表格均含 caption，且每个表头使用 th scope="col"。Mermaid 代码须作为代码保留。本文不证明已提交，也不替代你对答案的理解与检查。</p>
+<section><h2>Position 5 — Replace only the analyst-position paragraph for Conflict 2</h2>
+<p><strong>Analyst position: Neohumanism.</strong> I would examine whose interests and decision-making power are represented in the retention policy, including the student whose sensitive letter is retained. The workshop should make privacy and audit assumptions explicit and allow affected interests to challenge them. Its purpose is to establish the policy basis and the authority needed for a legitimate revision, without resolving the conflict in this answer.</p></section>
+<section><h2>Position 6 — Add to the rationale for Resolution 1</h2>
+<p>The exception does not waive the monthly average. Before dispatch, the approved extended path must also be compatible with the remaining monthly token budget under an agreed accounting method. If both conditions cannot be met, the case remains pending for an explicit stakeholder decision; approval of an extended path alone does not establish compliance with the monthly limit.</p></section>
+<section><h2>Position 8 — Full replacement</h2>
+<h3>ADD Iteration 1 — Reliability and Security</h3>
+<p><strong>Drivers and scope.</strong> This iteration addresses CON-R-01–CON-R-04 and CON-S-01–CON-S-02, while preserving human decision authority and read-only AIMS access. Sensitive-document lifecycle and decision-record retention are integrated in Iteration 2. This follows the concern allocation used in my answer.</p>
+<p><strong>Selected tactics.</strong> E.1 Input Validation and Sanitisation establishes the untrusted-input boundary and checks extracted evidence and proposed reasons. E.2 Access Control and Least Privilege enforces identity-based permissions using existing CityUHK SSO. G.3 Deterministic Processing makes rule outcomes repeatable for the same validated inputs and relevant context. These are three complementary tactics; none supplies authority to modify AIMS or guarantees that AI extraction is lossless.</p>
+<table><caption>Table 1. Iteration 1: requirement-to-component traceability.</caption><thead><tr><th scope="col">Requirement</th><th scope="col">Requirement responsibility</th><th scope="col">Architectural responsibility</th><th scope="col">Selected tactic</th><th scope="col">Tactic role</th><th scope="col">Instantiated component</th></tr></thead><tbody>
+<tr><td>CON-S-01</td><td>Check identity and access before model use</td><td>Consume existing SSO identity and enforce permission on every model operation</td><td>E.2</td><td>AccessControl; Role/Permission Store; Protected Components</td><td>EnrolmentAccessControl; PermissionStore; InterpretationService</td></tr>
+<tr><td>CON-S-01</td><td>Clean untrusted requests before model use</td><td>Validate structure, sanitise content and construct permitted model input; deny dispatch if either security prerequisite fails</td><td>E.1</td><td>InputValidator; Sanitiser; SafePromptBuilder; PolicyEngine</td><td>RequestValidator; RequestSanitiser; SafePromptBuilder; EligibilityRuleEngine</td></tr>
+<tr><td>CON-S-02</td><td>Identify sensitive cases and restrict access</td><td>Validate and propagate the sensitive classification; enforce permissions on case evidence and operations</td><td>E.1; E.2</td><td>InputValidator; PolicyEngine; AccessControl; Protected Components</td><td>EvidenceValidator; EligibilityRuleEngine; EnrolmentAccessControl; CaseEvidenceService</td></tr>
+<tr><td>CON-R-03; CON-R-04; CON-F-04</td><td>Use valid evidence and prevent incomplete exemption referral</td><td>Check prerequisite code/grade, evidence provenance and evaluation completeness against available original material; flag unresolved evidence</td><td>E.1</td><td>InputValidator; PolicyEngine</td><td>EvidenceValidator; EligibilityRuleEngine</td></tr>
+<tr><td>CON-R-01; CON-F-03</td><td>Enforce capacity and queue integrity</td><td>Read authoritative AIMS information within the rule check and withhold approvals whose shared-state validity cannot be established</td><td>E.1; G.3</td><td>PolicyEngine; DeterministicComponent</td><td>EligibilityRuleEngine</td></tr>
+<tr><td>CON-R-02</td><td>Keep equivalent relevant cases consistent</td><td>Normalise validated decision inputs and context; compare repeat/equivalent-case results in testing</td><td>G.3</td><td>InputNormaliser; DeterministicComponent; ResultComparator</td><td>DecisionInputNormaliser; EligibilityRuleEngine; DecisionConsistencyComparator (test support)</td></tr>
+<tr><td>CON-R-03; CON-F-05</td><td>Check the written reason</td><td>Check a proposed reason against established outcome, evidence and applicable rules before release</td><td>E.1</td><td>InputValidator; PolicyEngine</td><td>ReasonValidator; EligibilityRuleEngine</td></tr>
+</tbody></table>
+<p>The external IdentityProvider (SSO) role is supplied by existing CityUHK SSO, rather than a newly built authentication component. InterpretationService and CaseEvidenceService instantiate protected system functions. Sensitive-access event recording is carried explicitly into Iteration 2.</p>
+<h3>Component collaboration</h3>
+<p>EnrolmentAccessControl and the input-cleaning components jointly gate every model invocation, including any later request for a longer reason. Both must succeed; authentication and cleaning do not substitute for one another. CaseEvidenceService holds controlled original-evidence references. EvidenceValidator checks extracted fields against that evidence and supplies validation, sensitivity and completeness status to EligibilityRuleEngine. Sensitive classification must govern subsequent case access; the model's omission of a sensitive circumstance must not be treated as proof that the case is non-sensitive.</p>
+<p>EligibilityRuleEngine owns deterministic checks and is the only component making AIMS calls. It uses the information read for that check, never a prefetched capacity value, and never writes to AIMS. An exemption reaches human judgement only after its evaluation is complete. The extended evaluation path relies on the explicit cost revision in Question 6.</p>
+<h3>Important limitation carried forward</h3>
+<p>Deterministic Processing guarantees repeatability only for identical validated inputs and context. It cannot prove that AI extraction preserved a faint line, that equivalent documents yield identical extracted facts, or that two last-seat approvals are jointly valid. Evidence validation therefore remains necessary, and unresolved evidence is flagged rather than used to decide. The precise completeness-validation procedure still needs agreement with Raymond and Tommy.</p>
+<p>For shared capacity, Fiona and Kenneth must establish the authoritative SIS consistency and decision boundary. Until those guarantees support a valid approval, the affected case is flagged. This is a restricted design pending clarification, not a claim that flagging implements full concurrent enrolment. I do not select D.1 merely to draw an internal transaction: EnrolAssist has no stated write or reservation authority over AIMS.</p>
+<h3>Iteration 1 architecture — Mermaid</h3>
+<pre>flowchart TB
+  subgraph Security["Access and input controls"]
+    AC["EnrolmentAccessControl"]
+    PS["PermissionStore"]
+    RV["RequestValidator"]
+    SA["RequestSanitiser"]
+    PB["SafePromptBuilder"]
+  end
+  subgraph Core["Evidence and decision responsibilities"]
+    AI["InterpretationService"]
+    CE["CaseEvidenceService"]
+    EV["EvidenceValidator"]
+    IN["DecisionInputNormaliser"]
+    RE["EligibilityRuleEngine"]
+    RC["ReasonValidator"]
+  end
+  TC["DecisionConsistencyComparator — test support"]
+  PS -->|permission policy| AC
+  AC -.->|authorises every invocation| AI
+  AC -.->|controls evidence access| CE
+  RV --> SA --> PB
+  PB -->|cleaned permitted input| AI
+  CE -->|controlled originals| EV
+  AI -->|candidate evidence| EV
+  EV -->|validated inputs| IN
+  IN --> RE
+  EV -->|sensitivity and completeness status| RE
+  RE -.->|sensitivity policy| AC
+  RE -->|established outcome and rules| RC
+  TC -.->|repeat and equivalent-case tests| RE</pre>
+<p>Arrows distinguish data dependencies and policy control. SSO, AIMS and the programme leader are external dependencies and are not drawn as internal components. AIMS reads belong exclusively to EligibilityRuleEngine.</p>
+</section>
+<section><h2>Position 9 — Full replacement</h2>
+<h3>ADD Iteration 2 — Governance</h3>
+<p><strong>Drivers.</strong> Integrate CON-G-01–CON-G-03, the negotiated CON-S-03 lifecycle, and CON-S-02 sensitive-access accountability. This iteration depends explicitly on the requirement revisions in Question 6 and preserves Iteration 1's input boundary and AIMS limitation.</p>
+<p><strong>Selected tactics.</strong> H.3 Human-in-the-Loop supplies review classification and queueing. M.1 Decision Record and Rationale captures consequential decisions and permitted evidence. I.4 Versioning records the versions actually used. I.2 Policy Enforcement Points applies the agreed lifecycle across protected content operations. I.3 Audit Logging records sensitive-case access events. Each addresses a distinct responsibility; existing E.2 authorisation is reused.</p>
+<table><caption>Table 2. Iteration 2: additional and changed traceability rows.</caption><thead><tr><th scope="col">Requirement</th><th scope="col">Requirement responsibility</th><th scope="col">Architectural responsibility</th><th scope="col">Selected tactic</th><th scope="col">Tactic role</th><th scope="col">Instantiated component</th></tr></thead><tbody>
+<tr><td>CON-G-01; CON-F-04</td><td>Support qualified human exemption judgement</td><td>Classify review cases, queue fully evaluated evidence and support disagreement/escalation</td><td>H.3</td><td>CaseClassifier; ReviewQueue; HumanReviewer</td><td>ReviewCaseClassifier; ReviewCaseQueue; external programme leader, supported internally by ReviewerWorkspace</td></tr>
+<tr><td>CON-G-02, revised; CON-G-03, revised</td><td>Record decisions and permitted exact evidence</td><td>Capture outcome, rationale and exact generated values with source/derivation provenance; distinguish original and generated evidence</td><td>M.1</td><td>DecisionService; DecisionRecord; EvidenceStore; AuditViewer</td><td>EligibilityRuleEngine and HumanDecisionService; ConsequentialDecisionRecord; GovernedEvidenceStore; AuditViewer</td></tr>
+<tr><td>CON-G-02, revised</td><td>Preserve decision-time versions</td><td>Associate each consequential decision with the rule, model and prompt versions actually used</td><td>I.4</td><td>VersionRecorder; VersionStore; AuditLog</td><td>ProcessingVersionRecorder; ProcessingVersionStore; DecisionVersionLog</td></tr>
+<tr><td>CON-S-03; CON-G-02, revised</td><td>Enforce thirty-day deletion and seven-year permitted-record retention</td><td>Apply the negotiated lifecycle to every content-holding operation and retained form, including underlying caches, replicas and backups</td><td>I.2</td><td>PolicyEnforcement; PolicyStore; ProtectedComponent</td><td>EvidenceLifecycleEnforcer; LifecyclePolicyStore; CaseEvidenceService, model-processing content stores, review material and GovernedEvidenceStore</td></tr>
+<tr><td>CON-S-02</td><td>Record who opened a sensitive case and when</td><td>Log sensitive-case access with actor and time, without copying the sensitive document into the log</td><td>I.3</td><td>AuditLogger; AuditLogStore; LogViewer</td><td>SensitiveAccessLogger; SensitiveAccessLog; authorised access-log view in AuditViewer</td></tr>
+<tr><td>CON-G-01; CON-G-02; CON-S-02</td><td>Restrict review and audit operations</td><td>Enforce permission before presenting evidence, accepting human decisions or reading records/logs</td><td>E.2, reused</td><td>AccessControl; Protected Components</td><td>EnrolmentAccessControl; ReviewerWorkspace; HumanDecisionService; AuditViewer</td></tr>
+</tbody></table>
+<h3>Integration and lifecycle</h3>
+<p>ReviewCaseClassifier uses evaluation status to prevent incomplete exemption documents from reaching substantive review. ReviewerWorkspace presents permitted evidence to the qualified, authorised programme leader. HumanDecisionService records that person's judgement, rather than substituting an AI recommendation. Contested cases return through the review queue to an identified authorised escalation destination; the responsible stakeholder must identify that destination before deployment.</p>
+<p>ConsequentialDecisionRecord is a record structure held in GovernedEvidenceStore, not an extra processing service. ProcessingVersionRecorder binds the versions used during processing to that record. Both deterministic and human outcomes pass reason checking against the established outcome and supporting context.</p>
+<p>EvidenceLifecycleEnforcer applies the negotiated thirty-day deletion rule across every retained form of the sensitive document, including copies in model inputs, extraction artefacts, review material, decision evidence, replicas and backups. Controlled evidence references reduce duplication but do not themselves accomplish deletion. A provider or storage mechanism that cannot meet this lifecycle is unsuitable for that material.</p>
+<p>Seven-year records retain only permitted content. Generated values are recorded exactly with provenance unless retaining them would preserve a prohibited form of the sensitive document under the negotiated exception. SensitiveAccessLogger records actor and time without embedding document content. AuditViewer must report deleted evidence as unavailable, rather than present a hash or reference as the original.</p>
+<h3>Final architecture — Mermaid</h3>
+<pre>flowchart TB
+  subgraph Boundary["Access and input controls"]
+    AC["EnrolmentAccessControl"]
+    PS["PermissionStore"]
+    RV["RequestValidator"]
+    SA["RequestSanitiser"]
+    PB["SafePromptBuilder"]
+  end
+  subgraph Core["Interpretation and deterministic checks"]
+    AI["InterpretationService"]
+    EV["EvidenceValidator"]
+    IN["DecisionInputNormaliser"]
+    RE["EligibilityRuleEngine"]
+    RC["ReasonValidator"]
+  end
+  subgraph Review["Human judgement support"]
+    CC["ReviewCaseClassifier"]
+    RQ["ReviewCaseQueue"]
+    RW["ReviewerWorkspace"]
+    HD["HumanDecisionService"]
+  end
+  subgraph Governance["Controlled evidence and accountability"]
+    CE["CaseEvidenceService"]
+    ES["GovernedEvidenceStore — consequential records and evidence"]
+    LP["LifecyclePolicyStore"]
+    LE["EvidenceLifecycleEnforcer"]
+    AL["SensitiveAccessLogger"]
+    LS["SensitiveAccessLog"]
+    AV["AuditViewer"]
+    VR["ProcessingVersionRecorder"]
+    VS["ProcessingVersionStore"]
+    VL["DecisionVersionLog"]
+  end
+  TC["DecisionConsistencyComparator — test support"]
+  PS --> AC
+  AC -.->|authorises each model invocation| AI
+  AC -.->|evidence permission| CE
+  AC -.->|review and decision permission| RW
+  AC -.->|decision permission| HD
+  AC -.->|audit permission| AV
+  RV --> SA --> PB
+  PB -->|cleaned permitted input| AI
+  CE -->|controlled original evidence| EV
+  AI -->|candidate evidence| EV
+  EV --> IN --> RE
+  EV -->|sensitivity and completeness| RE
+  RE -.->|sensitivity policy| AC
+  TC -.->|consistency tests| RE
+  RE -->|review need and evaluation status| CC
+  CC --> RQ --> RW
+  CE -->|permitted evidence| RW
+  RW -->|human judgement| HD
+  RW -->|contested case escalation| RQ
+  RE -->|decision and rationale| ES
+  HD -->|human decision and rationale| ES
+  ES -->|outcome and supporting context| RC
+  RE -->|rule version used| VR
+  AI -->|model and prompt versions used| VR
+  HD -->|decision context| VR
+  VR --> VS
+  VR --> VL
+  ES -->|version associations| VL
+  CE -->|sensitive access actor and time| AL
+  AL --> LS
+  LP --> LE
+  LE -.->|content lifecycle| CE
+  LE -.->|model content lifecycle| AI
+  LE -.->|extraction content lifecycle| EV
+  LE -.->|review content lifecycle| RQ
+  LE -.->|review content lifecycle| RW
+  LE -.->|retention and deletion policy| ES
+  LE -.->|log content policy| LS
+  ES --> AV
+  LS --> AV
+  VS --> AV
+  VL --> AV</pre>
+<p>The diagram contains internal components and stores. The programme leader, CityUHK SSO and AIMS remain external. Lifecycle control includes the underlying retained copies of the protected components, not only the boxes shown. This design carries forward the unresolved external SIS consistency dependency; it does not claim that the new governance components solve it. Token Cost is not treated as an additional allocated concern in this iteration.</p>
+</section>
+<section><h2>Position 10 — Full replacement</h2>
+<p>The architecture depends on the explicit requirement revisions in Question 6. Without them, adding components would distribute contradictory obligations rather than resolve them.</p>
+<table><caption>Table 3. Architectural consequences if the original conflicts remain unresolved.</caption><thead><tr><th scope="col">Unresolved conflict</th><th scope="col">Blocked architectural responsibility and affected roles</th></tr></thead><tbody>
+<tr><td>Complete evaluation versus the absolute 3,000-token ceiling</td><td>InterpretationService has no compliant model path for the stated certificate. EvidenceValidator and EligibilityRuleEngine cannot certify complete evaluation if the decisive faint line is discarded. Holding the case exposes the blockage; it does not complete evaluation or justify referral.</td></tr>
+<tr><td>Delete the exact sensitive letter after thirty days versus retrieve it for seven years</td><td>EvidenceLifecycleEnforcer cannot receive a consistent policy for that same letter. GovernedEvidenceStore cannot both purge every form and retain the exact evidence for AuditViewer. The I.2 PolicyEnforcement and M.1 EvidenceStore roles therefore lack a jointly satisfiable lifecycle specification.</td></tr>
+<tr><td>Record the exact generated value versus permit only pre-existing evidence</td><td>ConsequentialDecisionRecord cannot both include and exclude the same decision-affecting generated value. The M.1 DecisionRecord and EvidenceStore roles cannot implement a coherent evidence-admission rule. Moving the value into a separate log does not satisfy its required presence in the decision record.</td></tr>
+</tbody></table>
+<p>The analyst should establish the exact conflicting object or obligation and obtain an authorised requirement revision. The architect should identify the blocked responsibilities, document dependencies and continue only with uncontested portions. An extra router, archive, encryption layer or log cannot make contradictory user requirements simultaneously true. Affected processing must not proceed under an unstated exception.</p>
+</section></html>

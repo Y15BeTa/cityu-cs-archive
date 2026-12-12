@@ -1,0 +1,105 @@
+Module D validated-token tests — DOCUMENTATION CLEANUP ONLY
+
+Use the existing OpenCode session rooted at:
+/Users/user/Documents/CS5351/Project/PaperTrace-D-token-tests
+Role: papertrace-build-D. Continue the already approved test-preparation scope;
+do not return to Plan and do not implement source code.
+
+Supervisor conclusion
+The test file is suitable to retain. Independent offline execution reproduced
+23 collected cases, 12 behavioral failures and 11 passes. Revision-only and
+digest-only value cases independently expose both fields. There is no request
+to redesign or rewrite the tests. Only the English design record needs cleanup
+before the supervisor prepares a cumulative test-only publication candidate.
+
+Only writable file for this cleanup
+docs/team/designs/module-D/20261122-d-validated-token-reuse.md
+
+Read applicable AGENTS.md / Prompt.md and the current record. Preserve all
+other files, including the new regression test, approved old tests/fixtures,
+src/, contracts, AI-use log, ADRs and the two local setup configurations.
+
+Required small corrections
+1. Remove the absolute host interpreter path in section 5. Describe it as the
+   existing project CPython 3.14.8 interpreter, with pytest 9.2.0. Commands may
+   use the already defined `python` placeholder. Remove the casual verbatim
+   student approval quote from section 1; retain the factual date, two-file
+   test-preparation scope and distinction from an independent GitHub Approve.
+   Do not embed host usernames, private paths or conversation text in this
+   publishable record.
+2. Correct section 3's API compatibility claim. EligibilityDecision is publicly
+   exported. Adding required dataclass fields can break callers, even when a
+   repository search finds no external construction. Keep the existing proposal
+   for a D-internal immutable validated assessment plus a public compatibility
+   wrapper; do not call additions to the public dataclass inherently compatible.
+   Avoid inconsistent Option B naming. All source design remains proposed and
+   no test may require a new implementation symbol.
+3. Correct the exact assertions reached in section 5. All six read-count cases
+   currently stop at `revision_reads == 1` with actual value 2. Their subsequent
+   digest counter assertions are NOT_REACHED in that run. The two digest-only
+   VALUE cases do reach and fail the digest-value assertion, independently
+   exposing digest re-reading. Do not claim six measured digest-counter
+   assertion failures or an exception-on-second-read trap. Separate counters
+   and the current test design are retained; no test changes are requested.
+4. Keep the original coding-session results attributed to that run. Add the
+   separate supervisor run from 2026-11-22 about 10:36–10:39 HKT:
+   - New token file: exit 1, 23 collected, 12 failed / 11 passed.
+   - Existing test_answer.py: exit 0, 33 passed.
+   - Whole test/offline: exit 1, 412 collected, 17 failed / 393 passed / 2 skipped.
+     The failures are 12 token-defect RED + 4 known local configuration-contract
+     failures + 1 sandbox failure at test_full_regression.py's
+     test_timeout_stops_owned_test_descendants (`ps`: Operation not permitted).
+     This additional environment failure does not contradict the coding
+     session's 16 failed / 394 passed / 2 skipped result. Do not relabel it as
+     token RED, upstream regression, or a passing check.
+   - Paired supervisor baseline excluding the new test file: exit 1,
+     389 collected, 5 failed / 382 passed / 2 skipped, with exactly the same
+     four configuration failures and sandbox ps failure. The paired delta is
+     12 failures and 11 passes from the new test file.
+   - New-file Ruff PASS; whole requested Ruff scope retains exactly the unchanged
+     scripts/paperqa_smoke.py:37 I001.
+   - mypy: PASS, 10 source files; local schema: PASS, remote enforcement remains
+     NOT_DEPLOYED_OR_VERIFIED.
+   - Four C/D module file origins matched this checkout. Ten checked protected
+     source/contract/test/fixture/design files matched HEAD byte-for-byte; four
+     approved #3 non-log blobs matched their recorded identities.
+   - Tracked git diff --check: exit 0. For each untracked new file, git diff
+     --no-index --check against /dev/null had no whitespace diagnostics but
+     returned 1 because files differ. Do not report those commands as exit 0.
+   Full upstream regression, product models/live semantic evaluation, actual
+   OpenCode executable E2E, GitHub actions and post-fix behavior remain unrun.
+   Team test/offline WAS run and must not be placed under a blanket NOT_RUN.
+5. Clarify model disclosure: an AI coding assistant was used. Retain its actual
+   reported provider/model and the stated lack of independent model-identity
+   verification. Replace blanket 'no model/network' claims with the precise
+   'no PaperTrace product-model, live/network test, or real semantic-evaluation
+   invocation in these offline checks'. Do not imply the coding assistant made
+   no provider requests. The proposed shared-log entry is a draft; do not write
+   it into the shared AI-use log or invent session provenance or approvals.
+6. The stage is 'local tests supervisor-reviewed; design cleanup/publication
+   preparation pending'. No new test commit/PR currently exists. Independent
+   GitHub approval is a later checkpoint, not the sole remaining immediate
+   action. Keep post-fix behavior NOT_MEASURED.
+
+Verification and stop
+This is documentation-only. No pytest rerun is needed if the test and all source
+files are unchanged. Check the record for host paths/private conversation text,
+verify the test SHA256 remains the value below, run appropriate whitespace
+checks, and return a concise diff summary. If an allowed read/check is denied,
+report it and stop; do not broaden permissions, install or invoke a model/test
+provider to work around it.
+
+Before-cleanup identities recorded by the supervisor:
+- HEAD: 0fa0d01e4d3ddf26ffdc8200f86c1f53e51e23a6
+- Test SHA256 (must remain unchanged):
+  d7385138a954d3f4d0c877f0681c1757093b3ec4a75ad6867de98981c8550a7c
+- Design SHA256 before cleanup:
+  42e546abb58c36691792ca43e98c28b342d8ee80b894f209707500f761f7b6ef
+- Local opencode.jsonc SHA256 (unchanged):
+  7bc38f91e011a01cf684de2d76e5247e0d4689e7a958407c4cf19fa89b627233
+- Local .opencode/permissions.jsonc SHA256 (unchanged):
+  672dd7bb1a2f9633d451e09f786ae59c20d78ac7f2d13026cddefcbdec9e616f
+
+No commits, push, PR creation/approval/merge, shared-document updates or messages.
+No source fix, C adapter, generation, publication or dependency changes.
+Stop after this single-record cleanup and return it for supervisor verification.

@@ -1,0 +1,16 @@
+# PR #70 exact snapshot review and external merge handoff
+
+Reviewed B implementation f9c835181dd464121fba2e8df3ca607efd3cb7f6 against main cf0e9484f952803f3790a345ea236405f17f6a5a. This independent review did not modify product files or issue a new GitHub approval. During review the author/integrator account 537Lab merged the PR at 2026-11-25T04:37:53Z (12:37:53 HKT), merge commit b9f79a92b082c8a9cd93eff7b650b5d130ecfbcb. The pre-existing exact-head approval by ziqilin669 remains recorded separately. Keep-open was our review operating scope; the merge was an external action.
+
+All 19 non-disclosure changed files have the same Git blobs as B #68 da662d4f6cab9bfa895719dd6ffae2c8eb0f09e2. #69 a4bca0be0ee8ced2b89e387802778841aa7f1e13 received ziqilin669 approval at 03:40:34Z; the implementation commit was created at 03:47:44Z. Relative to #69, only the four B source files, answer system blob and AI disclosures changed. No D source was introduced or changed. The reviewer's D ownership therefore does not make this a D source approval. All 45 baseline AI entries and their raw byte prefix are preserved; the result contains 64 unique entries.
+
+Review covered approved-evidence checks, final serialization/cropping, synchronous observer before model entry, observer/mismatch failure before entry accounting, fixed-to-canonical evidence mapping, model-entry accounting, zero-evidence controls, TXT integrity receipts and architecture boundaries. The evaluator owns the trusted fixed-dataset binding. Actual App assembly, final compare-and-commit publication and trusted provider evaluation remain integration responsibilities; offline substitutes and blocked publication are not end-to-end acceptance.
+
+Verification:
+- Full configured Ruff: PASS. Linux-target mypy: PASS, 22 source files. AST architecture and schema (27 requirements): PASS.
+- The untouched source archive with the ordinary local environment produced 641 PASS, 2 OpenCode-unavailable SKIP, 22 setup errors due to unavailable litellm. This run is not green full regression.
+- The cached locked runtime initially lacked metadata and the generated PaperQA version artifact. Both failed attempts are retained. A separate build-like runtime snapshot added only version.py extracted from the existing wheel for the pinned upstream baseline; 29 exact-version package metadata directories were copied from the existing cache into a temporary overlay. No dependency installation, source implementation change or network model call was performed.
+- That runtime replay passed all 298 targeted A/B/E/App tests, including the 22 previously blocked B raw-request/evaluation-boundary cases. This is an offline targeted replay with explicit runtime preparation, not a new full-regression or live-evaluation claim.
+- Exact-head remote checks read back regression FAILURE and semantic-evaluation FAILURE, with static-analysis/schema/ai-use-log/test-approval SUCCESS. This review does not waive those failures or validate the external merge procedure.
+
+No new review was posted after detecting the external merge. #71 is independently approved as a test proposal; its import-path implementation and the actual cumulative integration still require their own reviews. The #53/#67 work remains in the user's separate implementation conversation.

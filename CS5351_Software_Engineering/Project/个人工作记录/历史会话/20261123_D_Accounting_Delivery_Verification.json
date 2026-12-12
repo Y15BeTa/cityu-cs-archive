@@ -1,0 +1,225 @@
+{
+  "timestamp": "2026-11-23T15:50:54.128189+00:00",
+  "head": "aa9283d1928299d0c50ae55272477cc52c593834",
+  "main": "6235c33d460b48d1ff11a10624d1bcd5919ea4f0",
+  "source_identity": {
+    "src/papertrace/answer/__init__.py": {
+      "before": "78d5851e008c8c9081d8cafceba0a8cc13c7b44d325b520f387ff1bb5b0480be",
+      "after": "78d5851e008c8c9081d8cafceba0a8cc13c7b44d325b520f387ff1bb5b0480be",
+      "source": "6a98c9c7b2069c8329237c15e82bdbf60097c5c7"
+    },
+    "src/papertrace/answer/c_adapter.py": {
+      "before": "72e5babd5543f4f496f1cd1bbd7b7479b32affb31d1ee3701e24c9c568829915",
+      "after": "72e5babd5543f4f496f1cd1bbd7b7479b32affb31d1ee3701e24c9c568829915",
+      "source": "6a98c9c7b2069c8329237c15e82bdbf60097c5c7"
+    },
+    "src/papertrace/answer/eligibility.py": {
+      "before": "71ed8cf903d8a23bbd7e6f5e26385c7eb0d3af1f2211fbedcbe4c5c2e51b3e95",
+      "after": "71ed8cf903d8a23bbd7e6f5e26385c7eb0d3af1f2211fbedcbe4c5c2e51b3e95",
+      "source": "6a98c9c7b2069c8329237c15e82bdbf60097c5c7"
+    },
+    "src/papertrace/answer/errors.py": {
+      "before": "be587fea4d35c5d6a0494c0e870b94c36073c4437536e2d3a3fb3d5ee67f9eec",
+      "after": "be587fea4d35c5d6a0494c0e870b94c36073c4437536e2d3a3fb3d5ee67f9eec",
+      "source": "6a98c9c7b2069c8329237c15e82bdbf60097c5c7"
+    },
+    "src/papertrace/answer/model.py": {
+      "before": "7c11e19b0992453516587d34c11169fe1da279fdd87eb10d6b1c915ed419928d",
+      "after": "7c11e19b0992453516587d34c11169fe1da279fdd87eb10d6b1c915ed419928d",
+      "source": "6a98c9c7b2069c8329237c15e82bdbf60097c5c7"
+    },
+    "src/papertrace/answer/release.py": {
+      "before": "58e0237b948df17ae53db5f95bf50e7dd60bc102fc55eff09d6cbcb597a301a6",
+      "after": "58e0237b948df17ae53db5f95bf50e7dd60bc102fc55eff09d6cbcb597a301a6",
+      "source": "6a98c9c7b2069c8329237c15e82bdbf60097c5c7"
+    },
+    "src/papertrace/answer/service.py": {
+      "before": "112b69dbdb65d55cddcb329478c85e27bcaf6b65718330a725c1e321d4454fb2",
+      "after": "112b69dbdb65d55cddcb329478c85e27bcaf6b65718330a725c1e321d4454fb2",
+      "source": "6a98c9c7b2069c8329237c15e82bdbf60097c5c7"
+    },
+    "src/papertrace/retrieval/__init__.py": {
+      "before": "ec1f68cec76337e7021579566e9c40f5d67a92ac5893309656bcfea98dfa8fc8",
+      "after": "ec1f68cec76337e7021579566e9c40f5d67a92ac5893309656bcfea98dfa8fc8",
+      "source": "a9440e6767e9ba90642dbe5cf2bb46a526125540"
+    },
+    "src/papertrace/retrieval/gateway.py": {
+      "before": "1cefbe71698195dbaedf19a995d11a83947040125082835f83c252342e2f214c",
+      "after": "1cefbe71698195dbaedf19a995d11a83947040125082835f83c252342e2f214c",
+      "source": "a9440e6767e9ba90642dbe5cf2bb46a526125540"
+    },
+    "src/papertrace/retrieval/service.py": {
+      "before": "76858b4641c5a1501bb211f51acac18b1af8fc0ff0c082b876e3995ceb868022",
+      "after": "76858b4641c5a1501bb211f51acac18b1af8fc0ff0c082b876e3995ceb868022",
+      "source": "a9440e6767e9ba90642dbe5cf2bb46a526125540"
+    },
+    "src/papertrace/retrieval/view.py": {
+      "before": "d822301f36036a63664ada5a672b8765e048356a834e563568b67e569b2f70ee",
+      "after": "d822301f36036a63664ada5a672b8765e048356a834e563568b67e569b2f70ee",
+      "source": "a9440e6767e9ba90642dbe5cf2bb46a526125540"
+    },
+    "src/papertrace/answer/generation.py": {
+      "before": "f48734277e6ede44e1e26e53aaff38e82968e393855d4fd67b26ac8883205d8e",
+      "after": "ab6ac1405700c44b254a30ae7adfa1fc7686a873c1803abea91d16fd5bc66d7d",
+      "source": "previous locally verified two-file D generation candidate"
+    },
+    "src/papertrace/answer/b_gateway_adapter.py": {
+      "before": "3278f3703f5be606d07972bb1938c6e9a2645300bc1c97e2ad3ae4a45c568956",
+      "after": "30a41cc50d8babadce3a5e7635f38164d2cf3ce2c8e76d24d2247a774a7754e2",
+      "source": "previous locally verified two-file D generation candidate"
+    }
+  },
+  "approved_test_tree": "f9495f0abb2e24f8fa05b51585cad24545f2f923",
+  "workspace": "/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-delivery-pc4p8vqk",
+  "results": {
+    "candidate_team_init": {
+      "snapshot": "candidate",
+      "interpreter": "requirements-init",
+      "args": [
+        "-m",
+        "pytest",
+        "-p",
+        "pytest_socket",
+        "-p",
+        "no:cacheprovider",
+        "-c",
+        "papertrace.pytest.ini",
+        "-q",
+        "--tb=short",
+        "test/offline"
+      ],
+      "exit": 1,
+      "stdout": "........................................................................ [ 12%]\n........................................................................ [ 24%]\n..................FFF................................................... [ 36%]\n........................................................................ [ 49%]\n........................................................................ [ 61%]\n........................................................................ [ 73%]\n..........................................................ss............ [ 86%]\n........................................................................ [ 98%]\n.........                                                                [100%]\n=================================== FAILURES ===================================\n__________ test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap] __________\ntest/offline/test_answer_generation.py:2201: in test_gn_d11_l2b_cap_is_checked_on_the_final_prompt\n    fixture = build_l2b_service(\ntest/offline/test_answer_generation.py:2153: in build_l2b_service\n    require_paperqa()\ntest/offline/test_answer_generation.py:159: in require_paperqa\n    module = import_module(\"paperqa.types\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n<frozen importlib._bootstrap_external>:763: in exec_module\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\nsrc/paperqa/__init__.py:1: in <module>\n    from lmi import (\nE   ModuleNotFoundError: No module named 'lmi'\n_________ test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap] _________\ntest/offline/test_answer_generation.py:2201: in test_gn_d11_l2b_cap_is_checked_on_the_final_prompt\n    fixture = build_l2b_service(\ntest/offline/test_answer_generation.py:2153: in build_l2b_service\n    require_paperqa()\ntest/offline/test_answer_generation.py:159: in require_paperqa\n    module = import_module(\"paperqa.types\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n<frozen importlib._bootstrap_external>:763: in exec_module\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\nsrc/paperqa/__init__.py:1: in <module>\n    from lmi import (\nE   ModuleNotFoundError: No module named 'lmi'\n_______ test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs ________\ntest/offline/test_answer_generation.py:2259: in test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs\n    fixture = build_l2b_service(\ntest/offline/test_answer_generation.py:2153: in build_l2b_service\n    require_paperqa()\ntest/offline/test_answer_generation.py:159: in require_paperqa\n    module = import_module(\"paperqa.types\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n<frozen importlib._bootstrap_external>:763: in exec_module\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\nsrc/paperqa/__init__.py:1: in <module>\n    from lmi import (\nE   ModuleNotFoundError: No module named 'lmi'\n=========================== short test summary info ============================\nSKIPPED [1] test/offline/test_opencode_workflow.py:264: OpenCode executable is not installed\nSKIPPED [1] test/offline/test_opencode_workflow.py:396: OpenCode executable is not installed\nFAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap]\nFAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap]\nFAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs\n3 failed, 580 passed, 2 skipped in 65.45s (0:01:05)\n",
+      "stderr": ""
+    },
+    "main_contract_init": {
+      "snapshot": "main",
+      "interpreter": "requirements-init",
+      "args": [
+        "-m",
+        "pytest",
+        "-p",
+        "pytest_socket",
+        "-p",
+        "no:cacheprovider",
+        "-c",
+        "papertrace.pytest.ini",
+        "-q",
+        "--tb=short",
+        "test/offline/test_contracts.py"
+      ],
+      "exit": 0,
+      "stdout": "........................................................................ [ 48%]\n........................................................................ [ 96%]\n.....                                                                    [100%]\n149 passed in 0.30s\n",
+      "stderr": ""
+    },
+    "main_contract_runtime": {
+      "snapshot": "main",
+      "interpreter": "requirements-runtime",
+      "args": [
+        "-m",
+        "pytest",
+        "-p",
+        "pytest_socket",
+        "-p",
+        "no:cacheprovider",
+        "-c",
+        "papertrace.pytest.ini",
+        "-q",
+        "--tb=short",
+        "test/offline/test_contracts.py"
+      ],
+      "exit": 1,
+      "stdout": "........................................................................ [ 48%]\n..................................F..................................... [ 96%]\n.....                                                                    [100%]\n=================================== FAILURES ===================================\n_ test_all_main_models_share_closed_frozen_versioned_schema[EvidenceRecord-evidence_payload] _\ntest/offline/test_contracts.py:507: in test_all_main_models_share_closed_frozen_versioned_schema\n    model(**missing_version)\nsrc/papertrace/contracts.py:148: in _evidence_id\n    key: data[key]\n         ^^^^^^^^^\nE   KeyError: 'schema_version'\n=========================== short test summary info ============================\nFAILED test/offline/test_contracts.py::test_all_main_models_share_closed_frozen_versioned_schema[EvidenceRecord-evidence_payload]\n1 failed, 148 passed in 0.55s\n",
+      "stderr": ""
+    },
+    "architecture": {
+      "snapshot": "candidate",
+      "interpreter": "requirements-init",
+      "args": [
+        "-c",
+        "from pathlib import Path; import json; from scripts.gates import GateContext, architecture_check; r=architecture_check(GateContext(Path.cwd())); print(json.dumps(r)); raise SystemExit(r[\"status\"] != \"PASS\")"
+      ],
+      "exit": 0,
+      "stdout": "{\"gate\": \"architecture\", \"status\": \"PASS\", \"summary\": \"AST import boundary\", \"details\": {\"errors\": [], \"limitation\": \"AST fitness function, not a Python sandbox; live adapter spy/integration still required\"}}\n",
+      "stderr": ""
+    },
+    "configured_ruff": {
+      "snapshot": "candidate",
+      "interpreter": "requirements-init",
+      "args": [
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "--config",
+        "papertrace.ruff.toml",
+        "src/papertrace",
+        "test/offline",
+        "scripts"
+      ],
+      "exit": 1,
+      "stdout": "I001 [*] Import block is un-sorted or un-formatted\n  --> scripts/paperqa_smoke.py:37:1\n   |\n35 |       \"litellm.litellm_core_utils.get_model_cost_map\"\n36 |   ).get_model_cost_map_source_info\n37 | / from aviary.core import Message  # noqa: E402\n38 | | from lmi import EmbeddingModel, LLMModel  # noqa: E402\n39 | | from lmi.types import LLMResult  # noqa: E402\n40 | | from pydantic import PrivateAttr  # noqa: E402\n41 | |\n42 | | from paperqa import Docs, Settings  # noqa: E402\n43 | | from paperqa.prompts import CANNOT_ANSWER_PHRASE  # noqa: E402\n44 | | from paperqa.types import PQASession  # noqa: E402\n45 | | from paperqa.version import __version__ as PAPERQA_VERSION  # noqa: E402\n   | |__________________________________________________________^\n46 |\n47 |   APPROVED_FACT = (\n   |\nhelp: Organize imports\n   |\n39 | from lmi.types import LLMResult  # noqa: E402\n40 + from paperqa.version import __version__ as PAPERQA_VERSION  # noqa: E402\n41 | from pydantic import PrivateAttr  # noqa: E402\n--------------------------------------------------------------------------------\n45 | from paperqa.types import PQASession  # noqa: E402\n   - from paperqa.version import __version__ as PAPERQA_VERSION  # noqa: E402\n46 |\n   |\n\nFound 1 error.\n[*] 1 fixable with `--fix`.\n",
+      "stderr": ""
+    },
+    "mypy": {
+      "snapshot": "candidate",
+      "interpreter": "requirements-init",
+      "args": [
+        "-m",
+        "mypy",
+        "--cache-dir",
+        "<temporary-cache>",
+        "--config-file",
+        "mypy.ini",
+        "src/papertrace"
+      ],
+      "exit": 0,
+      "stdout": "Success: no issues found in 18 source files\n",
+      "stderr": ""
+    }
+  },
+  "diagnostic_overlay": {
+    "description": "Existing initialization interpreter and packages have precedence. Runtime lock site-packages follow on PYTHONPATH for otherwise absent dependencies. Local diagnostic only, not the remote CI environment.",
+    "timestamp": "2026-11-23T15:59:39.327238+00:00",
+    "results": {
+      "overlay_team": {
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-p",
+          "pytest_socket",
+          "-p",
+          "no:cacheprovider",
+          "-c",
+          "papertrace.pytest.ini",
+          "-q",
+          "--tb=short",
+          "test/offline"
+        ],
+        "exit": 1,
+        "stdout": "........................................................................ [ 12%]\n........................................................................ [ 24%]\n..................FFF................................................... [ 36%]\n........................................................................ [ 49%]\n........................................................................ [ 61%]\n........................................................................ [ 73%]\n..........................................................ss............ [ 86%]\n........................................................................ [ 98%]\n...F.....                                                                [100%]\n=================================== FAILURES ===================================\n__________ test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap] __________\ntest/offline/test_answer_generation.py:2201: in test_gn_d11_l2b_cap_is_checked_on_the_final_prompt\n    fixture = build_l2b_service(\ntest/offline/test_answer_generation.py:2153: in build_l2b_service\n    require_paperqa()\ntest/offline/test_answer_generation.py:159: in require_paperqa\n    module = import_module(\"paperqa.types\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n<frozen importlib._bootstrap_external>:763: in exec_module\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\nsrc/paperqa/__init__.py:13: in <module>\n    from paperqa.agents import ask\nsrc/paperqa/agents/__init__.py:14: in <module>\n    from paperqa.settings import ParsingSettings, Settings, get_settings\nsrc/paperqa/settings.py:66: in <module>\n    from paperqa.readers import PDFParserFn\nsrc/paperqa/readers.py:17: in <module>\n    from paperqa.types import (\nsrc/paperqa/types.py:50: in <module>\n    from paperqa.version import __version__ as pqa_version\nE   ModuleNotFoundError: No module named 'paperqa.version'\n_________ test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap] _________\ntest/offline/test_answer_generation.py:2201: in test_gn_d11_l2b_cap_is_checked_on_the_final_prompt\n    fixture = build_l2b_service(\ntest/offline/test_answer_generation.py:2153: in build_l2b_service\n    require_paperqa()\ntest/offline/test_answer_generation.py:159: in require_paperqa\n    module = import_module(\"paperqa.types\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n<frozen importlib._bootstrap_external>:763: in exec_module\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\nsrc/paperqa/__init__.py:13: in <module>\n    from paperqa.agents import ask\nsrc/paperqa/agents/__init__.py:14: in <module>\n    from paperqa.settings import ParsingSettings, Settings, get_settings\nsrc/paperqa/settings.py:66: in <module>\n    from paperqa.readers import PDFParserFn\nsrc/paperqa/readers.py:17: in <module>\n    from paperqa.types import (\nsrc/paperqa/types.py:50: in <module>\n    from paperqa.version import __version__ as pqa_version\nE   ModuleNotFoundError: No module named 'paperqa.version'\n_______ test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs ________\ntest/offline/test_answer_generation.py:2259: in test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs\n    fixture = build_l2b_service(\ntest/offline/test_answer_generation.py:2153: in build_l2b_service\n    require_paperqa()\ntest/offline/test_answer_generation.py:159: in require_paperqa\n    module = import_module(\"paperqa.types\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n<frozen importlib._bootstrap_external>:763: in exec_module\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\nsrc/paperqa/__init__.py:13: in <module>\n    from paperqa.agents import ask\nsrc/paperqa/agents/__init__.py:14: in <module>\n    from paperqa.settings import ParsingSettings, Settings, get_settings\nsrc/paperqa/settings.py:66: in <module>\n    from paperqa.readers import PDFParserFn\nsrc/paperqa/readers.py:17: in <module>\n    from paperqa.types import (\nsrc/paperqa/types.py:50: in <module>\n    from paperqa.version import __version__ as pqa_version\nE   ModuleNotFoundError: No module named 'paperqa.version'\n_________ test_runtime_capture_reads_real_current_interpreter_metadata _________\ntest/offline/test_semantic_evidence.py:309: in test_runtime_capture_reads_real_current_interpreter_metadata\n    captured = module().capture_runtime_environment()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nscripts/semantic_evidence.py:149: in capture_runtime_environment\n    raise RuntimeError(\"Duplicate installed distribution identity\")\nE   RuntimeError: Duplicate installed distribution identity\n=========================== short test summary info ============================\nSKIPPED [1] test/offline/test_opencode_workflow.py:264: OpenCode executable is not installed\nSKIPPED [1] test/offline/test_opencode_workflow.py:396: OpenCode executable is not installed\nFAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap]\nFAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap]\nFAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs\nFAILED test/offline/test_semantic_evidence.py::test_runtime_capture_reads_real_current_interpreter_metadata\n4 failed, 579 passed, 2 skipped in 81.66s (0:01:21)\n",
+        "stderr": ""
+      },
+      "overlay_smoke": {
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-p",
+          "pytest_socket",
+          "-p",
+          "no:cacheprovider",
+          "-c",
+          "papertrace.pytest.ini",
+          "-q",
+          "--tb=short",
+          "test/integration/test_paperqa_smoke.py"
+        ],
+        "exit": 1,
+        "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________ test_offline_paperqa_smoke_proves_positive_and_empty_cases __________\ntest/integration/test_paperqa_smoke.py:40: in test_offline_paperqa_smoke_proves_positive_and_empty_cases\n    assert result.returncode == 0, result.stderr or result.stdout\nE   AssertionError: Traceback (most recent call last):\nE       File \"/private/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-delivery-pc4p8vqk/candidate/scripts/paperqa_smoke.py\", line 34, in <module>\nE         get_model_cost_map_source_info = importlib.import_module(\nE                                          ~~~~~~~~~~~~~~~~~~~~~~~^\nE             \"litellm.litellm_core_utils.get_model_cost_map\"\nE             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE         ).get_model_cost_map_source_info\nE         ^\nE       File \"/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py\", line 88, in import_module\nE         return _bootstrap._gcd_import(name[level:], package, level)\nE                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\nE       File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\nE       File \"<frozen importlib._bootstrap>\", line 1314, in _find_and_load_unlocked\nE       File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\nE       File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\nE       File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\nE       File \"<frozen importlib._bootstrap>\", line 1314, in _find_and_load_unlocked\nE       File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\nE       File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\nE       File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\nE       File \"<frozen importlib._bootstrap>\", line 1335, in _find_and_load_unlocked\nE     ModuleNotFoundError: No module named 'litellm'\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python', '/private/var/folders/7...zen importlib._bootstrap>\", line 1335, in _find_and_load_unlocked\\nModuleNotFoundError: No module named \\'litellm\\'\\n').returncode\n=========================== short test summary info ============================\nFAILED test/integration/test_paperqa_smoke.py::test_offline_paperqa_smoke_proves_positive_and_empty_cases\n1 failed in 0.13s\n",
+        "stderr": ""
+      }
+    }
+  }
+}

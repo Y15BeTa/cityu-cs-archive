@@ -1,0 +1,3 @@
+cd ~/CS5351/VHIS
+source .venv/bin/activate
+opencode

@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "provenance": "handwritten; not a model response, human approval, or runtime release",
+  "contract": "CorpusSnapshot",
+  "data": {
+    "schema_version": 1,
+    "documents": [
+      {
+        "schema_version": 1,
+        "document_id": "doc-synthetic-a",
+        "version_sha256": "91bb7abcd33a9a87dd7945fe9815188a127fda09ae391f1a345fb872a4be3acf",
+        "title": "Synthetic document A: contract example (not a real paper)",
+        "source_name": "synthetic-paper-a.txt",
+        "status": "ready"
+      }
+    ],
+    "created_at": "2026-01-01T00:00:00Z",
+    "snapshot_id": "snap-6f0d5ad0d5ce052433ff1169e741735fee5c3ecce63bd08aa8ebdf7eb51076da"
+  }
+}

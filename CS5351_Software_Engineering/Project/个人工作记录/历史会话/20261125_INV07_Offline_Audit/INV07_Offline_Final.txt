@@ -1,0 +1,50 @@
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 22%]
+........................................................................ [ 30%]
+........................................................................ [ 37%]
+................................................................F....... [ 45%]
+........................................................................ [ 53%]
+...............................F...F.................................... [ 60%]
+................................................................ss...... [ 68%]
+........................................................................ [ 75%]
+........................................................................ [ 83%]
+........................................................................ [ 91%]
+........................................................................ [ 98%]
+...........F.                                                            [100%]
+=================================== FAILURES ===================================
+E   KeyError: 'schema_version'
+/private/tmp/papertrace-inv07-proposal.r2uAm6/src/papertrace/contracts.py:148: KeyError: 'schema_version'
+E   AssertionError: assert 'FAIL' == 'PASS'
+      
+      - PASS
+      + FAIL
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_gates.py:196: AssertionError: assert 'FAIL' == 'PASS'
+E   AssertionError: assert 'FAIL' == 'PASS'
+      
+      - PASS
+      + FAIL
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_gates.py:293: AssertionError: assert 'FAIL' == 'PASS'
+E   AssertionError: TOOL_MISSING: ruff
+      /private/tmp/baseline-venv/bin/python: No module named ruff
+      
+    assert 'No module named ruff' not in '/private/tm...named ruff\n'
+      
+      'No module named ruff' is contained here:
+        /private/tmp/baseline-venv/bin/python: No module named ruff
+      ?                                        ++++++++++++++++++++
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_smoke_lint_baseline.py:25: AssertionError: TOOL_MISSING: ruff
+=============================== warnings summary ===============================
+test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap]
+  /private/tmp/baseline-venv/lib/python3.14/site-packages/pytest_socket/__init__.py:115: UserWarning: A test tried to use socket.getaddrinfo.
+    raise SocketBlockedError("A test tried to use socket.getaddrinfo.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] test/offline/test_opencode_workflow.py:264: OpenCode executable is not installed
+SKIPPED [1] test/offline/test_opencode_workflow.py:396: OpenCode executable is not installed
+FAILED test/offline/test_contracts.py::test_all_main_models_share_closed_frozen_versioned_schema[EvidenceRecord-evidence_payload]
+FAILED test/offline/test_gates.py::test_real_lint_type_dependency_and_timeout_faults
+FAILED test/offline/test_gates.py::test_static_aggregate_and_cli_fail_closed
+FAILED test/offline/test_smoke_lint_baseline.py::test_paperqa_smoke_passes_configured_ruff_lint
+4 failed, 943 passed, 2 skipped, 1 warning in 44.32s

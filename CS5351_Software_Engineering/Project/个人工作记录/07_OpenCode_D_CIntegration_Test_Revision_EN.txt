@@ -1,0 +1,110 @@
+Module D: focused revision of the approved C-to-D test proposal — Build-D only
+
+Continue the already approved local tests/design stage in a papertrace-build-D session.
+Project root: /Users/user/Documents/CS5351/Project/PaperTrace-D-c-integration-tests
+Branch: codex/d-c-integration-tests
+HEAD: 0fa0d01e4d3ddf26ffdc8200f86c1f53e51e23a6
+Do not return to a full Plan round. Do not implement the adapter.
+
+Read AGENTS.md, Prompt.md and applicable project rules. Only edit:
+- test/offline/test_answer_c_integration.py
+- docs/team/designs/module-D/20261121-d-c-integration-test-plan.md
+
+Keep src/, existing approved tests/fixtures, C files, shared contracts, CI/gates,
+dependencies, AI-use log and governance files untouched. Two pre-existing local
+configuration changes are supervisor setup and must remain byte-for-byte unchanged.
+No installation, symlink, model/provider/network call, Git commit/push/PR/review/merge,
+subagent or permission bypass is authorized. The supervisor runs the offline checks
+following handoff. Local syntax/whitespace checks are not behavior verification.
+
+Supervisor verification of the current files, November 21, 2026
+
+Input identities before this revision:
+- Test: 615 lines; SHA256 a25c6cff22dd37e215c603044777d19cc34d1337ccd4b4e135a9346f6954bd41
+- Design: 131 lines; SHA256 933475fb44cb3680b40c652b54eac935233f5ca89d96c76e94440e32737ccec0
+
+The existing Python 3.14.8 / pytest 9.2.0 interpreter was used from this worktree,
+with PYTHONDONTWRITEBYTECODE=1. Interpreter arguments and actual results:
+1. -m pytest -c papertrace.pytest.ini -p no:cacheprovider test/offline/test_answer_c_integration.py --tb=short
+   Exit 1; collected 15; 2 passed, 13 failed. All 13 fail at adapter_module()'s
+   explicit missing-adapter assertion. The exact missing module is
+   papertrace.answer.c_adapter. Collection succeeded; imports of real C/existing D
+   succeeded. Some real C/fixture setup assertions ran, but adapter-mediated D
+   behavior assertions and read-fault injection were not reached. This is NOT a
+   pytest collection error or 13 verified behavior failures.
+2. -m pytest -c papertrace.pytest.ini -p no:cacheprovider test/offline --tb=short
+   Exit 1; collected 404; 386 passed, 16 failed, 2 skipped (53.99 seconds).
+   Failures are the 13 above, 2 known configuration allow-versus-ask assertions at
+   test_opencode_configuration.py:106 (one wrapper calls the same test), and
+   test_full_regression.py::test_timeout_stops_owned_test_descendants at line 177:
+   the local sandbox rejected subprocess 'ps' with PermissionError errno 1.
+   Two workflow tests skipped because the executable was not installed.
+   Do not classify all 16 as expected adapter RED. Do not weaken those tests.
+3. -m ruff check --no-cache --config papertrace.ruff.toml src/papertrace test/offline scripts
+   Exit 1; only scripts/paperqa_smoke.py:37 I001. No finding in the new test.
+4. -m mypy --config-file mypy.ini --cache-dir <private temporary cache> src/papertrace
+   Exit 0; no issues in 10 source files. This does not type-check the new test.
+5. scripts/gates.py --gate schema
+   Exit 0; schema PASS. Other course gates were NOT_RUN by that command.
+6. Supervisor exact resolved file-path checks for C/D package __init__.py AND
+   service.py confirmed all four resolve to this worktree's actual src files.
+   git diff --check passed. No src changes or new commits were found.
+
+Full upstream regression, live calls, real semantic evaluation and remote PR
+refresh were NOT_RUN. These results concern the pre-revision file identities above;
+do not claim they were rerun after your upcoming edits.
+
+Required focused corrections
+
+1. Close the reset/caching coverage gap (current test lines 463-496).
+   The helper prepare() constructs a new adapter AND service on every call.
+   The current before/after reset calls therefore cannot detect an adapter/service
+   retaining an accepted projection within a reused instance.
+   In this reset test, instantiate one adapter and one AnswerService before the
+   first preparation, call that same service before and after committing the real
+   C reset, and assert that the second draft is abstained, has empty approved,
+   sent, cited AND body, NO_APPROVED_EVIDENCE, and the actual reset projection's
+   revision/digest. Keep real C prepare_decision -> commit_decision operations.
+   Do not write a fake adapter or a new adapter implementation. This is sequential
+   reuse coverage, not a claim about concurrent release or verify_current safety.
+
+2. Make the module-origin preflight enforce its stated guarantee (current lines
+   267-274 and the adapter import probe near the top).
+   parent.name == 'review'/'answer' and __module__ strings cannot establish that
+   an import came from this checkout. An unrelated installed checkout can pass.
+   Derive the repository root portably from this test file's resolved path; assert
+   equality with the expected resolved C/D package __init__.py AND service.py paths.
+   Execute this preflight after real C/D imports and before probing the adapter.
+   Reuse the same check from the preflight test if helpful; do not duplicate large
+   logic or hardcode a user's absolute path. Keep exact ModuleNotFoundError.name
+   filtering; every unexpected dependency/import error must remain visible.
+   Do not add permissive fallback imports, skip, xfail or top-level pytest.fail.
+
+3. Remove unnecessary question-counter assumptions (current lines 318 and 508).
+   Read the real Q2 projection and compare Q2's returned revision/digest/scope with
+   that projection, while keeping the independent assertion that Q2 has no accepted
+   evidence. Do not require Q2 revision == 0 merely because Q1 has an acceptance.
+   This slice tests authorization scope and actual C token propagation, not C's
+   internal counter design. Preserve the Q1-normal/Q2-empty controls.
+
+4. Rewrite the existing design record in English for the course/project deliverable.
+   Preserve its factual content, all seven behavior groups, partial requirement
+   coverage labels, real ledger/fault injection design, safety ADR/independent
+   review requirements, and unresolved publication/governance items.
+   Correct the RED wording: collection succeeds; missing-adapter import is caught
+   narrowly, then 13 current tests fail at the explicit availability assertion.
+   Record the supervisor results above as a dated PRE-REVISION snapshot, distinct
+   from the coding agent's own checks; post-revision results remain NOT_RUN until
+   the supervisor reruns. Never imply behavior checks passed or real AI calls ran.
+
+Preserve the seven approved behavior groups and thin proposed interface:
+papertrace.answer.c_adapter.CReviewProjectionAdapter(*, ledger: ReviewLedger)
+read_projection(question_id) -> real C ReviewProjection; exceptions unchanged.
+No adapter code, dict/mapping compatibility layer or wrapper exception is permitted.
+Do not change the two known configuration tests or scripts/paperqa_smoke.py.
+
+Return the exact two-file change summary, explain how sequential reuse is covered,
+state what checks you actually ran, and stop. The supervisor will review and rerun
+necessary verification. Commit/publication base review, exact test-commit approval
+by an independent student, and separately authorized source implementation remain
+later stages. No new group message is needed for this local correction.

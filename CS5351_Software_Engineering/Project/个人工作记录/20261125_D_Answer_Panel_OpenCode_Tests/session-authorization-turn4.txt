@@ -1,0 +1,27 @@
+CI static analysis found one more real defect in the merged head. Please fix it in preview.py only.
+
+CI evidence (github checks, static-analysis job on head 3df9d9e):
+- lint: PASS
+- types: FAIL
+
+Root cause, reproduced by the supervisor:
+`mypy --config-file mypy.ini src/papertrace` passes locally only because Streamlit is installed in the local virtual environment. The CI verifier environment installs exactly requirements-init.lock, which has no Streamlit, so the type check reports:
+`src/papertrace/answer/preview.py:157: error: Cannot find implementation or library stub for module named "streamlit"  [import-not-found]`
+
+Required fix: make the optional Streamlit import type-checkable without the package being installed, keeping runtime behavior identical. The repository already has the approved precedent in `src/papertrace/reports/preview.py` (the `_streamlit()` helper with an `if TYPE_CHECKING:` branch). Follow that same pattern here:
+
+```python
+if TYPE_CHECKING:
+    st: Any = None
+else:
+    import streamlit as st
+```
+
+Do not add `# type: ignore`, do not change mypy.ini, do not add a dependency, do not touch the approved test or plan, and keep every other behavior identical (first load, Generate click, plain rerun, no publication control, no persistence, product model budget zero).
+
+Then run and report exit codes:
+- .venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_answer.py
+- .venv/bin/python -m mypy --config-file mypy.ini src/papertrace
+- .venv/bin/python -m ruff check --config papertrace.ruff.toml src/papertrace/answer
+- git status --short
+Also state, in your own words, that the module no longer requires a Streamlit type stub.

@@ -1,0 +1,20 @@
+# License and redistribution review
+
+Checked 2026-11-13; this is an engineering inventory of the licenses/metadata that were read and of the explicit restrictions, not legal advice or a whole-supply-chain certification.
+
+| Component | Evidence/license this round | Decision |
+|---|---|---|
+| original paper-qa core | the root LICENSE at the pinned commit is Apache-2.0 | keep the full original text, copyright/attribution and Git history; new team code does not impersonate the upstream authors |
+| paper-qa-pypdf | subpackage LICENSE/pyproject, Apache-2.0; its PyPDF dependency carries its own license | preferred for later text PDFs, with the parser pinned explicitly; this round did not install/run that parsing chain |
+| paper-qa-pymupdf / PyMuPDF | the subpackage declares AGPLv3, and PyMuPDF has its own AGPL/commercial terms | not included in the initialization environment; review separately before distributing/providing a network service, and the root Apache license does not imply unconditional closed-source redistribution |
+| Docling / Nemotron | subpackage LICENSE and pyproject; the underlying models/services/dependencies need separate review | no optional extra installed, no weights downloaded, no service enabled; the subpackage license does not cover model/data/service terms |
+| initialization venv | `initialization-environment-licenses.json` is a scan of real install metadata | Pydantic/pytest/ruff/mypy etc. are mostly MIT; pathspec is MPL-2.0, packaging is Apache-2.0 or BSD-2-Clause, typing_extensions is PSF-2.0; they are not all lumped together as Apache |
+| Streamlit | architecture choice only, not installed this round; the final exact version needs the official LICENSE and transitive dependencies checked | lock the version/attribution/review before members wire in the UI |
+| model/API | no provider/model approved, no keys read, no calls made | later verify provider service terms/weight licenses, authorization for paper transmission, and pricing/budget; an open-source code license cannot be used to infer that a model is usable |
+| paper PDFs/figures/Office/recordings inside the upstream tests | located in the original baseline's local Git; the main project LICENSE does not automatically prove a redistribution license for each item | this round does not put them into the team materials package and does not upload data of unclear rights; review before uploading the full history to public/private GitHub. Being merely private does not waive copyright obligations |
+| course original PDFs/audit handover | local originals preserved by hash; the audit report contains private absolute paths/environment information | `.local/materials/` is ignored and kept out of Git or shareable packages; team documents record only the necessary source/page/summary |
+| team synthetic fixtures | written during initialization, with no real papers or member data | marked synthetic, test logic only; they cannot serve as evidence of a real model or research evaluation |
+
+This round's dependency lock does not distribute the whole environment: no venv, wheel or model is packaged. If dependencies need to be redistributed later, collect them by exact version and keep the licenses/NOTICE; the license strings reported by a scanner are not the whole obligation. The root upstream's full Git history contains legacy material and must not be pushed publicly without review; if preserving the original history conflicts with cleaning restricted data, students must decide on a restricted-source isolation/traceable-reference plan and must ensure no original baseline evidence is lost.
+
+A vulnerability check is different from a license check. This round checked only version locks and metadata/known restrictions; no complete vulnerability database was consulted, so it cannot be claimed that the supply chain has no vulnerabilities. The version restriction excluded by LiteLLM's upstream declaration is kept in the original pyproject and is not upgraded/replaced on our own initiative for the initialization.

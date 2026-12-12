@@ -1,0 +1,92 @@
+Use papertrace-plan to produce the final test proposal for the minimal C-to-D read adapter, based on the verified facts below. Do not restart the slice 1 diagnosis or request Git/CI information already supplied. In this turn, output the plan in your reply only: do not write files, run shell commands, access the network, change configuration, or perform Git operations. Neither test preparation nor source implementation is authorized. Do not write approval statements on behalf of the student.
+
+1. Working directory and available evidence
+
+Project root: /Users/user/Documents/CS5351/Project/PaperTrace-D-slice1-resubmit
+
+Read-only checks by the supervising side on November 21, 2026 confirmed:
+- Branch: codex/d-slice1-resubmit
+- HEAD: 0fa0d01e4d3ddf26ffdc8200f86c1f53e51e23a6
+- Working tree: clean
+- The tree already contains the real Module C from main 6235c33d460b48d1ff11a10624d1bcd5919ea4f0.
+- The five D source files are unchanged from the earlier c3817ae implementation.
+Do not repeat the outdated conclusion that C is missing locally, or copy source files from the older worktree.
+
+The latest verified remote snapshot is November 21 at 18:44 HKT: PR #13 is a draft and remains unmerged; schema and ai-use-log passed; static analysis failed on the shared I001 issue; test-approval is blocked by a missing applicable ADR reference; semantic evaluation lacks a genuine evaluation run; full regression failed. Independent approval of this implementation and the replay procedure after test PR #3 is automatically marked merged remain outstanding. Do not refresh remote state in this turn or claim that these conditions have since changed.
+
+Use 0fa0d01 only as the code identity for this plan and local interface inspection. It is not an approved publication base for a new test PR. Since #13 remains unmerged, a later test proposal must avoid inadvertently including the previous slice's unmerged implementation. The supervising side must establish the reviewed base and dependencies at that stage. Do not assume that the current gate supports stacked PRs, create a PR, or modify the gate to support them.
+
+2. Interface clarified by the C owner
+
+The supervising side read back the November 21 update in Module C's row of the Tencent document:
+
+- Read generation eligibility through ledger.projection(question_id). If D needs a method named read_projection, D owns that adaptation; C will not rename its method. comparison_view is for human display only.
+- Only evidence with status accepted enters accepted_evidence_ids. excluded and pending do not grant authorization.
+- The actual public entry point papertrace.review exports ReviewLedger, ReviewProjection, ReviewLedgerCorrupted, and related public types. ReviewProjection is a frozen dataclass with snapshot_id, question_id, revision, digest, accepted_evidence_ids, and events. D's existing ReviewProjectionView uses read-only protocol properties with the corresponding shape.
+- ReviewLedger takes keyword-only ledger_root, snapshot, candidates, and clock arguments. Synthetic decisions must use the real prepare_decision -> commit_decision path. A synthetic reviewer is test data, not a student's GitHub approval.
+- C's ledger reader returns empty events when the file does not exist. If it exists, C calls read_bytes and parses the bytes. Nonempty content without a trailing newline raises ReviewLedgerCorrupted.
+- D's current AnswerService.prepare reads once through ReviewProjectionPort.read_projection and propagates read exceptions unchanged. With no accepted evidence, it returns abstained / NO_APPROVED_EVIDENCE. With accepted evidence, it returns failed / GENERATION_PATH_NOT_ENABLED; sent, cited, and body remain empty.
+
+3. Minimal approach selected for this proposal
+
+Plan only a thin adapter in src/papertrace/answer/c_adapter.py: connect C's public projection method to D's read_projection port and return C's projection object. Do not duplicate C's logic, derive authorization from comparison_view, or introduce a mapping/dictionary compatibility framework.
+
+Preserve the existing exception propagation behavior. Do not translate exceptions into ReviewStateUnavailableError or change shared error identities. If you identify a concrete contract conflict, cite the precise clause and stop short of proposing implementation rather than silently expanding the scope.
+
+Do not connect B, generate answers, implement verify_current, release gates, budgets, or UI, or modify C, contracts, or the existing 33 tests. This slice does not prove zero attempts at all four generation-port/factory/SDK/HTTP layers. Empty sent is not evidence that those attempts were observed.
+
+4. Seven behavior groups required in the final plan
+
+CT-D-01: A real, empty C ledger produces a valid abstained draft with empty approved/sent/cited and an empty body. The revision and digest equal C's actual projection for that read; do not hardcode them. A nonexistent ledger belongs in this group, not in the read-failure group.
+
+CT-D-02: A real C ledger with one accepted decision produces failed / GENERATION_PATH_NOT_ENABLED. approved equals C's accepted set exactly; sent, cited, and body are empty.
+
+CT-D-03: Cover all-excluded, all-pending, and mixed accepted/excluded/pending states. D may use accepted evidence only. Include a subsequent read after an accepted item is reset to pending, verifying that the old approval is not reused. This observes a current read only; do not claim proof of release race protection or verify_current.
+
+CT-D-04: Acceptance for Q1 must not leak into Q2. Q2 produces an abstained draft carrying Q2's own review token.
+
+CT-D-05: A C projection bound to snapshot A combined with a request for snapshot B raises ProjectionScopeMismatchError and returns no draft. Include a normal control using matching snapshot A. Input objects themselves must pass the real contracts validation; an invalid fixture failing earlier is not evidence of D rejecting the request.
+
+CT-D-06: Write synthetic corrupt bytes at the real ledger path under tmp_path. C's actual parser raises ReviewLedgerCorrupted, which propagates unchanged to the caller; no draft is returned. Do not assert a nonexistent D wrapper exception or an added __cause__ chain.
+
+CT-D-07: First create a valid ledger and confirm a normal read. Then inject PermissionError/OSError only at that ledger path's Path.read_bytes boundary; all other paths retain normal behavior. Assert unchanged exception propagation, no draft, and that the injection was actually triggered. Do not use chmod, replace the whole projection with a fake, or delete the ledger.
+
+Map each group to the actual FR/INV identifiers. Determine parameterized item counts from actual future collection. Construct synthetic snapshots and evidence using the contracts' identity algorithms, and take C tokens from actual results. Do not reimplement digest computation or fabricate human approval records.
+
+5. Proposed paths, permissions, and verification
+
+Describe these changes only; do not execute them in this turn.
+
+Proposed new files for the test-preparation stage:
+1. test/offline/test_answer_c_integration.py
+2. test/fixtures/answer/corrupted-ledger-no-trailing-newline.jsonl
+   If constructing the bytes directly under tmp_path makes a new fixture file unnecessary, explain why.
+3. docs/team/designs/module-D/20261121-d-c-integration-test-plan.md
+
+The later source stage separately proposes src/papertrace/answer/c_adapter.py. Do not write any src files now or modify test/offline/test_answer.py, its approved plan, or its approved fixtures.
+
+Native permission facts:
+- papertrace-plan denies edit and shell operations.
+- build-D currently permits writes to answer/*, the existing test_answer.py, answer fixtures/*, and D designs/*, but not the new integration test file.
+- Reads of C source inherit ask.
+Propose only the minimum future configuration differences for human maintenance: read/edit access to the new test file, read-only access to C's public __init__.py and service.py, and the exact single-file pytest command, with a matching tracking manifest. Do not modify opencode.jsonc or .opencode/permissions.jsonc yourself. Do not bypass restrictions through another role, shell commands, plugins, or subagents.
+
+Future verification commands:
+.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_answer_c_integration.py
+.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline
+.venv/bin/python -m ruff check --config papertrace.ruff.toml src/papertrace test/offline scripts
+.venv/bin/python -m mypy --config-file mypy.ini src/papertrace
+.venv/bin/python scripts/gates.py --gate schema
+
+Do not run these commands in this turn. This isolated worktree has no local .venv. Earlier verification used the existing interpreter in the original repository. The actual interpreter path permitted by native configuration must be established before future execution. Do not create symlinks, install dependencies, or bypass restrictions through shell commands. Report full upstream regression and semantic evaluation separately; these five checks do not replace them.
+
+Before execution, confirm the real C/D dependencies and an available interpreter. Missing dependencies or permissions are BLOCKED. Do not label fixture setup errors or collection errors as product-behavior RED. If the adapter is missing, imports may be deferred into individual test functions. If ImportError actually occurs, report it accurately as expected adapter-not-implemented RED at the import stage; do not claim that behavior assertions ran. Do not hide it with skip or top-level pytest.fail. After implementation, demonstrate that the tests actually execute and turn green.
+
+6. Output and stopping point
+
+Produce a concise final proposal containing the test table, exact paths, exception semantics, dependency/permission prerequisites, verification, and stopping conditions. Do not reopen the earlier chronology repair diagnosis or ask C to reconfirm the normal read interface already clarified. The supervising side will later integrate genuine session disclosures into the shared AI-use log; list the facts requiring disclosure in the design proposal only.
+
+The actual next-stage sequence is:
+The student approves this exact test plan and test-preparation scope, and the maintainer establishes the required native permissions/base/interpreter -> prepare tests/fixtures/design only and verify the actual RED results -> another student who did not participate in implementing those tests submits a genuine GitHub Approve review tied to the exact test commit -> only then implement the D adapter.
+
+Stop after outputting the plan. No project files are to be changed in this turn.

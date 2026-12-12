@@ -1,0 +1,1658 @@
+{
+  "metadata": {
+    "model": "CS5351/DeepSeek-V4-Flash",
+    "timestamp": "2026-10-30T01:00:44.607178"
+  },
+  "summary": {
+    "total": 164,
+    "passed": 164,
+    "failed": 0,
+    "errors": 0,
+    "total_tokens": 250465,
+    "total_steps": 175,
+    "wall_seconds": 3499.7123351097107,
+    "entry_sum_seconds": 10494.300000000001
+  },
+  "entries": [
+    {
+      "task_id": "Python/0",
+      "entry_point": "has_close_elements",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1164,
+      "duration_s": 5.91,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_0.json"
+    },
+    {
+      "task_id": "Python/1",
+      "entry_point": "separate_paren_groups",
+      "status": "pass",
+      "steps": 2,
+      "tokens": 2722,
+      "duration_s": 7.57,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_1.json"
+    },
+    {
+      "task_id": "Python/2",
+      "entry_point": "truncate_number",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1066,
+      "duration_s": 4.97,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_2.json"
+    },
+    {
+      "task_id": "Python/3",
+      "entry_point": "below_zero",
+      "status": "pass",
+      "steps": 2,
+      "tokens": 2583,
+      "duration_s": 8.31,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_3.json"
+    },
+    {
+      "task_id": "Python/4",
+      "entry_point": "mean_absolute_deviation",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1343,
+      "duration_s": 5.72,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_4.json"
+    },
+    {
+      "task_id": "Python/5",
+      "entry_point": "intersperse",
+      "status": "pass",
+      "steps": 2,
+      "tokens": 2811,
+      "duration_s": 14.64,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_5.json"
+    },
+    {
+      "task_id": "Python/6",
+      "entry_point": "parse_nested_parens",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1486,
+      "duration_s": 3.08,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_6.json"
+    },
+    {
+      "task_id": "Python/7",
+      "entry_point": "filter_by_substring",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1315,
+      "duration_s": 6.76,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_7.json"
+    },
+    {
+      "task_id": "Python/8",
+      "entry_point": "sum_product",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1333,
+      "duration_s": 6.77,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_8.json"
+    },
+    {
+      "task_id": "Python/9",
+      "entry_point": "rolling_max",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1379,
+      "duration_s": 5.87,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_9.json"
+    },
+    {
+      "task_id": "Python/10",
+      "entry_point": "make_palindrome",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1411,
+      "duration_s": 6.16,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_10.json"
+    },
+    {
+      "task_id": "Python/11",
+      "entry_point": "string_xor",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1357,
+      "duration_s": 6.48,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_11.json"
+    },
+    {
+      "task_id": "Python/12",
+      "entry_point": "longest",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1383,
+      "duration_s": 12.08,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_12.json"
+    },
+    {
+      "task_id": "Python/13",
+      "entry_point": "greatest_common_divisor",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1323,
+      "duration_s": 5.46,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_13.json"
+    },
+    {
+      "task_id": "Python/14",
+      "entry_point": "all_prefixes",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1305,
+      "duration_s": 6.29,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_14.json"
+    },
+    {
+      "task_id": "Python/15",
+      "entry_point": "string_sequence",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1280,
+      "duration_s": 5.16,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_15.json"
+    },
+    {
+      "task_id": "Python/16",
+      "entry_point": "count_distinct_characters",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1243,
+      "duration_s": 5.71,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_16.json"
+    },
+    {
+      "task_id": "Python/17",
+      "entry_point": "parse_music",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1401,
+      "duration_s": 4.48,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_17.json"
+    },
+    {
+      "task_id": "Python/18",
+      "entry_point": "how_many_times",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1409,
+      "duration_s": 9.07,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_18.json"
+    },
+    {
+      "task_id": "Python/19",
+      "entry_point": "sort_numbers",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1447,
+      "duration_s": 5.67,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_19.json"
+    },
+    {
+      "task_id": "Python/20",
+      "entry_point": "find_closest_elements",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1548,
+      "duration_s": 8.1,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_20.json"
+    },
+    {
+      "task_id": "Python/21",
+      "entry_point": "rescale_to_unit",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1416,
+      "duration_s": 4.85,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_21.json"
+    },
+    {
+      "task_id": "Python/22",
+      "entry_point": "filter_integers",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1347,
+      "duration_s": 5.08,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_22.json"
+    },
+    {
+      "task_id": "Python/23",
+      "entry_point": "strlen",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1208,
+      "duration_s": 64.73,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_23.json"
+    },
+    {
+      "task_id": "Python/24",
+      "entry_point": "largest_divisor",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1336,
+      "duration_s": 67.58,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_24.json"
+    },
+    {
+      "task_id": "Python/25",
+      "entry_point": "factorize",
+      "status": "pass",
+      "steps": 2,
+      "tokens": 2895,
+      "duration_s": 67.93,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_25.json"
+    },
+    {
+      "task_id": "Python/26",
+      "entry_point": "remove_duplicates",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1353,
+      "duration_s": 4.85,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_26.json"
+    },
+    {
+      "task_id": "Python/27",
+      "entry_point": "flip_case",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1205,
+      "duration_s": 4.12,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_27.json"
+    },
+    {
+      "task_id": "Python/28",
+      "entry_point": "concatenate",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1243,
+      "duration_s": 8.45,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_28.json"
+    },
+    {
+      "task_id": "Python/29",
+      "entry_point": "filter_by_prefix",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1289,
+      "duration_s": 5.24,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_29.json"
+    },
+    {
+      "task_id": "Python/30",
+      "entry_point": "get_positive",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1319,
+      "duration_s": 9.74,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_30.json"
+    },
+    {
+      "task_id": "Python/31",
+      "entry_point": "is_prime",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1339,
+      "duration_s": 8.58,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_31.json"
+    },
+    {
+      "task_id": "Python/32",
+      "entry_point": "find_zero",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1654,
+      "duration_s": 5.17,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_32.json"
+    },
+    {
+      "task_id": "Python/33",
+      "entry_point": "sort_third",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1367,
+      "duration_s": 4.85,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_33.json"
+    },
+    {
+      "task_id": "Python/34",
+      "entry_point": "unique",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1220,
+      "duration_s": 4.8,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_34.json"
+    },
+    {
+      "task_id": "Python/35",
+      "entry_point": "max_element",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1324,
+      "duration_s": 2.83,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_35.json"
+    },
+    {
+      "task_id": "Python/36",
+      "entry_point": "fizz_buzz",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1505,
+      "duration_s": 9.13,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_36.json"
+    },
+    {
+      "task_id": "Python/37",
+      "entry_point": "sort_even",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1446,
+      "duration_s": 5.84,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_37.json"
+    },
+    {
+      "task_id": "Python/38",
+      "entry_point": "decode_cyclic",
+      "status": "pass",
+      "steps": 3,
+      "tokens": 4440,
+      "duration_s": 15.29,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_38.json"
+    },
+    {
+      "task_id": "Python/39",
+      "entry_point": "prime_fib",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1586,
+      "duration_s": 5.26,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_39.json"
+    },
+    {
+      "task_id": "Python/40",
+      "entry_point": "triples_sum_to_zero",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1529,
+      "duration_s": 4.91,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_40.json"
+    },
+    {
+      "task_id": "Python/41",
+      "entry_point": "car_race_collision",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1321,
+      "duration_s": 2.8,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_41.json"
+    },
+    {
+      "task_id": "Python/42",
+      "entry_point": "incr_list",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1287,
+      "duration_s": 10.87,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_42.json"
+    },
+    {
+      "task_id": "Python/43",
+      "entry_point": "pairs_sum_to_zero",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1399,
+      "duration_s": 7.51,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_43.json"
+    },
+    {
+      "task_id": "Python/44",
+      "entry_point": "change_base",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1335,
+      "duration_s": 3.22,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_44.json"
+    },
+    {
+      "task_id": "Python/45",
+      "entry_point": "triangle_area",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1164,
+      "duration_s": 2.89,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_45.json"
+    },
+    {
+      "task_id": "Python/46",
+      "entry_point": "fib4",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1541,
+      "duration_s": 102.53,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_46.json"
+    },
+    {
+      "task_id": "Python/47",
+      "entry_point": "median",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1450,
+      "duration_s": 102.56,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_47.json"
+    },
+    {
+      "task_id": "Python/48",
+      "entry_point": "is_palindrome",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1381,
+      "duration_s": 95.48,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_48.json"
+    },
+    {
+      "task_id": "Python/49",
+      "entry_point": "modp",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1344,
+      "duration_s": 7.33,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_49.json"
+    },
+    {
+      "task_id": "Python/50",
+      "entry_point": "decode_shift",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1305,
+      "duration_s": 12.31,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_50.json"
+    },
+    {
+      "task_id": "Python/51",
+      "entry_point": "remove_vowels",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1368,
+      "duration_s": 4.61,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_51.json"
+    },
+    {
+      "task_id": "Python/52",
+      "entry_point": "below_threshold",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1317,
+      "duration_s": 7.95,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_52.json"
+    },
+    {
+      "task_id": "Python/53",
+      "entry_point": "add",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1242,
+      "duration_s": 9.91,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_53.json"
+    },
+    {
+      "task_id": "Python/54",
+      "entry_point": "same_chars",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1326,
+      "duration_s": 11.45,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_54.json"
+    },
+    {
+      "task_id": "Python/55",
+      "entry_point": "fib",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1355,
+      "duration_s": 2.73,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_55.json"
+    },
+    {
+      "task_id": "Python/56",
+      "entry_point": "correct_bracketing",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1369,
+      "duration_s": 11.3,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_56.json"
+    },
+    {
+      "task_id": "Python/57",
+      "entry_point": "monotonic",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1264,
+      "duration_s": 8.55,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_57.json"
+    },
+    {
+      "task_id": "Python/58",
+      "entry_point": "common",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1372,
+      "duration_s": 5.29,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_58.json"
+    },
+    {
+      "task_id": "Python/59",
+      "entry_point": "largest_prime_factor",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1445,
+      "duration_s": 3.25,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_59.json"
+    },
+    {
+      "task_id": "Python/60",
+      "entry_point": "sum_to_n",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1277,
+      "duration_s": 7.71,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_60.json"
+    },
+    {
+      "task_id": "Python/61",
+      "entry_point": "correct_bracketing",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1358,
+      "duration_s": 19.58,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_61.json"
+    },
+    {
+      "task_id": "Python/62",
+      "entry_point": "derivative",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1308,
+      "duration_s": 8.16,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_62.json"
+    },
+    {
+      "task_id": "Python/63",
+      "entry_point": "fibfib",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1498,
+      "duration_s": 10.9,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_63.json"
+    },
+    {
+      "task_id": "Python/64",
+      "entry_point": "vowels_count",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1375,
+      "duration_s": 9.52,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_64.json"
+    },
+    {
+      "task_id": "Python/65",
+      "entry_point": "circular_shift",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1356,
+      "duration_s": 3.41,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_65.json"
+    },
+    {
+      "task_id": "Python/66",
+      "entry_point": "digitSum",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1276,
+      "duration_s": 4.02,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_66.json"
+    },
+    {
+      "task_id": "Python/67",
+      "entry_point": "fruit_distribution",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1447,
+      "duration_s": 2835.84,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_67.json"
+    },
+    {
+      "task_id": "Python/68",
+      "entry_point": "pluck",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1555,
+      "duration_s": 2833.15,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_68.json"
+    },
+    {
+      "task_id": "Python/69",
+      "entry_point": "search",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1396,
+      "duration_s": 2833.23,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_69.json"
+    },
+    {
+      "task_id": "Python/70",
+      "entry_point": "strange_sort_list",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1411,
+      "duration_s": 8.8,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_70.json"
+    },
+    {
+      "task_id": "Python/71",
+      "entry_point": "triangle_area",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1422,
+      "duration_s": 9.6,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_71.json"
+    },
+    {
+      "task_id": "Python/72",
+      "entry_point": "will_it_fly",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1490,
+      "duration_s": 8.49,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_72.json"
+    },
+    {
+      "task_id": "Python/73",
+      "entry_point": "smallest_change",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1368,
+      "duration_s": 5.78,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_73.json"
+    },
+    {
+      "task_id": "Python/74",
+      "entry_point": "total_match",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1507,
+      "duration_s": 3.01,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_74.json"
+    },
+    {
+      "task_id": "Python/75",
+      "entry_point": "is_multiply_prime",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1508,
+      "duration_s": 7.43,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_75.json"
+    },
+    {
+      "task_id": "Python/76",
+      "entry_point": "is_simple_power",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1479,
+      "duration_s": 12.76,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_76.json"
+    },
+    {
+      "task_id": "Python/77",
+      "entry_point": "iscube",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1446,
+      "duration_s": 6.85,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_77.json"
+    },
+    {
+      "task_id": "Python/78",
+      "entry_point": "hex_key",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1523,
+      "duration_s": 2.6,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_78.json"
+    },
+    {
+      "task_id": "Python/79",
+      "entry_point": "decimal_to_binary",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1309,
+      "duration_s": 2.59,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_79.json"
+    },
+    {
+      "task_id": "Python/80",
+      "entry_point": "is_happy",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1407,
+      "duration_s": 4.8,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_80.json"
+    },
+    {
+      "task_id": "Python/81",
+      "entry_point": "numerical_letter_grade",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1998,
+      "duration_s": 4.25,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_81.json"
+    },
+    {
+      "task_id": "Python/82",
+      "entry_point": "prime_length",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1357,
+      "duration_s": 6.09,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_82.json"
+    },
+    {
+      "task_id": "Python/83",
+      "entry_point": "starts_one_ends",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1511,
+      "duration_s": 8.18,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_83.json"
+    },
+    {
+      "task_id": "Python/84",
+      "entry_point": "solve",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1334,
+      "duration_s": 2.78,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_84.json"
+    },
+    {
+      "task_id": "Python/85",
+      "entry_point": "add",
+      "status": "pass",
+      "steps": 2,
+      "tokens": 2796,
+      "duration_s": 7.23,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_85.json"
+    },
+    {
+      "task_id": "Python/86",
+      "entry_point": "anti_shuffle",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1384,
+      "duration_s": 8.94,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_86.json"
+    },
+    {
+      "task_id": "Python/87",
+      "entry_point": "get_row",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1526,
+      "duration_s": 3.19,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_87.json"
+    },
+    {
+      "task_id": "Python/88",
+      "entry_point": "sort_array",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1432,
+      "duration_s": 4.26,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_88.json"
+    },
+    {
+      "task_id": "Python/89",
+      "entry_point": "encrypt",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1379,
+      "duration_s": 4.1,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_89.json"
+    },
+    {
+      "task_id": "Python/90",
+      "entry_point": "next_smallest",
+      "status": "pass",
+      "steps": 2,
+      "tokens": 2860,
+      "duration_s": 79.2,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_90.json"
+    },
+    {
+      "task_id": "Python/91",
+      "entry_point": "is_bored",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1411,
+      "duration_s": 77.47,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_91.json"
+    },
+    {
+      "task_id": "Python/92",
+      "entry_point": "any_int",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1428,
+      "duration_s": 9.96,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_92.json"
+    },
+    {
+      "task_id": "Python/93",
+      "entry_point": "encode",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1406,
+      "duration_s": 78.54,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_93.json"
+    },
+    {
+      "task_id": "Python/94",
+      "entry_point": "skjkasdkd",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1669,
+      "duration_s": 14.92,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_94.json"
+    },
+    {
+      "task_id": "Python/95",
+      "entry_point": "check_dict_case",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1539,
+      "duration_s": 9.0,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_95.json"
+    },
+    {
+      "task_id": "Python/96",
+      "entry_point": "count_up_to",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1453,
+      "duration_s": 6.08,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_96.json"
+    },
+    {
+      "task_id": "Python/97",
+      "entry_point": "multiply",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1277,
+      "duration_s": 4.46,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_97.json"
+    },
+    {
+      "task_id": "Python/98",
+      "entry_point": "count_upper",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1350,
+      "duration_s": 8.42,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_98.json"
+    },
+    {
+      "task_id": "Python/99",
+      "entry_point": "closest_integer",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1530,
+      "duration_s": 5.6,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_99.json"
+    },
+    {
+      "task_id": "Python/100",
+      "entry_point": "make_a_pile",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1414,
+      "duration_s": 7.63,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_100.json"
+    },
+    {
+      "task_id": "Python/101",
+      "entry_point": "words_string",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1348,
+      "duration_s": 4.16,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_101.json"
+    },
+    {
+      "task_id": "Python/102",
+      "entry_point": "choose_num",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1415,
+      "duration_s": 2.77,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_102.json"
+    },
+    {
+      "task_id": "Python/103",
+      "entry_point": "rounded_avg",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1483,
+      "duration_s": 9.89,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_103.json"
+    },
+    {
+      "task_id": "Python/104",
+      "entry_point": "unique_digits",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1382,
+      "duration_s": 12.1,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_104.json"
+    },
+    {
+      "task_id": "Python/105",
+      "entry_point": "by_length",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1631,
+      "duration_s": 7.76,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_105.json"
+    },
+    {
+      "task_id": "Python/106",
+      "entry_point": "f",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1467,
+      "duration_s": 17.42,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_106.json"
+    },
+    {
+      "task_id": "Python/107",
+      "entry_point": "even_odd_palindrome",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1575,
+      "duration_s": 18.43,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_107.json"
+    },
+    {
+      "task_id": "Python/108",
+      "entry_point": "count_nums",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1459,
+      "duration_s": 17.38,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_108.json"
+    },
+    {
+      "task_id": "Python/109",
+      "entry_point": "move_one_ball",
+      "status": "pass",
+      "steps": 2,
+      "tokens": 3599,
+      "duration_s": 5.91,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_109.json"
+    },
+    {
+      "task_id": "Python/110",
+      "entry_point": "exchange",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1545,
+      "duration_s": 15.13,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_110.json"
+    },
+    {
+      "task_id": "Python/111",
+      "entry_point": "histogram",
+      "status": "pass",
+      "steps": 2,
+      "tokens": 3295,
+      "duration_s": 25.68,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_111.json"
+    },
+    {
+      "task_id": "Python/112",
+      "entry_point": "reverse_delete",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1357,
+      "duration_s": 22.5,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_112.json"
+    },
+    {
+      "task_id": "Python/113",
+      "entry_point": "odd_count",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1504,
+      "duration_s": 11.42,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_113.json"
+    },
+    {
+      "task_id": "Python/114",
+      "entry_point": "minSubArraySum",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1424,
+      "duration_s": 4.87,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_114.json"
+    },
+    {
+      "task_id": "Python/115",
+      "entry_point": "max_fill",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1460,
+      "duration_s": 9.36,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_115.json"
+    },
+    {
+      "task_id": "Python/116",
+      "entry_point": "sort_array",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1357,
+      "duration_s": 65.02,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_116.json"
+    },
+    {
+      "task_id": "Python/117",
+      "entry_point": "select_words",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1483,
+      "duration_s": 9.25,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_117.json"
+    },
+    {
+      "task_id": "Python/118",
+      "entry_point": "get_closest_vowel",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1533,
+      "duration_s": 10.55,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_118.json"
+    },
+    {
+      "task_id": "Python/119",
+      "entry_point": "match_parens",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1533,
+      "duration_s": 6.11,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_119.json"
+    },
+    {
+      "task_id": "Python/120",
+      "entry_point": "maximum",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1421,
+      "duration_s": 4.56,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_120.json"
+    },
+    {
+      "task_id": "Python/121",
+      "entry_point": "solution",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1264,
+      "duration_s": 2.98,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_121.json"
+    },
+    {
+      "task_id": "Python/122",
+      "entry_point": "add_elements",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1333,
+      "duration_s": 7.63,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_122.json"
+    },
+    {
+      "task_id": "Python/123",
+      "entry_point": "get_odd_collatz",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1593,
+      "duration_s": 9.38,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_123.json"
+    },
+    {
+      "task_id": "Python/124",
+      "entry_point": "valid_date",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1775,
+      "duration_s": 4.64,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_124.json"
+    },
+    {
+      "task_id": "Python/125",
+      "entry_point": "split_words",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1429,
+      "duration_s": 6.93,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_125.json"
+    },
+    {
+      "task_id": "Python/126",
+      "entry_point": "is_sorted",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1529,
+      "duration_s": 6.93,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_126.json"
+    },
+    {
+      "task_id": "Python/127",
+      "entry_point": "intersection",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1703,
+      "duration_s": 5.47,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_127.json"
+    },
+    {
+      "task_id": "Python/128",
+      "entry_point": "prod_signs",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1420,
+      "duration_s": 4.0,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_128.json"
+    },
+    {
+      "task_id": "Python/129",
+      "entry_point": "minPath",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1941,
+      "duration_s": 11.63,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_129.json"
+    },
+    {
+      "task_id": "Python/130",
+      "entry_point": "tri",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1681,
+      "duration_s": 11.6,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_130.json"
+    },
+    {
+      "task_id": "Python/131",
+      "entry_point": "digits",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1457,
+      "duration_s": 17.58,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_131.json"
+    },
+    {
+      "task_id": "Python/132",
+      "entry_point": "is_nested",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1642,
+      "duration_s": 11.16,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_132.json"
+    },
+    {
+      "task_id": "Python/133",
+      "entry_point": "sum_squares",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1380,
+      "duration_s": 11.05,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_133.json"
+    },
+    {
+      "task_id": "Python/134",
+      "entry_point": "check_if_last_char_is_a_letter",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1444,
+      "duration_s": 6.17,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_134.json"
+    },
+    {
+      "task_id": "Python/135",
+      "entry_point": "can_arrange",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1360,
+      "duration_s": 10.25,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_135.json"
+    },
+    {
+      "task_id": "Python/136",
+      "entry_point": "largest_smallest_integers",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1444,
+      "duration_s": 2.76,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_136.json"
+    },
+    {
+      "task_id": "Python/137",
+      "entry_point": "compare_one",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1601,
+      "duration_s": 10.23,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_137.json"
+    },
+    {
+      "task_id": "Python/138",
+      "entry_point": "is_equal_to_sum_even",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1361,
+      "duration_s": 2.66,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_138.json"
+    },
+    {
+      "task_id": "Python/139",
+      "entry_point": "special_factorial",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1317,
+      "duration_s": 8.31,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_139.json"
+    },
+    {
+      "task_id": "Python/140",
+      "entry_point": "fix_spaces",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1544,
+      "duration_s": 10.88,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_140.json"
+    },
+    {
+      "task_id": "Python/141",
+      "entry_point": "file_name_check",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1618,
+      "duration_s": 9.54,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_141.json"
+    },
+    {
+      "task_id": "Python/142",
+      "entry_point": "sum_squares",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1523,
+      "duration_s": 12.19,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_142.json"
+    },
+    {
+      "task_id": "Python/143",
+      "entry_point": "words_in_sentence",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1474,
+      "duration_s": 15.78,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_143.json"
+    },
+    {
+      "task_id": "Python/144",
+      "entry_point": "simplify",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1483,
+      "duration_s": 5.17,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_144.json"
+    },
+    {
+      "task_id": "Python/145",
+      "entry_point": "order_by_points",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1500,
+      "duration_s": 7.68,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_145.json"
+    },
+    {
+      "task_id": "Python/146",
+      "entry_point": "specialFilter",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1457,
+      "duration_s": 6.45,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_146.json"
+    },
+    {
+      "task_id": "Python/147",
+      "entry_point": "get_max_triples",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1518,
+      "duration_s": 10.95,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_147.json"
+    },
+    {
+      "task_id": "Python/148",
+      "entry_point": "bf",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1613,
+      "duration_s": 4.59,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_148.json"
+    },
+    {
+      "task_id": "Python/149",
+      "entry_point": "sorted_list_sum",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1424,
+      "duration_s": 9.69,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_149.json"
+    },
+    {
+      "task_id": "Python/150",
+      "entry_point": "x_or_y",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1454,
+      "duration_s": 8.7,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_150.json"
+    },
+    {
+      "task_id": "Python/151",
+      "entry_point": "double_the_difference",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1366,
+      "duration_s": 13.19,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_151.json"
+    },
+    {
+      "task_id": "Python/152",
+      "entry_point": "compare",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1399,
+      "duration_s": 19.86,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_152.json"
+    },
+    {
+      "task_id": "Python/153",
+      "entry_point": "Strongest_Extension",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1651,
+      "duration_s": 8.6,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_153.json"
+    },
+    {
+      "task_id": "Python/154",
+      "entry_point": "cycpattern_check",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1483,
+      "duration_s": 4.72,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_154.json"
+    },
+    {
+      "task_id": "Python/155",
+      "entry_point": "even_odd_count",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1316,
+      "duration_s": 9.65,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_155.json"
+    },
+    {
+      "task_id": "Python/156",
+      "entry_point": "int_to_mini_roman",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1556,
+      "duration_s": 7.99,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_156.json"
+    },
+    {
+      "task_id": "Python/157",
+      "entry_point": "right_angle_triangle",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1334,
+      "duration_s": 4.56,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_157.json"
+    },
+    {
+      "task_id": "Python/158",
+      "entry_point": "find_max",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1307,
+      "duration_s": 3.97,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_158.json"
+    },
+    {
+      "task_id": "Python/159",
+      "entry_point": "eat",
+      "status": "pass",
+      "steps": 2,
+      "tokens": 3313,
+      "duration_s": 12.12,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_159.json"
+    },
+    {
+      "task_id": "Python/160",
+      "entry_point": "do_algebra",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1434,
+      "duration_s": 8.92,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_160.json"
+    },
+    {
+      "task_id": "Python/161",
+      "entry_point": "solve",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1377,
+      "duration_s": 6.91,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_161.json"
+    },
+    {
+      "task_id": "Python/162",
+      "entry_point": "string_to_md5",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1260,
+      "duration_s": 2.96,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_162.json"
+    },
+    {
+      "task_id": "Python/163",
+      "entry_point": "generate_integers",
+      "status": "pass",
+      "steps": 1,
+      "tokens": 1431,
+      "duration_s": 3.04,
+      "test_output": "",
+      "api_log": "/Users/user/Documents/CS5351/assignment/results/api_log_Python_163.json"
+    }
+  ]
+}

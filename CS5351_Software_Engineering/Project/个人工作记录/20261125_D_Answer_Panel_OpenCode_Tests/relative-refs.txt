@@ -1,0 +1,3 @@
+exit_code: 0
+codex/d-answer-panel-tests-20261125 563dcd3bd7cb6c0d34801b03c10689cb585668a4
+origin/codex/d-malformed-generation-accounting-fix 8f0866675157b3e8fdce264ba3cd6e65e8e3892f

@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:01,220
+Two reference points.
+
+2
+00:00:01,270 --> 00:00:07,168
+The baseline is Paper Q A 2 at a pinned commit: on the same three-paper
+
+3
+00:00:07,168 --> 00:00:12,278
+corpus it sends all three retrieved documents into the prompt,
+
+4
+00:00:12,418 --> 00:00:15,280
+including the ones nobody approved.
+
+5
+00:00:15,330 --> 00:00:21,311
+Our version inserts a deterministic boundary: only accepted identifiers reach the model,
+
+6
+00:00:21,411 --> 00:00:25,300
+and with an empty approval set it makes zero model calls.
+
+7
+00:00:25,350 --> 00:00:29,025
+Eighteen live calls, eighteen unique request identifiers,
+
+8
+00:00:29,125 --> 00:00:32,850
+four of four safety gates passed, zero injection escapes.
+

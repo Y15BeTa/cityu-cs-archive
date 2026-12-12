@@ -1,0 +1,28 @@
+{
+  "schema": "papertrace.eval-questions.v1",
+  "frozen_at": "2026-11-25",
+  "note": "Fixed before any run. Do not edit after seeing results; add a new version instead.",
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "What does the PaperQA2 evaluation report about agent performance relative to human researchers?",
+      "targets": [
+        "papers/paperqa2_2409.13740.pdf"
+      ]
+    },
+    {
+      "id": "Q2",
+      "text": "How does the position of relevant information within a long context affect model performance?",
+      "targets": [
+        "papers/lost_in_middle_2307.03172.pdf"
+      ]
+    },
+    {
+      "id": "Q3",
+      "text": "What are the main stages of a retrieval-augmented generation pipeline?",
+      "targets": [
+        "papers/rag_survey_2312.10997.pdf"
+      ]
+    }
+  ]
+}

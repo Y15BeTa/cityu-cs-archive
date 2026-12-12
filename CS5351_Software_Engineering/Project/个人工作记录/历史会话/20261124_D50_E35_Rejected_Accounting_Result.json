@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-11-24T12:52:09.209969+08:00",
+  "D_head": "8f0866675157b3e8fdce264ba3cd6e65e8e3892f",
+  "E_head": "91338a42a3ec239fbf48c33b6dcd32de996af9f9",
+  "fixture_scope": "Real C ledger, real D adapter and service, synthetic B response, real E store and exporters. Manual metadata mapping in probe. Network sockets disabled.",
+  "contracts_byte_identical": true,
+  "probe_sha256": "9cdb30044636a21cb44cad786ef86e1c5111646eb5620cf57899e73aab260887",
+  "E_report_blob_sha256": {
+    "__init__.py": "3b21df3da69c38b0959be0f047e8e9ac22d7064ce639fab7b219cda9f4505a95",
+    "export.py": "c4992a53f12328440f15f2118af06199efed9d657369613cb819b87c45d868ee",
+    "preview.py": "6df84fbd89a43852681a9d7fd3e64e03631b4060e094b662115fea1c1e0df414",
+    "record.py": "1105a46557220e4f73c8b3b1e98dbdd833be8f5ca091da23999233a75cd6dc0a",
+    "store.py": "a1062e8cbc67ac406f01912db5e50c8f866ebc07ecc4202a15cefea09b038550",
+    "view.py": "85f3eb794409deaecf3c338348a5a0653372d2b224b6db4e314495b0a22d35d0"
+  },
+  "exit": 0,
+  "cases": {
+    "observed": {
+      "attempts_saved_and_exported": 1,
+      "generation_reason": "RESULT_SHAPE_INVALID",
+      "draft_status": "failed",
+      "release_reason": "DRAFT_NOT_RELEASABLE"
+    },
+    "zero": {
+      "attempts_saved_and_exported": 0,
+      "generation_reason": "RESULT_SHAPE_INVALID",
+      "draft_status": "failed",
+      "release_reason": "DRAFT_NOT_RELEASABLE"
+    },
+    "unknown": {
+      "attempts_saved_and_exported": null,
+      "generation_reason": "RESULT_SHAPE_INVALID",
+      "draft_status": "failed",
+      "release_reason": "DRAFT_NOT_RELEASABLE"
+    }
+  }
+}

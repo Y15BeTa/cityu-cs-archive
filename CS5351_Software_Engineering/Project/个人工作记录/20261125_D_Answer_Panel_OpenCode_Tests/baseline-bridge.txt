@@ -1,0 +1,110 @@
+exit_code: 1
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+__________ test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap] __________
+test/offline/test_answer_generation.py:2201: in test_gn_d11_l2b_cap_is_checked_on_the_final_prompt
+    fixture = build_l2b_service(
+test/offline/test_answer_generation.py:2153: in build_l2b_service
+    require_paperqa()
+test/offline/test_answer_generation.py:159: in require_paperqa
+    module = import_module("paperqa.types")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:491: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:938: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:763: in exec_module
+    ???
+<frozen importlib._bootstrap>:491: in _call_with_frames_removed
+    ???
+src/paperqa/__init__.py:1: in <module>
+    from lmi import (
+E   ModuleNotFoundError: No module named 'lmi'
+_________ test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap] _________
+test/offline/test_answer_generation.py:2201: in test_gn_d11_l2b_cap_is_checked_on_the_final_prompt
+    fixture = build_l2b_service(
+test/offline/test_answer_generation.py:2153: in build_l2b_service
+    require_paperqa()
+test/offline/test_answer_generation.py:159: in require_paperqa
+    module = import_module("paperqa.types")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:491: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:938: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:763: in exec_module
+    ???
+<frozen importlib._bootstrap>:491: in _call_with_frames_removed
+    ???
+src/paperqa/__init__.py:1: in <module>
+    from lmi import (
+E   ModuleNotFoundError: No module named 'lmi'
+_______ test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs ________
+test/offline/test_answer_generation.py:2259: in test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs
+    fixture = build_l2b_service(
+test/offline/test_answer_generation.py:2153: in build_l2b_service
+    require_paperqa()
+test/offline/test_answer_generation.py:159: in require_paperqa
+    module = import_module("paperqa.types")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:491: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:938: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:763: in exec_module
+    ???
+<frozen importlib._bootstrap>:491: in _call_with_frames_removed
+    ???
+src/paperqa/__init__.py:1: in <module>
+    from lmi import (
+E   ModuleNotFoundError: No module named 'lmi'
+=========================== short test summary info ============================
+FAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap]
+FAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap]
+FAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs
+3 failed, 115 deselected in 0.22s

@@ -1,0 +1,2 @@
+Exit 0. 125 passed, 1 warning in 13.34s.
+pytest-socket reported one blocked socket constructor. The measured model runs recorded zero connect/connect_ex entries and used only the model double.

@@ -1,0 +1,19 @@
+1
+00:00:00,100 --> 00:00:01,454
+Scope note.
+
+2
+00:00:01,404 --> 00:00:07,342
+Everything you saw is an offline replay on
+synthetic inputs, with a simulated answer
+model.
+
+3
+00:00:07,342 --> 00:00:13,032
+Real provider evaluation, and the formal
+publication transaction, are still open.
+
+4
+00:00:13,032 --> 00:00:14,086
+Thank you.
+

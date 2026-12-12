@@ -1,0 +1,1198 @@
+diff --git a/docs/ai-use-log.yaml b/docs/ai-use-log.yaml
+index 0bc2785..3e8fbaa 100644
+--- a/docs/ai-use-log.yaml
++++ b/docs/ai-use-log.yaml
+@@ -404,3 +404,234 @@ entries:
+   - Two skips concern unavailable OpenCode executable checks; remote unknown regression failures are not relabeled local sandbox failures
+   - No full upstream/live/real semantic/native-engine E2E or remote candidate CI; scoped local PASS does not certify merge readiness
+   - Original author design is preserved; candidate design adds dated measured supervisor evidence; complete raw coding-session retention is not independently audited
++- entry_id: D1-IMPL-20261118-01
++  timestamp: '2026-11-17T16:47:39Z'
++  tool: OpenCode desktop session, agent role papertrace-build-D (source implementation stage)
++  model: deepseek-flash (provider deepseek; runtime label "DeepSeek V4.1 Flash 1017", not independently
++    verified)
++  purpose: 实现模块D切片1：读取审核投影、资格校验与生成前拒答；不实现生成/发布
++  scope:
++  - src/papertrace/answer/__init__.py
++  - src/papertrace/answer/model.py
++  - src/papertrace/answer/errors.py
++  - src/papertrace/answer/eligibility.py
++  - src/papertrace/answer/service.py
++  - docs/team/designs/module-D/20261117-d-abstain-pre-generation-gate.md
++  status: implementation-complete-awaiting-pr-review-not-merged
++  student_decisions:
++  - 学生批准本模块测试准备范围（2026-11-17），随后批准 CPython 3.14 venv 与 requirements-init.lock 安装
++  - 学生确认李亚飞已批准测试提案 PR
++  - 学生批准切片1实现范围，并要求保留未提交的 .DS_Store 删除、不纳入提交
++  approvals:
++  - 测试commit批准：GitHub reviews.totalCount = 0 且 PR timeline 无 review 事件，未记录任何非作者对 29b2133 的 Approve；该说法仅来自学生口头转述
++  - 实现范围：学生2026-11-18消息；不构成 merge 批准
++  verification:
++  - .venv/bin/python -m pytest ... test/offline/test_answer.py → exit 0；33 passed
++  - .venv/bin/python -m pytest ... test/offline → exit 0；363 passed, 2 skipped（skip 为既有 OpenCode 可执行文件缺失）
++  - ruff（D 文件单独运行）→ exit 0；全局运行仍因未修改的 scripts/paperqa_smoke.py I001 失败
++  - mypy src/papertrace → exit 0，7 source files
++  - scripts/gates.py --gate schema → exit 0，PASS
++  limitations:
++  - 未调用产品模型；未新增网络调用（仅先前获批的解释器/依赖下载）
++  - 真实 C 集成未验证：C PR
++  - 生成、引用解析、freshness/token、预算与发布门均未实现
++  - 静态导入扫描只是补充观察，不证明零出站尝试
++  - 本条于 2026-11-19 应 reviewer 要求追加到共享日志；本披露不构成任何批准存在的证据
++- entry_id: D1-DELIVERY-20261121-01
++  timestamp: '2026-11-20T21:33:57+00:00'
++  tool: Codex desktop, local Git orchestration and byte-for-byte re-application
++  model: GPT-6 (session instruction; runtime identifier not independently attested)
++  purpose: Prepare the already implemented D slice 1 for re-submission after the visible test approval;
++    preserve approved blobs and historical disclosures
++  scope:
++  - src/papertrace/answer/
++  - docs/team/designs/module-D/20261121-d-slice1-delivery-supplement.md
++  - docs/ai-use-log.yaml
++  status: local-delivery-preparation-not-published-awaiting-independent-review
++  approvals:
++  - The student explicitly authorized isolated local preparation, local commits and offline verification
++    in this chat on 2026-11-21 HKT; no push, PR creation, merge, gate changes or product-model calls
++  - 'GitHub reviews API verified 537Lab APPROVED test PR #3 head 29b2133829666c25b42688ae7e5b42ac6130cbd8
++    at 2026-11-19T04:03:57Z; the old implementation predates that visible approval'
++  human_intervention:
++  - The student reviewed successive repair plans and then explicitly authorized the final limited local
++    execution
++  - Codex preserved both old D disclosures and all current-main records; old review-visibility observations
++    are not rewritten
++  verification:
++  - D slice-1 pytest exited 0 with 33 passed; full team offline pytest exited 0 with 387 passed and 2
++    skipped because OpenCode is unavailable
++  - mypy exited 0 for 10 source files; schema exited 0 PASS; AI-use-log gate exited 0 PASS with 3 additional
++    entries relative to base
++  - Full static gate exited 1 solely on inherited scripts/paperqa_smoke.py:37 I001; types, dependencies,
++    frozen baseline, architecture, contract API, secret heuristic and permissions passed
++  - Test-approval gate exited 2 BLOCKED with missing-pr-number; no new PR or independent review is claimed
++  - Five source files match c3817ae byte-for-byte; all four approved PR3 file blobs and all 12 main disclosure
++    entries were verified unchanged
++  - Real product semantic evaluation, full upstream/live regression and remote PR checks were not run;
++    the two skipped runtime cases remain unverified
++  limitations:
++  - The original source is re-applied from c3817ae676eb7c7a0ee8790b42c04232c19212e6; this does not establish
++    that it was originally written after test approval
++  - This Codex delivery repair is not a student OpenCode implementation session, D5 evidence or a human
++    Approve
++  - Applicable ADR confirmation, independent review of the new head and post-merge replay handling remain
++    outstanding
++  - No product-model calls, no new functionality and no C-to-D integration tests
++- entry_id: D1-ADR-20261121-01
++  timestamp: '2026-11-21T20:02:59+08:00'
++  tool: Codex desktop, governance evidence synchronization
++  model: Codex runtime model not independently attested
++  purpose: Record the supervising student's limited ADR-001 applicability approval for D slice 1 and the
++    C-to-D/B-to-D boundaries
++  scope:
++  - docs/architecture/adr/001-architecture.md
++  - docs/team/designs/module-D/20261121-d-slice1-delivery-supplement.md
++  - docs/ai-use-log.yaml
++  - PR
++  status: architecture-applicability-recorded-awaiting-independent-implementation-review
++  approvals:
++  - 'Student statement: 我确认并批准 ADR-001 适用于当前 D slice 1、C→D 投影及 B→D 生成边界；本确认不等于批准任何实现 PR、合并或真实模型调用。'
++  verification:
++  - The ADR records limited scope and exclusions without changing implementation source, tests, dependencies,
++    CI or contracts
++  - The delivery supplement preserves the exact statement and requires review of the resulting new head
++  limitations:
++  - This is not implementation approval, merge authorization, auto-merge authorization or product-model
++    authorization
++  - C-to-D and B-to-D integration tests remain future separately approved work
++- entry_id: D1-TOKEN-IMPL-20261122-01
++  timestamp: '2026-11-22T21:45:41+08:00'
++  tool: OpenCode desktop, papertrace-build-D; user-provided completion report and local file inspection
++  model: deepseek / deepseek-flash; runtime label DeepSeek V4.1 Flash 1017 (author-reported, not independently
++    verified)
++  purpose: Repair sequential validated revision/digest reuse while preserving the public eligibility API
++  scope:
++  - src/papertrace/answer/eligibility.py
++  - src/papertrace/answer/service.py
++  - docs/team/designs/module-D/20261122-d-validated-token-implementation.md
++  status: locally-implemented-and-supervisor-verified-not-published
++  approvals:
++  - Student authorized the local source-fix and offline-check scope before this implementation.
++  - 'PR #15 exact test head 3f624b5b2f685cd0133291d97206176fe7daa290 has independent APPROVED reviews
++    6012347031, 6012350096 and 6012350518; these approve tests, not source or merge.'
++  human_intervention:
++  - Codex restored five historical D sources and a limited-scope ADR before the coding session, restricted
++    local write permissions and preserved approved tests.
++  - Timestamp is the supervisor recording time, not an invented implementation-session start; no raw session
++    identifier was supplied.
++  verification:
++  - Author reports token tests 12 failed/11 passed before and 23 passed after; original D 33 passed.
++  - Author reports offline 2 failed/408 passed/2 skipped; independent supervisor run differs by an environment-dependent
++    sandbox ps failure.
++  - Independent inspection confirms only two source files differ from restored source blobs; three other
++    source files and all six approved test/fixture/design blobs are unchanged.
++  limitations:
++  - Independent implementation/safety review and final remote CI are outstanding.
++  - No generation, C adapter, publication or concurrency/freshness guarantee is implemented.
++  - No PaperTrace product-model, live or real semantic evaluation call; this does not deny assistant-provider
++    traffic.
++  - Raw OpenCode transcript retention remains a separate course-evidence obligation; this entry is not
++    a substitute.
++- entry_id: D1-TOKEN-IMPL-SUPERVISOR-20261122-01
++  timestamp: '2026-11-22T21:45:41+08:00'
++  tool: Codex desktop; independent local review, offline checks and publication-candidate packaging
++  model: GPT-6 (session identity; not independently attested)
++  purpose: Verify authored token repair, preserve historical attribution and prepare a local reviewable
++    implementation candidate
++  scope:
++  - src/papertrace/answer/
++  - docs/architecture/adr/001-architecture.md
++  - docs/team/designs/module-D/20261122-d-validated-token-implementation.md
++  - docs/ai-use-log.yaml
++  status: local-verification-and-packaging-no-commit-push-or-new-pr
++  approvals:
++  - Local verification and preparation authorized by the supervising student; remote implementation publication
++    is a separate pending action.
++  - Existing ADR-001 limited applicability is restored unchanged; no new ADR acceptance or human source
++    approval is asserted.
++  verification:
++  - 23 token tests and 33 original D tests independently pass.
++  - 'Full offline: 412 collected, 3 failed/407 passed/2 skipped. Exact JUnit comparison: only the 12 token
++    failures become passes; no node additions/removals or other status changes.'
++  - 'Remaining failures: two local restricted-permission configuration expectations and one sandbox ps
++    PermissionError; OpenCode executable is absent for two skipped cases.'
++  - Target Ruff, mypy (10 files), schema and whitespace checks pass; full Ruff only unchanged public scripts/paperqa_smoke.py:37
++    I001.
++  - 'All 17 existing log entries retained; three missing historical disclosures restored from PR #13 without
++    changing their parsed values.'
++  limitations:
++  - AI source review is not independent human Approve, D5 student authorship, merge permission or full
++    course acceptance.
++  - Local permission setup files are excluded from the candidate; full upstream/live/real semantic evaluation/native
++    engine E2E and new implementation Actions are NOT_RUN.
++  - No business source/test edits by Codex; authored documentation clarified separately.
++- entry_id: D-C-ADAPTER-IMPL-20261123-01
++  timestamp: '2026-11-23T05:52:43.823696+08:00'
++  tool: OpenCode, papertrace-build-D; user-provided completion report and local files
++  model: deepseek / deepseek-flash, runtime label DeepSeek V4.1 Flash 1017 (author-reported; not independently
++    verified)
++  purpose: Implement the minimal read-only C projection adapter through C public API
++  scope:
++  - src/papertrace/answer/c_adapter.py
++  - docs/team/designs/module-D/20261123-d-c-adapter-implementation.md
++  status: local-implementation-supervisor-reviewed-awaiting-publication-and-independent-source-review
++  approvals:
++  - Student authorized this local two-file implementation stage; no commit/push/PR/merge or product-model
++    authorization.
++  - Test PR20 exact f26e4fc2768de44da556b204295c2dfa2b94f10c APPROVED by 537Lab, Review6013460068; this
++    is test approval, not this implementation approval.
++  human_intervention:
++  - Codex restored five exact historical PR19 source files and ADR-001, narrowed the local setup and verified
++    the pre-implementation baseline.
++  - The timestamp records this disclosure, not an invented coding-session start; no raw session identifier
++    was supplied.
++  verification:
++  - Author reports C-to-D 15 passed, existing D56 passed and C24 passed.
++  - Author reports offline4 failed/421 passed/2 skipped; paired baseline4 failed/406 passed/2 skipped.
++  - Independent supervisor measured C-to-D15, D56 and C24 passing; full offline5 failed/420 passed/2 skipped;
++    paired5 failed/405 passed/2 skipped.
++  - Exact supervisor before/after node comparison changes only the 13 adapter availability failures to
++    passes; all other node states remain unchanged.
++  limitations:
++  - The 4 local permission-contract failures remain visible; sandbox ps failure appears only in the supervisor
++    environment.
++  - No generation, publication, verify_current or concurrent/atomic freshness guarantee is added.
++  - Coding-assistant provider activity is separate from product-model checks; raw transcript retention
++    and provider identity were not independently audited.
++  - Independent exact-head source/safety review and remote checks remain pending.
++- entry_id: D-C-ADAPTER-SUPERVISOR-20261123-01
++  timestamp: '2026-11-23T05:52:43.823696+08:00'
++  tool: Codex desktop supervisor; source inspection, independent offline verification and local packaging
++  model: GPT-6 (session identity; not independently attested)
++  purpose: Verify the OpenCode adapter, preserve approved tests and historical attribution, and prepare
++    a clean local implementation candidate
++  scope:
++  - src/papertrace/answer/
++  - docs/architecture/adr/001-architecture.md
++  - docs/team/designs/module-D/20261122-d-validated-token-implementation.md
++  - docs/team/designs/module-D/20261123-d-c-adapter-implementation.md
++  - docs/ai-use-log.yaml
++  status: local-candidate-preparation-no-commit-push-or-new-pr
++  approvals:
++  - Existing supervised local verification and preparation scope; publication is a separate pending checkpoint.
++  - PR19 exact source approval and limited-scope ADR are preserved as history; no new human approval is
++    asserted.
++  verification:
++  - All338 protected tracked files, six restored historical source/ADR blobs and two setup hashes matched
++    setup evidence.
++  - C-to-D15, D56 and C24 independently pass; target Ruff, mypy11, schema and static permission preflight
++    pass.
++  - Full and paired offline runs preserve all412 existing node states; four local configuration expectations
++    and one sandbox ps PermissionError remain.
++  - Preserve all19 existing PR20 disclosure entries and restore five missing PR19 disclosures without
++    changing their parsed values.
++  limitations:
++  - No business source or approved test was edited by Codex; original OpenCode record is preserved in
++    authoring checkout.
++  - Local setup files are excluded from the publication candidate; source-free PR20 tests/plans remain
++    unchanged.
++  - Full upstream/live/real semantic evaluation, native-engine E2E and new remote implementation CI are
++    NOT_RUN.
++  - AI review is not independent student Approve, merge approval, D5 authorship proof or complete module
++    acceptance.
+diff --git a/docs/architecture/adr/001-architecture.md b/docs/architecture/adr/001-architecture.md
+index 7703883..9670660 100644
+--- a/docs/architecture/adr/001-architecture.md
++++ b/docs/architecture/adr/001-architecture.md
+@@ -1,9 +1,20 @@
+ # ADR-001：五模块本地工作台与人工证据发布边界
+ 
+-- **状态：proposed-awaiting-human**。
+-- 决策范围：B2 PaperTrace 选题和五个功能责任已确定；本条是拟采用架构，不是学生已审批准的决定。
++- **状态：accepted-limited-scope**（2026-11-21，仅适用于当前 D slice 1、C→D 投影及 B→D 生成边界；其余范围仍为 `proposed-awaiting-human`）。
++- 决策范围：监督学生已确认并批准本 ADR 适用于上述有限范围；这不批准任何实现 PR、合并或真实模型调用，也不自动接受本 ADR 的其他未来扩展。
+ - 权威正文：[根蓝图](../../../architecture-blueprint.md)。固定上游：`c692d0dfeac4a0296599f7fe21a253a58b7ac12a`。
+-- 人工审批：**未取得**。本文件不填审核人、不填虚构审批日期或批准布尔值。
++- 人工审批：监督学生于 2026-11-21 在受监督对话中明确批准上述有限适用范围；原文和排除项记录在下节。未取得的其他范围不得据此冒称已批准。
++
++## 0. 2026-11-21 有限适用性批准
++
++监督学生原文确认：
++
++> 我确认并批准 ADR-001 适用于当前 D slice 1、C→D 投影及 B→D 生成边界；本确认不等于批准任何实现 PR、合并或真实模型调用。
++
++该确认只解除上述范围的“ADR 是否适用”问题。PR #13 及任何后续实现仍须绑定精确
++head 的独立 Review；测试 PR 的处理仍遵守人工合并流程；真实 provider/model、数据、
++预算和语义评测继续需要单独授权。AI 或工具不能把这段确认扩大为代码正确性、合并批准
++或整份 ADR 对未来范围的无条件接受。
+ 
+ ## 1. 背景与问题
+ 
+diff --git a/docs/team/designs/module-D/20261122-d-validated-token-implementation.md b/docs/team/designs/module-D/20261122-d-validated-token-implementation.md
+new file mode 100644
+index 0000000..bff5adf
+--- /dev/null
++++ b/docs/team/designs/module-D/20261122-d-validated-token-implementation.md
+@@ -0,0 +1,236 @@
++# Module D implementation record: validated projection-token reuse (2026-11-22)
++
++| Item | Value |
++|---|---|
++| Date | 2026-11-22 (HKT) |
++| Stage | **Local source implementation and local verification only**; no commit, push or PR action |
++| Module | D `answer`, slice 1 |
++| Checkout | branch `codex/d-token-fix` |
++| HEAD | `3f624b5b2f685cd0133291d97206176fe7daa290` — the approved cumulative test head of test proposal PR #15 (open, unmerged) |
++| Upstream baseline | `c692d0dfeac4a0296599f7fe21a253a58b7ac12a` (`papertrace-upstream-baseline`) |
++| Tests and checks | All executed locally; post-fix results below are MEASURED in this session unless marked NOT_RUN |
++
++## 1. Scope and authorization
++
++The student authorized this exact local source-fix scope on 2026-11-22 HKT for the
++`papertrace-build-D` role, implementation stage. The writable set for this session was:
++
++1. `src/papertrace/answer/eligibility.py`
++2. `src/papertrace/answer/service.py`
++3. this record (new)
++
++Read-only and untouched by this session: `model.py`, `errors.py`, `__init__.py`,
++`src/papertrace/contracts.py`, `test/offline/test_answer.py`,
++`test/offline/test_answer_validated_tokens.py`, `test/fixtures/answer/*`, both
++previously approved D design records, all ADRs, CI/gate scripts, dependencies,
++permissions and the shared AI-use log. No commit, push, PR creation/editing/review/merge,
++message or product-model call was made.
++
++The independent test approvals recorded for PR #15 cover the exact cumulative test
++contract only. They are not approval of this implementation, not a merge decision and
++not evidence of full CI, upstream regression or model quality. PR #15 must stay open and
++unmerged; its `test-proposal-only-do-not-merge-red-tests` state is deliberate.
++
++## 2. Base and restored source attribution
++
++The five files under `src/papertrace/answer/` in this checkout were restored
++byte-for-byte by the supervisor from the historical local implementation identity
++`0fa0d01e4d3ddf26ffdc8200f86c1f53e51e23a6`, and individually matched by the supervisor
++against the remote PR #13 head `287a55ca12333133d5fa094d67b1e32cfbd4f148` blobs. That
++source is prior student implementation, not new assistant authorship, and it still
++contained the token defect described below. This session changed exactly two of those
++five files and did not rewrite the other three.
++
++## 3. Defect and implemented fix
++
++Pre-fix behavior (measured in this checkout before editing, see section 5): validation
++read `revision` and `digest` once, returned only an `EligibilityDecision`, and the draft
++builder then read both properties again from the same projection. A projection whose
++values change between reads therefore produced a draft carrying values that validation
++never accepted.
++
++Implemented, matching the previously proposed minimal design:
++
++- `eligibility.py` now has one validation path, `assess_eligibility(*, projection,
++  request)`, which performs every existing check exactly once and returns a D-internal
++  frozen `EligibilityAssessment(decision, revision, digest)`. The tokens are the ones
++  accepted during validation.
++- `evaluate_eligibility(*, projection, request) -> EligibilityDecision` is now a thin
++  compatibility wrapper returning `assess_eligibility(...).decision`. Its keyword-only
++  signature and return type are unchanged.
++- `AnswerService.prepare` calls `assess_eligibility` exactly once and no longer passes
++  the projection to the draft builder. `_draft` takes `revision` and `digest` values, so
++  it cannot read either property again, for either outcome.
++- Preserved unchanged: invalid-first rejection (each token is read once during
++  validation; a later getter is never consulted, so a bad first value cannot be
++  replaced by a valid later one), the shape/scope/membership/provenance checks and their
++  existing error types, empty approved evidence → `abstained` /
++  `NO_APPROVED_EVIDENCE`, non-empty approved evidence → `failed` /
++  `GENERATION_PATH_NOT_ENABLED`, and empty `sent_evidence_ids`,
++  `citation_evidence_ids` and `body`. No generation collaborator, model, SDK or HTTP
++  path was added, and no failure is caught and converted into a draft.
++
++## 4. Compatibility and guarantee
++
++- `EligibilityDecision` keeps its three fields (`eligible`, `approved_evidence_ids`,
++  `reason`); no field was added, so existing construction and attribute checks still
++  hold. It remains the only exported decision type.
++- `EligibilityAssessment` is D-internal: it is not exported from `papertrace.answer`
++  (`__init__.py` was not modified, and its `__all__` is unchanged). It is a data copy of
++  validation-time values; it recomputes and re-authenticates nothing.
++- Behavior changes only in the case where the projection yields different
++  `revision`/`digest` on a second read; all other observable behavior is unchanged.
++
++Guarantee established: **within one sequential `prepare` call**, validation and the draft
++use one read each of `revision` and `digest`.
++
++Explicitly not established by this slice: concurrency safety, atomic ledger behavior,
++digest recomputation or authenticity, `verify_current`, release freshness, the C adapter
++mapping, retries or model attempts, generation, publication, context budgeting, and any
++claim of complete course acceptance. Sequential token reuse alone does not prove
++freshness or complete release safety.
++
++## 5. Measured results
++
++Interpreter: the pre-existing project virtual-environment interpreter referenced by the
++repository workflow, invoked from this checkout; it was not installed or copied here.
++Pytest, Ruff and mypy used their committed check configurations without overrides.
++The two OpenCode permission/setup files retain the supervisor's restricted local
++changes; those files are excluded from the publication candidate.
++
++### 5.1 Before the edit (this session, same checkout)
++
++| Command scope | Result |
++|---|---|
++| `test/offline/test_answer_validated_tokens.py` | exit 1; 23 collected; **12 failed, 11 passed** |
++| `test/offline/test_answer.py` | exit 0; 33 passed |
++
++The 12 failures were 6 draft-value cases and 6 read-count cases; the failing token was
++read twice. This reproduces the supervisor's pre-fix baseline for the same checkout.
++
++### 5.2 After the edit (this session)
++
++| Command scope | Result |
++|---|---|
++| `test/offline/test_answer_validated_tokens.py` | exit 0; **23 passed** |
++| `test/offline/test_answer.py` | exit 0; **33 passed** (unchanged) |
++| `test/offline` | exit 1; 412 collected; **2 failed, 408 passed, 2 skipped** |
++| `test/offline --ignore=test/offline/test_answer_validated_tokens.py` | exit 1; 389 collected; **2 failed, 385 passed, 2 skipped** |
++| `test/offline/test_full_regression.py` alone | exit 0; 17 passed |
++| Ruff on `src/papertrace/answer` and both D test files | exit 0; all checks passed |
++| Ruff on `src/papertrace test/offline scripts` | exit 1; only the pre-existing `scripts/paperqa_smoke.py:37` I001 |
++| mypy `src/papertrace` | exit 0; no issues in 10 source files |
++| `scripts/gates.py --gate schema` | exit 0; PASS; `remote_enforcement: NOT_DEPLOYED_OR_VERIFIED` |
++| `git diff --check` (tracked changes) | exit 0 |
++| `git diff --no-index --check /dev/null <untracked file>` | no whitespace diagnostics; exit 1 only because the files differ |
++
++Failure attribution, node by node, against the paired baseline:
++
++- The full/baseline delta is exactly the 23 new D cases: 23 more passes, zero new
++  failures, no node changed state for any other reason.
++- The 2 remaining failures are the known local configuration-contract nodes
++  `test_opencode_configuration.py::test_role_permissions_allow_owned_work_and_restrict_shared_or_sensitive_paths`
++  and `::test_role_permissions_separate_course_manifest_from_engine_configuration`. They
++  assert the broad D write lists that the supervisor's deliberately restricted local
++  setup replaced. They are not token RED and are not caused by this change; the tests
++  and the configuration were left unmodified.
++- The supervisor's pre-fix full-suite baseline in this checkout was 412 collected,
++  15 failed / 395 passed / 2 skipped (12 token cases, the same 2 configuration nodes,
++  and 1 sandbox `ps` PermissionError). In this session that `ps` node
++  (`test_full_regression.py::test_timeout_stops_owned_test_descendants`) passed, so the
++  observed change is the 12 token cases plus 1 environment-dependent node; the sandbox
++  failure is environment-dependent, is not relabeled as token RED and was not
++  "fixed" by this implementation.
++- The 2 skips are the pre-existing "OpenCode executable is not installed" cases.
++
++## 6. Files and identities
++
++Post-fix blob identity (`git hash-object`) for the five D source files:
++
++| File | Blob ID | Changed here |
++|---|---|---|
++| `__init__.py` | `55e6db94ed3327d3472af387c5f85055026fcbc0` | no |
++| `eligibility.py` | `11e62e9aee9614f15293b17cc5006cb6f017e012` | **yes** |
++| `errors.py` | `456a807399eb7ac1f89a1548915b0b6e1470f63e` | no |
++| `model.py` | `87fa9c906d84661f94e353ce433afbe3aeb2b577` | no |
++| `service.py` | `e83a054ecdff73824784b66d67e5f12048409baa` | **yes** |
++
++The three unchanged files still carry the identities produced by the restoration; the
++supervisor can compare them with the restored and PR #13 identities. The six approved test/fixture/design blobs match HEAD (`3f624b5b`).
++The new implementation record is untracked under `docs/team/`; the existing approved
++design records and files under `test/` are unchanged. The only other modified tracked files are the supervisor's local setup
++files and the supervisor-restored ADR-001, none of which this session wrote.
++
++## 7. ADR applicability
++
++ADR-001 (accepted-limited-scope for D slice 1 and the stated C/B boundaries) applies and
++was not modified or extended by this session. This change adds no shared contract,
++permission, dependency or CI change and no new external interface, so the author assesses it as within the existing limited ADR scope.
++The independent implementation/safety reviewer must confirm that applicability; this
++record does not grant a new architecture approval. ADR-001 does not replace an independent source/safety review: an independent,
++non-implementing human review of the implementation PR is still required, and any
++freshness, concurrency or atomicity work would need its own design decision.
++
++## 8. AI and session evidence (factual)
++
++OpenCode desktop session, agent role `papertrace-build-D`, implementation stage. Provider
++`deepseek`; model ID `deepseek-flash`; runtime label "DeepSeek V4.1 Flash 1017" as reported
++by the assistant and not independently verified. Offline checks used disabled sockets and
++made no PaperTrace product-model, live/network test or real semantic-evaluation
++invocation; that statement does not cover the assistant's own provider traffic. The shared
++`docs/ai-use-log.yaml` was not modified by this session; the supervisor reconciles
++historical and current disclosures separately.
++
++## 9. Decision log and remaining work
++
++- 2026-11-22: implemented the previously proposed minimal design (one validation path
++  returning decision plus validated tokens; public wrapper unchanged), within the
++  authorized two-file scope.
++- 2026-11-22: measured before/after results above; no test, fixture, configuration,
++  permission or gate was changed, loosened or suppressed.
++
++Remaining, outside this session:
++
++- Independent supervisor verification of this local state, then a replacement
++  implementation PR created from the exact approved test head branch, with
++  `Test approval PR: #15` and the ADR-001 reference in its description.
++- Independent human PR review; PR #15 stays open and unmerged.
++- NOT_RUN here: full upstream regression beyond `test/offline`, live/network tests,
++  PaperTrace product-model and real semantic evaluation, OpenCode executable E2E,
++  native-engine permission E2E, and GitHub Actions.
++- Future slices (C adapter, generation, freshness/`verify_current`, retries, publication,
++  concurrency, atomic ledger) are not started and need their own authorization.
++
++## 10. Supervisor verification (2026-11-22 HKT)
++
++Codex independently inspected the two source diffs against the restored donor blobs
++and reran the existing interpreter checks. It did not author or alter business code.
++The public decision type, function signature, validation order and exception paths
++are preserved. The draft builder accepts copied tokens and cannot re-read the
++projection. All six approved test/fixture/plan blobs, the three unchanged source
++blobs, restored ADR and both restricted setup hashes match the preparation manifest.
++
++| Independently executed check | Measured result |
++|---|---|
++| Token regression | 23 passed |
++| Original D tests | 33 passed |
++| Full team offline | 412 collected; 3 failed, 407 passed, 2 skipped; no collection errors |
++| Targeted Ruff / mypy / schema / tracked whitespace | PASS / PASS (10 files) / PASS / PASS |
++| Full-scope Ruff | FAIL: only unchanged `scripts/paperqa_smoke.py:37` I001 |
++
++JUnit node comparison against the supervisor's pre-fix run identifies exactly 12
++failed-to-passed token cases; there are no added/removed nodes or other outcome
++changes. The same three failures remain: two restricted-local-setup contract
++assertions and `test_timeout_stops_owned_test_descendants` failing because sandbox
++`ps` is not permitted. This differs from the coding session's two-failure result;
++its passing sandbox node is not evidence that the implementation repaired it.
++The two skips report the missing OpenCode executable.
++
++The shared AI log preserves all existing entries and restores three historical
++implementation/delivery/ADR disclosures from PR #13 verbatim as parsed values.
++New disclosures distinguish the OpenCode implementation report from Codex
++verification/packaging. Assistant-provider use is not a product-model invocation.
++A local publication candidate excludes both restricted setup files and preserves
++the exact approved test head ancestry and six protected blobs. There is no new
++implementation commit, remote head, PR review or merge at this checkpoint.
++Full upstream/live/real semantic evaluation and native OpenCode E2E remain NOT_RUN.
+diff --git a/docs/team/designs/module-D/20261123-d-c-adapter-implementation.md b/docs/team/designs/module-D/20261123-d-c-adapter-implementation.md
+new file mode 100644
+index 0000000..349abe4
+--- /dev/null
++++ b/docs/team/designs/module-D/20261123-d-c-adapter-implementation.md
+@@ -0,0 +1,205 @@
++# Module D — C→D review-projection read adapter: implementation record (2026-11-23)
++
++| Item | Value |
++|---|---|
++| Date | 2026-11-23 (HKT) |
++| Stage | Approved source implementation, local only; no commit, push or PR action |
++| Module | D `answer`, slice 1 |
++| New files | `src/papertrace/answer/c_adapter.py`; this record |
++| Approved test base | PR #20 head `f26e4fc2768de44da556b204295c2dfa2b94f10c` |
++| Independent test approval | 537Lab APPROVED review `6013460068` at `2026-11-22T17:16:18Z` on that exact commit; PR #20 remains open and unmerged |
++| Historical source dependency | PR #19 head `3d536aa2382f3c4b803dd2b7caf0dd1fe95aed82`, independent approvals `6012760488` / `6012764069` by ziqilin669; PR #19 remains Draft, open and unmerged |
++| Scope | Read-only C projection adapter for D's existing port; no generation, release, retry or concurrency work |
++
++The approvals above cover the exact test commit and the earlier historical source
++snapshot only. They do not approve this implementation, full CI or any merge; an
++independent review of the exact implementation head is still required.
++
++## 1. Authority and preserved setup
++
++The supervising side authorized exactly two writable paths for this stage:
++`src/papertrace/answer/c_adapter.py` and this record. Every other path was
++read-only, including all existing source, tests, fixtures, approved plans,
++contracts, ADRs, AI-use log, CI/gates and dependency/permission files. The
++session did not stage, commit, push, switch/rebase, open or review a PR, or
++change permissions.
++
++At session start the checkout was on branch `codex/d-c-adapter` at HEAD
++`f26e4fc2768de44da556b204295c2dfa2b94f10c`, i.e. the approved PR #20 test head.
++The prepared tree also contained the supervisor-only local setup changes
++(`opencode.jsonc`, `.opencode/permissions.jsonc`) and untracked restored answer
++sources; these were preserved as found. All nine cumulative PR #20 paths and
++their approved tests, fixtures, plans and AI log were left unchanged.
++
++## 2. Restored historical dependencies (attribution)
++
++The five files `src/papertrace/answer/{__init__,eligibility,errors,model,service}.py`
++were restored by the supervisor setup from PR #19 head `3d536aa` as historical
++implementation dependencies. They are not newly authored in this stage and were
++read-only here. The existing validated-token repair in `eligibility.py` /
++`service.py` is part of that restored source and was not reimplemented.
++
++ADR-001 was likewise restored exactly from PR #19, retaining its
++`accepted-limited-scope` wording for D slice 1, the C→D projection and the B→D
++generation boundary. No new ADR approval was created or extended.
++
++## 3. Implemented interface
++
++`papertrace.answer.c_adapter` adds one D-local adapter:
++
++```python
++class CReviewProjectionAdapter:
++    def __init__(self, *, ledger: ReviewLedger) -> None: ...
++    def read_projection(self, question_id: str) -> ReviewProjection: ...
++```
++
++- It uses C's public exported `ReviewLedger` and `ReviewProjection` from
++  `papertrace.review`.
++- The constructor is keyword-only and stores the ledger reference.
++- `read_projection` delegates to `ledger.projection(question_id)` and returns
++  C's projection object unchanged.
++- It does not map the projection to a dict, rebuild identity or tokens, cache an
++  accepted set, recompute digests, or write the ledger.
++- C read errors, including `ReviewLedgerCorrupted` and an injected
++  `PermissionError` / `OSError` instance, propagate unchanged; there is no
++  fallback to an empty approval set.
++- No existing D file or public export changed. `AnswerService` receives the
++  adapter through its current `projections` port, and no shared contract, B
++  adapter or app orchestration was added.
++
++## 4. Requirement and test mapping
++
++All ledgers are synthetic and created through C's real
++`prepare_decision -> commit_decision` path; revisions and digests are compared
++with C's own projection and are never recomputed.
++
++| Approved test group / check | Behavior observed | Requirements |
++|---|---|---|
++| Adapter interface tests (2) | Returns C's `ReviewProjection`, not a dict, for each requested question; missing-adapter classification check now sees the real module | INV-03, INV-04, QA-01 |
++| CT-D-01 (2 cases) | Absent or empty ledger abstains with `NO_APPROVED_EVIDENCE` and C's real revision/digest; file absence is not a read failure | FR-D-01, INV-01, INV-04 |
++| CT-D-02 | One real accepted decision yields `failed` / `GENERATION_PATH_NOT_ENABLED`, approved exactly C's accepted set, empty sent/cited/body | FR-D-01, FR-D-03 (partial), INV-04 |
++| CT-D-03 (3 cases + reset reuse) | all-pending, all-excluded and mixed states keep only accepted evidence in approved; one reused adapter/service observes a real reset as abstained | FR-D-02 (partial), INV-03, INV-04 |
++| CT-D-04 | Acceptance for one question does not authorize another; the second draft carries its own scope tokens | INV-03, INV-04 |
++| CT-D-05 | A ledger bound to snapshot A raises `ProjectionScopeMismatchError` for a snapshot B request and returns no draft | FR-D-02 (partial), INV-04, QA-01 |
++| CT-D-06 | A truncated ledger propagates `ReviewLedgerCorrupted` through adapter and service with no fallback draft | QA-01, INV-01 |
++| CT-D-07 (2 cases) | The exact injected `PermissionError` / `OSError` instance reaches the caller after one intercepted ledger read; no draft is returned | FR-D-02 (partial), INV-01, QA-01 |
++| Offline isolation | No product model, provider SDK, network or real semantic call; sockets disabled | COST-01 |
++
++## 5. Measured verification
++
++Interpreter: the existing project CPython 3.14.8 / pytest 9.2.0 / pydantic
++2.14.3 environment, invoked from this checkout without installing or copying a
++virtual environment. The commands below are the full authorized offline check
++set, with `--disable-socket -p no:cacheprovider -c papertrace.pytest.ini`.
++
++Before baseline (supervisor-measured in this prepared checkout):
++
++| Check | Result |
++|---|---|
++| Integration file | 15 collected; 2 passed, 13 failed; 0 errors/skips; all 13 stopped at the explicit missing-adapter availability assertion |
++| Existing D tests | 56 passed |
++| Existing C tests | 24 passed |
++| Full offline | 427 collected; 18 failed, 407 passed, 2 skipped |
++| Paired baseline (integration excluded) | 412 collected; 5 failed, 405 passed, 2 skipped |
++| Target Ruff / mypy / schema / whitespace | PASS (mypy 10 source files); full Ruff only the unchanged `scripts/paperqa_smoke.py:37` I001; `git diff --check` exit 0 |
++
++After implementation (measured in this session):
++
++| Check | Result |
++|---|---|
++| `pytest ... test/offline/test_answer_c_integration.py` | exit 0; 15 passed |
++| `pytest ... test/offline/test_answer.py test/offline/test_answer_validated_tokens.py` | exit 0; 56 passed |
++| `pytest ... test/offline/test_review.py` | exit 0; 24 passed |
++| `pytest ... test/offline` | exit 1; 427 collected; 4 failed, 421 passed, 2 skipped |
++| `pytest ... test/offline --ignore=test/offline/test_answer_c_integration.py` | exit 1; 412 collected; 4 failed, 406 passed, 2 skipped |
++| Target Ruff (`src/papertrace/answer` plus the three D test files) | exit 0; PASS |
++| Full configured Ruff | exit 1; only the unchanged `scripts/paperqa_smoke.py:37` I001 |
++| mypy | exit 0; PASS, 11 source files |
++| `scripts/gates.py --gate schema` | exit 0; schema PASS; remote enforcement `NOT_DEPLOYED_OR_VERIFIED` |
++| `scripts/opencode_support.py` | exit 0; static portable preflight PASS; no model started |
++| `git diff --check` | exit 0 |
++| `git status --short` | only the pre-existing supervisor setup edits plus this record and the untracked `src/papertrace/answer/` tree (five restored files plus the new adapter); no staged changes |
++
++Failure attribution: the four remaining full-offline failures are exactly the
++same four nodes in the paired baseline, namely the local
++`test/offline/test_opencode_configuration.py` configuration-contract
++expectations that assume broader D write permissions than the local Build-D
++setup. They are local governance/config expectation mismatches, not adapter
++behavior, and no permission list was widened. The previously reported fifth
++baseline failure, `test_full_regression.py::test_timeout_stops_owned_test_descendants`
++(subprocess `ps` rejected with `PermissionError`), did not reproduce in this
++session's shell: the full and paired runs show only the four configuration
++failures, so that environment-dependent node passed here. The full-minus-baseline
++difference is exactly the 15 integration items, all now passing; no pre-existing
++test was edited, skipped or loosened. The two skips remain the unavailable
++OpenCode executable checks and are not PASS.
++
++## 6. ADR applicability
++
++ADR-001 is applicable in its recorded limited scope: current D slice 1, the C→D
++projection and the B→D generation boundary. This adapter is a read-only C→D
++projection implementation inside that scope. The record neither resets nor
++extends ADR-001. Because the file lives under the safety-reviewed
++`src/papertrace/answer/` prefix, an independent review of the exact
++implementation head remains required before any merge; ADR applicability is not
++a merge approval.
++
++## 7. Limits of the sequential guarantee
++
++The adapter keeps no projection state, so each `read_projection` call re-reads
++the ledger through C and one adapter/service reused after a real C reset
++observes the new projection. That is sequential-reuse coverage only. It does not
++prove freshness through a future release or write transaction, does not
++implement or call `verify_current`, and makes no concurrency or atomicity claim.
++Generation, B adapters, citation and budget policies, publication, retries and
++release race safety remain outside this slice.
++
++## 8. AI and session disclosure (draft)
++
++The two new files were written in an OpenCode session scoped to this prepared
++checkout, using native file writes for the authorized paths, read-only file
++inspection, and only the allowed offline verification commands. The session used
++no subagents, plugins/MCP, installs, symlinks, permission changes, Git
++staging/commit/push, PR or review actions, PaperTrace product-model/provider
++calls, live retrieval or real semantic evaluation.
++
++The assistant environment self-reports the model identity as DeepSeek V4.1 Flash
++1017 (provider ID `deepseek`, model ID `deepseek-flash`). That identity is
++self-reported and not independently verified by the project. Communication with
++the assistant provider is a development-tool channel, separate from PaperTrace
++product-model calls (COST-01). No raw transcript, session ID or private
++quotation is recorded here. Shared AI-use-log reconciliation is a later
++supervisor packaging step; this section is the truthful draft disclosure for
++this record.
++
++## 9. Remaining work
++
++- Independent review of the exact implementation head by a student who did not
++  implement it, covering source and safety; the PR #20 test approval and the
++  PR #19 approvals do not cover this implementation.
++- Later supervisor packaging of an implementation PR created from the test head
++  with the exact body line `Test approval PR: #20` and an ADR-001 reference.
++  PR #15, #19 and #20 stay open and unmerged; the RED test proposal must not be
++  merged.
++- Full upstream regression, live/product-model evaluation, native-engine E2E,
++  remote Actions and real semantic evaluation remain NOT_RUN/BLOCKED for this
++  local stage. Shared AI-use-log reconciliation belongs to the later supervisor
++  step.
++
++## 10. Stop point
++
++The stage stops after the two new files and the local verification above. No
++commit, push, PR, review or merge was performed.
++
++
++## 11. Independent supervisor verification and packaging (2026-11-23 HKT)
++
++The original OpenCode-authored record remains unchanged in the authoring checkout. This candidate-only addendum preserves the author observations above separately from independent supervisor measurements.
++
++Independent checks: C-to-D 15 passed, existing D56 passed, C24 passed; full offline 427 collected with 5 failed/420 passed/2 skipped; paired baseline412 collected with 5 failed/405 passed/2 skipped. All412 prior node states agree in the pair. Compared with the supervisor pre-implementation run, exactly13 missing-adapter failures became passes and every other node state stayed unchanged.
++
++The supervisor additionally observes the environment-dependent ps PermissionError, alongside the same four local permission-contract failures. Target Ruff/mypy11/schema/static preflight pass; full Ruff retains only the unchanged public paperqa_smoke.py I001. No product/live or real semantic evaluation was invoked.
++
++Publication preparation restores the five original D19 sources, limited-scope ADR and token-implementation record unchanged. The candidate AI log preserves all19 PR20 entries, restores five missing historical PR19 entries with identical parsed values and appends two current truthful disclosures. Both local setup files are excluded. Approved test/fixture/plan blobs remain unchanged; no commit, push, new PR, independent implementation approval or merge exists yet.
++
++Clean publication snapshot measured separately: full offline427 collected, 424 passed/1 failed/2 skipped. Only test_timeout_stops_owned_test_descendants fails at the sandbox ps PermissionError. Exactly the four local configuration-contract failures become passes after excluding local setup; every other node outcome matches the restricted authoring run. Schema and AI-log gates pass. Full static fails only the unchanged public script I001; its other seven subchecks pass. These are local measurements, not a remote CI result or complete course acceptance.
+diff --git a/src/papertrace/answer/__init__.py b/src/papertrace/answer/__init__.py
+new file mode 100644
+index 0000000..55e6db9
+--- /dev/null
++++ b/src/papertrace/answer/__init__.py
+@@ -0,0 +1,43 @@
++"""Module D answer surface: approved-evidence gate and pre-generation refusal.
++
++Traceability: FR-D-01, FR-D-02, FR-D-03 (partial), INV-01, INV-04. D-local
++interfaces only; this package never imports PaperQA2, provider SDKs or HTTP stacks.
++"""
++
++from papertrace.answer.eligibility import evaluate_eligibility
++from papertrace.answer.errors import (
++    AnswerPreparationError,
++    EvidenceProvenanceError,
++    ProjectionScopeMismatchError,
++    ProjectionShapeError,
++    ReviewProjectionInvalidError,
++    ReviewStateUnavailableError,
++    UnknownAcceptedEvidenceError,
++)
++from papertrace.answer.model import (
++    REFUSAL_GENERATION_PATH_NOT_ENABLED,
++    REFUSAL_NO_APPROVED_EVIDENCE,
++    AnswerRequest,
++    EligibilityDecision,
++    ReviewProjectionPort,
++    ReviewProjectionView,
++)
++from papertrace.answer.service import AnswerService
++
++__all__ = [
++    "AnswerPreparationError",
++    "AnswerRequest",
++    "AnswerService",
++    "EligibilityDecision",
++    "EvidenceProvenanceError",
++    "ProjectionScopeMismatchError",
++    "ProjectionShapeError",
++    "REFUSAL_GENERATION_PATH_NOT_ENABLED",
++    "REFUSAL_NO_APPROVED_EVIDENCE",
++    "ReviewProjectionInvalidError",
++    "ReviewProjectionPort",
++    "ReviewProjectionView",
++    "ReviewStateUnavailableError",
++    "UnknownAcceptedEvidenceError",
++    "evaluate_eligibility",
++]
+diff --git a/src/papertrace/answer/c_adapter.py b/src/papertrace/answer/c_adapter.py
+new file mode 100644
+index 0000000..ad7e55d
+--- /dev/null
++++ b/src/papertrace/answer/c_adapter.py
+@@ -0,0 +1,21 @@
++"""D-local read adapter over C's public review ledger projection.
++
++Traceability: FR-D-01, FR-D-02 (partial), FR-D-03 (partial), INV-01, INV-03,
++INV-04, QA-01, COST-01. The adapter delegates each read to C's public
++``ReviewLedger.projection`` and returns that projection unchanged; it does not
++map, cache, recompute, write, or downgrade any C failure. No model, network,
++provider or ledger-write path exists here.
++"""
++
++from papertrace.review import ReviewLedger, ReviewProjection
++
++
++class CReviewProjectionAdapter:
++    """INV-03/INV-04: read-only C projection for D's existing projections port."""
++
++    def __init__(self, *, ledger: ReviewLedger) -> None:
++        self._ledger = ledger
++
++    def read_projection(self, question_id: str) -> ReviewProjection:
++        """Return C's own current projection; C errors propagate unchanged."""
++        return self._ledger.projection(question_id)
+diff --git a/src/papertrace/answer/eligibility.py b/src/papertrace/answer/eligibility.py
+new file mode 100644
+index 0000000..11e62e9
+--- /dev/null
++++ b/src/papertrace/answer/eligibility.py
+@@ -0,0 +1,188 @@
++"""Pure approved-evidence gate: shape, scope, membership and provenance checks.
++
++Traceability: FR-D-02, INV-01, INV-04. C owns ledger replay, digest algorithms and
++human authority; this module only checks the read-only projection it is handed.
++"""
++
++import re
++from collections.abc import Sequence
++from dataclasses import dataclass
++
++from papertrace.answer.errors import (
++    EvidenceProvenanceError,
++    ProjectionScopeMismatchError,
++    ProjectionShapeError,
++    UnknownAcceptedEvidenceError,
++)
++from papertrace.answer.model import (
++    REFUSAL_NO_APPROVED_EVIDENCE,
++    AnswerRequest,
++    EligibilityDecision,
++)
++from papertrace.contracts import EvidenceRecord
++
++_EVIDENCE_ID = re.compile(r"ev-[0-9a-f]{64}")
++_QUESTION_ID = re.compile(r"q-[a-z0-9][a-z0-9_-]{0,63}")
++_SNAPSHOT_ID = re.compile(r"snap-[0-9a-f]{64}")
++_DIGEST = re.compile(r"[0-9a-f]{64}")
++
++
++@dataclass(frozen=True)
++class _ValidatedProjection:
++    """Shape-checked view; values are still C's, not recomputed here."""
++
++    snapshot_id: str
++    question_id: str
++    revision: int
++    digest: str
++    accepted_evidence_ids: tuple[str, ...]
++    events: tuple[object, ...]
++
++
++@dataclass(frozen=True)
++class EligibilityAssessment:
++    """D-internal result: the decision plus the revision/digest it validated.
++
++    Deliberately not exported from ``papertrace.answer``. It exists so the service
++    can build a draft from the tokens validation accepted instead of reading them
++    from the projection a second time (FR-D-02, INV-04). The values are copied at
++    validation time; this type neither recomputes nor re-authenticates them.
++    """
++
++    decision: EligibilityDecision
++    revision: int
++    digest: str
++
++
++def _attribute(projection: object, name: str) -> object:
++    try:
++        value: object = getattr(projection, name)
++    except AttributeError as error:
++        raise ProjectionShapeError(f"projection is missing attribute {name}") from error
++    if value is None:
++        raise ProjectionShapeError(f"projection attribute {name} is null")
++    return value
++
++
++def _text(value: object, *, name: str, pattern: re.Pattern[str]) -> str:
++    if not isinstance(value, str):
++        raise ProjectionShapeError(f"{name} must be a string")
++    if pattern.fullmatch(value) is None:
++        raise ProjectionShapeError(f"{name} has an invalid format")
++    return value
++
++
++def _revision(value: object) -> int:
++    if isinstance(value, bool) or not isinstance(value, int):
++        raise ProjectionShapeError("revision must be an integer")
++    if value < 0:
++        raise ProjectionShapeError("revision must be non-negative")
++    return value
++
++
++def _sequence(value: object, *, name: str) -> tuple[object, ...]:
++    if isinstance(value, (str, bytes)) or not isinstance(value, Sequence):
++        raise ProjectionShapeError(f"{name} must be a sequence")
++    return tuple(value)
++
++
++def _validate_shape(projection: object) -> _ValidatedProjection:
++    revision = _revision(_attribute(projection, "revision"))
++    digest = _text(
++        _attribute(projection, "digest"), name="digest", pattern=_DIGEST
++    )
++    accepted_items = _sequence(
++        _attribute(projection, "accepted_evidence_ids"),
++        name="accepted_evidence_ids",
++    )
++    accepted = tuple(
++        _text(item, name=f"accepted_evidence_ids[{index}]", pattern=_EVIDENCE_ID)
++        for index, item in enumerate(accepted_items)
++    )
++    if len(set(accepted)) != len(accepted):
++        raise ProjectionShapeError("accepted_evidence_ids contains duplicate identity")
++    snapshot_id = _text(
++        _attribute(projection, "snapshot_id"), name="snapshot_id", pattern=_SNAPSHOT_ID
++    )
++    question_id = _text(
++        _attribute(projection, "question_id"), name="question_id", pattern=_QUESTION_ID
++    )
++    events = _sequence(_attribute(projection, "events"), name="events")
++    if revision == 0 and (accepted or events):
++        raise ProjectionShapeError("revision 0 requires an empty ledger view")
++    return _ValidatedProjection(
++        snapshot_id=snapshot_id,
++        question_id=question_id,
++        revision=revision,
++        digest=digest,
++        accepted_evidence_ids=accepted,
++        events=events,
++    )
++
++
++def assess_eligibility(*, projection: object, request: AnswerRequest) -> EligibilityAssessment:
++    """FR-D-02/INV-04: the single validation path, returning decision and tokens.
++
++    Every check happens exactly once and only the first read of each token is used,
++    so an invalid first read can never be replaced by a later, valid one.
++    """
++    shape = _validate_shape(projection)
++    if shape.snapshot_id != request.snapshot.snapshot_id:
++        raise ProjectionScopeMismatchError(
++            "projection snapshot does not match the requested snapshot"
++        )
++    if shape.question_id != request.question_id:
++        raise ProjectionScopeMismatchError(
++            "projection question does not match the requested question"
++        )
++
++    supplied = {record.evidence_id: record for record in request.evidence}
++    accepted: list[EvidenceRecord] = []
++    for evidence_id in shape.accepted_evidence_ids:
++        record = supplied.get(evidence_id)
++        if record is None:
++            raise UnknownAcceptedEvidenceError(
++                f"accepted evidence {evidence_id} was not supplied for this request"
++            )
++        accepted.append(record)
++
++    documents = {document.document_id: document for document in request.snapshot.documents}
++    for record in accepted:
++        if record.snapshot_id != request.snapshot.snapshot_id:
++            raise EvidenceProvenanceError(
++                f"evidence {record.evidence_id} belongs to another snapshot"
++            )
++        document = documents.get(record.document_id)
++        if document is None:
++            raise EvidenceProvenanceError(
++                f"evidence {record.evidence_id} names a document outside the snapshot"
++            )
++        if document.version_sha256 != record.version_sha256:
++            raise EvidenceProvenanceError(
++                f"evidence {record.evidence_id} has a mismatched document version"
++            )
++
++    if shape.accepted_evidence_ids:
++        decision = EligibilityDecision(
++            eligible=True,
++            approved_evidence_ids=shape.accepted_evidence_ids,
++            reason=None,
++        )
++    else:
++        decision = EligibilityDecision(
++            eligible=False,
++            approved_evidence_ids=(),
++            reason=REFUSAL_NO_APPROVED_EVIDENCE,
++        )
++    return EligibilityAssessment(
++        decision=decision, revision=shape.revision, digest=shape.digest
++    )
++
++
++def evaluate_eligibility(*, projection: object, request: AnswerRequest) -> EligibilityDecision:
++    """FR-D-02/INV-04: check scope, membership and provenance, then decide.
++
++    Thin compatibility wrapper: the public API and return type are unchanged and
++    the checks run through the same single path as ``assess_eligibility``.
++    """
++    return assess_eligibility(projection=projection, request=request).decision
+diff --git a/src/papertrace/answer/errors.py b/src/papertrace/answer/errors.py
+new file mode 100644
+index 0000000..456a807
+--- /dev/null
++++ b/src/papertrace/answer/errors.py
+@@ -0,0 +1,33 @@
++"""D-local typed errors for approved-evidence preparation.
++
++Traceability: FR-D-01, FR-D-02, INV-01, INV-04. These are D-local failures, not
++shared contract types, and none of them may be converted into an empty approved set.
++"""
++
++
++class AnswerPreparationError(Exception):
++    """Base class for failures that must prevent an answer draft from being produced."""
++
++
++class ReviewStateUnavailableError(AnswerPreparationError):
++    """The review projection cannot be read at all; no draft may be produced."""
++
++
++class ReviewProjectionInvalidError(AnswerPreparationError):
++    """The projection was readable but violates D's structural or scope contract."""
++
++
++class ProjectionShapeError(ReviewProjectionInvalidError):
++    """Required attributes, revision, digest or accepted-ID shape are invalid."""
++
++
++class ProjectionScopeMismatchError(ReviewProjectionInvalidError):
++    """The projection header does not match the requested snapshot or question."""
++
++
++class UnknownAcceptedEvidenceError(ReviewProjectionInvalidError):
++    """An accepted evidence ID is absent from the caller-supplied evidence set."""
++
++
++class EvidenceProvenanceError(ReviewProjectionInvalidError):
++    """Accepted evidence does not belong to the requested snapshot or document version."""
+diff --git a/src/papertrace/answer/model.py b/src/papertrace/answer/model.py
+new file mode 100644
+index 0000000..87fa9c9
+--- /dev/null
++++ b/src/papertrace/answer/model.py
+@@ -0,0 +1,78 @@
++"""D-local request, projection and decision models (not shared contracts).
++
++Traceability: FR-D-01, FR-D-02, INV-03, INV-04. The projection view stays
++structural so C's candidate dataclass can be adapted without importing C here.
++"""
++
++from collections.abc import Sequence
++from dataclasses import dataclass
++from typing import Protocol
++
++from pydantic import BaseModel, ConfigDict
++
++from papertrace.contracts import (
++    AnswerId,
++    CorpusSnapshot,
++    EvidenceId,
++    EvidenceRecord,
++    QuestionId,
++    UTCTimestamp,
++)
++
++REFUSAL_NO_APPROVED_EVIDENCE = "NO_APPROVED_EVIDENCE"
++REFUSAL_GENERATION_PATH_NOT_ENABLED = "GENERATION_PATH_NOT_ENABLED"
++
++
++class AnswerRequest(BaseModel):
++    """FR-D-01: caller-supplied inputs for one approved-evidence decision."""
++
++    model_config = ConfigDict(frozen=True, extra="forbid")
++
++    snapshot: CorpusSnapshot
++    question_id: QuestionId
++    answer_id: AnswerId
++    requested_at: UTCTimestamp
++    evidence: tuple[EvidenceRecord, ...]
++
++
++class ReviewProjectionView(Protocol):
++    """INV-03/INV-04: read-only shape C's projection must expose (still provisional).
++
++    Properties, not plain attributes: a frozen dataclass exposing the same names and
++    types must satisfy this protocol at type-check time, not only at runtime.
++    """
++
++    @property
++    def snapshot_id(self) -> str: ...
++
++    @property
++    def question_id(self) -> str: ...
++
++    @property
++    def revision(self) -> int: ...
++
++    @property
++    def digest(self) -> str: ...
++
++    @property
++    def accepted_evidence_ids(self) -> Sequence[str]: ...
++
++    @property
++    def events(self) -> Sequence[object]: ...
++
++
++class ReviewProjectionPort(Protocol):
++    """INV-03: read-only access to the review projection; never a ledger write."""
++
++    def read_projection(self, question_id: str) -> ReviewProjectionView:
++        """Return the current projection for one question."""
++        ...
++
++
++@dataclass(frozen=True)
++class EligibilityDecision:
++    """FR-D-02/INV-04: pure decision over an already-validated projection."""
++
++    eligible: bool
++    approved_evidence_ids: tuple[EvidenceId, ...]
++    reason: str | None
+diff --git a/src/papertrace/answer/service.py b/src/papertrace/answer/service.py
+new file mode 100644
+index 0000000..e83a054
+--- /dev/null
++++ b/src/papertrace/answer/service.py
+@@ -0,0 +1,79 @@
++"""D answer service for slice 1: read the projection, gate, refuse before generation.
++
++Traceability: FR-D-01, FR-D-02, FR-D-03 (partial), INV-01, INV-04. There is no
++generation collaborator in this slice and no model, SDK or HTTP call is made.
++"""
++
++from typing import Literal
++
++from papertrace.answer.eligibility import assess_eligibility
++from papertrace.answer.model import (
++    REFUSAL_GENERATION_PATH_NOT_ENABLED,
++    REFUSAL_NO_APPROVED_EVIDENCE,
++    AnswerRequest,
++    ReviewProjectionPort,
++)
++from papertrace.contracts import AnswerDraft, EvidenceId
++
++_DraftStatus = Literal["abstained", "failed"]
++
++
++class AnswerService:
++    """FR-D-01/FR-D-03: prepare only an abstained or not-enabled draft."""
++
++    def __init__(self, *, projections: ReviewProjectionPort) -> None:
++        self._projections = projections
++
++    def prepare(self, request: AnswerRequest) -> AnswerDraft:
++        """Read, gate and return a draft; never call a model or a search tool."""
++        projection = self._projections.read_projection(request.question_id)
++        assessment = assess_eligibility(projection=projection, request=request)
++        decision = assessment.decision
++        if decision.eligible:
++            return self._draft(
++                request=request,
++                revision=assessment.revision,
++                digest=assessment.digest,
++                approved=decision.approved_evidence_ids,
++                refusal_reason=REFUSAL_GENERATION_PATH_NOT_ENABLED,
++                status="failed",
++            )
++        return self._draft(
++            request=request,
++            revision=assessment.revision,
++            digest=assessment.digest,
++            approved=(),
++            refusal_reason=REFUSAL_NO_APPROVED_EVIDENCE,
++            status="abstained",
++        )
++
++    def _draft(
++        self,
++        *,
++        request: AnswerRequest,
++        revision: int,
++        digest: str,
++        approved: tuple[EvidenceId, ...],
++        refusal_reason: str,
++        status: _DraftStatus,
++    ) -> AnswerDraft:
++        """INV-04: copy the validated tokens, keep sent and cited empty, invent nothing.
++
++        The projection is deliberately not a parameter here, so this builder cannot
++        read a second, possibly different revision or digest.
++        """
++        return AnswerDraft(
++            schema_version=1,
++            answer_id=request.answer_id,
++            snapshot_id=request.snapshot.snapshot_id,
++            question_id=request.question_id,
++            review_revision=revision,
++            review_digest=digest,
++            approved_evidence_ids=approved,
++            sent_evidence_ids=(),
++            citation_evidence_ids=(),
++            status=status,
++            body="",
++            refusal_reason=refusal_reason,
++            generated_at=request.requested_at,
++        )

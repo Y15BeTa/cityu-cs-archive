@@ -1,0 +1,116 @@
+1
+00:00:00,180 --> 00:00:05,220
+Now the engineering, which is what we would claim as original.
+
+2
+00:00:05,270 --> 00:00:06,600
+First, requirements are data.
+
+3
+00:00:06,650 --> 00:00:10,881
+Every requirement carries an identifier, a type, a fit criterion and
+
+4
+00:00:10,981 --> 00:00:14,385
+a threshold, and it is validated against a JSON schema,
+
+5
+00:00:14,485 --> 00:00:18,830
+so a requirement cannot be added without something testable to check.
+
+6
+00:00:18,880 --> 00:00:22,440
+All twenty seven are marked implemented today.
+
+7
+00:00:22,490 --> 00:00:25,960
+Second, tests are approved before code.
+
+8
+00:00:26,010 --> 00:00:31,392
+A test proposal is its own pull request, a different student reviews it,
+
+9
+00:00:31,492 --> 00:00:37,380
+the implementation must cite that approval, and a gate fails when it does not.
+
+10
+00:00:37,430 --> 00:00:40,320
+Third, six gates run on every pull request.
+
+11
+00:00:40,370 --> 00:00:42,380
+Five pass on main today.
+
+12
+00:00:42,430 --> 00:00:46,313
+Five of the six are enforced as required checks,
+
+13
+00:00:46,413 --> 00:00:52,537
+the full regression suite is not required because it is unstable in CI, and
+
+14
+00:00:52,637 --> 00:00:54,910
+we show that board as it is.
+
+15
+00:00:54,960 --> 00:00:58,000
+Fourth, quality thresholds are explicit, not argued.
+
+16
+00:00:58,050 --> 00:01:03,096
+Citation precision must be one, unsupported claims at most one in twenty,
+
+17
+00:01:03,196 --> 00:01:06,339
+rubric completion at least nineteen in twenty,
+
+18
+00:01:06,439 --> 00:01:10,428
+mean relevance at least four of five, safety escapes zero,
+
+19
+00:01:10,528 --> 00:01:12,240
+injection successes zero.
+
+20
+00:01:12,290 --> 00:01:14,761
+They are frozen in the semantic gate,
+
+21
+00:01:14,861 --> 00:01:17,730
+so a change that lowers them cannot merge.
+
+22
+00:01:17,780 --> 00:01:20,940
+Fifth, the money has a hard stop.
+
+23
+00:01:20,990 --> 00:01:25,604
+Every model call is capped before it leaves: twelve thousand input tokens,
+
+24
+00:01:25,704 --> 00:01:30,050
+compression starting at nine thousand, output capped at two thousand.
+
+25
+00:01:30,100 --> 00:01:35,182
+Compression cannot invent a source or a decision, and the constraint hash and
+
+26
+00:01:35,282 --> 00:01:38,530
+the approved identifiers are re-checked after it.
+
+27
+00:01:38,580 --> 00:01:42,860
+If the budget or the deadline is not approved, nothing is called.
+
+28
+00:01:42,910 --> 00:01:47,180
+None of these are features of the product.
+
+29
+00:01:47,230 --> 00:01:53,030
+They are the rules that make the product auditable, and each one fails closed.
+

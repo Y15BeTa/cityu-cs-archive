@@ -1,0 +1,695 @@
+[
+ {
+  "path": "architecture-blueprint.md",
+  "cjk": 5023,
+  "bytes": 24824,
+  "headings": 13,
+  "fences": 2,
+  "links": 6,
+  "sha256": "fd3967c3574723ba9c17d41c15cd251334d9c53991384641983d42a5e8e0b7a9"
+ },
+ {
+  "path": "docs/team/integration-contract.md",
+  "cjk": 4478,
+  "bytes": 19512,
+  "headings": 12,
+  "fences": 0,
+  "links": 2,
+  "sha256": "dfb8c15a0a3fa5ff6e965f965da71732a930605be8bab944ef11912f15da4a7e"
+ },
+ {
+  "path": "docs/team/designs/module-D/20261117-d-abstain-pre-generation-gate.md",
+  "cjk": 4395,
+  "bytes": 30178,
+  "headings": 32,
+  "fences": 12,
+  "links": 5,
+  "sha256": "817732be9e09e02a62bd69634bb8f5d2e5cb26d0ea3f3bb2248c75df3c11235e"
+ },
+ {
+  "path": "docs/architecture/memory-design.md",
+  "cjk": 3559,
+  "bytes": 16575,
+  "headings": 13,
+  "fences": 2,
+  "links": 3,
+  "sha256": "af042324e6f62e90d0d2c44e3d116220378609dffc913dbf2637745ac8a98838"
+ },
+ {
+  "path": "docs/contracts/schema.md",
+  "cjk": 2950,
+  "bytes": 16022,
+  "headings": 16,
+  "fences": 8,
+  "links": 3,
+  "sha256": "aeb174dfb3ee48e0aa75eba77dc5b66d902d3f08b87ee77de6c79f586c6d0cc5"
+ },
+ {
+  "path": "docs/architecture/invariants.md",
+  "cjk": 2831,
+  "bytes": 14882,
+  "headings": 11,
+  "fences": 0,
+  "links": 5,
+  "sha256": "99418187784fd9c480fe5c890689a435e0f1f5b4b62c78b0d317dcdf3f319899"
+ },
+ {
+  "path": "docs/architecture/permission-model.md",
+  "cjk": 2803,
+  "bytes": 15036,
+  "headings": 10,
+  "fences": 0,
+  "links": 3,
+  "sha256": "8957dd1bac7f5a406d460f4ebd7de2350b52ad51eed24ae84afa0876c0b9b419"
+ },
+ {
+  "path": "docs/architecture/runtime-policy-catalog.md",
+  "cjk": 2673,
+  "bytes": 14608,
+  "headings": 9,
+  "fences": 0,
+  "links": 4,
+  "sha256": "ac001dcf14bff778629365217c9b447086c0ed84b3e0a53a2cd42da9e2731dcb"
+ },
+ {
+  "path": "docs/team/handover-checklist.md",
+  "cjk": 2299,
+  "bytes": 10529,
+  "headings": 8,
+  "fences": 0,
+  "links": 3,
+  "sha256": "2236c1ddadb8258a9aa8d11b5e11cc239b6aba15b5112b27f23e99583e9f586d"
+ },
+ {
+  "path": "docs/req/requirements.yaml",
+  "cjk": 2253,
+  "bytes": 15531,
+  "headings": 0,
+  "fences": 0,
+  "links": 0,
+  "sha256": "463991013a5fab153c25c707e57f136e4d4c247bc5e875ac11d0e1bf58f9170c"
+ },
+ {
+  "path": "docs/architecture/adr/001-architecture.md",
+  "cjk": 2224,
+  "bytes": 10479,
+  "headings": 9,
+  "fences": 0,
+  "links": 5,
+  "sha256": "73074aecb92792222a158d76f0eb12ced567fa3e3f9ad5ca5e48e976d2581d82"
+ },
+ {
+  "path": "docs/architecture/trace-matrix.md",
+  "cjk": 1925,
+  "bytes": 12674,
+  "headings": 6,
+  "fences": 0,
+  "links": 5,
+  "sha256": "342e3cf3a2fe838a2a6327e271e84945e461bca8a437e7a8f13d55aa18b2706e"
+ },
+ {
+  "path": "TEAM_WORK_PLAN.md",
+  "cjk": 1904,
+  "bytes": 9041,
+  "headings": 9,
+  "fences": 0,
+  "links": 6,
+  "sha256": "ca45a96ba37655a0e2beaa489972732ce89f748291eee8aa0680873333bde2a2"
+ },
+ {
+  "path": "docs/ci/minimal-gates.md",
+  "cjk": 1639,
+  "bytes": 7318,
+  "headings": 5,
+  "fences": 2,
+  "links": 8,
+  "sha256": "248ec1e8545881aec66e6025e75a6997a26de6faad6bce13d568d770601be732"
+ },
+ {
+  "path": "docs/architecture/risk-list.md",
+  "cjk": 1566,
+  "bytes": 7781,
+  "headings": 4,
+  "fences": 0,
+  "links": 2,
+  "sha256": "e7bb163a3fb680f236c943fe26804bd78858988939be8251df5d1748101c5ed3"
+ },
+ {
+  "path": "INITIALIZATION_STATUS.md",
+  "cjk": 1543,
+  "bytes": 6934,
+  "headings": 7,
+  "fences": 0,
+  "links": 3,
+  "sha256": "be840881e35efa80db1d257fa0448be64ffff5781ff2e34e16facfa2fb931c52"
+ },
+ {
+  "path": "docs/ai-use-log.yaml",
+  "cjk": 1514,
+  "bytes": 10484,
+  "headings": 0,
+  "fences": 0,
+  "links": 2,
+  "sha256": "61d8c706496362df37e8a60bd73b63c9a7d5933ce920f1e67eb963ffacc225bc"
+ },
+ {
+  "path": "docs/architecture/evaluation-table.md",
+  "cjk": 1502,
+  "bytes": 7436,
+  "headings": 7,
+  "fences": 0,
+  "links": 3,
+  "sha256": "ed26842420f92df6b5e7fcc284cbdc20494b5e81bac6bd0bf33dcb7b43d4cac9"
+ },
+ {
+  "path": "TEAM_START_HERE.md",
+  "cjk": 1461,
+  "bytes": 6427,
+  "headings": 7,
+  "fences": 0,
+  "links": 12,
+  "sha256": "caa9425170f47bdc41956ed47e2a459aa87c38009b29f120514c72b7b20be44e"
+ },
+ {
+  "path": "opencode.jsonc",
+  "cjk": 1382,
+  "bytes": 26200,
+  "headings": 0,
+  "fences": 0,
+  "links": 1,
+  "sha256": "ca34e0e5dfa1d2c36f9e75dbaa50811acda05eeba007c3055b705d00ef167c73"
+ },
+ {
+  "path": "docs/architecture/evaluation-logbook.md",
+  "cjk": 1331,
+  "bytes": 6018,
+  "headings": 7,
+  "fences": 0,
+  "links": 2,
+  "sha256": "9a484d5bc966a9cec6f533e8c8d3fb2456b8ecb2f27191cd680568d5aa9c66df"
+ },
+ {
+  "path": "docs/tooling/opencode-setup.md",
+  "cjk": 1217,
+  "bytes": 6955,
+  "headings": 9,
+  "fences": 8,
+  "links": 1,
+  "sha256": "e8da7d111759c3537c8b0404911550c715e3329c232baa37d8b51b662db5a0a2"
+ },
+ {
+  "path": "test/evaluation/README.md",
+  "cjk": 1142,
+  "bytes": 5664,
+  "headings": 5,
+  "fences": 2,
+  "links": 0,
+  "sha256": "c74640e22cc88e1394ff585c2c105997d57f7ca27082ede559e107f829ad9c52"
+ },
+ {
+  "path": "docs/team/module-D.md",
+  "cjk": 1122,
+  "bytes": 5696,
+  "headings": 6,
+  "fences": 0,
+  "links": 2,
+  "sha256": "9395a372a5af514c2cabcdd3e013876a1b05f6f945ee8c923564634d4689a8ef"
+ },
+ {
+  "path": "docs/architecture/option-ledger.md",
+  "cjk": 1044,
+  "bytes": 4810,
+  "headings": 2,
+  "fences": 0,
+  "links": 1,
+  "sha256": "ce9d2807073c7f5feb2eb6f71754ec17059038fd5fa2ec8766f78c10cecc6ac1"
+ },
+ {
+  "path": "docs/team/module-B.md",
+  "cjk": 1028,
+  "bytes": 5123,
+  "headings": 6,
+  "fences": 0,
+  "links": 2,
+  "sha256": "1ba3b9c5e9c997bd6ea213ba54f4a9b63727649b94f1c746f6cf86ea6e8f0561"
+ },
+ {
+  "path": ".opencode/rules.md",
+  "cjk": 1025,
+  "bytes": 4252,
+  "headings": 1,
+  "fences": 0,
+  "links": 1,
+  "sha256": "8e019f1bc873bf27afbcde120310241f128ecf8a1175f98fb930c0e5bfab4283"
+ },
+ {
+  "path": "docs/team/module-E.md",
+  "cjk": 1021,
+  "bytes": 4824,
+  "headings": 6,
+  "fences": 0,
+  "links": 2,
+  "sha256": "2a454d647228fd2b68eaf4a9d1db288c784b0c8d6eb9ecb90bd718db6578f4b4"
+ },
+ {
+  "path": "docs/team/module-A.md",
+  "cjk": 1019,
+  "bytes": 4657,
+  "headings": 6,
+  "fences": 0,
+  "links": 2,
+  "sha256": "a9a2c0c0762d56f972bd6f9c1f74c81babef2df03234576ef8200e0a94db98f4"
+ },
+ {
+  "path": "docs/bug-diary.md",
+  "cjk": 987,
+  "bytes": 4190,
+  "headings": 7,
+  "fences": 0,
+  "links": 0,
+  "sha256": "47c0808d46d9bfea0dc7374e13cab92645e2cb2ea3972807dd7ad1c3f2e2e04a"
+ },
+ {
+  "path": "docs/team/module-C.md",
+  "cjk": 880,
+  "bytes": 4486,
+  "headings": 6,
+  "fences": 0,
+  "links": 2,
+  "sha256": "8804449bdb7a1e0cab051fe536ce614a244f8d093e4efc1163d946935be2bfe5"
+ },
+ {
+  "path": "Prompt.md",
+  "cjk": 844,
+  "bytes": 3438,
+  "headings": 5,
+  "fences": 0,
+  "links": 0,
+  "sha256": "b140d953d0cd2e96839130024b512001946517fd89da43deeb3ebeba5a226099"
+ },
+ {
+  "path": "docs/ci/test-approval.md",
+  "cjk": 826,
+  "bytes": 3814,
+  "headings": 4,
+  "fences": 4,
+  "links": 1,
+  "sha256": "56fd0e01f56393bbf2153ef79c987649cf2d991dda906538875b2c559f7ea550"
+ },
+ {
+  "path": "docs/ci/full-regression.md",
+  "cjk": 814,
+  "bytes": 4355,
+  "headings": 4,
+  "fences": 4,
+  "links": 4,
+  "sha256": "45e9582b65ee06393b8db58296f3fa11f6188abd6ec5deadea41df7a350fd206"
+ },
+ {
+  "path": "docs/sources/course-compliance.md",
+  "cjk": 738,
+  "bytes": 3366,
+  "headings": 2,
+  "fences": 0,
+  "links": 0,
+  "sha256": "c32d19c9c043f22ef6473c15fb7f542ad3a5bf4b5336b1ad2327bd00c37eac0e"
+ },
+ {
+  "path": "docs/tooling/paperqa-runtime.md",
+  "cjk": 738,
+  "bytes": 6512,
+  "headings": 8,
+  "fences": 4,
+  "links": 0,
+  "sha256": "6f4e410e80237e2796769e05a1e1736391b7028d0109c16d905020950fa4f7e1"
+ },
+ {
+  "path": "docs/architecture/adr/002-development-readiness.md",
+  "cjk": 710,
+  "bytes": 3135,
+  "headings": 4,
+  "fences": 0,
+  "links": 2,
+  "sha256": "d8c81e4b011d93cc706b43b1d772350c2f8cd812d9d4cfe946983d2f12704717"
+ },
+ {
+  "path": "docs/ci/README.md",
+  "cjk": 706,
+  "bytes": 3699,
+  "headings": 2,
+  "fences": 2,
+  "links": 5,
+  "sha256": "ac85c964bba9be2af34086e5e837276f3385faf8a02f41e4442adbb5e9ed2892"
+ },
+ {
+  "path": "docs/licenses/license-review.md",
+  "cjk": 699,
+  "bytes": 2920,
+  "headings": 1,
+  "fences": 0,
+  "links": 0,
+  "sha256": "62295ab80c8884c4b9e349d4a6b6d037e96e8ea13d39ddbc4b58436c570df590"
+ },
+ {
+  "path": "AGENTS.md",
+  "cjk": 616,
+  "bytes": 3175,
+  "headings": 5,
+  "fences": 2,
+  "links": 0,
+  "sha256": "06b29df3a440f2f06c7631099ff91518ff31f620ddc675edd2c1de350542690d"
+ },
+ {
+  "path": "docs/architecture/source-register.md",
+  "cjk": 607,
+  "bytes": 5149,
+  "headings": 3,
+  "fences": 0,
+  "links": 1,
+  "sha256": "3c2ea4b3f20ca20d23e38d0001e9dd7afbe3e296cac586871411836c9e33caf4"
+ },
+ {
+  "path": "docs/code-governance/structural-constraints.md",
+  "cjk": 596,
+  "bytes": 2668,
+  "headings": 4,
+  "fences": 0,
+  "links": 1,
+  "sha256": "a19355a90ac536cbc203b828a7717f3b03ac4ff635791b1e595854973b61e339"
+ },
+ {
+  "path": "docs/code-governance/verification-constraints.md",
+  "cjk": 589,
+  "bytes": 2723,
+  "headings": 3,
+  "fences": 0,
+  "links": 0,
+  "sha256": "b0e8fa10516ece479ea21b0c39c6537df2633a9caafe6ff216a82e7cda4e3f55"
+ },
+ {
+  "path": "README.md",
+  "cjk": 587,
+  "bytes": 2581,
+  "headings": 5,
+  "fences": 0,
+  "links": 3,
+  "sha256": "10622fc96607ed45132172a36a5ae51f06d38c39161bfb48b87699256b0645ee"
+ },
+ {
+  "path": "docs/team/startup.md",
+  "cjk": 571,
+  "bytes": 3331,
+  "headings": 4,
+  "fences": 6,
+  "links": 10,
+  "sha256": "0c350863c12b73a250c67cc974958d794f146873b615ffd652b7267ba99f6ab0"
+ },
+ {
+  "path": ".agent/rules.md",
+  "cjk": 545,
+  "bytes": 2195,
+  "headings": 1,
+  "fences": 0,
+  "links": 0,
+  "sha256": "9e453b2fce79be6e101e758bc73ac14134c0d610328524395ddec25d4a5e6398"
+ },
+ {
+  "path": ".github/pull_request_template.md",
+  "cjk": 515,
+  "bytes": 2661,
+  "headings": 4,
+  "fences": 0,
+  "links": 1,
+  "sha256": "2e761834dbac94a43badaefc66082328bf78939417b5d4b1fbd350ba148c2f5f"
+ },
+ {
+  "path": "docs/code-governance/mcp-tool-manifest.md",
+  "cjk": 380,
+  "bytes": 1661,
+  "headings": 1,
+  "fences": 0,
+  "links": 0,
+  "sha256": "842cd6a2280402ece66ca7b5b39e822356862097f59b4f395a94d05c217eefaa"
+ },
+ {
+  "path": "docs/debt-register.md",
+  "cjk": 334,
+  "bytes": 1548,
+  "headings": 1,
+  "fences": 0,
+  "links": 0,
+  "sha256": "dab201759aabf93ca503ac4af0aa972bbb1ad9a157d12670e142a9ec954f4e8f"
+ },
+ {
+  "path": "artifacts/verification/contracts-tdd.txt",
+  "cjk": 318,
+  "bytes": 74466,
+  "headings": 0,
+  "fences": 0,
+  "links": 101,
+  "sha256": "a6fd88a63b9ab5d1447c6c961c3a095e05e2cc738c18c8692b32fbcbff45e640"
+ },
+ {
+  "path": "docs/reviews/initialization-document-review.md",
+  "cjk": 305,
+  "bytes": 1285,
+  "headings": 1,
+  "fences": 0,
+  "links": 0,
+  "sha256": "dfac249dfc5fb25690a3ce58370196e1e15eb13e8f4c513511f1ce3ae80ee056"
+ },
+ {
+  "path": "docs/req/prd.yaml",
+  "cjk": 303,
+  "bytes": 1641,
+  "headings": 0,
+  "fences": 0,
+  "links": 0,
+  "sha256": "ce5eeb17e0c79c9f91576e55bf888bb570a4d5a754a4bf45fbc7342fe1dd749d"
+ },
+ {
+  "path": "test/fixtures/contracts/README.md",
+  "cjk": 292,
+  "bytes": 1432,
+  "headings": 1,
+  "fences": 0,
+  "links": 1,
+  "sha256": "7dba661fbfd58d66a999c6cbc57bc0158e4830e82efa6b46fc8cde68a7c20eb4"
+ },
+ {
+  "path": "artifacts/verification/README.md",
+  "cjk": 260,
+  "bytes": 1223,
+  "headings": 1,
+  "fences": 0,
+  "links": 0,
+  "sha256": "5c80c0809b950181366fffdc39d68199722178110a603ab247210dc3d631b812"
+ },
+ {
+  "path": "Report.md",
+  "cjk": 253,
+  "bytes": 947,
+  "headings": 1,
+  "fences": 0,
+  "links": 0,
+  "sha256": "aebf93984da786347f47b47973f07f8be51eb52018f4badf86270f93e101ef5f"
+ },
+ {
+  "path": "docs/upstream/BASELINE.md",
+  "cjk": 251,
+  "bytes": 1404,
+  "headings": 1,
+  "fences": 0,
+  "links": 0,
+  "sha256": "80174ccd56b604bb9aeee055c93cbd7418a4d766724090fd885199c06c3f93d5"
+ },
+ {
+  "path": "test/live/README.md",
+  "cjk": 230,
+  "bytes": 1011,
+  "headings": 1,
+  "fences": 0,
+  "links": 0,
+  "sha256": "20c80e5764d0304a3063a24b0e33ee78cd00867edb799ad901108c9ffc7d283a"
+ },
+ {
+  "path": "docs/review-memo.md",
+  "cjk": 227,
+  "bytes": 1029,
+  "headings": 1,
+  "fences": 0,
+  "links": 0,
+  "sha256": "651013a8f114108a74facd1445c8a9bb385973a096e8d52015bd837932fa63f2"
+ },
+ {
+  "path": "transcripts/README.md",
+  "cjk": 204,
+  "bytes": 780,
+  "headings": 1,
+  "fences": 0,
+  "links": 0,
+  "sha256": "fd5776d7ed8ed98980dab58df3c7c540e152bc38dc33e18b2750077b814f4303"
+ },
+ {
+  "path": "prompts/prompt_v1.0.yaml",
+  "cjk": 169,
+  "bytes": 1055,
+  "headings": 0,
+  "fences": 0,
+  "links": 0,
+  "sha256": "491ab980ab4d3120d0c6efca1b5e4a956cb0579aef0551db86586601ce246d54"
+ },
+ {
+  "path": "docs/architecture/architecture-blueprint.md",
+  "cjk": 155,
+  "bytes": 940,
+  "headings": 2,
+  "fences": 0,
+  "links": 8,
+  "sha256": "46f075658bdef2d20a90bbc5d1326e4fff907ffd94f4d2da46db9ebd944efe6d"
+ },
+ {
+  "path": "docs/ci/gates.md",
+  "cjk": 129,
+  "bytes": 660,
+  "headings": 1,
+  "fences": 0,
+  "links": 7,
+  "sha256": "d012f84c0fd44b894511cb3d2189ce5727de24469e4fc143c85d14f82ed69f40"
+ },
+ {
+  "path": ".opencode/permissions.jsonc",
+  "cjk": 111,
+  "bytes": 6664,
+  "headings": 0,
+  "fences": 0,
+  "links": 1,
+  "sha256": "ec4716a4903d73b685be63251168941662e9a4122e42da61d11387ddfedf9a62"
+ },
+ {
+  "path": "prompts/README.md",
+  "cjk": 109,
+  "bytes": 450,
+  "headings": 1,
+  "fences": 0,
+  "links": 0,
+  "sha256": "bdf95bcb5d7daebb82d03e572da65823736c57c85fbedcc61e9eab3b148150db"
+ },
+ {
+  "path": "test/offline/test_contracts.py",
+  "cjk": 94,
+  "bytes": 25431,
+  "headings": 0,
+  "fences": 0,
+  "links": 39,
+  "sha256": "9855326f4994984e2cd0bfa261182875ac52dd4735d59860f548f547c7fddec4"
+ },
+ {
+  "path": "test/offline/test_opencode_configuration.py",
+  "cjk": 51,
+  "bytes": 10859,
+  "headings": 0,
+  "fences": 0,
+  "links": 17,
+  "sha256": "f5b5a1751cfc653c29a364a99b708185aae305a8cdb435d841ee8966048c7862"
+ },
+ {
+  "path": "tests/stub_data/obama.txt",
+  "cjk": 41,
+  "bytes": 1654875,
+  "headings": 0,
+  "fences": 0,
+  "links": 19,
+  "sha256": "ffae3ff56f196c758f89170637f9dcd3bbae8a18906bb0be9e4b5ca0bba2c076"
+ },
+ {
+  "path": "test/fixtures/contracts/EvidenceRecord.json",
+  "cjk": 33,
+  "bytes": 1033,
+  "headings": 0,
+  "fences": 0,
+  "links": 0,
+  "sha256": "85e47be6c432ea90dcebc67b4a704b4d2a211fc6d4714a61bae4aa356d3d249e"
+ },
+ {
+  "path": "test/evaluation/cases.json",
+  "cjk": 32,
+  "bytes": 6136,
+  "headings": 0,
+  "fences": 0,
+  "links": 1,
+  "sha256": "31726e394116c7c12c059253a7a2389c09ff6694ca26f61ba22b44bd767ada0e"
+ },
+ {
+  "path": "test/fixtures/contracts/AnswerDraft.json",
+  "cjk": 23,
+  "bytes": 998,
+  "headings": 0,
+  "fences": 0,
+  "links": 1,
+  "sha256": "991d9bfdf2ca9a970477f459bad1192eb60c9a524df6e91e9987e4e1e9cbf276"
+ },
+ {
+  "path": "test/fixtures/contracts/synthetic-paper-a.txt",
+  "cjk": 23,
+  "bytes": 88,
+  "headings": 0,
+  "fences": 0,
+  "links": 0,
+  "sha256": "1f008283b605be4baa1da0f90d4204eda7d8dd66646135f8ba501830f9538e6c"
+ },
+ {
+  "path": "tests/test_paperqa.py",
+  "cjk": 19,
+  "bytes": 158503,
+  "headings": 4,
+  "fences": 26,
+  "links": 167,
+  "sha256": "052e72622cb23a2e85d1da75f7a2a43cf78be04e398b6c366657cd1592e84b2c"
+ },
+ {
+  "path": "docs/sources/materials-manifest.json",
+  "cjk": 17,
+  "bytes": 820,
+  "headings": 0,
+  "fences": 0,
+  "links": 1,
+  "sha256": "caa240901e3a22ea3fde435838a9313a1512f80bfc0a7bdfb91c8acae5fa0772"
+ },
+ {
+  "path": "test/fixtures/contracts/CorpusSnapshot.json",
+  "cjk": 14,
+  "bytes": 675,
+  "headings": 0,
+  "fences": 0,
+  "links": 1,
+  "sha256": "932a9ecb3e0eb5422566fa5dd08ae20f63cfb255b03067cbbbcb0de1de564de8"
+ },
+ {
+  "path": "test/fixtures/contracts/DocumentVersion.json",
+  "cjk": 14,
+  "bytes": 452,
+  "headings": 0,
+  "fences": 0,
+  "links": 0,
+  "sha256": "6a9345740c0f954980d21fe53bc3351238d92fd6918f0e17d9f7319b99d2a9d8"
+ },
+ {
+  "path": "test/fixtures/contracts/ReviewDecision.json",
+  "cjk": 13,
+  "bytes": 627,
+  "headings": 0,
+  "fences": 0,
+  "links": 0,
+  "sha256": "b5997dffafc68a57336f21d8338e22bd35033ad353e910388a6f690cb46f037f"
+ },
+ {
+  "path": "scripts/opencode_support.py",
+  "cjk": 10,
+  "bytes": 20136,
+  "headings": 0,
+  "fences": 0,
+  "links": 35,
+  "sha256": "631bf1e3e8e6845788ce3a38afdb395dd87ea814b946e83b7f37229bf01592d9"
+ }
+]

@@ -1,0 +1,151 @@
+EXECUTED AND SUPERVISOR-VERIFIED — 2026-11-23 HKT. Do not resend.
+Current verification/publication candidate:19_D_CIntegration_Test_Verification.md.
+
+Module D — C-to-D test proposal: publication-readiness correction
+
+STATUS: AUTHORIZED LOCAL TEST/DESIGN REVISION.
+The supervising student authorized continuing this next step on 2026-11-22 HKT.
+This continues the previously approved C-to-D tests-only plan. Use Build D now;
+do not restart Plan. Authorization covers ONLY the two files listed below.
+It does not approve a future exact GitHub test commit or source implementation.
+
+OPEN THIS PROJECT ROOT IN OPENCODE BEFORE PASTING:
+/Users/user/Documents/CS5351/Project/PaperTrace-D-c-integration-tests
+ROLE: papertrace-build-D
+Existing local HEAD: 0fa0d01e4d3ddf26ffdc8200f86c1f53e51e23a6
+Do not switch/reset/rebase this authoring checkout or recreate its directory.
+
+WHY THIS REVISION IS NECESSARY
+The adapter tests/design already exist. The next obstacle is publication from a
+source-free test proposal, not another behavior-design round or adapter implementation.
+Current main 6235c33d460b48d1ff11a10624d1bcd5919ea4f0 has C but no D sources.
+PR19 exact head3d536aa2382f3c4b803dd2b7caf0dd1fe95aed82 supplies the independently
+approved D token repair but is Draft/open/unmerged. PR15 head3f624b5b2f685cd0133291d97206176fe7daa290
+contains the approved original D/token tests and plans, without D implementation.
+Both PR15 and PR19 must remain open and unmerged.
+
+Supervisor's measured pre-revision evidence (2026-11-22 HKT)
+Identical original C-to-D test file in two clean temporary snapshots, using the
+existing project CPython3.14.8 interpreter, configured pytest and disabled sockets:
+- main6235c33 + this draft: pytest collection exit2; no tests collected, one
+  ModuleNotFoundError at the TOP-LEVEL import of papertrace.answer.
+- main6235c33 + this draft: targeted configured Ruff FAIL/I001 in this NEW file's
+  import block. This is NOT the shared scripts/paperqa_smoke.py finding.
+- approved-D3d536aa + this draft: collection exit0,15 collected; execution exit1,
+  2 passed/13 failed. All13 fail at explicit adapter availability, not adapter
+  behavior. The adapter-mediated assertions and read-fault hooks are not reached.
+- approved-D3d536aa + this draft: targeted configured Ruff PASS.
+Ruff's inferred first-party grouping changes when D is absent. The revision must
+work in both snapshots; a lint pass on the old authoring checkout is insufficient.
+These are PRE-REVISION results; do not present them as post-revision verification.
+
+INPUT IDENTITIES (supervisor checked before handoff)
+- test/offline/test_answer_c_integration.py:682 lines;
+  SHA2569349ddb8f1bb567acdfaa4bd4f4562d2ea7aa5352030eab92ec68b9aa9a48e65
+- docs/team/designs/module-D/20261121-d-c-integration-test-plan.md:215 lines;
+  SHA256a77a1e3dceb3155bbe6e94f7ee9f24ca6a3ee1f265647170f2c7f011e55613ab
+- Existing supervisor opencode.jsonc:
+  SHA2561a177d6611bae8a9c08e3e7ea65adc809db4f4e6553d9b37ee21afd9ddd840cd
+- Existing supervisor .opencode/permissions.jsonc:
+  SHA256b7e9bef7b06255d0d2d02b3824dd67f3664cd13860834c3b2c83a0fab6a7a685
+If files differ, report the actual identity; never overwrite unknown changes.
+The two setup files remain byte-for-byte unchanged and excluded from publication.
+
+READ BASIS
+Read AGENTS.md, Prompt.md, architecture-blueprint.md, .agent/rules.md,
+.opencode/rules.md, module-D, integration-contract, the relevant requirements,
+contracts.py and the two existing C-to-D files. Read only the already allowed
+C public-interface __init__.py/service.py and existing D source interfaces needed
+for this correction. Do not access another checkout from this OpenCode session,
+credentials, .env, .local, private materials or provider configuration.
+
+ONLY WRITABLE FILES
+1. test/offline/test_answer_c_integration.py
+2. docs/team/designs/module-D/20261121-d-c-integration-test-plan.md
+
+REQUIRED CORRECTION — RUNTIME IMPORTS, PRESERVED BEHAVIOR
+1. Remove eager top-level D package/service imports, symbol resolution, origin
+   preflight execution and adapter probing that require papertrace.answer during
+   collection. Resolve real D exports and adapter dependencies during test/helper
+   execution instead. Keep available shared contracts/C imports real.
+2. Only exact ModuleNotFoundError.name == "papertrace.answer" may become a clear
+   ordinary test assertion identifying the missing D prerequisite. This is distinct
+   from missing adapter and is not executed integration behavior. No invented
+   fallback module/class/exception/default token may stand in for D.
+3. After real D loads, verify the exact four C/D module __file__ paths against
+   this checkout's src paths, derived from Path(__file__).resolve().parents[2],
+   BEFORE probing the adapter. Preserve the origin checks in the preflight test.
+   Unexpected module origins/imports must fail visibly.
+4. Only exact ModuleNotFoundError.name == "papertrace.answer.c_adapter", after
+   real C/D preflight, may be classified as adapter-not-implemented. Raise every
+   other missing dependency/import error unchanged during execution. Missing D
+   must never make the adapter-classification control pass.
+5. Preserve all11 existing test functions and their parametrizations (15 items),
+   seven CT-D behavior groups, meaningful assertions, real C ledger preparation/
+   commit, real contract round-trips and actual projection tokens. Changing import
+   references to runtime real symbols is allowed; weakening assertions is not.
+   Preserve one adapter/service instance reused across accepted->pending reset,
+   Q1/Q2 scope isolation, matching/foreign snapshot controls, real truncated ledger,
+   same-instance PermissionError/OSError injection and proof the hook is reached.
+6. No skip, xfail, deletion, collection hook, blanket catch, global fake D symbols,
+   sys.path/sys.modules surgery, or replacement/weakening of pytest/Ruff config.
+   A source-free checkout must collect normally and report honest ordinary missing-
+   prerequisite assertions; approved-D must still expose the missing adapter.
+7. Keep configured import ordering portable across both source-present and source-
+   absent snapshots. No noqa/I001 ignore or lint-threshold changes.
+
+DESIGN RECORD UPDATE (English, same existing file)
+- Update stage to local publication preparation; no C-to-D test commit/PR yet.
+- Explain the two distinct runtime failures (missing D prerequisite versus exact
+  missing adapter) and collection-safe import/origin checks.
+- Preserve behavior mappings, sequential-only limitation, real-C fault construction,
+  safety-reviewed source path and future applicable ADR/exact-head source review.
+- Keep November21 historical measurements clearly dated. Add the measured supervisor
+  November22 PRE-REVISION snapshot above, including the publication-base I001.
+  Mark POST-REVISION dual-base results NOT_RUN until actually executed.
+- Correct overly broad 'no model/provider/network call' claims: these tests make no
+  PaperTrace product-model/live/real semantic invocation. An AI coding assistant
+  can communicate with its own provider; disclose actual assistant/session evidence
+  if known and identify self-reported/unverified model identity accurately.
+- Record local test-preparation authorization separately from independent exact-
+  commit GitHub approval. Synthetic reviewer_ref values are runtime data only.
+- Do not include absolute host paths, private session quotations, fake reviews,
+  invented raw transcripts, model identities or verification outcomes.
+
+SUPERVISOR PUBLICATION STRATEGY — DO NOT EXECUTE IT IN THIS SESSION
+The supervisor will prepare a cumulative TESTS-ONLY branch descending from approved
+PR15 head3f624b5, targeting the current main, preserving all six approved test/
+fixture/plan blobs. It will add this revised C-to-D test/design and truthful AI-log
+entries, exclude local setup and all src/, and verify scope/collection on a clean
+source-free snapshot. This does not alter PR15 or PR19 or carry PR19 implementation
+history into a tests-only PR. A fresh independent exact test-head Approve is needed.
+Later source implementation must branch from that new approved test head. Reusing
+already-reviewed PR19 source, if still needed, requires an explicitly prepared later
+source stage; do not merge or cherry-pick the old implementation commit now. Current
+trusted gates verify approved-head ancestry, unchanged approved files, and source
+commit/implementation-PR timing. Do not bypass or edit those gates.
+
+VERIFICATION AND STOPPING
+The existing authoring permissions authorize the two file edits; no additional
+shell grant is introduced. Use existing permitted syntax/whitespace checks only.
+If the native tools deny an operation or no shell is available, report it; do not
+bypass with shell writes, plugins, subagents, symlinks or broader permissions.
+The supervisor will run these with the existing interpreter and disabled sockets:
+- new test collection/execution in a cumulative source-free snapshot;
+- the same collection/execution over exact approved-D19 source;
+- full offline collection plus full offline execution/paired baseline as needed,
+  with failures classified by actual node/assertion evidence;
+- targeted and full configured Ruff in both bases; mypy/schema/whitespace and
+  protected file/source/setup identity checks appropriate to the publication tree.
+Full upstream regression/live/real semantic/native-engine E2E remain separate.
+
+Do not modify src/, any existing approved tests/fixtures/plans, shared contracts,
+C/B/E code, ADRs, AI-use-log, CI/gates, dependencies, permissions or governance.
+No installs, environment creation, product-model/live/network tests, Git commit/
+push/PR/review/merge, or remote test approval. Do not implement c_adapter.py,
+generation, freshness, publication or budget behavior.
+
+Return the two changed files, preserved test count/coverage summary, actual checks
+and exits, checks NOT_RUN, and actual assistant/session evidence for later truthful
+disclosure. Stop after local two-file revision. The supervisor reviews and packages
+publication; another student must independently approve the resulting exact tests.

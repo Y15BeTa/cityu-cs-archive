@@ -1,0 +1,2 @@
+/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-baseline-detached-7ky2lfnq/venv/lib/python3.14/site-packages/_pytest/config/__init__.py:513: PytestConfigWarning: pytest-subtests plugin has been merged into the core, please remove it from your requirements.
+  warnings.warn(

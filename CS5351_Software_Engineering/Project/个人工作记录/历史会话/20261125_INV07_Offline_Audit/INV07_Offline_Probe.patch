@@ -1,0 +1,64 @@
+--- a/test/offline/test_b_evaluation_boundary.py
++++ b/test/offline/test_b_evaluation_boundary.py
+@@ -80,6 +80,8 @@
+         cite=None,
+         observer_error=False,
+         over_budget=False,
++        pair_token_count=None,
++        single_token_count=7000,
+         alter_messages=False,
+     ):
+         events = []
+@@ -89,7 +91,13 @@
+             model: str = MODEL
+ 
+             def count_tokens(self, text):
+-                return 12001 if over_budget else 100
++                if pair_token_count is None:
++                    return 12001 if over_budget else 100
++                assert text.startswith(system + "\n")
++                body = json.loads(text[len(system) + 1 :])
++                if len(body["approved_evidence"]) == 2:
++                    return pair_token_count
++                return single_token_count
+ 
+             async def call_single(self, messages, *args, **kwargs):
+                 actual = tuple((message.role, message.content) for message in messages)
+@@ -248,3 +256,37 @@
+     assert result.status is b.GenerationStatus.REFUSED
+     assert result.sent_evidence_ids == ()
+     assert [kind for kind, _ in events] == (["capture"] if refusal == "capture-error" else [])
++
++
++@pytest.mark.parametrize(
++    ("selected", "tokens", "single_tokens", "sent_count"),
++    [
++        pytest.param(("ev-a", "ev-b"), 8999, 7000, 2, id="below-compaction"),
++        pytest.param(("ev-a", "ev-b"), 9000, 7000, 1, id="at-compaction"),
++        pytest.param(("ev-a", "ev-b"), 12001, 7000, 1, id="reducible-over-cap"),
++        pytest.param(("ev-a",), 12000, 12000, 1, id="single-at-hard-cap"),
++        pytest.param(("ev-a",), 12001, 12001, 0, id="irreducible-over-cap"),
++    ],
++)
++def test_inv07_compaction_and_hard_cap_probe(
++    run_qual02, selected, tokens, single_tokens, sent_count,
++):
++    run, mapping, _, _, system = run_qual02
++    result, events = run(
++        selected, pair_token_count=tokens, single_token_count=single_tokens,
++    )
++    calls = [messages for kind, messages in events if kind == "model"]
++    if sent_count == 0:
++        assert events == []
++        assert result.refusal_reason == "INPUT_BUDGET_EXCEEDED"
++        assert result.accounting.answer_model_attempts == 0
++        return
++
++    assert len(calls) == 1, f"Observed {len(calls)} model entries, refusal={result.refusal_reason}"
++    system_message, user_message = calls[0]
++    assert system_message == ("system", system)
++    ids = tuple(row["id"] for row in json.loads(user_message[1])["approved_evidence"])
++    assert ids == tuple(label for label in selected if label in ids)
++    assert result.sent_evidence_ids == tuple(mapping[label] for label in ids)
++    assert result.accounting.answer_model_attempts == 1
++    assert len(ids) == sent_count, f"Expected {sent_count} sent evidence IDs, observed {ids}"

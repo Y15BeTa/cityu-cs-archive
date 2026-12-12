@@ -1,0 +1,44 @@
+{
+ "segment": "S0",
+ "total": 6.714,
+ "sentences": [
+  {
+   "sentence_id": "S0-01",
+   "text": "Same input.",
+   "start": 0.0,
+   "end": 1.073
+  },
+  {
+   "sentence_id": "S0-02",
+   "text": "Two revisions.",
+   "start": 1.073,
+   "end": 2.146
+  },
+  {
+   "sentence_id": "S0-03",
+   "text": "One keeps the evidence of what it tried.",
+   "start": 2.146,
+   "end": 6.439
+  }
+ ],
+ "cues": [
+  {
+   "sentence_id": "S0-01",
+   "text": "Same input.",
+   "start": 0.0,
+   "end": 1.033
+  },
+  {
+   "sentence_id": "S0-02",
+   "text": "Two revisions.",
+   "start": 1.073,
+   "end": 2.106
+  },
+  {
+   "sentence_id": "S0-03",
+   "text": "One keeps the evidence of what it tried.",
+   "start": 2.146,
+   "end": 6.399
+  }
+ ]
+}

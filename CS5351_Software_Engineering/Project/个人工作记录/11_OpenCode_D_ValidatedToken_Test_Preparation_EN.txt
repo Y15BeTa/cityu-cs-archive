@@ -1,0 +1,192 @@
+Module D: validated projection-token reuse — TEST PREPARATION HANDOFF
+
+Status: STUDENT APPROVED — TEST PREPARATION ONLY.
+The student explicitly replied "批准宝贝" in the supervising conversation on
+2026-11-22 after reviewing this two-file scope and local supervisor setup.
+The supervisor completed that setup and preflight at approximately 10:24 HKT.
+This is the student's local plan/test-preparation approval, NOT an independent
+GitHub test-commit Approve, source implementation, publication or merge approval.
+
+Open a NEW OpenCode session with this exact project root:
+/Users/user/Documents/CS5351/Project/PaperTrace-D-token-tests
+Select papertrace-build-D and prepare only the two approved files. Do not return
+to Plan or reopen the old worktree to bypass a denial.
+No source implementation is authorized by this handoff.
+
+Purpose
+Prepare additive regression tests for the validated-token re-read defect in D
+slice 1. AnswerService must build a draft using the revision/digest values
+already accepted during eligibility validation, without reading them again.
+Do not implement the fix, the C adapter, generation or publication behavior.
+
+Approved Plan context and corrections
+The returned read-only Plan is attachment a96ea54c-4406-4a0f-8fe6-b2e63c72dc16.
+Its tests VT-D-01 through VT-D-07 are the starting design, with these corrections:
+1. All predicted results remain NOT_RUN until measured. Static lint failure and
+   unknown upstream failures are not expected behavioral RED for this defect.
+2. ADR-001 in remote PR #13 head 287a55ca12333133d5fa094d67b1e32cfbd4f148 is
+   accepted-limited-scope for current D slice 1 and the stated C/B boundaries.
+   Do not reset it to pending or invent a new human approval. This does not
+   approve the new tests, future code, merge or real model evaluation. Any
+   design expansion outside that scope still needs the relevant owner decision.
+3. The supervisor verified Python 3.14.8 at the existing interpreter below.
+   It need not be installed or copied into this worktree. Command/tool access
+   is a separate issue; the supervisor runs checks when native access blocks.
+4. No new public API is a test requirement. Option B is a viable future
+   compatibility-preserving design, not permission to add exports now. Old
+   tests exercise evaluate_eligibility and its EligibilityDecision return type;
+   a repository search found no external direct construction, but this does
+   not prove compatibility for unknown callers. Keep new tests behavioral.
+
+Supervisor setup — COMPLETED, not an agent workaround
+- Created and attached a separate Git worktree for this slice:
+  /Users/user/Documents/CS5351/Project/PaperTrace-D-token-tests
+  branch codex/d-validated-token-tests, HEAD 0fa0d01e4d3ddf26ffdc8200f86c1f53e51e23a6.
+- This worktree uses reviewed local implementation identity
+  0fa0d01e4d3ddf26ffdc8200f86c1f53e51e23a6 for local behavior evaluation.
+  Record its difference from remote #13's documentation-only extra commit;
+  do not call the local tree the current remote head.
+- Launch OpenCode with this exact directory as its project root. Do not open
+  files via a different worktree or weaken external_directory deny.
+- Preserve all pre-existing trees and their changes, including the separate
+  C-to-D proposal and its two local configuration changes.
+- Permit papertrace-build-D read access to the existing D source/test/fixtures
+  and read/edit access to ONLY the two new paths listed below for this task.
+  The student approved the local config/manifest setup. It is complete and
+  excluded from the future published test commit.
+  D source, old test/fixtures and old plans are read-only at native rule level.
+  Global rules, other roles, external-directory denial and shell rules are unchanged.
+  Do not grant shell or protected-file write access to bypass a denial.
+- Confirm destination symlink/path safety, root/HEAD, existing files and tool
+  permissions before creating content. Do not overwrite an existing new path.
+
+Actual supervisor setup verification (2026-11-22, about 10:24 HKT)
+- Static portable preflight PASS; 16 permission-matcher cases PASS. D writes to
+  the exact two new paths allow, while source/old tests/fixtures/config writes
+  deny. This is not native OpenCode engine/tool E2E, which remains NOT_RUN.
+- Four C/D real module imports resolved to this checkout, not an installed copy.
+- Existing D test_answer.py: 33 passed in 0.13 s. New token tests/design are
+  NOT_CREATED; no RED reproduction or fixed-token behavior has been measured.
+- Existing configuration tests in this restricted tree: 6 passed, 4 FAILED.
+  The four actual failing nodes are:
+  test_human_only_rules_are_present_in_the_discovered_project_instructions;
+  test_role_permissions_allow_owned_work_and_restrict_shared_or_sensitive_paths;
+  test_role_permissions_separate_course_manifest_from_engine_configuration;
+  test_rules_are_embedded_in_every_active_agent_system.
+  They assert the old broad D source/test write grants. The unchanged delivery
+  worktree is the comparison: the same 10 tests passed there in 1.47 s.
+  These are local configuration-contract mismatches, not behavioral RED for the
+  token defect. Do not change tests, loosen permissions or conceal the failures.
+- All four approved PR #3 test/fixture/design Git blobs matched exactly. No src/,
+  approved tests, fixtures or design changes; diff --check passed.
+- Only local opencode.jsonc and .opencode/permissions.jsonc are modified here.
+  Their SHA256 values are respectively:
+  7bc38f91e011a01cf684de2d76e5247e0d4689e7a958407c4cf19fa89b627233
+  672dd7bb1a2f9633d451e09f786ae59c20d78ac7f2d13026cddefcbdec9e616f
+- Full team/upstream regression, live/semantic checks and actual OpenCode engine
+  execution were NOT_RUN in this setup. No model or provider was invoked.
+- Do not modify or include the two local setup files in your authored-file set.
+  Use repository-relative paths in publishable tests/design; absolute host paths
+  in this private handoff are setup references and must not enter the public repo.
+
+Only authored files in the test-preparation stage
+1. test/offline/test_answer_validated_tokens.py
+2. docs/team/designs/module-D/20261122-d-validated-token-reuse.md
+
+Keep src/, the approved test_answer.py, its two synthetic fixtures and its
+approved plan blob unchanged. Do not alter contracts, other modules, CI/gates,
+dependencies, permissions, shared AI-use log or ADRs. Stop if additional access
+is needed. The supervisor handles truthful disclosure integration separately.
+
+Read the applicable AGENTS.md / Prompt.md first. Read existing D source and test
+helpers only within granted paths. Do not read credentials, .env, .local,
+private runtime data or C/B/E internals.
+
+Required behavior coverage
+- Static valid controls for accepted and empty-approved projections.
+- Each path with valid first token values A, then different valid B values on
+  later property access: both fields varying, revision-only, digest-only.
+  Compare the draft to immutable expected A constants; assertions must never
+  call a stateful getter a second time or consume it before prepare.
+- Separate second-read traps/counters for revision and digest so a revision
+  trap cannot hide the missing digest case. Successful prepare must read each
+  token once. Test both failed/not-enabled and abstained/no-evidence outcomes.
+- Initially invalid digest and negative revision, with later values valid,
+  still raise ProjectionShapeError and return no draft. Do not require later
+  getters to execute after a legitimate early validation failure.
+- Preserve approved membership, refusal reasons, empty sent/cited/body and
+  AnswerDraft contract round-trip. Use valid nonzero revisions with accepted
+  evidence; empty sets do not require revision zero.
+- Synthetic objects and corpus only. No private-function mocking, fake product
+  implementations, skipped/xfail defect checks, threads, sleeps or networking.
+- Missing existing D imports are a dependency BLOCKED condition, not proof of
+  this token bug. Unexpected import/fixture/collection errors must remain visible.
+- Reuse existing approved synthetic helpers if reliable within pytest's actual
+  import setup; otherwise construct minimal local synthetic data without editing
+  approved fixtures. Do not add a third file for convenience.
+
+Source-design record, not source implementation
+Describe one validation path returning validated immutable tokens to the draft
+builder while preserving the old public eligibility API. Do not choose the
+implementation by asserting a new private/public symbol in tests. Label this as
+proposed, and keep sequential snapshot consistency separate from concurrency,
+verify_current, release freshness, model attempts and complete course acceptance.
+
+Verification by supervisor or already approved exact tools
+Existing interpreter:
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python
+
+From the prepared project root, proposed interpreter arguments are:
+- -m pytest -c papertrace.pytest.ini test/offline/test_answer_validated_tokens.py
+- -m pytest -c papertrace.pytest.ini test/offline/test_answer.py
+- -m pytest -c papertrace.pytest.ini test/offline
+- -m ruff check --config papertrace.ruff.toml src/papertrace test/offline scripts
+- -m mypy --config-file mypy.ini src/papertrace
+- scripts/gates.py --gate schema
+Also use git diff --check and exact file-identity checks. No command is allowed
+merely because it appears here: obey the actual approved tool configuration.
+If blocked, retain the prepared files and return the precise denial for the
+supervisor; do not request another Plan round or change tool permissions.
+Report collection count, actual assertions reached, failure nodes, exit codes,
+unchanged baseline findings and NOT_RUN checks. Full upstream and semantic
+evaluation are separate; never infer their PASS/expected RED from aggregate counts.
+Do not install anything or invoke a product model, SDK, HTTP or paid service.
+
+Publication plan — supervisor only, after local test review
+The supervisor read main 6235c33 and verified gate_evidence.py blob
+97472beb85f9ae2bb3bb8b4df34d0500502ea379. The verifier accepts exactly one
+Test approval PR reference and checks approved changed test/plan blobs.
+It does not require two test-head references for a cumulative test proposal.
+
+A concrete candidate is ONE main-based cumulative D test-only proposal:
+- Retain the exact four approved non-log files from PR #3 (test_answer.py,
+  the two synthetic-corpus fixtures, and its original approved design record).
+- Add the two new files above and necessary factual append-only AI disclosure.
+- Exclude all src/, local configs and artifacts/verification/ content.
+- Obtain a NEW independent student Approve of that complete exact test head;
+  old #3 approval alone does not cover the added regression tests.
+
+This resolves the one-reference/blob coverage issue on inspection; it is not
+a claim that a real PR, approval or gate run exists. Before publication recheck
+main, full diff/allowed files, exact old/new blobs, reviewer eligibility and
+the latest adopted verifier. main currently has no D source: evaluation there
+is dependency BLOCKED, while the supervisor's reviewed-implementation evaluation
+must separately show behavioral RED. Do not pretend the two runs are equivalent.
+
+After the exact cumulative test head is approved, the supervisor can prepare an
+implementation branch from that head, integrate the then-current main, and apply
+the existing reviewed D implementation plus the separately authorized minimal
+fix in genuine new commits after approval. Preserve authorship/history evidence;
+do not claim the old code was first authored after the new approval or backdate
+anything. A NEW replacement implementation PR must be created after approval:
+simply pushing to existing #13 cannot repair its earlier created_at timestamp.
+Recheck ancestry, blob preservation, commit times/API membership, safety review,
+ADR reference and post-merge replay before any merge. Leave #13 and test PRs
+unchanged until that later action is explicitly authorized and prepared.
+
+Stop and return
+Only the two new files, a truthful file/change summary, exact commands actually
+run with outcomes (or specific denials), source/approved-blob preservation and
+the design record. Preserve the real OpenCode session and human interventions.
+No source implementation, commits, push, PR creation/approval/merge or messages.
+Wait for supervisor verification and publication authorization.

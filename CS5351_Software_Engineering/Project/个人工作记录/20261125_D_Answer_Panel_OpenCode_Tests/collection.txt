@@ -1,0 +1,51 @@
+exit_code: 0
+test/offline/test_answer.py::test_projection_without_accepted_evidence_abstains[0-events0]
+test/offline/test_answer.py::test_projection_without_accepted_evidence_abstains[3-events1]
+test/offline/test_answer.py::test_pure_gate_marks_accepted_evidence_eligible
+test/offline/test_answer.py::test_pure_gate_rejects_mismatched_scope_membership_and_provenance[scope-question]
+test/offline/test_answer.py::test_pure_gate_rejects_mismatched_scope_membership_and_provenance[scope-snapshot]
+test/offline/test_answer.py::test_pure_gate_rejects_mismatched_scope_membership_and_provenance[unknown-accepted]
+test/offline/test_answer.py::test_pure_gate_rejects_mismatched_scope_membership_and_provenance[foreign-snapshot]
+test/offline/test_answer.py::test_pure_gate_rejects_mismatched_scope_membership_and_provenance[unknown-document]
+test/offline/test_answer.py::test_pure_gate_rejects_mismatched_scope_membership_and_provenance[wrong-version]
+test/offline/test_answer.py::test_eligible_evidence_is_not_generated_in_this_slice
+test/offline/test_answer.py::test_service_reads_the_projection_once_for_the_requested_question
+test/offline/test_answer.py::test_proposed_refusal_reasons_are_stable_strings
+test/offline/test_answer.py::test_unavailable_review_state_raises_without_returning_a_draft
+test/offline/test_answer.py::test_malformed_projection_raises_shape_error[not-a-projection]
+test/offline/test_answer.py::test_malformed_projection_raises_shape_error[negative-revision]
+test/offline/test_answer.py::test_malformed_projection_raises_shape_error[boolean-revision]
+test/offline/test_answer.py::test_malformed_projection_raises_shape_error[string-revision]
+test/offline/test_answer.py::test_malformed_projection_raises_shape_error[malformed-digest]
+test/offline/test_answer.py::test_malformed_projection_raises_shape_error[missing-digest]
+test/offline/test_answer.py::test_malformed_projection_raises_shape_error[malformed-question-id]
+test/offline/test_answer.py::test_malformed_projection_raises_shape_error[malformed-snapshot-id]
+test/offline/test_answer.py::test_malformed_projection_raises_shape_error[malformed-accepted-id]
+test/offline/test_answer.py::test_malformed_projection_raises_shape_error[duplicate-accepted-id]
+test/offline/test_answer.py::test_malformed_projection_raises_shape_error[accepted-with-zero-revision]
+test/offline/test_answer.py::test_projection_header_scope_mismatch_raises[wrong-question]
+test/offline/test_answer.py::test_projection_header_scope_mismatch_raises[wrong-snapshot]
+test/offline/test_answer.py::test_unknown_accepted_evidence_raises
+test/offline/test_answer.py::test_evidence_provenance_mismatch_raises[foreign-snapshot]
+test/offline/test_answer.py::test_evidence_provenance_mismatch_raises[unknown-document]
+test/offline/test_answer.py::test_evidence_provenance_mismatch_raises[wrong-version]
+test/offline/test_answer.py::test_returned_drafts_round_trip_through_shared_contracts
+test/offline/test_answer.py::test_static_import_scanner_flags_provider_and_network_imports
+test/offline/test_answer.py::test_answer_package_has_no_direct_upstream_provider_or_network_imports
+test/offline/test_answer.py::test_panel_open_and_rerun_do_not_generate_or_write
+test/offline/test_answer.py::test_explicit_generate_calls_boundary_once_and_rerun_reuses_display
+test/offline/test_answer.py::test_generate_without_approved_evidence_shows_refusal_and_skips_boundary
+test/offline/test_answer.py::test_blocked_release_keeps_draft_visible_and_offers_no_publication_control
+test/offline/test_answer.py::test_repeated_sent_ids_suppress_output_and_show_validated_accounting[observed-one]
+test/offline/test_answer.py::test_repeated_sent_ids_suppress_output_and_show_validated_accounting[observed-zero]
+test/offline/test_answer.py::test_repeated_sent_ids_suppress_output_and_show_validated_accounting[unknown-count]
+test/offline/test_answer.py::test_repeated_sent_ids_suppress_output_and_show_validated_accounting[absent-accounting]
+test/offline/test_answer.py::test_scope_change_clears_previous_result_without_generation[question]
+test/offline/test_answer.py::test_scope_change_clears_previous_result_without_generation[snapshot]
+test/offline/test_answer.py::test_scope_change_clears_previous_result_without_generation[revision]
+test/offline/test_answer.py::test_scope_change_clears_previous_result_without_generation[digest]
+test/offline/test_answer.py::test_preview_entrypoint_keeps_streamlit_out_of_module_scope
+
+46 tests collected in 0.17s
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/user/Documents/CS5351/Project/PaperTrace/.venv, got /Users/user/Documents/CS5351/Project/PaperTrace-D-answer-panel/../PaperTrace/.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/user/Documents/CS5351/Project/PaperTrace/.venv, got /Users/user/Documents/CS5351/Project/PaperTrace-D-answer-panel/../PaperTrace/.venv

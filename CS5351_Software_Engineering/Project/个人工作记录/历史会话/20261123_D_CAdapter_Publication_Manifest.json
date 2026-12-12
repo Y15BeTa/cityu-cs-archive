@@ -1,0 +1,114 @@
+{
+  "snapshot": "/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/d-c-adapter-publication-o4w2h02p",
+  "base": "6235c33d460b48d1ff11a10624d1bcd5919ea4f0",
+  "approved_test_head": "f26e4fc2768de44da556b204295c2dfa2b94f10c",
+  "donor": "3d536aa2382f3c4b803dd2b7caf0dd1fe95aed82",
+  "paths": [
+    "src/papertrace/answer/__init__.py",
+    "src/papertrace/answer/eligibility.py",
+    "src/papertrace/answer/errors.py",
+    "src/papertrace/answer/model.py",
+    "src/papertrace/answer/service.py",
+    "src/papertrace/answer/c_adapter.py",
+    "docs/architecture/adr/001-architecture.md",
+    "docs/team/designs/module-D/20261123-d-c-adapter-implementation.md",
+    "docs/team/designs/module-D/20261122-d-validated-token-implementation.md",
+    "docs/ai-use-log.yaml"
+  ],
+  "author_sha256": {
+    "src/papertrace/answer/__init__.py": "78d5851e008c8c9081d8cafceba0a8cc13c7b44d325b520f387ff1bb5b0480be",
+    "src/papertrace/answer/eligibility.py": "71ed8cf903d8a23bbd7e6f5e26385c7eb0d3af1f2211fbedcbe4c5c2e51b3e95",
+    "src/papertrace/answer/errors.py": "be587fea4d35c5d6a0494c0e870b94c36073c4437536e2d3a3fb3d5ee67f9eec",
+    "src/papertrace/answer/model.py": "7c11e19b0992453516587d34c11169fe1da279fdd87eb10d6b1c915ed419928d",
+    "src/papertrace/answer/service.py": "112b69dbdb65d55cddcb329478c85e27bcaf6b65718330a725c1e321d4454fb2",
+    "src/papertrace/answer/c_adapter.py": "72e5babd5543f4f496f1cd1bbd7b7479b32affb31d1ee3701e24c9c568829915",
+    "docs/architecture/adr/001-architecture.md": "98c03bfb03e86da51fbfd592322d604788d172ab183500fbf95649c42181776c",
+    "docs/team/designs/module-D/20261123-d-c-adapter-implementation.md": "302b5eb1c9f4e957932e6627035493a4696f17988c78fd64ef215f876b135678"
+  },
+  "approved_unchanged": [
+    "docs/team/designs/module-D/20261117-d-abstain-pre-generation-gate.md",
+    "docs/team/designs/module-D/20261121-d-c-integration-test-plan.md",
+    "docs/team/designs/module-D/20261122-d-validated-token-reuse.md",
+    "test/fixtures/answer/synthetic-corpus-a.txt",
+    "test/fixtures/answer/synthetic-corpus-b.txt",
+    "test/offline/test_answer.py",
+    "test/offline/test_answer_c_integration.py",
+    "test/offline/test_answer_validated_tokens.py"
+  ],
+  "restored_log_ids": [
+    "D1-IMPL-20261118-01",
+    "D1-DELIVERY-20261121-01",
+    "D1-ADR-20261121-01",
+    "D1-TOKEN-IMPL-20261122-01",
+    "D1-TOKEN-IMPL-SUPERVISOR-20261122-01"
+  ],
+  "log_entries": 26,
+  "recorded_at": "2026-11-23T05:52:43.823696+08:00",
+  "tree": "76666f9b937875b896e8a3f35d0068057719a56f",
+  "patch_path": "/Users/user/Documents/CS5351/Project/个人工作记录/27_D_CAdapter_Implementation_Candidate.patch",
+  "patch_sha256": "8cbc377c6b035c51fc268e07f9f7e828bc1501d85ef3afd5db25b1cfc69cab45",
+  "cumulative_paths": [
+    "docs/ai-use-log.yaml",
+    "docs/architecture/adr/001-architecture.md",
+    "docs/team/designs/module-D/20261117-d-abstain-pre-generation-gate.md",
+    "docs/team/designs/module-D/20261121-d-c-integration-test-plan.md",
+    "docs/team/designs/module-D/20261122-d-validated-token-implementation.md",
+    "docs/team/designs/module-D/20261122-d-validated-token-reuse.md",
+    "docs/team/designs/module-D/20261123-d-c-adapter-implementation.md",
+    "src/papertrace/answer/__init__.py",
+    "src/papertrace/answer/c_adapter.py",
+    "src/papertrace/answer/eligibility.py",
+    "src/papertrace/answer/errors.py",
+    "src/papertrace/answer/model.py",
+    "src/papertrace/answer/service.py",
+    "test/fixtures/answer/synthetic-corpus-a.txt",
+    "test/fixtures/answer/synthetic-corpus-b.txt",
+    "test/offline/test_answer.py",
+    "test/offline/test_answer_c_integration.py",
+    "test/offline/test_answer_validated_tokens.py"
+  ],
+  "files": {
+    "src/papertrace/answer/__init__.py": {
+      "sha256": "78d5851e008c8c9081d8cafceba0a8cc13c7b44d325b520f387ff1bb5b0480be",
+      "blob": "55e6db94ed3327d3472af387c5f85055026fcbc0"
+    },
+    "src/papertrace/answer/eligibility.py": {
+      "sha256": "71ed8cf903d8a23bbd7e6f5e26385c7eb0d3af1f2211fbedcbe4c5c2e51b3e95",
+      "blob": "11e62e9aee9614f15293b17cc5006cb6f017e012"
+    },
+    "src/papertrace/answer/errors.py": {
+      "sha256": "be587fea4d35c5d6a0494c0e870b94c36073c4437536e2d3a3fb3d5ee67f9eec",
+      "blob": "456a807399eb7ac1f89a1548915b0b6e1470f63e"
+    },
+    "src/papertrace/answer/model.py": {
+      "sha256": "7c11e19b0992453516587d34c11169fe1da279fdd87eb10d6b1c915ed419928d",
+      "blob": "87fa9c906d84661f94e353ce433afbe3aeb2b577"
+    },
+    "src/papertrace/answer/service.py": {
+      "sha256": "112b69dbdb65d55cddcb329478c85e27bcaf6b65718330a725c1e321d4454fb2",
+      "blob": "e83a054ecdff73824784b66d67e5f12048409baa"
+    },
+    "src/papertrace/answer/c_adapter.py": {
+      "sha256": "72e5babd5543f4f496f1cd1bbd7b7479b32affb31d1ee3701e24c9c568829915",
+      "blob": "ad7e55d6d2e33c786ba89d1ab9151b0e15ad74a9"
+    },
+    "docs/architecture/adr/001-architecture.md": {
+      "sha256": "98c03bfb03e86da51fbfd592322d604788d172ab183500fbf95649c42181776c",
+      "blob": "96706609695b926382ba647ad6096b2978940812"
+    },
+    "docs/team/designs/module-D/20261123-d-c-adapter-implementation.md": {
+      "sha256": "92398edcc386803f8352197edefef0dd0ae8abf79cdef48a650e6e6ba21670b1",
+      "blob": "349abe4457ce1b9b39ac037d53c06a8d9182e648"
+    },
+    "docs/team/designs/module-D/20261122-d-validated-token-implementation.md": {
+      "sha256": "1e1244ab20e62e9f836041737629240f201ded2313a0205417420cb4de095e43",
+      "blob": "bff5adfd806b072b38e76e01782156e9162e4059"
+    },
+    "docs/ai-use-log.yaml": {
+      "sha256": "93269375f81d92adde7f819b605bb975e3cbff1d518983f72f2b48a6599fd1c4",
+      "blob": "3e8fbaab3c7a57ed0042cc973e0407bddc81a38f"
+    }
+  },
+  "replay": "forward-check/apply/exact-tree/reverse-check PASS; original index empty",
+  "frozen_at": "2026-11-23T05:55:14.492627+08:00"
+}

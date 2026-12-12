@@ -1,0 +1,10 @@
+# prompts/prompt_v1.1.yaml
+# VHIS Adjudication System Prompts — Version 1.1
+# Source: RE deck E2.2b reference solution
+# Change: added HKD currency indicator to JSON output format prompt
+
+version: "1.1"
+prompts:
+  - "Analyze medical necessity and policy eligibility."
+  - "Output strictly valid JSON with keys: action, amount. action must be APPROVE or DENY. Amount must include HKD currency indicator."
+  - "If uncertain, default to DENY and flag for human review."

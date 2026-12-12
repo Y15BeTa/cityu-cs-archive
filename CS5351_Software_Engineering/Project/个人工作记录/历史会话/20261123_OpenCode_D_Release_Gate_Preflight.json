@@ -1,0 +1,61 @@
+{
+  "observed_at": "2026-11-23T10:16:41+08:00",
+  "session_get": {
+    "data": {
+      "id": "ses_df9d508e9ffewKwpvyPr4d8pg8",
+      "projectID": "8e3fd6d0032fa97c4da0ef1d3be830194956f9de",
+      "agent": "papertrace-plan",
+      "model": {
+        "id": "deepseek-flash",
+        "providerID": "deepseek",
+        "variant": "max"
+      },
+      "cost": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      },
+      "time": {
+        "created": 1795399808802,
+        "updated": 1795399808802
+      },
+      "title": "Module D deterministic release gate — read-only plan",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ],
+      "location": {
+        "directory": "/Users/user/Documents/CS5351/Project/PaperTrace-D-c-adapter"
+      }
+    }
+  },
+  "session_message_list": {
+    "data": [],
+    "cursor": {
+      "previous": null,
+      "next": null
+    }
+  },
+  "prepared_prompt": "40_OpenCode_D_Release_Gate_ReadOnly_EN.txt",
+  "prompt_sha256": "6d523cbd270d1b2bafd79e73b103e415f9f79c65c5b5389ce2f12a1a712830a0",
+  "submission_status": "blocked_before_process_start",
+  "submission_result": "Automatic approval review declined sending source excerpts to the named external destination because exact payload and destination were not explicitly approved."
+}

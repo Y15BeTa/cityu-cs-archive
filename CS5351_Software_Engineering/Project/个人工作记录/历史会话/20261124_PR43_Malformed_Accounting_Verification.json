@@ -1,0 +1,204 @@
+{
+  "recorded_at": "2026-11-24T10:55:44.968648+08:00",
+  "head": "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+  "approved_test_base": "aa9283d1928299d0c50ae55272477cc52c593834",
+  "test_sha256": "290513736bae0c3fa9c31d01cba3d9545753faddb274214c978e98ee5985edff",
+  "tools": "Codex desktop, shell, Python, pytest and Ruff",
+  "commands": [
+    {
+      "label": "head",
+      "cwd_kind": "candidate",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d\n",
+      "stderr": ""
+    },
+    {
+      "label": "approved blob",
+      "cwd_kind": "candidate",
+      "argv": [
+        "git",
+        "rev-parse",
+        "aa9283d1928299d0c50ae55272477cc52c593834:test/offline/test_d_generation_accounting.py"
+      ],
+      "exit_code": 0,
+      "stdout": "2c589613f1c18acec41266c9dbb241f51a4029e2\n",
+      "stderr": ""
+    },
+    {
+      "label": "implementation head blob",
+      "cwd_kind": "candidate",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD:test/offline/test_d_generation_accounting.py"
+      ],
+      "exit_code": 0,
+      "stdout": "2c589613f1c18acec41266c9dbb241f51a4029e2\n",
+      "stderr": ""
+    },
+    {
+      "label": "worktree blob",
+      "cwd_kind": "candidate",
+      "argv": [
+        "git",
+        "hash-object",
+        "test/offline/test_d_generation_accounting.py"
+      ],
+      "exit_code": 0,
+      "stdout": "2c589613f1c18acec41266c9dbb241f51a4029e2\n",
+      "stderr": ""
+    },
+    {
+      "label": "approved blob",
+      "cwd_kind": "candidate",
+      "argv": [
+        "git",
+        "rev-parse",
+        "aa9283d1928299d0c50ae55272477cc52c593834:docs/team/designs/module-D/20261123-d-generation-accounting-tests.md"
+      ],
+      "exit_code": 0,
+      "stdout": "d3284fd1bb38e2d72585a26da1f7a7fc17271e04\n",
+      "stderr": ""
+    },
+    {
+      "label": "implementation head blob",
+      "cwd_kind": "candidate",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD:docs/team/designs/module-D/20261123-d-generation-accounting-tests.md"
+      ],
+      "exit_code": 0,
+      "stdout": "d3284fd1bb38e2d72585a26da1f7a7fc17271e04\n",
+      "stderr": ""
+    },
+    {
+      "label": "worktree blob",
+      "cwd_kind": "candidate",
+      "argv": [
+        "git",
+        "hash-object",
+        "docs/team/designs/module-D/20261123-d-generation-accounting-tests.md"
+      ],
+      "exit_code": 0,
+      "stdout": "d3284fd1bb38e2d72585a26da1f7a7fc17271e04\n",
+      "stderr": ""
+    },
+    {
+      "label": "ruff",
+      "cwd_kind": "candidate",
+      "argv": [
+        "/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/ruff",
+        "check",
+        "--config",
+        "papertrace.ruff.toml",
+        "test/offline/test_d_malformed_generation_accounting.py"
+      ],
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "label": "collection on source-free #42 subset",
+      "cwd_kind": "approved-test-archive",
+      "argv": [
+        "/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-c",
+        "papertrace.pytest.ini",
+        "--collect-only",
+        "test/offline/test_d_malformed_generation_accounting.py"
+      ],
+      "exit_code": 0,
+      "stdout": "test/offline/test_d_malformed_generation_accounting.py::test_rejected_gateway_result_retains_valid_accounting[observed]\ntest/offline/test_d_malformed_generation_accounting.py::test_rejected_gateway_result_retains_valid_accounting[zero]\ntest/offline/test_d_malformed_generation_accounting.py::test_rejected_gateway_result_retains_valid_accounting[unknown]\ntest/offline/test_d_malformed_generation_accounting.py::test_rejected_gateway_result_does_not_invent_accounting[absent]\ntest/offline/test_d_malformed_generation_accounting.py::test_rejected_gateway_result_does_not_invent_accounting[boolean-count]\ntest/offline/test_d_malformed_generation_accounting.py::test_rejected_gateway_result_does_not_invent_accounting[blank-provider]\n\n6 tests collected in 0.09s\n",
+      "stderr": ""
+    },
+    {
+      "label": "paired eligible baseline",
+      "cwd_kind": "candidate",
+      "argv": [
+        "/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-c",
+        "papertrace.pytest.ini",
+        "test/offline/test_d_generation_accounting.py",
+        "test/offline/test_answer_generation.py",
+        "-k",
+        "not l2b"
+      ],
+      "exit_code": 0,
+      "stdout": "........................................................................ [ 57%]\n......................................................                   [100%]\n126 passed, 3 deselected in 0.33s\n",
+      "stderr": ""
+    },
+    {
+      "label": "new tests only",
+      "cwd_kind": "candidate",
+      "argv": [
+        "/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-c",
+        "papertrace.pytest.ini",
+        "test/offline/test_d_malformed_generation_accounting.py"
+      ],
+      "exit_code": 1,
+      "stdout": "FFF...                                                                   [100%]\n=================================== FAILURES ===================================\n_______ test_rejected_gateway_result_retains_valid_accounting[observed] ________\n\nscenario = (<function scenario.<locals>.run at 0x107152e50>, GenerationAccounting(provider='reported-provider', model='reported-model', answer_model_attempts=0))\nattempts = 1\n\n    @pytest.mark.parametrize(\"attempts\", (1, 0, None), ids=(\"observed\", \"zero\", \"unknown\"))\n    def test_rejected_gateway_result_retains_valid_accounting(scenario, attempts):\n        run, accounting_template = scenario\n        outcome = run(replace(accounting_template, answer_model_attempts=attempts))\n        accounting = getattr(outcome, \"accounting\", None)\n>       assert accounting is not None, \"Validated B accounting must survive outside the rejected result\"\nE       AssertionError: Validated B accounting must survive outside the rejected result\nE       assert None is not None\n\ntest/offline/test_d_malformed_generation_accounting.py:141: AssertionError\n_________ test_rejected_gateway_result_retains_valid_accounting[zero] __________\n\nscenario = (<function scenario.<locals>.run at 0x1072256f0>, GenerationAccounting(provider='reported-provider', model='reported-model', answer_model_attempts=0))\nattempts = 0\n\n    @pytest.mark.parametrize(\"attempts\", (1, 0, None), ids=(\"observed\", \"zero\", \"unknown\"))\n    def test_rejected_gateway_result_retains_valid_accounting(scenario, attempts):\n        run, accounting_template = scenario\n        outcome = run(replace(accounting_template, answer_model_attempts=attempts))\n        accounting = getattr(outcome, \"accounting\", None)\n>       assert accounting is not None, \"Validated B accounting must survive outside the rejected result\"\nE       AssertionError: Validated B accounting must survive outside the rejected result\nE       assert None is not None\n\ntest/offline/test_d_malformed_generation_accounting.py:141: AssertionError\n________ test_rejected_gateway_result_retains_valid_accounting[unknown] ________\n\nscenario = (<function scenario.<locals>.run at 0x107225a60>, GenerationAccounting(provider='reported-provider', model='reported-model', answer_model_attempts=0))\nattempts = None\n\n    @pytest.mark.parametrize(\"attempts\", (1, 0, None), ids=(\"observed\", \"zero\", \"unknown\"))\n    def test_rejected_gateway_result_retains_valid_accounting(scenario, attempts):\n        run, accounting_template = scenario\n        outcome = run(replace(accounting_template, answer_model_attempts=attempts))\n        accounting = getattr(outcome, \"accounting\", None)\n>       assert accounting is not None, \"Validated B accounting must survive outside the rejected result\"\nE       AssertionError: Validated B accounting must survive outside the rejected result\nE       assert None is not None\n\ntest/offline/test_d_malformed_generation_accounting.py:141: AssertionError\n=========================== short test summary info ============================\nFAILED test/offline/test_d_malformed_generation_accounting.py::test_rejected_gateway_result_retains_valid_accounting[observed]\nFAILED test/offline/test_d_malformed_generation_accounting.py::test_rejected_gateway_result_retains_valid_accounting[zero]\nFAILED test/offline/test_d_malformed_generation_accounting.py::test_rejected_gateway_result_retains_valid_accounting[unknown]\n3 failed, 3 passed in 0.12s\n",
+      "stderr": ""
+    },
+    {
+      "label": "same baseline plus new tests",
+      "cwd_kind": "candidate",
+      "argv": [
+        "/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-c",
+        "papertrace.pytest.ini",
+        "test/offline/test_d_malformed_generation_accounting.py",
+        "test/offline/test_d_generation_accounting.py",
+        "test/offline/test_answer_generation.py",
+        "-k",
+        "not l2b"
+      ],
+      "exit_code": 1,
+      "stdout": "FFF..................................................................... [ 54%]\n............................................................             [100%]\n=================================== FAILURES ===================================\n_______ test_rejected_gateway_result_retains_valid_accounting[observed] ________\n\nscenario = (<function scenario.<locals>.run at 0x1098f8eb0>, GenerationAccounting(provider='reported-provider', model='reported-model', answer_model_attempts=0))\nattempts = 1\n\n    @pytest.mark.parametrize(\"attempts\", (1, 0, None), ids=(\"observed\", \"zero\", \"unknown\"))\n    def test_rejected_gateway_result_retains_valid_accounting(scenario, attempts):\n        run, accounting_template = scenario\n        outcome = run(replace(accounting_template, answer_model_attempts=attempts))\n        accounting = getattr(outcome, \"accounting\", None)\n>       assert accounting is not None, \"Validated B accounting must survive outside the rejected result\"\nE       AssertionError: Validated B accounting must survive outside the rejected result\nE       assert None is not None\n\ntest/offline/test_d_malformed_generation_accounting.py:141: AssertionError\n_________ test_rejected_gateway_result_retains_valid_accounting[zero] __________\n\nscenario = (<function scenario.<locals>.run at 0x10a95b3d0>, GenerationAccounting(provider='reported-provider', model='reported-model', answer_model_attempts=0))\nattempts = 0\n\n    @pytest.mark.parametrize(\"attempts\", (1, 0, None), ids=(\"observed\", \"zero\", \"unknown\"))\n    def test_rejected_gateway_result_retains_valid_accounting(scenario, attempts):\n        run, accounting_template = scenario\n        outcome = run(replace(accounting_template, answer_model_attempts=attempts))\n        accounting = getattr(outcome, \"accounting\", None)\n>       assert accounting is not None, \"Validated B accounting must survive outside the rejected result\"\nE       AssertionError: Validated B accounting must survive outside the rejected result\nE       assert None is not None\n\ntest/offline/test_d_malformed_generation_accounting.py:141: AssertionError\n________ test_rejected_gateway_result_retains_valid_accounting[unknown] ________\n\nscenario = (<function scenario.<locals>.run at 0x10a95b7f0>, GenerationAccounting(provider='reported-provider', model='reported-model', answer_model_attempts=0))\nattempts = None\n\n    @pytest.mark.parametrize(\"attempts\", (1, 0, None), ids=(\"observed\", \"zero\", \"unknown\"))\n    def test_rejected_gateway_result_retains_valid_accounting(scenario, attempts):\n        run, accounting_template = scenario\n        outcome = run(replace(accounting_template, answer_model_attempts=attempts))\n        accounting = getattr(outcome, \"accounting\", None)\n>       assert accounting is not None, \"Validated B accounting must survive outside the rejected result\"\nE       AssertionError: Validated B accounting must survive outside the rejected result\nE       assert None is not None\n\ntest/offline/test_d_malformed_generation_accounting.py:141: AssertionError\n=========================== short test summary info ============================\nFAILED test/offline/test_d_malformed_generation_accounting.py::test_rejected_gateway_result_retains_valid_accounting[observed]\nFAILED test/offline/test_d_malformed_generation_accounting.py::test_rejected_gateway_result_retains_valid_accounting[zero]\nFAILED test/offline/test_d_malformed_generation_accounting.py::test_rejected_gateway_result_retains_valid_accounting[unknown]\n3 failed, 129 passed, 3 deselected in 0.35s\n",
+      "stderr": ""
+    },
+    {
+      "label": "tracked diff whitespace",
+      "cwd_kind": "candidate",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "notes": [
+    "Existing interpreter and pytest socket blocking.",
+    "Three L2b bridge cases were deselected in both paired runs.",
+    "No product model, workflow mutation or remote write."
+  ]
+}

@@ -1,0 +1,105 @@
+diff --git a/src/papertrace/answer/b_gateway_adapter.py b/src/papertrace/answer/b_gateway_adapter.py
+index e189d49..bcb03fd 100644
+--- a/src/papertrace/answer/b_gateway_adapter.py
++++ b/src/papertrace/answer/b_gateway_adapter.py
+@@ -12,11 +12,45 @@ from collections.abc import Sequence
+ from typing import Any, Literal, cast
+ 
+ from papertrace.answer.generation import (
++    GenerationAccounting,
+     GenerationCallRequest,
+     GenerationCallResult,
+     GenerationResultShapeError,
+ )
+ 
++_MISSING = object()
++
++
++def _accounting(value: object) -> GenerationAccounting | None:
++    """FR-D-03: copy B's optional accounting without defaults or coercion."""
++    if value is None:
++        return None
++    provider = getattr(value, "provider", _MISSING)
++    model = getattr(value, "model", _MISSING)
++    attempts = getattr(value, "answer_model_attempts", _MISSING)
++    if provider is _MISSING or model is _MISSING or attempts is _MISSING:
++        raise GenerationResultShapeError(
++            "accounting must expose provider, model and answer_model_attempts"
++        )
++    if not isinstance(provider, str) or not provider.strip():
++        raise GenerationResultShapeError("accounting.provider must be a nonblank string")
++    if not isinstance(model, str) or not model.strip():
++        raise GenerationResultShapeError("accounting.model must be a nonblank string")
++    if attempts is not None:
++        if (
++            not isinstance(attempts, int)
++            or isinstance(attempts, bool)
++            or attempts < 0
++        ):
++            raise GenerationResultShapeError(
++                "accounting.answer_model_attempts must be a nonnegative int or None"
++            )
++    return GenerationAccounting(
++        provider=provider,
++        model=model,
++        answer_model_attempts=attempts,
++    )
++
+ 
+ def _text_sequence(value: object, *, name: str) -> tuple[str, ...]:
+     """Return a nonblank, duplicate-free string sequence without coercion."""
+@@ -131,6 +165,7 @@ class BGatewayGenerationAdapter:
+             raise GenerationResultShapeError(
+                 "refusal_reason must be a nonblank string or None"
+             )
++        accounting = _accounting(getattr(b_result, "accounting", None))
+ 
+         invalid_status = getattr(status_type, "INVALID_SENT_EVIDENCE", None)
+         if not isinstance(invalid_status, status_type):
+@@ -157,6 +192,7 @@ class BGatewayGenerationAdapter:
+                 ambiguous_citation_keys=ambiguous,
+                 refusal_reason="INVALID_SENT_EVIDENCE",
+                 invalid_sent_evidence_ids=invalid_ids,
++                accounting=accounting,
+             )
+ 
+         mapped_status: Literal["REFUSED", "SUCCESS", "AMBIGUOUS_CITATIONS"]
+@@ -184,4 +220,5 @@ class BGatewayGenerationAdapter:
+             ambiguous_citation_keys=ambiguous,
+             refusal_reason=refusal_reason,
+             invalid_sent_evidence_ids=invalid_ids,
++            accounting=accounting,
+         )
+diff --git a/src/papertrace/answer/generation.py b/src/papertrace/answer/generation.py
+index feefc4d..e6c9722 100644
+--- a/src/papertrace/answer/generation.py
++++ b/src/papertrace/answer/generation.py
+@@ -121,6 +121,20 @@ class GenerationCallRequest(BaseModel):
+         return value
+ 
+ 
++class GenerationAccounting(BaseModel):
++    """FR-D-03: immutable diagnostic accounting carried from B's public result.
++
++    ``answer_model_attempts`` observes entries into B's answer-model boundary; it
++    is not D's gateway-call count and never authorizes a draft or release.
++    """
++
++    model_config = ConfigDict(frozen=True, extra="forbid")
++
++    provider: NonBlank
++    model: NonBlank
++    answer_model_attempts: Annotated[int, Field(strict=True, ge=0)] | None = None
++
++
+ class GenerationCallResult(BaseModel):
+     """FR-D-02: permissive B-neutral result; the coordinator checks semantics."""
+ 
+@@ -134,6 +148,7 @@ class GenerationCallResult(BaseModel):
+     ambiguous_citation_keys: tuple[str, ...]
+     refusal_reason: str | None
+     invalid_sent_evidence_ids: tuple[str, ...] = ()
++    accounting: GenerationAccounting | None = None
+ 
+ 
+ class GenerationPort(Protocol):

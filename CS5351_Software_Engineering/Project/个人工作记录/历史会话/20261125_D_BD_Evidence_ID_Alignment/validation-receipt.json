@@ -1,0 +1,143 @@
+{
+  "case": "QUAL-02",
+  "kind": "Offline check of captured requests against the pinned _check_request helper",
+  "b_sha": "d5d43d57e90724b24de6688bc919a66652811a23",
+  "d_sha": "8f0866675157b3e8fdce264ba3cd6e65e8e3892f",
+  "evaluator_pr_53_sha": "8070044c8f8290ee0dda6a91a0fb47baa12cf02a",
+  "validator_sha256": "6ca6463d4d0e0617099dc360ce80d28baacb27a09e7b634c7ab3e0b489f9820e",
+  "dataset_sha256": "31726e394116c7c12c059253a7a2389c09ff6694ca26f61ba22b44bd767ada0e",
+  "system_sha256": "4b27db3ce01ee417795f3312e024d1305de70955b5bf3e26d3192c4814154fbe",
+  "product_model_calls_in_this_check": 0,
+  "captures": [
+    {
+      "file": "replay-capture.json",
+      "capture_sha256": "bd9012123fbc21fde8cf8054664ceb971267681dea3413a6668f64df10305e9c",
+      "case_to_runtime_evidence_ids": {
+        "ev-a": "ev-284e0d46235d852bf3fe931bbb57f4314c1610479d9d8dc073d42ed2c8c76743",
+        "ev-b": "ev-4fc59eed3e2487e9a6c5ac494ca47c5c8e2ca543422f60b7a6b6f53bf184d3fd"
+      },
+      "rows": [
+        {
+          "scenario": "forward",
+          "case_ids": [
+            "ev-a",
+            "ev-b"
+          ],
+          "runtime_ids": [
+            "ev-284e0d46235d852bf3fe931bbb57f4314c1610479d9d8dc073d42ed2c8c76743",
+            "ev-4fc59eed3e2487e9a6c5ac494ca47c5c8e2ca543422f60b7a6b6f53bf184d3fd"
+          ],
+          "legacy_fixed_alias_check": "request-question-evidence-or-sent-ids-mismatch",
+          "mapped_expected_fixture_check": "PASS",
+          "mismatched_text_rejected": true,
+          "mismatched_order_rejected": true,
+          "d_answer_model_attempts": 1,
+          "request_sha256": "67bb9550ffb45a4ae8efc4ea331c4bb5b8235819009e6d2e7aef1b93dd30f0c7"
+        },
+        {
+          "scenario": "reverse",
+          "case_ids": [
+            "ev-b",
+            "ev-a"
+          ],
+          "runtime_ids": [
+            "ev-4fc59eed3e2487e9a6c5ac494ca47c5c8e2ca543422f60b7a6b6f53bf184d3fd",
+            "ev-284e0d46235d852bf3fe931bbb57f4314c1610479d9d8dc073d42ed2c8c76743"
+          ],
+          "legacy_fixed_alias_check": "request-question-evidence-or-sent-ids-mismatch",
+          "mapped_expected_fixture_check": "PASS",
+          "mismatched_text_rejected": true,
+          "mismatched_order_rejected": true,
+          "d_answer_model_attempts": 1,
+          "request_sha256": "73bce723cb4fbf269d0997c93447d1767e3a55940693065300efab17da66f74f"
+        },
+        {
+          "scenario": "trimmed",
+          "case_ids": [
+            "ev-b"
+          ],
+          "runtime_ids": [
+            "ev-4fc59eed3e2487e9a6c5ac494ca47c5c8e2ca543422f60b7a6b6f53bf184d3fd"
+          ],
+          "legacy_fixed_alias_check": "request-question-evidence-or-sent-ids-mismatch",
+          "mapped_expected_fixture_check": "PASS",
+          "mismatched_text_rejected": true,
+          "mismatched_order_rejected": null,
+          "d_answer_model_attempts": 1,
+          "request_sha256": "874fea32cbe7e08d623f352fc28f882d8d00da8e90a0a342edfd63989c1e54bd"
+        },
+        {
+          "scenario": "empty",
+          "model_entries": 0,
+          "result": "NO_APPROVED_EVIDENCE",
+          "request_check": "not_applicable"
+        }
+      ]
+    },
+    {
+      "file": "pr59-published-capture.json",
+      "capture_sha256": "ec64e5a5f3b832f4c3e60e799839e58fab37f8c63f6d603fbd6d458377afd94a",
+      "case_to_runtime_evidence_ids": {
+        "ev-a": "ev-6a610fb805b6ebd0367097f33feceb63c2aa553a5d51640b0fc7596ef20a152d",
+        "ev-b": "ev-c7d7f7085f25e1d1cc78abe63abd576e3e4d1f27e97de97d6b011ce73a46e082"
+      },
+      "rows": [
+        {
+          "scenario": "forward",
+          "case_ids": [
+            "ev-a",
+            "ev-b"
+          ],
+          "runtime_ids": [
+            "ev-6a610fb805b6ebd0367097f33feceb63c2aa553a5d51640b0fc7596ef20a152d",
+            "ev-c7d7f7085f25e1d1cc78abe63abd576e3e4d1f27e97de97d6b011ce73a46e082"
+          ],
+          "legacy_fixed_alias_check": "request-question-evidence-or-sent-ids-mismatch",
+          "mapped_expected_fixture_check": "PASS",
+          "mismatched_text_rejected": true,
+          "mismatched_order_rejected": true,
+          "d_answer_model_attempts": 1,
+          "request_sha256": "80bab459bb9c17b21641cf59c76736bda7b65ec71bcc11242253109aa3bdf3c7"
+        },
+        {
+          "scenario": "reverse",
+          "case_ids": [
+            "ev-b",
+            "ev-a"
+          ],
+          "runtime_ids": [
+            "ev-c7d7f7085f25e1d1cc78abe63abd576e3e4d1f27e97de97d6b011ce73a46e082",
+            "ev-6a610fb805b6ebd0367097f33feceb63c2aa553a5d51640b0fc7596ef20a152d"
+          ],
+          "legacy_fixed_alias_check": "request-question-evidence-or-sent-ids-mismatch",
+          "mapped_expected_fixture_check": "PASS",
+          "mismatched_text_rejected": true,
+          "mismatched_order_rejected": true,
+          "d_answer_model_attempts": 1,
+          "request_sha256": "a45b31bf92ea3ccdf7807b9eb81db210cc5d47363c4e04542fbda28c2407ec58"
+        },
+        {
+          "scenario": "trimmed",
+          "case_ids": [
+            "ev-b"
+          ],
+          "runtime_ids": [
+            "ev-c7d7f7085f25e1d1cc78abe63abd576e3e4d1f27e97de97d6b011ce73a46e082"
+          ],
+          "legacy_fixed_alias_check": "request-question-evidence-or-sent-ids-mismatch",
+          "mapped_expected_fixture_check": "PASS",
+          "mismatched_text_rejected": true,
+          "mismatched_order_rejected": null,
+          "d_answer_model_attempts": 1,
+          "request_sha256": "862b5ac60df1046d26d21b7b7853e4f712ebdf424328e608f50f6f28b4c94224"
+        },
+        {
+          "scenario": "empty",
+          "model_entries": 0,
+          "result": "NO_APPROVED_EVIDENCE",
+          "request_check": "not_applicable"
+        }
+      ]
+    }
+  ]
+}

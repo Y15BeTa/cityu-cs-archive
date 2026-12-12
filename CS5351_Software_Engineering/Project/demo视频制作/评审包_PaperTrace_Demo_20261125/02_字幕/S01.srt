@@ -1,0 +1,36 @@
+1
+00:00:00,100 --> 00:00:06,910
+Reading a folder of papers to answer one
+question is slow, and a fluent answer is not
+the same as a checked one.
+
+2
+00:00:06,860 --> 00:00:12,456
+Paper Q A 2 retrieves the right passages and
+writes citations, but it cannot show
+
+3
+00:00:12,456 --> 00:00:17,895
+that a citation was sent to the model,
+approved by a person, and still current.
+
+4
+00:00:17,915 --> 00:00:21,834
+Paper Trace adds that layer of proof around
+the same retrieval.
+
+5
+00:00:21,834 --> 00:00:27,926
+Five modules: the library and its versions,
+retrieval and generation boundaries, human
+
+6
+00:00:27,926 --> 00:00:33,715
+review, controlled answering with a pre
+release check, and saved research records.
+
+7
+00:00:33,735 --> 00:00:37,876
+This video compares each module with and
+without that requirement.
+

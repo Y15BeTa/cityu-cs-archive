@@ -1,0 +1,15 @@
+# PR 22 — focused diagnostic path redaction tests
+
+Prepared for the existing shared regression test preparation stage. Start only within the student's approved revision scope. Base the work on PR 22 head 6567515bd9cf77751e296c925201d4981f742614. Confirm the working copy and the existing test set before editing.
+
+The reviewer requested negative tests for private absolute paths in nested diagnostic text. Read the PR review supplied by the supervisor, the current tests, and the design. The original review found that the existing guards constrain size and disallowed keys, while synthetic path strings in error detail pass those guards. This is a missing test of a future collector.
+
+Edit only the following existing files:
+- test/offline/test_full_regression_diagnostics.py
+- docs/team/designs/shared/20261123-regression-diagnostics-plan.md
+
+Use deterministic synthetic Windows drive, UNC and POSIX absolute paths with distinct private markers. Cover diagnostic text arising from a failing test, collection, and packaging errors using the existing harness or approved public fixture boundaries. Keep all filesystem accesses inside the temporary fixture directories. Prove each negative case reaches its intended input boundary and that its private marker is present in the injected input. Ensure the marker fits within the output budget so truncation alone does not explain its absence.
+
+Parse the actual final manifest.json and all emitted JSONL event records in the relevant scenarios. Check decoded nested error details for the private markers, and check the serialized artifacts as a second guard. Require the expected artifacts, error records or documented omission, and exercise the relevant legacy verdict, identity and count assertions so an empty output or loss of all diagnostics cannot satisfy the test. Preserve existing test assertions, expected verdicts and identity checks. Record any intentionally omitted section with its permitted status and reason. Keep the cases portable across hosts without opening the injected paths.
+
+Keep the collector, runner, workflow, configuration and AI-use log outside this authoring change. Use the existing interpreter, disabled sockets and configured Ruff. Collect the current file, run the revised file and the existing regression tests, and compare the full offline result against a paired baseline if available. Report the exact counts, first failing assertion, and whether each new test reached its intended behavior or encountered a missing implementation first. Report environment failures separately. Preserve previous measurements and the independent Windows review results as separate evidence. No commit, push, review submission, merge, dependency installation or product model runs. Return the changed paths, actual checks, and a factual AI-use note for the supervisor. Stop at local verification and handoff.

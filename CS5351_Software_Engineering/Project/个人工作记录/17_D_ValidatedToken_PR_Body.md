@@ -1,0 +1,19 @@
+A projection could return different revision/digest values when the draft builder read them again after eligibility validation. This replacement D slice-1 implementation captures the validated tokens once and uses those exact values for both abstained and generation-disabled drafts. The public `evaluate_eligibility` API and `EligibilityDecision` fields remain unchanged.
+
+Test approval PR: #15
+
+Architecture decision: docs/architecture/adr/001-architecture.md
+
+Approved test head: `3f624b5b2f685cd0133291d97206176fe7daa290`. Independent Approve reviews: 6012347031, 6012350096, 6012350518. This implementation branch descends from that head and preserves all six approved test/fixture/plan blobs. The test files therefore appear in the cumulative diff to main; they have not been rewritten. PR #15 remains open and must not be separately merged.
+
+The five D source files restore the historical slice-1 implementation from PR #13; only `eligibility.py` and `service.py` differ from that donor. The existing limited-scope ADR-001 is restored unchanged. Historical AI disclosures are retained, and implementation/review disclosures are appended. Local restricted OpenCode configuration changes are excluded.
+
+Independent local verification: all 23 token cases and 33 original D cases pass; targeted Ruff, mypy (10 files), schema and whitespace checks pass. In the restricted authoring checkout the full offline run has 3 failures / 407 passes / 2 skips: two local configuration expectations and one sandbox `ps` PermissionError. The exact publication snapshot has 1 failure / 409 passes / 2 skips; the two configuration nodes pass after excluding local setup and only the sandbox ps failure remains. Candidate schema/AI-use-log/whitespace pass, and seven other static subchecks pass. Full Ruff retains unchanged `scripts/paperqa_smoke.py:37 I001`.
+
+This PR is for independent source/safety review and is not ready to merge. Confirm ADR applicability, exact-head review, remote test-approval/static/regression results and the post-merge test-PR replay behavior before considering merge. Real semantic evaluation remains BLOCKED/NOT_RUN pending separate model/data/budget authorization. No C adapter, generation collaborator, publication, concurrency or freshness behavior is added.
+
+Implementation record: `docs/team/designs/module-D/20261122-d-validated-token-implementation.md`. AI review is not human approval. Full upstream/live evaluation and native OpenCode engine E2E were not run locally.
+
+Independent formal exact-head approval verified (2026-11-22 22:48 HKT): [Review6012760488](https://github.com/537Lab/PaperTrace/pull/19#pullrequestreview-6012760488) and Review6012764069 by ziqilin669 both APPROVED `3d536aa2382f3c4b803dd2b7caf0dd1fe95aed82`. The substantive review reports 56 D tests, targeted Ruff/mypy and six unchanged approved test/fixture/plan blobs. Approval is limited to this token repair; it does not certify generation, integration, publication, full CI or merge readiness. PR #15 and PR #19 remain open and unmerged; keep this PR Draft.
+
+Latest CI checkpoint: [run45033129016](https://github.com/537Lab/PaperTrace/actions/runs/45033129016) has test-approval PASS (job137240911631), schema PASS and AI-use-log PASS. Static retains only unchanged public-script I001 with seven other subchecks passing. Semantic remains BLOCKED for missing real evaluation evidence; no product-model call was made. New regression is in progress. The prior completed run had team-offline411 passed/1 failed (zero collection errors), team-runtime1 passed and upstream324 passed/82 failed/7 skipped/1 xfailed with9 pending-live. No failed-node artifact was available, so the lone team failure and upstream failures require diagnosis. The old independent-approve-missing blocker is superseded by the formal approval and new successful approval check. Shared CI, real semantic authorization/evidence and merge replay acceptance remain outstanding.

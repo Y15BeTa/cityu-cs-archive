@@ -1,0 +1,29 @@
+# AI-Use Disclosure Log
+# Template from req-v10 E1.2c — required for every submission (grading rule)
+# Format: YAML — machine-readable, version-controllable
+
+# Each entry records one AI-assisted action during the implementation.
+# Fill this log continuously — do not reconstruct after the fact.
+
+disclosures:
+  # Example entry:
+  # - date: "2026-07-07"
+  #   pr_id: "N/A (pre-PR)"
+  #   task: "Generated SafeAiAdjudicator.sanitize_notes() from REQ-VHIS-SEC-001 spec"
+  #   agent: "OpenCode Build agent"
+  #   model: "deepseek-v4-pro"
+  #   prompt_version: "1.0"
+  #   human_reviewed: true
+  #   changes_accepted: true
+  #   notes: "Regex pattern validated against adversarial test corpus"
+
+  # --- Log entries below ---
+  - date: ""
+    pr_id: ""
+    task: ""
+    agent: ""
+    model: ""
+    prompt_version: ""
+    human_reviewed: false
+    changes_accepted: false
+    notes: ""

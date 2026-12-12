@@ -1,0 +1,51 @@
+1
+00:00:00,100 --> 00:00:04,468
+Traceability here is a chain, not a diagram,
+and this chain is
+
+2
+00:00:04,468 --> 00:00:10,366
+about one requirement: a rejected response
+must still keep its validated accounting.
+
+3
+00:00:10,336 --> 00:00:13,696
+The trace matrix names the test that has to
+prove it.
+
+4
+00:00:13,696 --> 00:00:17,063
+That test was proposed in pull request forty
+nine,
+
+5
+00:00:17,063 --> 00:00:21,488
+and approved by a second person before any
+implementation existed.
+
+6
+00:00:21,508 --> 00:00:25,532
+The implementation is pull request fifty, at
+this commit.
+
+7
+00:00:25,532 --> 00:00:30,818
+Its gate run is here, and the review that
+approved it is recorded with its identifier.
+
+8
+00:00:30,818 --> 00:00:36,573
+Every arrow is a link: requirement, test,
+commit, gate, reviewer.
+
+9
+00:00:36,573 --> 00:00:43,110
+On the failing revision the same test
+reports three failures; on the fixed one,
+six passes.
+
+10
+00:00:43,110 --> 00:00:47,719
+Where the matrix only has a plan, it says
+planned, not passed.
+

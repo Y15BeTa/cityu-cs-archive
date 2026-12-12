@@ -1,0 +1,146 @@
+EXECUTED AND SUPERVISOR-VERIFIED — 2026-11-23 HKT. Historical handoff; do not resend.
+Current verification and publication candidate: 27_D_CAdapter_Implementation_Verification.md.
+
+READY / AUTHORIZED — 2026-11-23 HKT
+Module D: minimal C→D review-projection read adapter
+
+Select papertrace-build-D. This is the approved implementation stage; proceed with
+the narrow implementation below. Do not restart Plan or request the same permission.
+The student authorized continuing this stage. Codex has only prepared the environment
+and verified dependencies; no new student implementation has been written.
+
+Open this project in OpenCode before pasting this prompt:
+/Users/user/Documents/CS5351/Project/PaperTrace-D-c-adapter
+Branch: codex/d-c-adapter
+HEAD: f26e4fc2768de44da556b204295c2dfa2b94f10c
+
+Approved checkpoint, independently checked through GitHub API on 2026-11-23 HKT
+- Test PR #20, exact head f26e4fc2768de44da556b204295c2dfa2b94f10c.
+- 537Lab APPROVED review 6013460068 at 2026-11-22T17:16:18Z, same exact commit.
+- PR20 remains open and unmerged. Do not merge the RED test proposal.
+- PR19 exact head 3d536aa2382f3c4b803dd2b7caf0dd1fe95aed82 remains independently
+  APPROVED by ziqilin669 (6012760488/6012764069), Draft/open/unmerged.
+- These approvals do not approve this new implementation, full CI or merge.
+
+Supervisor setup is already complete; preserve it
+- This branch descends from the approved PR20 test head. All nine cumulative PR20
+  paths, including the approved tests, fixtures, plans and AI log, remain unchanged.
+- Five answer source files (__init__, eligibility, errors, model, service) were
+  restored byte-for-byte from approved PR19 head 3d536aa. They are historical
+  implementation dependencies, not newly authored Codex or OpenCode code.
+- Existing token-reuse fix is already present. Do not reimplement it.
+- ADR-001 was restored exactly from PR19, including its accepted-limited-scope
+  wording for D slice 1, C→D projection and B→D generation boundaries. No new ADR
+  approval was invented or extended. Independent exact-head source/safety review
+  is still required before any eventual merge.
+- opencode.jsonc and .opencode/permissions.jsonc are supervisor-only local setup.
+  Global policy, all other roles and embedded human-review rules are unchanged.
+- Build D can edit only the two exact paths below. Static preflight and 43 explicit
+  permission probes passed; this is static configuration evidence, not native tool
+  E2E or an OS sandbox. No OpenCode binary was available in the supervisor shell.
+- Keep this checkout, its branch, restored dependencies and local setup intact.
+  Do not switch/rebase/cherry-pick, stage, commit or restore files.
+
+Exactly two writable paths
+1. src/papertrace/answer/c_adapter.py (new)
+2. docs/team/designs/module-D/20261123-d-c-adapter-implementation.md (new)
+
+All existing source, tests, fixtures, approved plans, contracts, ADRs, AI-use log,
+CI/gates, dependencies and permission files are read-only to this coding session.
+Use native file-edit tools; do not write files through shell scripts, redirects or
+Python one-liners. No installations, network/product-model calls, subagents,
+plugins/MCP, symlinks or permission changes. Development-assistant provider activity
+is separate from PaperTrace product-model calls; report its identity only factually.
+
+Read the project instructions and the relevant approved contract
+Read AGENTS.md, Prompt.md, architecture-blueprint.md, .agent/rules.md,
+.opencode/rules.md, docs/team/module-D.md, the relevant integration contract and
+FR-D-01/02/03, INV-01/03/04, QA-01, COST-01 entries; contracts.py; ADR-001;
+the five restored answer sources; review/__init__.py and review/service.py;
+the three approved D test files and their fixtures/plans. Read only the parts needed.
+Do not read .local, .env, credentials, provider configuration or private materials.
+Historical test-design statements saying approval/implementation is still pending
+describe their earlier authoring stage; use the precise current checkpoint above.
+
+Implement only the already approved adapter contract
+- Add CReviewProjectionAdapter in papertrace.answer.c_adapter.
+- Constructor: __init__(self, *, ledger: ReviewLedger) -> None.
+- Method: read_projection(self, question_id: str) -> ReviewProjection.
+- Use C's public exported ReviewLedger and ReviewProjection, and delegate each
+  read_projection call to that ledger's public projection(question_id).
+- Return C's projection directly. Do not map it to a dict, rebuild its identity or
+  tokens, cache an accepted set, recompute digests, or write the ledger.
+- Let read errors and ReviewLedgerCorrupted propagate unchanged; preserve the exact
+  PermissionError/OSError instance injected by tests. No fallback to empty approval.
+- Same adapter/service reused after a real C reset must observe the new projection.
+- Preserve existing D validation, token reuse, scope checks and refusal behavior.
+  Existing AnswerService receives the adapter through its current projections port.
+  No change to public exports or existing D files is needed or authorized.
+- Do not implement generation, B adapters, citation/budget policies, publication,
+  retries, verify_current or concurrency/atomicity in this slice. A sequential read
+  adapter does not prove freshness through a future release/write transaction.
+
+Measured supervisor BEFORE baseline in this exact prepared checkout
+- Integration: 15 collected; 2 passed / 13 failed, zero collection errors/skips.
+  All 13 stop at the precise missing-adapter availability assertion; their adapter
+  behavior and injected-read assertions have not yet been reached.
+- Existing D: 56 passed. Existing C: 24 passed.
+- Full offline: 427 collected; 18 failed / 407 passed / 2 skipped.
+- Paired baseline excluding C integration: 412 collected;
+  5 failed / 405 passed / 2 skipped. All 412 prior node states are identical.
+  Difference is exactly the 15 integration cases (13 failed + 2 passed).
+- Five baseline failures: four local configuration-contract tests expecting broader
+  D writes, plus test_timeout_stops_owned_test_descendants failing with ps PermissionError.
+  Two skips are unavailable OpenCode executable checks. Do not widen permissions.
+- Configured target Ruff: PASS; full Ruff: only unchanged paperqa_smoke.py:37 I001.
+  mypy: PASS, 10 source files. Schema: PASS, remote enforcement NOT_DEPLOYED_OR_VERIFIED.
+  Tracked diff check: exit 0. All 338 protected tracked files, six restored dependency
+  blobs remain unchanged after checks; index is empty. Later whitespace-only
+  compaction preserved parsed permissions exactly; preflight passed again. Final
+  setup hashes are recorded in manifest.json.
+- Existing interpreter: CPython 3.14.8 / pytest 9.2.0 / pydantic 2.14.3.
+- Private supervisor evidence: /private/tmp/d-c-adapter-setup/{manifest,results}.json
+  and the adjacent per-command logs/JUnit XML. These paths are not public deliverables.
+
+Acceptance after implementation
+- All 15 approved C→D tests and all 56 existing D tests pass without edits.
+- All 24 C tests remain passing. Target Ruff/mypy/schema and whitespace pass.
+- Compare complete offline and paired-baseline node results; retain attribution of
+  local setup contracts and environment failures. Do not suppress tests, loosen
+  permission lists or change shared scripts to turn the suite green.
+- Preserve all approved PR20 files and all six restored source/ADR blobs exactly.
+- Post-implementation results are NOT_MEASURED until actually run.
+
+Run from this checkout with the existing interpreter; do not install/copy a venv
+The following exact commands are already allowed in this local Build D setup:
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline/test_answer_c_integration.py --tb=short
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline/test_answer.py test/offline/test_answer_validated_tokens.py --tb=short
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline/test_review.py --tb=short
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline --tb=short
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline --ignore=test/offline/test_answer_c_integration.py --tb=short
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --no-cache --config papertrace.ruff.toml src/papertrace/answer test/offline/test_answer.py test/offline/test_answer_validated_tokens.py test/offline/test_answer_c_integration.py
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --no-cache --config papertrace.ruff.toml src/papertrace test/offline scripts
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m mypy --config-file mypy.ini src/papertrace
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python scripts/gates.py --gate schema
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python scripts/opencode_support.py
+Also run git status --short and git diff --check (already allowed).
+Untracked adapter/record files are not covered by tracked git diff --check: inspect
+their whitespace directly with the native read tool. Do not invent a shell command
+or alter permissions. If this session has no shell, complete the authorized native
+edits and report checks NOT_RUN for supervisor execution; do not restart Plan.
+Full upstream regression, live/product-model/real semantic evaluation, native-engine
+E2E and remote Actions are outside this local stage and must remain NOT_RUN/BLOCKED.
+
+Record and stop
+Write a concise English implementation record: exact approved test base/review,
+restored PR19 attribution, minimal public-C delegation, requirement/test mapping,
+measured before/after commands and exit codes, failure attribution, ADR applicability,
+limits of the sequential guarantee, factual AI/session evidence and remaining work.
+No host paths, private conversation quotes, secrets or fabricated approvals/session
+IDs/model claims in repository files. Shared AI-use-log reconciliation is a later
+supervisor packaging step; keep a truthful draft disclosure in this new record.
+Report both new files, observed results and any deviation. Stop after local edits
+and verification. Do not commit, push, create/edit/review/merge/close a PR or send
+messages. Keep PR15/19/20 open/unmerged. Codex will independently verify the result
+and prepare a later implementation candidate retaining PR20 ancestry and exact
+approved files, with the body line 'Test approval PR: #20' and ADR-001 reference.

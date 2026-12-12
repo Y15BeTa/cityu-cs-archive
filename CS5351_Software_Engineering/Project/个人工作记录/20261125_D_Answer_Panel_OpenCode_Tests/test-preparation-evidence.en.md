@@ -1,0 +1,7 @@
+# Module D answer panel test preparation record
+
+OpenCode CLI opencode v2.3.0 ran `papertrace-build-D` using `deepseek/deepseek-flash` from `2026-11-25T10:12:38+08:00` to `2026-11-25T10:16:17+08:00`. The user approved the exact plan and this single development session. Session ID `ses_def860864ffew05uUU3tJLs8sS`. The runtime export reports the model and records approximate cost `0.04358202`. Currency and provider billing were not independently verified.
+
+The session edited the append-only test section and new design record. No shell checks were run inside the OpenCode session. The supervising runner independently verified collection, the 33 existing cases, the 13 missing-panel failures, the synthetic service inputs, scoped Ruff, mypy, schema and append-only AI-use disclosure. Full offline recorded 586 passes, 2 skips and 16 failures, including 13 expected cases and the 3 missing-`lmi` bridge cases reproduced on the original #50. Full Ruff reported the baseline I001. The supervising runner recorded the results in the design and appended the disclosure before packaging local commit `563dcd3bd7cb6c0d34801b03c10689cb585668a4`. No subagent or PaperTrace product model was used. GitHub test approval, UI implementation and Streamlit replay remain pending.
+
+Submitted prompt SHA-256 `134832fe267ca009601df0dfc68bf1fea5c079603c415e4a97718a3efabe5f36`. Raw export SHA-256 `bd679a947ec04e88dcef6a2120be60ee54854811fcae6e129fed7dd1b537fe6c`. Keep the raw export private.

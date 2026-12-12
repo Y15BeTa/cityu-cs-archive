@@ -1,0 +1,3 @@
+# Runtime Prompt Versions
+
+The only current draft is `prompt_v1.0.yaml`, with status proposed-not-evaluated. There have been no real calls or semantic PASS. The v1.1 entry in the directory tree illustrates version iteration. No second version has been fabricated. Code enforces final authorization by refusing to answer when the approved set is empty and checking snapshot and review versions and the three citation sets at release. The module D member will integrate the prompt after receiving approval for initial development. Any prompt or model change triggers real semantic evaluation under the six-gate system.

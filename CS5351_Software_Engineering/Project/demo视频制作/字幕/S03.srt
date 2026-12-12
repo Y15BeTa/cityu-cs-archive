@@ -1,0 +1,52 @@
+1
+00:00:00,020 --> 00:00:01,930
+Module A fixes the input side.
+
+2
+00:00:01,980 --> 00:00:05,820
+A document is imported once, given a stable identity, and
+
+3
+00:00:05,920 --> 00:00:07,460
+frozen into a snapshot.
+
+4
+00:00:07,510 --> 00:00:09,720
+A snapshot never changes.
+
+5
+00:00:09,770 --> 00:00:14,705
+Re importing the same path with different content creates a new snapshot, and
+
+6
+00:00:14,805 --> 00:00:18,940
+the old one stays addressable, so nothing is rewritten in place.
+
+7
+00:00:18,990 --> 00:00:23,689
+Each file also reports its own status, ready or failed with a reason,
+
+8
+00:00:23,789 --> 00:00:26,800
+instead of failing the whole batch silently.
+
+9
+00:00:26,850 --> 00:00:31,230
+When a text file is handed to retrieval, A passes a receipt, and
+
+10
+00:00:31,330 --> 00:00:36,250
+B refuses the hand off if that receipt does not match the source bytes.
+
+11
+00:00:36,300 --> 00:00:39,880
+That single rule is what makes every later check
+
+12
+00:00:39,880 --> 00:00:43,345
+a yes or no question: is this evidence current,
+
+13
+00:00:43,485 --> 00:00:45,830
+or is it from an older snapshot?
+

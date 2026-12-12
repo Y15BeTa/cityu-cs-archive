@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "project": "PaperTrace",
+  "course": "CS5351 Group 7",
+  "note": "CS5351-2026-2027-project.pdf p9 目录树与 D1–D9；路径相对待验收的项目根。required=false 表示课程标为可选或仅为示例，缺失只告警。",
+  "entries": [
+    {
+      "path": "README.md",
+      "group": "Horizontal",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "p8 + D7：目的与架构、文件组织、offline/live/full 运行方式、真实 GitHub 地址、六道阻断门禁的设计",
+      "checks": [
+        "readme_course_items"
+      ]
+    },
+    {
+      "path": "AGENTS.md",
+      "group": "D3",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "编码代理唯一入口：基线、读写边界、模块、契约、验证"
+    },
+    {
+      "path": "architecture-blueprint.md",
+      "group": "D2",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "根目录唯一正文；docs/architecture 下的同名文件只是入口页"
+    },
+    {
+      "path": "Prompt.md",
+      "group": "D9",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "单一静态启动提示：先计划、等人审、再实现与自验"
+    },
+    {
+      "path": "Report.md",
+      "group": "D6",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "英文；≤10,000 词；12pt 单倍行距 >15 页；姓名学号、相对贡献、每人反思",
+      "checks": [
+        "report_budget"
+      ]
+    },
+    {
+      "path": "docs/req/requirements.yaml",
+      "group": "D1",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "带 ID、类型、陈述、可检测 fit criterion、MoSCoW"
+    },
+    {
+      "path": "docs/req/prd.yaml",
+      "group": "D1",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "机器可读 PRD；与 requirements.yaml 互相追溯"
+    },
+    {
+      "path": "docs/req/req-schema.json",
+      "group": "D1",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "CI 校验注册表所用 schema"
+    },
+    {
+      "path": "docs/ai-use-log.yaml",
+      "group": "D1",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "提交态必须最新；含真实 agent 使用条目"
+    },
+    {
+      "path": "docs/architecture/adr",
+      "group": "D2",
+      "owner": "team",
+      "required": true,
+      "kind": "dir",
+      "pattern": "*.md",
+      "min_files": 1,
+      "note": "至少 001-architecture.md；含 AI 分层上下文、组装、预算、压缩阈值、约束重注入"
+    },
+    {
+      "path": "docs/architecture/invariants.md",
+      "group": "D2",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "每条含陈述、来源需求、执行组件、验证方式、违反时的可执行兜底"
+    },
+    {
+      "path": "docs/architecture/trace-matrix.md",
+      "group": "D2",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "需求 → 组件 → 测试/证据 → 运行监控"
+    },
+    {
+      "path": "docs/architecture/memory-design.md",
+      "group": "D2",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "跨会话/中断/版本的状态、写入与检索、归属、保留、隐私"
+    },
+    {
+      "path": "docs/architecture/option-ledger.md",
+      "group": "D2",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "p5 标可选，p9 目录树列出；本组已有"
+    },
+    {
+      "path": "docs/architecture/permission-model.md",
+      "group": "D2",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "按角色文件级读写；默认无读写，逐路径白名单"
+    },
+    {
+      "path": "docs/architecture/evaluation-logbook.md",
+      "group": "D2",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "p5 标可选，p9 列出；记录架构选择的累积证据"
+    },
+    {
+      "path": "docs/architecture/risk-list.md",
+      "group": "D2",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "p5 标可选，p9 列出；假设与复审触发条件"
+    },
+    {
+      "path": "docs/architecture/evaluation-table.md",
+      "group": "D2",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "候选方案比较与选择理由"
+    },
+    {
+      "path": "docs/architecture/runtime-policy-catalog.md",
+      "group": "D2",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "每条降级/失败路径的系统行为"
+    },
+    {
+      "path": "docs/code-governance/structural-constraints.md",
+      "group": "D3",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "一架构元素一模块；扩展基线不替换；引用 ADR/不变量"
+    },
+    {
+      "path": "docs/code-governance/mcp-tool-manifest.md",
+      "group": "D3",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "可调用工具与角色许可"
+    },
+    {
+      "path": ".opencode/permissions.jsonc",
+      "group": "D3",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "机器可读权限模型与守卫"
+    },
+    {
+      "path": ".opencode/rules.md",
+      "group": "D3",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "始终生效的行为规则；仅人工维护"
+    },
+    {
+      "path": ".agent/rules.md",
+      "group": "D3",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "项目公约：抽象边界、依赖、测试独立、安全改动需 ADR 与人审、规则时效"
+    },
+    {
+      "path": "docs/code-governance/verification-constraints.md",
+      "group": "D4",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "fit criterion 至少一测；不变量至少一负测；回归零退化"
+    },
+    {
+      "path": "docs/review-memo.md",
+      "group": "D4",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "每 PR 一份 memo；含结论 APPROVE/CHANGES REQUIRED/REJECT"
+    },
+    {
+      "path": "docs/debt-register.md",
+      "group": "D4",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "覆盖 AI 时代八类债务"
+    },
+    {
+      "path": "docs/bug-diary.md",
+      "group": "D4",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "症状、复现、分类、根因、修复、暴露的不变量缺口"
+    },
+    {
+      "path": "transcripts",
+      "group": "D5",
+      "owner": "team",
+      "required": true,
+      "kind": "dir",
+      "pattern": "*.md",
+      "exclude": [
+        "README.md"
+      ],
+      "min_files": 5,
+      "note": "命名 <student-id>-<student-name>.md；每人一份标注稿；至少一份 from scratch 全文",
+      "checks": [
+        "transcript_names"
+      ]
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "group": "D7",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "六项阻断门禁；分支保护需 GitHub 实况核对，不在 ZIP 内"
+    },
+    {
+      "path": "src",
+      "group": "D8",
+      "owner": "team",
+      "required": true,
+      "kind": "dir",
+      "min_files": 5,
+      "note": "完整源码；模块名对齐架构元素"
+    },
+    {
+      "path": "test/offline",
+      "group": "D8",
+      "owner": "team",
+      "required": true,
+      "kind": "dir",
+      "min_files": 3,
+      "note": "确定性离线测试"
+    },
+    {
+      "path": "test/live",
+      "group": "D8",
+      "owner": "team",
+      "required": true,
+      "kind": "dir",
+      "min_files": 1,
+      "note": "需 API 的测试；未授权时必须说明，不得用空目录冒充通过"
+    },
+    {
+      "path": "prompts/prompt_v1.0.yaml",
+      "group": "Prompt",
+      "owner": "team",
+      "required": true,
+      "kind": "file",
+      "note": "按实际版本提交；p9 的 v1.1 是示例，不补造未评估版本"
+    }
+  ]
+}

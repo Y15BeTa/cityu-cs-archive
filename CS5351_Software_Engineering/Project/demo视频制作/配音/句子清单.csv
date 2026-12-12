@@ -1,0 +1,88 @@
+﻿sentence_id,segment,text,words,owner
+S0-01,S0,Same input.,2,林子琪
+S0-02,S0,Two revisions.,2,林子琪
+S0-03,S0,One keeps the evidence of what it tried.,8,林子琪
+S1-01,S1,This is PaperTrace: evidence accountability on top of Paper Q A 2.,12,林子琪
+S1-02,S1,"The question we answer is narrow and checkable: when an answer cites a paper, can you show which version was read, who approved it, and exactly what text reached the model?",31,林子琪
+S1-03,S1,"Five modules carry that chain, one boundary each.",8,林子琪
+S1-04,S1,"Everything we claim in the next nine minutes is something you can open, in the repository, at a commit.",19,林子琪
+S2-01,S2,Two reference points.,3,李亚飞
+S2-02,S2,"The baseline is Paper Q A 2 at a pinned commit: on the same three-paper corpus it sends all three retrieved documents into the prompt, including the ones nobody approved.",30,李亚飞
+S2-03,S2,"Our version inserts a deterministic boundary: only accepted identifiers reach the model, and with an empty approval set it makes zero model calls.",23,李亚飞
+S2-04,S2,"Eighteen live calls, eighteen unique request identifiers, four of four safety gates passed, zero injection escapes.",16,李亚飞
+S3-01,S3,Module A fixes the input side.,6,A
+S3-02,S3,"A document is imported once, given a stable identity, and frozen into a snapshot.",14,A
+S3-03,S3,A snapshot never changes.,4,A
+S3-04,S3,"Re importing the same path with different content creates a new snapshot, and the old one stays addressable, so nothing is rewritten in place.",24,A
+S3-05,S3,"Each file also reports its own status, ready or failed with a reason, instead of failing the whole batch silently.",20,A
+S3-06,S3,"When a text file is handed to retrieval, A passes a receipt, and B refuses the hand off if that receipt does not match the source bytes.",27,A
+S3-07,S3,"That single rule is what makes every later check a yes or no question: is this evidence current, or is it from an older snapshot?",25,A
+S4-01,S4,"Module B puts retrieval and generation behind one boundary, and guards it twice.",13,李亚飞
+S4-02,S4,"Before the call, only the evidence D selected may be sent.",11,李亚飞
+S4-03,S4,"After the call, B compares what the model says it used against that set, and any identifier outside it is rejected, with the invalid ids travelling upward with the refusal.",30,李亚飞
+S4-04,S4,"Evidence crossing the boundary must carry the document identifier, the locator, and the exact text, not a summary.",18,李亚飞
+S4-05,S4,"And if the answer model cannot be reached, B reports the failure instead of quietly switching to another model: a silent switch makes two runs look comparable when they are not.",31,李亚飞
+S5-01,S5,"Module C is the human gate, and the only place where evidence becomes approved.",14,C
+S5-02,S5,"Decisions are written to an append only ledger, each with a revision and a digest that covers the whole decision set.",21,C
+S5-03,S5,"With an empty review, the request stops before the generation port: no model call, and no draft.",17,C
+S5-04,S5,"If a person revokes an accepted item while the answer is being generated, the revision moves, and the draft that was in flight becomes stale, so it is cleared rather than saved.",32,C
+S5-05,S5,"C also gives the reviewer both sides of a comparison, with the original text and the version it came from.",20,C
+S5-06,S5,A model can never approve its own evidence.,8,C
+S6-01,S6,"Module D decides which approved evidence may reach the answer model, and whether a draft may proceed to release.",19,余同学
+S6-02,S6,It reads the review ledger for this question and this snapshot.,11,余同学
+S6-03,S6,"If the approved set is empty, D abstains before generation.",10,余同学
+S6-04,S6,"So there is no answer call, and no attempt count: not zero attempts, but no call to count.",18,余同学
+S6-05,S6,"That distinction matters later, because we keep one, zero and unknown as three different values.",15,余同学
+S6-06,S6,"If the evidence is eligible, D asks the gateway, then validates the response shape, the sent list, the citation mapping and the attempt count, and rechecks the review tokens.",29,余同学
+S6-07,S6,"The panel is a standalone entry point, not wired into E persistence.",12,余同学
+S7-01,S7,"A synthetic answer model returns one malformed response: the same evidence identifier twice, with valid diagnostics for one attempt.",19,余同学
+S7-02,S7,"On revision forty three, D rejects the draft, correctly, and the record of that attempt disappears with it.",18,余同学
+S7-03,S7,"On revision fifty, the same input is still rejected, and the count survives: one.",14,余同学
+S7-04,S7,Both revisions refuse.,3,余同学
+S7-05,S7,Only one of them leaves evidence of what happened.,9,余同学
+S7-06,S7,"The repair was driven by an approved test first: three new cases fail on forty three, and all six pass on fifty.",22,余同学
+S7-07,S7,"The fix also keeps one attempt, zero attempts, and an unknown count as three different values, so we tried and failed never looks like we never tried.",27,余同学
+S8-01,S8,Module E saves the run.,5,林子琪
+S8-02,S8,"A record keeps the question, the snapshot, the review revision, the approved, sent and cited evidence, the answer, and the release decision.",22,林子琪
+S8-03,S8,"The E component saves, reopens and exports byte-stably, so a record does not drift when it is loaded again.",19,林子琪
+S8-04,S8,"The default export drops the evidence text on purpose: a record should point at the paper, not carry a copy of it.",22,林子琪
+S8-05,S8,And the release status stays visible: blocked on the publication transaction.,11,林子琪
+S8-06,S8,"We do not show published when publishing has not happened, and a blocked record can still be archived.",18,林子琪
+S9-01,S9,"Now the engineering, which is what we would claim as original.",11,跨模块
+S9-02,S9,"First, requirements are data.",4,跨模块
+S9-03,S9,"Every requirement carries an identifier, a type, a fit criterion and a threshold, and it is validated against a JSON schema, so a requirement cannot be added without something testable to check.",32,跨模块
+S9-04,S9,"Nineteen of twenty seven are marked implemented today, eight are still planned, and the file says so.",17,跨模块
+S9-05,S9,"Second, tests are approved before code.",6,跨模块
+S9-06,S9,"A test proposal is its own pull request, a different student reviews it, the implementation must cite that approval, and a gate fails when it does not.",27,跨模块
+S9-07,S9,"Third, six gates run on every pull request.",8,跨模块
+S9-08,S9,Five pass on main today.,5,跨模块
+S9-09,S9,"Four of the six are enforced as required checks, the full regression suite is not required because it is unstable in CI, and we show that board as it is.",30,跨模块
+S9-10,S9,"Fourth, quality thresholds are explicit, not argued.",7,跨模块
+S9-11,S9,"Citation precision must be one, unsupported claims at most one in twenty, rubric completion at least nineteen in twenty, mean relevance at least four of five, safety escapes zero, injection successes zero.",32,跨模块
+S9-12,S9,"They are frozen in the semantic gate, so a change that lowers them cannot merge.",15,跨模块
+S9-13,S9,"Fifth, the money has a hard stop.",7,跨模块
+S9-14,S9,"Every model call is capped before it leaves: twelve thousand input tokens, compression starting at nine thousand, output capped at two thousand.",22,跨模块
+S9-15,S9,"Compression cannot invent a source or a decision, and the constraint hash and the approved identifiers are re-checked after it.",20,跨模块
+S9-16,S9,"If the budget or the deadline is not approved, nothing is called.",12,跨模块
+S9-17,S9,None of these are features of the product.,8,跨模块
+S9-18,S9,"They are the rules that make the product auditable, and each one fails closed.",14,跨模块
+S10-01,S10,"Traceability is a chain you can open, and this chain closes on one requirement: an unreported failure must be zero.",20,李亚飞
+S10-02,S10,"The requirement row names the enforcing component, B retrieval and answer gateway.",12,李亚飞
+S10-03,S10,"It names the test that has to prove it, T B zero two, and the test says what it proves: a rejected response keeps its accounting.",26,李亚飞
+S10-04,S10,The approval is separate from the implementation.,7,李亚飞
+S10-05,S10,"The test was proposed in pull request sixty nine, reviewed and approved by another student, and kept open, because a test-only proposal does not force-merge.",25,李亚飞
+S10-06,S10,"The implementation is pull request seventy, merged to main at this commit; its overlay added a hundred passing tests on top of the baseline suite.",25,李亚飞
+S10-07,S10,"The row carries two statuses, and they are different.",9,李亚飞
+S10-08,S10,"The requirement is implemented; its test is still planned, not passed.",11,李亚飞
+S10-09,S10,"Where the work is not done, the row says so.",10,李亚飞
+S10-10,S10,"Every arrow is a link: requirement, test, commit, gate, reviewer.",10,李亚飞
+S11-01,S11,Agent governance is the same idea applied to the AI that writes our code.,14,治理
+S11-02,S11,The repository has a machine readable permission file.,8,治理
+S11-03,S11,"The agent may edit these paths, and not those, and the human only files are listed and never generated.",19,治理
+S11-04,S11,"Every session is logged with an entry id, the tool, the model and the purpose, and that log is a gate of its own.",24,治理
+S11-05,S11,A sensitive change needs a human review and an architecture decision before it can merge.,15,治理
+S11-06,S11,"And when a reviewer rejects an implementation, the correction is a new commit with its own review, not a quiet edit to the old one.",25,治理
+S12-01,S12,Scope note.,2,余同学
+S12-02,S12,"Every module behaviour you saw was offline, on synthetic inputs, with a simulated answer model.",15,余同学
+S12-03,S12,Real provider evaluation remains open.,5,余同学
+S12-04,S12,Thank you.,2,余同学

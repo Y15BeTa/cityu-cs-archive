@@ -1,0 +1,64 @@
+1
+00:00:00,000 --> 00:00:03,514
+Traceability is a chain you can open, and
+
+2
+00:00:03,614 --> 00:00:10,000
+this chain closes on one requirement: an unreported failure must be zero.
+
+3
+00:00:10,050 --> 00:00:14,529
+The requirement row names the enforcing component, B retrieval and
+
+4
+00:00:14,629 --> 00:00:15,620
+answer gateway.
+
+5
+00:00:15,670 --> 00:00:21,038
+It names the test that has to prove it, T B zero two, and
+
+6
+00:00:21,138 --> 00:00:27,900
+the test says what it proves: a rejected response keeps its accounting.
+
+7
+00:00:27,950 --> 00:00:31,320
+The approval is separate from the implementation.
+
+8
+00:00:31,370 --> 00:00:36,082
+The test was proposed in pull request sixty nine, reviewed and
+
+9
+00:00:36,182 --> 00:00:39,419
+approved by another student, and kept open,
+
+10
+00:00:39,519 --> 00:00:43,350
+because a test-only proposal does not force-merge.
+
+11
+00:00:43,400 --> 00:00:49,582
+The implementation is pull request seventy, merged to main at this commit;
+
+12
+00:00:49,682 --> 00:00:55,660
+its overlay added a hundred passing tests on top of the baseline suite.
+
+13
+00:00:55,710 --> 00:01:00,000
+The row carries two statuses, and they are different.
+
+14
+00:01:00,050 --> 00:01:05,240
+The requirement is implemented; its test is still planned, not passed.
+
+15
+00:01:05,290 --> 00:01:10,140
+Where the work is not done, the row says so.
+
+16
+00:01:10,190 --> 00:01:14,950
+Every arrow is a link: requirement, test, commit, gate, reviewer.
+

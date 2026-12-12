@@ -1,0 +1,546 @@
+schema_version: 1
+entries:
+- entry_id: B-TEST-SCOPE-CLEANUP-20261122-01
+  timestamp: '2026-11-22T10:19:14+08:00'
+  tool: Codex desktop
+  model: session model identifier not independently verified
+  purpose: 按PR9独立审查结果清理测试提案文件范围并澄清测试函数与参数化用例计数
+  scope:
+  - artifacts/verification/module-B-b0-blocked-2026-11-19.json
+  - artifacts/verification/module-B-b0-blocked-2026-11-19.md
+  - artifacts/verification/module-B-b1-opencode-blocked-2026-11-19.md
+  - artifacts/verification/module-B-paperqa-smoke-recovered-2026-11-19.json
+  - artifacts/verification/module-B-pr12-review-test-remediation-2026-11-21.md
+  - artifacts/verification/module-B-recovery-and-pr5-review-2026-11-19.md
+  - docs/team/designs/module-B/plan-v2.1.md
+  - docs/team/designs/module-B/test-design-v2.1.md
+  - docs/ai-use-log.yaml
+  status: test-proposal-cleaned-awaiting-independent-review
+  approvals:
+  - 学生转述PR9独立审查结果并明确要求据此修改、验证及推进下一步
+  verification:
+  - 不修改test/offline/test_retrieval.py或四个synthetic fixtures
+  - 删除门禁不允许的六个artifacts/verification文件
+  - 明确41个测试函数、61个collected cases及最新8个函数展开为11个用例
+  limitations:
+  - 本次不构成对新精确提交的独立Approve
+  - 仓库规则禁止代理push或merge，最终提交仍须由学生推送并由非作者队友审核
+- entry_id: INIT-20261113-01
+  timestamp: '2026-11-13T11:42:18.324716+00:00'
+  tool: Hermes Agent Desktop (initialization assistance, not OpenCode student session)
+  model: gpt-6.1-sol (runtime-reported, no separate provider verification)
+  purpose: 课程原文核对、独立Git基线、架构与团队材料、共享契约和离线测试基础
+  scope:
+  - docs
+  - shared-contracts
+  - offline-test-and-CI-foundation
+  status: initialization-assisted-not-student-approved
+  approvals: []
+  verification:
+  - 真实执行日志保存在artifacts/verification；具体通过与未执行以最终状态报告为准
+  limitations:
+  - 本轮未调用PaperQA2模型或读取提供商凭据
+  - 本轮未替学生进行测试/计划批准
+  - 本轮不是学生OpenCode监督会话或个人贡献
+  - 保护文件写入工具曾返回确认超时，但只读回查AGENTS.md实际已存在；未重试写入，未将其视为学生人工批准
+  - 五模块业务待成员开发，GitHub创建/推送/分支保护待授权
+- entry_id: INIT-20261113-02
+  timestamp: '2026-11-13T12:14:15Z'
+  tool: Hermes delegate_task / parent verification
+  model: gpt-6-luna (runtime-selected subagent); gpt-6.1-sol (parent)
+  purpose: 对指定团队文档做一次只读一致性复核；核实并修复C/D初始审核revision的陈旧说明
+  scope:
+  - docs/team/module-C.md
+  - docs/team/module-D.md
+  - docs/reviews/initialization-document-review.md
+  status: completed-ai-review-not-human-approval
+  approvals: []
+  verification:
+  - 子任务已完成，实际任务元数据model=gpt-6-luna；主控逐项核对发现
+  - 直接pytest退出0，170 passed；Ruff及mypy通过；源码冻结与46项必需文件核对通过
+  limitations:
+  - AI文档审查不是学生事前测试批准、PR人工APPROVE或D5会话
+  - 仅指定文档范围；未进行PaperQA2真实模型评估、GitHub写入或完整上游回归
+  - 编码/审查助手推理消耗其渠道额度；COST-01零调用仅指产品初始化验证和离线测试
+- entry_id: UNBLOCK-20261114-01
+  timestamp: '2026-11-14T10:40:02.555991+00:00'
+  tool: Hermes Agent Desktop with parallel implementation and independent AI verification
+  model: gpt-6.1-sol (parent runtime-reported); delegated model identities not independently verified
+  purpose: 修复开发权限、实现GitHub证据和完整回归校验、验证固定PaperQA2离线接口、简化团队入口
+  scope:
+  - development-governance-and-OpenCode-configuration
+  - executable-CI-evidence-verifiers-and-regression-runner
+  - offline-PaperQA2-technical-smoke-not-business-implementation
+  - team-onboarding-and-module-taskbooks
+  status: engineering-repair-not-student-approval
+  approvals:
+  - 用户授权PaperTrace项目范围修复、依赖安装、专用分支提交及PR；不是课程学生事前测试批准
+  verification:
+  - 原始170项初始化离线测试复跑通过；原上游核心、包、测试、pyproject和uv.lock无diff
+  - 门禁与完整回归执行器定向正负测试真实运行，结果以本轮artifacts及最终验收为准
+  - 具体OpenCode模拟、PaperQA2真实对象离线链路、GitHub检查与未完成条件分别记录，不混称
+  limitations:
+  - 不替学生开发A–E正式业务、不签署学生测试或计划批准、不冒充D5正式OpenCode贡献
+  - 不读取私人模型凭据、不进行未获准收费或私人数据调用；mock输出不是真实语义质量评估
+  - CI可见状态不等于分支保护强制生效；私有仓库保护API仍返回套餐限制403
+- entry_id: CLOSEOUT-20261114-01
+  timestamp: '2026-11-14T13:19:37.142685+00:00'
+  tool: Hermes Agent Desktop with bounded configuration helper and independent AI review
+  model: gpt-6.1-sol (parent runtime-reported); gpt-6-luna (delegation metadata, not separate provider attestation)
+  purpose: 续接931cea6，仅收尾语义验证器的请求材料、实际运行依赖绑定及Gate4准确触发
+  scope:
+  - scripts/semantic_evidence.py
+  - scripts/semantic_changes.py
+  - scripts/gate_evidence.py-trusted-helper-list
+  - semantic-schema-contract-and-positive-negative-regressions
+  status: engineering-repair-not-student-approval
+  approvals:
+  - 用户授权继续本地专用分支修复、验证、推送和创建人工审核PR；不得合并main
+  verification:
+  - 请求替换及改锁重绑定head误放行、无关工具配置误触发均先复现，再做正负回归
+  - 全部团队离线299 passed、0 skip；原250项保留；PaperQA2离线集成1 passed
+  - Ruff和mypy通过；静态门禁与schema通过；实际隔离runtime的83包与锁逐包核对通过
+  - 独立复核与最终提交对应证据见artifacts/verification/closeout-semantic.json，不以本日志冒充审核批准
+  limitations:
+  - 不代写A–E正式功能，不代签学生测试/计划批准，不把mock工具会话当D5或真实模型质量
+  - 未调用任何产品模型或使用私人模型凭据；完整上游此前真实FAIL及9个未授权live不改写
+  - 新门禁采纳、真实学生审批、模型预算及独立评分仍需真实人员；不自批bootstrap
+- entry_id: FINAL-CI-20261114-01
+  timestamp: '2026-11-14T14:30:21.251883+00:00'
+  tool: Hermes Agent Desktop with bounded read-only Scout and Verifier
+  model: gpt-6.1-sol (parent runtime-reported); gpt-6-luna (delegation metadata)
+  purpose: 核验并修复PR和main push事件职责，保留真实审批回放，明确一次人工采纳与五人开工入口
+  scope:
+  - Actions-event-context-and-native-merged-PR-evidence-replay
+  - existing-bootstrap-and-team-start-documents
+  status: engineering-closeout-not-human-approval
+  approvals:
+  - 用户授权现有分支/PR收尾；明确禁止合并main、伪造学生批准、未授权费用
+  verification:
+  - 最小旧workflow及验证器路径复现push缺PR号，再加正常PR/main、撤销/未批准变更/异常事件与原生API形状正负测试
+  - 全部团队离线332 passed、0 skip；保留299项；PaperQA2离线smoke1 passed；Ruff/mypy通过
+  - 实际bash选择器、CLI上下文与合并后语义材料回放均有合成Git历史测试；独立AI复核见本轮验证artifact
+  limitations:
+  - 未实施真实main合并；合并后CI仅离线事件模拟，不冒称已在远端main运行通过
+  - 不代写A–E业务；真实Plan/测试/PR审核/D5过程及课程共享起点接受边界须学生/教师完成
+  - 原full上游FAIL/限时、9 live未授权、真实模型质量未评估和私有保护限制保持不变
+  - 不自设bootstrap PASS或取消六门；本轮不使用产品模型凭据/收费调用
+- entry_id: C-TEST-20261116-01
+  timestamp: '2026-11-16T04:16:10+00:00'
+  tool: OpenCode 2.0.12 agent papertrace-build-C
+  model: deepseek/deepseek-v4-flash
+  purpose: 只为模块 C 准备离线测试和合成 fixture，不实现审核源码
+  scope:
+  - test/offline/test_review.py
+  - test/fixtures/review
+  status: test-preparation-awaiting-non-author-approval
+  approvals:
+  - 学生李宇轩于 2026-11-16 指示按已批准计划继续，范围只限测试准备；不是另一位学生的 GitHub 测试批准
+  verification:
+  - OpenCode 会话 ses_e1d73cf71ffeUeHwhiDtLbKqE9 写入上述测试和 fixture
+  - 命令 .venv/bin/python -m pytest -c papertrace.pytest.ini test/offline 退出码 1
+  - test_review.py 24 项失败，断言为 papertrace.review 不存在
+  - 同次运行 326 passed、2 skipped；另外 4 个非 C 失败未改对应文件
+  limitations:
+  - 未创建 src/papertrace/review，本记录不授权实现
+  - 没有非作者对具体测试 commit 的 GitHub Approve
+  - 未把 24 项预期红灯改成通过，也未处理同次运行里 4 个既有失败
+- entry_id: C-LINT-20261116-01
+  timestamp: '2026-11-16T12:59:07+00:00'
+  tool: OpenCode 2.0.12 agent papertrace-build-C
+  model: deepseek/deepseek-v4-flash
+  purpose: 只修正模块 C 测试里一处 ruff B905，不实现审核源码
+  scope:
+  - test/offline/test_review.py
+  status: test-preparation-awaiting-non-author-approval
+  approvals:
+  - 学生李宇轩于 2026-11-16 指示继续处理静态检查失败；不是另一位学生的 GitHub 测试批准
+  verification:
+  - OpenCode 会话 ses_e1b8f7f0dffeX2cj0a3kWCsFpS 只把 zip 调用改为 strict=False
+  - git diff 仅 test/offline/test_review.py 一行
+  - .venv/bin/python -m ruff check --config papertrace.ruff.toml test/offline/test_review.py 退出码 0
+  limitations:
+  - 未写 src/papertrace/review，本记录不授权实现
+  - 没有非作者对具体测试 commit 的 GitHub Approve
+  - 24 项预期红灯保持不变
+- entry_id: C-SRC-20261117-01
+  timestamp: '2026-11-17T13:40:00+00:00'
+  tool: OpenCode 2.0.12 agent papertrace-build-C
+  model: deepseek/deepseek-v4-flash
+  purpose: 在非作者批准测试 PR #2 之后，实现模块 C 追加审核账本
+  scope:
+  - src/papertrace/review
+  - docs/team/designs/module-C/review-ledger.md
+  - docs/architecture/adr/003-review-ledger.md
+  status: implementation-awaiting-second-review
+  approvals:
+  - yafeili39-arch 在 GitHub PR #2 对当前测试改动给出 Approve，review id 5923403535，具有写权限，不是作者 Andylee56-cyber
+  - 学生李宇轩于 2026-11-17 指示在该批准后继续实现；这不是实现 PR 的第二次批准
+  verification:
+  - OpenCode 会话 ses_e164aedf1ffe7nvZuzS2o3GVQg 写入 src/papertrace/review 与设计记录
+  - .venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_review.py 结果 24 passed
+  - .venv/bin/python -m mypy --config-file mypy.ini src/papertrace 无错误
+  - 全量 test/offline 为 350 passed、2 skipped、4 failed；4 个失败来自本次未修改的既有文件
+  limitations:
+  - ADR-003 只是为了让实现 PR 引用架构决定，不是第二次人工批准
+  - ruff 仍报既有 scripts/paperqa_smoke.py 的 I001，本轮未改该文件
+  - 测试 PR #2 保持打开，不合并
+- entry_id: C-SRC-20261117-02
+  timestamp: '2026-11-17T15:55:00+00:00'
+  tool: OpenCode 2.0.12 agent papertrace-build-C
+  model: deepseek/deepseek-v4-flash
+  purpose: 非法 reviewer_ref 或 question_id 在拒绝时不得留下空账本文件
+  scope:
+  - src/papertrace/review/service.py
+  status: implementation-awaiting-second-review
+  approvals:
+  - 沿用 yafeili39-arch 对测试 PR #2 的 Approve，review id 5923403535
+  - 学生李宇轩于 2026-11-17 要求按同学意见补上写入前校验；这不是实现 PR 的批准
+  verification:
+  - not-a-reviewer 在打开文件前抛出 ValueError，目录里没有 jsonl
+  - not-a-question 在打开文件前抛出 ReviewScopeError，目录里没有 jsonl
+  - test/offline/test_review.py 仍为 24 passed
+  - ruff 与 mypy 检查 src/papertrace/review 通过
+  limitations:
+  - 未修改已批准的 test/offline/test_review.py。改动该文件会使 test-approval 变为 approved-test-or-plan-file-changed-after-approval
+  - 实现 PR 仍等待另一位同学批准最新提交
+- entry_id: C-SRC-20261118-01
+  timestamp: '2026-11-18T04:10:00+00:00'
+  tool: Cursor
+  model: grok-4.7
+  purpose: 空账本清理必须在仍持有锁时完成，避免并发写入时删掉另一个请求正在使用的账本
+  scope:
+  - src/papertrace/review/service.py
+  status: implementation-awaiting-second-review
+  approvals:
+  - 沿用 yafeili39-arch 对测试 PR #2 的 Approve，review id 5923403535
+  - 学生李宇轩于 2026-11-18 要求核实同学提出的并发清理问题；这不是实现 PR 的批准
+  verification:
+  - 30 轮两个进程同时写入同一问题，失败 0；成功写入的 jsonl 都还在
+  - not-a-reviewer 仍抛出 ValueError，目录里没有 jsonl
+  - not-a-question 仍抛出 ReviewScopeError，目录里没有 jsonl
+  - test/offline/test_review.py 仍为 24 passed
+  - 按 papertrace.ruff.toml 与 mypy.ini 检查 src/papertrace/review 通过
+  limitations:
+  - 未修改已批准的 test/offline/test_review.py
+  - 并发检查是本地脚本，没有写进仓库
+  - 实现 PR 仍等待另一位同学批准这次新提交
+- entry_id: C-SRC-20261119-01
+  timestamp: '2026-11-19T09:20:00+00:00'
+  tool: Cursor
+  model: grok-4.7
+  purpose: 原测试批准人账号被删除后，按 537Lab 对 3339b75 的新批准，重新提交同一份模块 C 实现
+  scope:
+  - src/papertrace/review/service.py
+  - src/papertrace/review/view.py
+  - src/papertrace/review/__init__.py
+  - docs/architecture/adr/003-review-ledger.md
+  - docs/team/designs/module-C/review-ledger.md
+  status: implementation-awaiting-second-review
+  approvals:
+  - 537Lab 于 2026-11-19T09:13:17Z 批准测试 PR #2 的提交 3339b75a6b87e3463465bf4b6a896723e02ab4f2，review id 5972210357
+  - 学生李宇轩于 2026-11-19 要求在该批准之后重新提交实现；这不是实现 PR 的批准
+  verification:
+  - 审核源码与 cb1e6b7ad0161768a61421b34d5c8199fe5cf61a 相同
+  - 未修改已批准的 test/offline/test_review.py
+  limitations:
+  - 这不是新的功能改动
+  - 新的实现 PR 仍等待另一位没有编写这些源码的同学批准最新提交
+- entry_id: B-TEST-20261120-01
+  timestamp: '2026-11-20T22:45:44+08:00'
+  tool: OpenCode agent papertrace-build-B with Codex Desktop orchestration and verification
+  model: cityu/CS5351/DeepSeek-V4-Flash for OpenCode sessions; Codex runtime model not independently attested
+  purpose: 按已批准的模块 B v2.1 计划准备离线 RED 测试、合成 fixtures、测试设计和真实验证记录，不实现业务源码
+  scope:
+  - test/offline/test_retrieval.py
+  - test/fixtures/retrieval
+  - docs/team/designs/module-B/test-design-v2.1.md
+  - artifacts/verification/module-B-b1-opencode-blocked-2026-11-19.md
+  - docs/ai-use-log.yaml
+  status: test-preparation-awaiting-non-author-approval
+  approvals:
+  - 学生于 2026-11-20 明确授权按已批准 Plan v2.1 进行受控 OpenCode B1 测试准备，并逐次授权受限会话；这些授权不是非作者对精确测试提交的 GitHub Approve
+  - 学生授权创建本地提交、单次推送并创建 PR #9；该授权及 PR 中的 COMMENT review 都不是测试批准
+  verification:
+  - OpenCode 会话 ses_e0b52e19cffeKNNWGvabD35xQ7 创建四个 synthetic fixtures；会话 ses_e075ae192ffeqS0IgLofyGjpFw 创建测试并修正 fake 动态加载登记
+  - OpenCode 会话 ses_e0745d58fffei0NNwkEjinDmtc 回写实际 B1 API 提案、RED 结果和未批准边界；Codex 随后仅修正四处事实一致性表述
+  - 精确提交 4e88d04d7c35b92cf665e1f5be025e9d5584a1db 的模块测试收集 48 项，3 passed、45 个预期 RED，失败均明确指向 papertrace.retrieval.gateway 尚未实现
+  - schema gate 通过；Ruff 0.17.5 检查两个新增 Python 文件通过；全仓 Ruff 唯一报错为本 PR 未修改的 scripts/paperqa_smoke.py:37 I001
+  - test/offline 全量为 353 passed、51 failed，其中 45 个是 B1 预期 RED，另外 6 个既有或环境失败没有通过修改 B 测试掩盖
+  - PR #9 当前 Review 为 COMMENT 而非 APPROVE；test-approval 的 test-proposal-only-do-not-merge-red-tests 阻塞符合 B1 阶段预期
+  limitations:
+  - CityU provider 多次返回 reasoning_text HTTP 400；没有切换 provider、没有使用 --auto，也没有自动循环重试
+  - 恢复设计会话做事实更正时，本机 opencode 在模型调用前拒绝 V2 权限配置且 opencode2 不存在；因此由 Codex 做四处机械文档修正，没有发生新的模型请求
+  - 批准 runtime 缺少 Ruff 和 mypy 模块，未下载依赖或修改锁；补充 Ruff 来自已有只读本地环境
+  - 未创建 src/papertrace/retrieval，未修改共享契约、其他模块、依赖、CI 或冻结上游；B2 仍为 NOT_STARTED
+  - 本条披露会产生新的 PR head；必须由未参与 B1 测试编写的学生重新审核并批准新的精确提交后才能进入 B2
+- entry_id: B-TEST-20261121-02
+  timestamp: '2026-11-21T18:41:15+08:00'
+  tool: Codex Desktop
+  model: Codex runtime model not independently attested
+  purpose: 按 PR #12 正式 Request Changes 增补 page-only 来源校验与真实 PaperQA2 Docs API 桥接的 RED 回归约束
+  scope:
+  - test/offline/test_retrieval.py
+  - docs/team/designs/module-B/test-design-v2.1.md
+  - docs/team/designs/module-B/plan-v2.1.md
+  - artifacts/verification/module-B-pr12-review-test-remediation-2026-11-21.md
+  - docs/ai-use-log.yaml
+  status: test-remediation-awaiting-non-author-approval
+  approvals:
+  - PR #12 review PRR_kwDOVtJ17M8AAAABZeU9_g 对 ea1bfed 提出三项阻塞；这不是对新增测试的批准
+  - 旧 PR #9 Approve 只绑定 7833527，不覆盖本次新增测试版本
+  verification:
+  - 新增两项定向测试在无 B2 源码的测试分支得到 2 failed、48 deselected，失败明确指向 gateway 尚未实现
+  - Python 语法编译通过；Ruff 检查 test/offline/test_retrieval.py 通过；git diff --check 通过
+  limitations:
+  - 本轮尚未修改任何 src 文件，也未声称真实 PaperQA2 bridge 已完成
+  - 新测试必须由未参与测试编写的同学在 PR #9 对新的精确 head 重新 Approve
+- entry_id: B-TEST-20261122-03
+  timestamp: '2026-11-22T09:10:55+08:00'
+  tool: Codex Desktop review-regression preparation and local RED verification
+  model: Codex runtime model not independently attested
+  purpose: 将 PR #12 第二轮 Review 的 stable identity、actual sent、generation policy/budget 与 concrete failure taxonomy 阻塞编码成 B1 synthetic RED 回归
+  scope:
+  - test/offline/test_retrieval.py
+  - docs/team/designs/module-B/test-design-v2.1.md
+  - docs/ai-use-log.yaml
+  status: test-remediation-awaiting-non-author-approval
+  approvals:
+  - 监督学生于 2026-11-22 要求继续完成前面未完成的 B 模块工作；这授权本轮测试准备，不是对新测试 head 的独立 Approve、实现批准或合并授权
+  - PR #12 review 6007155751 对 a79ace7 提出五项阻塞；其中 mypy 已在实现分支独立修复，其余四项需先增补获批回归
+  verification:
+  - Ruff 0.17.5 检查 test/offline/test_retrieval.py 通过
+  - 新增参数化用例共 11 项，对 PR #12 当前 e2c05a8 源码组合运行结果为 50 passed、11 failed；原 50 项保持通过
+  - 失败分别覆盖 upstream Context.id/summary 改变 identity、serializer 后 sent 不实、model/output/input policy 未绑定，以及 concrete timeout/parse/stage 分类丢失
+  limitations:
+  - 本轮没有修改 src、shared contracts、CI、依赖、锁、冻结上游、其他模块或远端权限
+  - 组合 RED 使用现有本地 pytest 且未加载 pytest-socket；全部 collaborator 为 synthetic recorder，没有真实网络、provider、凭据或论文
+  - PR #9 新 head 必须由未参与本轮测试编写的学生重新 Approve，批准前不得继续相应业务实现
+  - 不合并 PR #9 或 PR #12，不自动重试或切换模型
+- entry_id: C-SRC-20261120-01
+  timestamp: '2026-11-20T14:20:00+00:00'
+  tool: Cursor
+  model: grok-4.7
+  purpose: PR #7 合并后测试 PR #2 被标成已合并，main 回放失败。PR #10 已把实现从 main 撤下，现按该合并时间之后重新提交同一份模块 C 源码
+  scope:
+  - src/papertrace/review/service.py
+  - src/papertrace/review/view.py
+  - src/papertrace/review/__init__.py
+  status: implementation-awaiting-second-review
+  approvals:
+  - 537Lab 于 2026-11-19T09:13:17Z 批准测试 PR #2 的提交 3339b75a6b87e3463465bf4b6a896723e02ab4f2，review id 5972210357
+  - 学生李宇轩于 2026-11-20 要求在测试 PR 已合并之后重新提交实现；这不是实现 PR 的批准
+  verification:
+  - 三份审核源码与 91d703d1d27c50d63674012e0cfe61c61e715e37 相同
+  - 未修改已批准的 test/offline/test_review.py 和 test/fixtures/review
+  limitations:
+  - 这不是新的功能改动
+  - 新的实现 PR 仍等待另一位没有编写这些源码的同学批准最新提交
+- entry_id: B-SRC-20261122-01
+  timestamp: '2026-11-22T11:19:59+08:00'
+  tool: OpenCode single-turn patch generation followed by Codex Desktop application, review remediation, and offline verification
+  model: cityu/CS5351/DeepSeek-V4-Flash for the previously authorized source patch; Codex runtime model not independently attested
+  purpose: 基于已独立批准的 PR #9 精确测试 head 实现模块 B 检索与受控生成桥，并修复 PR #12 review 编码成的 11 项阻塞回归
+  scope:
+  - src/papertrace/retrieval/__init__.py
+  - src/papertrace/retrieval/gateway.py
+  - src/papertrace/retrieval/service.py
+  - src/papertrace/retrieval/view.py
+  - artifacts/verification/module-B-b2-implementation-2026-11-22.md
+  - docs/ai-use-log.yaml
+  status: implementation-local-awaiting-human-push-and-independent-review
+  approvals:
+  - PR #9 精确 head 4d44f6dc7b009108aa82edb814605fe7c8086f39 于 2026-11-22T02:48:52Z 获 ziqilin669 的 GitHub APPROVED；实现提交先基于该测试 head 完成，再只把 B2 实现与披露重放到 origin/main，避免实现 PR 夹带测试 PR
+  - 用户确认 PR #9 已批准并要求继续下一步工作；这授权本地 B2 实现与已批准离线验证，不等于实现 PR 审批、推送、合并或真实模型调用授权
+  verification:
+  - test/offline/test_retrieval.py 使用禁用插件自动加载的现有解释器运行，61 passed；未调用真实模型、provider 或网络
+  - Ruff 检查 src/papertrace/retrieval 通过；mypy 检查 src/papertrace 9 个文件通过；schema gate 27 项要求通过；compileall 与 git diff --check 通过
+  - 修复覆盖固定来源定位生成稳定 chunk identity、最终 serializer 实际发送集合、provider/model 与输出上限绑定、最终输入预算拒绝，以及 aadd/aget/source decode 的阶段和重试分类
+  limitations:
+  - 全量 offline collection 因现有解释器缺少 pytest_socket 在 test_initialization_edges.py 停止；未下载依赖、未跳过或放宽测试来冒充通过
+  - 全仓 Ruff 唯一仍报既有 scripts/paperqa_smoke.py:37 I001；本轮未修改该无关文件
+  - 没有修改测试、fixtures、共享 contracts、其他模块、依赖、锁、CI、冻结上游或远端权限；没有代理 push 或 merge
+  - 后续须由用户推送本地实现分支，创建正文含 Test approval PR: #9 的新实现 PR，并由独立同学审查其精确最新 head
+- entry_id: B-TEST-20261123-SENT
+  timestamp: '2026-11-23T11:26:39+08:00'
+  tool: Codex Desktop
+  model: Codex runtime model not independently attested
+  purpose: 为 PR #23 准备 B 生成端口越界 sent 的离线测试，并确认 B 到 D 的失败返回契约
+  scope:
+  - test/offline/test_retrieval.py
+  - test/fixtures/retrieval/fake_adapter.py
+  - docs/ai-use-log.yaml
+  status: test-proposal-awaiting-independent-approval
+  approvals:
+  - 用户要求推进 B 测试、创建 PR #23，并根据队友反馈补充正式披露
+  - 用户提供的复核反馈称 8a4d5004 的测试设计无新增修改意见，正式批准待披露补齐后复核
+  verification:
+  - Codex 在禁用插件自动加载并启用 pytest-socket 的环境中运行 B 离线测试，62 项通过、3 项预期失败
+  - 三项预期失败覆盖混入未知 ID、混入已批准但未选中的 ID，以及全部越界
+  - 引用回归通过受控适配器与 fake 上游验证 b1 映射，以及 b999 在原文和未知引用诊断中的保留
+  limitations:
+  - 使用合成数据和 fake 上游，真实模型调用为零
+  - 本次披露提交仅追加日志，源码实现待独立审核批准后推进
+- entry_id: B-SRC-20261123-SENT
+  timestamp: '2026-11-23T12:00:26+08:00'
+  tool: Codex Desktop
+  model: Codex runtime model not independently attested
+  purpose: 实现已获独立批准的 B 生成端口越界 sent 拒绝契约
+  scope:
+  - src/papertrace/retrieval/service.py
+  - docs/ai-use-log.yaml
+  status: implementation-local-awaiting-independent-review
+  approvals:
+  - GitHub 审核人 ziqilin669 正式批准 PR 23 的精确测试提交 8411f8b2a74e71b1c4fe93ab5f4f5a453664f944
+  - 用户在获得测试审批后要求继续实现
+  verification:
+  - B 模块离线测试 65 项通过，包含三项原预期失败
+  - B 目录和对应测试的 Ruff 检查通过，src/papertrace 的 mypy 检查通过
+  limitations:
+  - 本轮未修改获批测试、共享契约或 D 模块
+  - 使用合成数据，真实模型调用为零，本轮未重跑完整团队回归
+- entry_id: B-TEST-20261123-ACCOUNTING
+  timestamp: '2026-11-23T13:30:00+08:00'
+  tool: Codex Desktop
+  model: Codex runtime model not independently attested
+  purpose: 按用户已确认计划准备 B 生成调用账目四项离线测试
+  scope:
+  - test/offline/test_retrieval.py
+  - docs/team/designs/module-B/generation-accounting-plan.txt
+  - docs/ai-use-log.yaml
+  status: test-proposal-awaiting-independent-approval
+  approvals:
+  - 用户明确确认本轮调用账目计划，并要求提交可审核测试
+  verification:
+  - 在 B 越界 sent 修复源码上运行，65 项通过、4 项预期失败；Ruff 通过
+  - fake 回答模型分别验证未调用、未知、调用一次、调用后异常的账目要求
+  limitations:
+  - 本轮仅准备测试与计划，未实现调用账目源码
+  - 真实产品模型调用为零；测试基于尚待实现审查的 PR 25
+- entry_id: B-TEST-20261123-ACCOUNTING-ZERO-CONTROL
+  timestamp: '2026-11-23T13:42:27+08:00'
+  tool: Codex Desktop
+  model: Codex runtime model not independently attested
+  purpose: 根据 PR 27 的审查反馈补充真实 B 适配器进入 aquery 后的零次回答模型调用对照
+  scope:
+  - test/offline/test_retrieval.py
+  - docs/team/designs/module-B/generation-accounting-plan.txt
+  - docs/ai-use-log.yaml
+  status: revised-test-proposal-awaiting-independent-approval
+  approvals:
+  - 用户提供队友对 10ef7a82 的审查反馈，要求补对照后复核
+  verification:
+  - aquery 执行一次，独立 call_single 探针记录零次；新增用例在缺少 accounting 字段处按预期失败
+  - B 离线测试 65 项通过、5 项预期失败；Ruff 与 git diff --check 通过
+  limitations:
+  - 使用真实 B 适配器和合成上游，真实产品模型调用为零
+  - 仅追加测试、计划与披露，等待本次测试提交的正式独立审批
+- entry_id: B-OPENCODE-20261123-PR25
+  timestamp: '2026-11-23T18:45:45+08:00'
+  tool: OpenCode v2.0.12 + Codex Desktop supervisor
+  model: cityu/CS5351/DeepSeek-V4-Flash
+  purpose: 实现获批的越界 sent 拒绝
+  scope:
+  - src/papertrace/retrieval/service.py
+  - docs/ai-use-log.yaml
+  status: implementation-local-awaiting-independent-review
+  approvals:
+  - 用户明确授权该模型、所需仓库上下文和两个临时工作副本内的 B 源码修改。
+  - 沿用本会话此前已核实的精确测试批准 PR23 / 8411f8b2；本轮未新增真人批准。
+  verification:
+  - B 离线测试 65 项通过；模块 Ruff 和 mypy 通过。
+  - 获批测试未修改。
+  limitations:
+  - OpenCode 会话 ses_df871cff5ffeqg0GEOYJctn7Vf
+  - 多轮尝试因 reasoning_text HTTP400 中断，改用同模型附件单轮输出补丁。
+  - Codex 将新增字段放在既有字段之后以保留位置参数兼容性，并将 reported sent 只物化一次。
+  - 流以 ECONNRESET 结束，但输出有完整补丁；Codex 提取、检查并应用补丁。
+  - 开发助手模型实际已调用；产品模型与论文质量评估未运行。
+  - 全量离线回归 414 passed、7 failed，退出码 1。失败节点涉及 contracts、full_regression、gates、opencode_workflow、semantic_evidence，未判定其因果归属。
+  - 对获批测试提交重放这 7 个失败节点，7 项均复现；证据与全量回归在相同本地验证环境运行。
+  - 复审准备时将越界校验放在引用读取前，阻断结果仅返回诊断 ID；核对最终源码 blob 与既有 PR 25 源码完全相同。
+  - 远端门禁、本次实现独立人审和最终合并待完成。
+- entry_id: B-OPENCODE-20261123-PR27
+  timestamp: '2026-11-23T18:45:45+08:00'
+  tool: OpenCode v2.0.12 + Codex Desktop supervisor
+  model: cityu/CS5351/DeepSeek-V4-Flash
+  purpose: 实现获批的回答模型调用账目
+  scope:
+  - src/papertrace/retrieval/service.py
+  - docs/ai-use-log.yaml
+  status: implementation-local-awaiting-independent-review
+  approvals:
+  - 用户明确授权该模型、所需仓库上下文和两个临时工作副本内的 B 源码修改。
+  - 沿用本会话此前已核实的精确测试批准 PR27 / 0d08f14f；本轮未新增真人批准。
+  verification:
+  - B 离线测试 70 项通过；模块 Ruff 和 mypy 通过。
+  - 获批测试未修改。
+  limitations:
+  - OpenCode 会话 ses_df858eafaffem3Ps1cja7T2b9e
+  - 多轮尝试因 reasoning_text HTTP400 中断，改用同模型附件单轮输出补丁。
+  - Codex 按唯一旧文本匹配应用模型补丁，修正无上下文 hunk 的行号问题。
+  - Codex 修正静态规则、移除静默恢复失败，并让可观测模型在私有副本上计数，避免修改复用模型。
+  - 开发助手模型实际已调用；产品模型与论文质量评估未运行。
+  - 全量离线回归 419 passed、7 failed，退出码 1。失败节点涉及 contracts、full_regression、gates、opencode_workflow、semantic_evidence，未判定其因果归属。
+  - 对获批测试提交重放这 7 个失败节点，7 项均复现；证据与全量回归在相同本地验证环境运行。
+  - 远端门禁、本次实现独立人审和最终合并待完成。
+  - 在 f74c2e8f 获独立批准后复用已披露实现，计划内容及获批测试保持一致。
+
+- entry_id: B-TEST-20261124-TXT-INGEST
+  timestamp: '2026-11-24T01:34:00+08:00'
+  tool: Codex Desktop
+  model: Codex runtime model identifier not independently attested
+  purpose: 按 A 在 Issue 29 确认的首轮 UTF-8 TXT 契约准备 B 摄取回执测试提案
+  scope:
+  - test/offline/test_retrieval.py
+  - docs/team/designs/module-B/a-b-txt-ingest-receipt-plan.md
+  - docs/ai-use-log.yaml
+  status: local-test-proposal-awaiting-independent-approval
+  approvals:
+  - A 负责人在 Issue 29 评论 7108692559 书面确认请求、回执和 TXT 首轮范围。
+  - 测试提案待非作者对精确提交独立批准。
+  verification:
+  - 使用初始化锁定依赖和 pytest-socket，70 项既有 B 用例通过，新增 7 项均在 Gateway.ingest 缺失处按预期失败。
+  - 测试 Ruff 和工作树差异检查通过。
+  limitations:
+  - Codex 起草测试和计划，本次未发起 OpenCode 或产品模型请求。
+  - 这批结果只证明测试收集和入口缺失，新增行为断言尚未执行。
+
+- entry_id: B-TEST-20261124-TXT-INGEST-REVIEW
+  timestamp: '2026-11-24T10:30:42+08:00'
+  tool: Codex Desktop
+  model: Codex runtime model identifier not independently attested
+  purpose: 补齐 PR 47 独立复审要求的空 metadata、大写 TXT 和失败诊断脱敏测试
+  scope:
+  - test/offline/test_retrieval.py
+  - docs/team/designs/module-B/a-b-txt-ingest-receipt-plan.md
+  - docs/ai-use-log.yaml
+  status: revised-test-proposal-awaiting-independent-approval
+  approvals:
+  - 537Lab 在 PR 47 的 review 6032581502 对 0c1e8475 提出修改要求。
+  verification:
+  - 锁定环境 70 项既有 B 用例通过，8 项新增用例均在 Gateway.ingest 缺失处预期失败。
+  - 临时测试替身通过 8 项新用例，向回执、标准输出、标准错误和日志逐一注入合成路径时，均触发脱敏断言。
+  - Ruff、Schema、AI 使用披露和差异检查通过。
+  limitations:
+  - 临时替身不属于提交，生产摄取端口尚未实现。本轮未调用 OpenCode 或产品模型。
+- entry_id: B-OPENCODE-20261125-TXT-INGEST
+  timestamp: '2026-11-25T00:19:04+0800'
+  tool: OpenCode v2.0.12 and Codex Desktop
+  model: cityu/CS5351/DeepSeek-V4-Flash
+  purpose: 实现已获批的 A→B UTF-8 TXT 摄取预检回执
+  scope:
+  - src/papertrace/retrieval/gateway.py
+  - docs/ai-use-log.yaml
+  status: implementation-local-awaiting-independent-review
+  approvals:
+  - GitHub 非作者 537Lab 正式批准 PR 47 精确提交 886e4d6578a1140b162f3c8506737dbfe6295af9
+  - 用户明确授权本轮开发模型及 #47 的获批 B 侧源码范围
+  verification:
+  - B 定向 78 项通过，合成材料 A→B CorpusService 接线复跑 1 项通过
+  - B Ruff、src/papertrace mypy、git diff 检查通过
+  - 全量离线 428 通过、6 失败，失败节点与共有 B 基线相同
+  limitations:
+  - OpenCode 会话 ses_df1b745c3ffecES4mT8qc7xdX6，EOS 期间 ECONNRESET，已输出完整补丁
+  - Codex 应用补丁，收紧文件名校验使其与共享文档 basename 约束一致，并运行离线验证
+  - 保留获批测试不变，真实产品模型调用为零

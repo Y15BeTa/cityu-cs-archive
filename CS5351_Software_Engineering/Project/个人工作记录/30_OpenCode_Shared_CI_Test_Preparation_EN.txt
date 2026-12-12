@@ -1,0 +1,74 @@
+Shared regression diagnostics — TEST PREPARATION ONLY
+STATUS: EXECUTED — first two-file draft received and supervisor-reviewed. Do not resend this initial prompt. Continue with 33_OpenCode_Shared_CI_Test_Revision_EN.txt; review evidence is in 32_Shared_CI_Test_Preparation_Review.md.
+
+The planning phase is closed. Do not produce another broad Plan. Once activated, prepare tests and a design record only, under the final scope below. OpenCode writes the two student files; the supervisor handles checkout/setup, verification, later packaging and remote operations.
+
+1. Preconditions
+Work ONLY in /Users/user/Documents/CS5351/Project/PaperTrace-shared-regression-tests, branch codex/shared-regression-tests, exact HEAD 6235c33d460b48d1ff11a10624d1bcd5919ea4f0. The supervisor refreshed trusted main during setup and created this initially clean checkout from that exact commit. Open this directory in OpenCode, start a NEW session and explicitly select papertrace-build-D. Only in this isolated checkout, that existing role has been locally narrowed to SHARED DIAGNOSTICS TEST PREPARATION ONLY. It permits writes to exactly the two files in section 2, plus necessary tracked reads and the exact offline checks below. Do not use the old Plan, D adapter or generation session. Local setup files must never enter a test publication. Read applicable project rules and the permitted tracked runner/workflow context. A denied read or write is not authorization to bypass permissions; report the exact unmet prerequisite and stop dependent work. No changing config/permissions, switching tools or accessing denied external checkouts. The verified setup identity is the exact HEAD above; do not reinterpret it as a claim that main or any PR has not changed later. No B/D donor implementation was copied into this main-only checkout.
+
+2. Exactly two new files
+- test/offline/test_full_regression_diagnostics.py
+- docs/team/designs/shared/20261123-regression-diagnostics-plan.md
+Generate synthetic pytest fixture repositories at runtime under tmp_path only. No third persistent file. Do not edit src/, scripts/, workflows, ADR, existing tests, requirements/locks, AI-use log, config or rules. No dependency installation, network/product-model/live/upstream full-regression execution, Git writes/commit/push/PR/review/merge, subagents or plugins.
+
+3. Accepted implementation proposal (not to implement)
+Keep future diagnostics in existing scripts/full_regression.py: bounded child-hook events with incremental persistence; parent packaging on all return paths; fresh per-suite/phase files; unchanged legacy counting/selection/verdict/isolation/cleanup. Execution differs from prior collection-only inventory. Diagnostic collection/packaging errors are advisory and cannot mask a prior FAIL/BLOCKED or stop other suites. New diagnostics are not a trusted authorization channel against malicious candidate code.
+
+4. Final constraints to express as tests
+- Distinguish target_sha/control_sha/base_sha Git identities from source_tree_sha256. Missing provenance is explicit null/unknown, not invented. job_key is not numeric job_id. Future trusted workflow metadata may be explicitly validated in the parent; only the diagnostic path is added to the scrubbed child environment.
+- Bound actual serialized UTF-8 output and reading/memory: events.jsonl <=1,228,800 bytes per suite/phase, including newline/marker/terminal; manifest.json <=65,536 bytes; six default current/prior directories total <=7,766,016 bytes (<8MiB). Reject/mark oversized untrusted files before loading them wholesale. Sampling/truncation/parse gaps/torn tail/missing terminal are explicit. Retained unique-node counts are not exact whole-suite totals once data is dropped.
+- Fresh files, no stale append/previous-run bundle masquerading as current; suite/phase isolation. Reject symlinks/escaping paths before resolution conceals them; do not claim concurrent/OS sandbox security from check-time guards. Existing raw files remain local under the existing policy.
+- Future artifact allowlist consists of exactly events.jsonl and manifest.json under target/.local/full-regression/{team-offline,team-runtime,upstream}/diagnostics/, expressed as six literal files, not a wildcard accepting arbitrary suites/prior. Check current provenance, regular files and bounds before transport. No raw stdout/stderr/pytest-report or env/home/cache upload.
+- No success bundle upload by design (local diagnostics may exist). On failures, record actual uploader outcome separately from availability and expectation; summary after failed upload must be reachable. Gate keeps its original failing exit; no gate continue-on-error. Distinguish PASS, FAIL/BLOCKED, prerequisites failing before gate, missing/partial diagnostics, failed upload and cancellation. Actual GitHub action execution remains NOT_RUN in offline tests.
+- Detail is a minimal bounded exception message only when safely extractable, otherwise explicitly unavailable. No longreprtext/locals/environment/raw captured sections. Treat nodeid/parameter/message as untrusted data; do not evaluate it. Fingerprints are advisory, redaction best effort. Bound bytes after escaping/serialization without splitting UTF-8 or emitting invalid JSON.
+
+5. Test design
+Use a self-contained test file loading the existing trusted local runner with importlib, following its existing synthetic-fixture approach. Do not import helpers from the non-package test/offline tree. Never implement the missing diagnostics inside test helpers as a fallback.
+Test real local synthetic pytest children for call/setup/teardown/multi-phase events, collection dependencies, success, pending-live and inventory-only. Test timeout with completed events and incomplete certification, spawn failure, missing/malformed/oversized legacy output, write/packaging failures, repeated runs/stale files, multiple suites/current+prior separation, rogue suite directories, symlink refusal, event/manifest/total budgets, malformed/torn events, missing provenance and sanitized summaries. Controlled faults must be injected at actual boundaries with proof they fired. Check original legacy results remain intact; a synthetic completed passed event during a timed-out suite is legitimate.
+Cover available subtest report handling without installing plugins or inventing current remote failure causes. Missing plugin/runtime is a prerequisite limitation, not fake behavioral success.
+Workflow tests inspect actual YAML behavior/conditions and precise allowed paths. Avoid locking incidental helper names or a specific action SHA before the owner selects one. Keep controls that exercise existing behavior even when diagnostics features are missing. Do not require a production disable switch merely to make a paired test work; use explicit legacy fixture expectations and separately measured trusted-base controls where provided.
+No missing proposed API import at module level. At runtime classify only the exact absent feature as availability RED; other imports/errors must remain visible. Do not classify all failures as behavior RED in advance. Do not skip/xfail/delete old assertions or change CI/config to force green.
+
+6. Verification and design record
+Run only the supervisor-supplied exact approved commands using an existing interpreter. The supervisor will identify collection/execution commands for the new file, existing runner/events, offline full+paired baseline, Ruff/mypy/schema and identity/whitespace checks. If a command is not allowed/available, report NOT_RUN and leave it to the supervisor; do not improvise tool/permission workarounds. No full upstream or live/model evaluation.
+The English design record must identify base/source identities, GOV-02 evidence scope without changing its fit criterion, proposed schema/flow, coverage-to-test mapping, measured commands/counts/exit statuses, collection safety, real RED categories, local limitations, truthful AI/session attribution and remaining owner ADR/adoption decisions. Never invent assistant session IDs, costs, human approval, remote enforcement or results. The assistant's provider usage is distinct from PaperTrace product-model invocation. No host paths/credentials/private conversation quotes in the public candidate.
+
+
+6a. Supervisor-verified environment and baseline (2026-11-23 07:02 HKT)
+Existing interpreter: /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python (CPython 3.14.8; pytest 9.2.0). No installation or new virtual environment.
+Use native read/edit tools for authoring. The following are the exact approved shell checks, run individually from the checkout above. No compound shell, arbitrary Python, permission changes or Git writes. If native permissions deny an exact command, report it rather than finding a bypass.
+
+git status --short
+git status --short --branch
+git diff --check
+git diff --stat
+git diff --name-only
+git rev-parse HEAD
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline/test_full_regression_diagnostics.py --collect-only
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline/test_full_regression_diagnostics.py --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline/test_full_regression.py test/offline/test_ci_events.py --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline --ignore=test/offline/test_full_regression_diagnostics.py --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --no-cache --config papertrace.ruff.toml test/offline/test_full_regression_diagnostics.py
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --no-cache --config papertrace.ruff.toml test/offline/test_full_regression.py test/offline/test_ci_events.py scripts/full_regression.py
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --no-cache --config papertrace.ruff.toml src/papertrace test/offline scripts
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m mypy --config-file mypy.ini src/papertrace
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python scripts/gates.py --gate schema
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python scripts/opencode_support.py
+
+Before authoring, the supervisor measured full test/offline: 356 collected, 349 passed, 5 failed, 2 skipped, exit 1 (51.61s).
+Four failures are existing configuration-contract assertions that expect the broad original D write scope, intentionally narrowed locally:
+- test/offline/test_opencode_configuration.py::test_human_only_rules_are_present_in_the_discovered_project_instructions
+- test/offline/test_opencode_configuration.py::test_role_permissions_allow_owned_work_and_restrict_shared_or_sensitive_paths
+- test/offline/test_opencode_configuration.py::test_role_permissions_separate_course_manifest_from_engine_configuration
+- test/offline/test_opencode_configuration.py::test_rules_are_embedded_in_every_active_agent_system
+The fifth is test/offline/test_full_regression.py::test_timeout_stops_owned_test_descendants: PermissionError [Errno 1] Operation not permitted: 'ps' at line 177 in the supervisor sandbox. This is an environment observation, not a diagnostics RED or evidence about remote upstream failure causes. The two skips concern the unavailable OpenCode executable. Record your actual results separately; do not assume the same environment-dependent node will fail or claim it was fixed if it passes.
+Targeted existing-runner/events Ruff PASS; full configured Ruff has only unchanged scripts/paperqa_smoke.py:37 I001. mypy PASS (5 source files); schema PASS with remote_enforcement NOT_DEPLOYED_OR_VERIFIED; static portable preflight PASS; tracked diff --check PASS. Native OpenCode engine/tool E2E NOT_RUN. No student diagnostics files exist yet, so their collection, behavior and Ruff are NOT_RUN.
+331 protected tracked files match trusted main. Nine older worktrees' HEAD/status/two setup-file bytes were unchanged. Index empty. New checkout setup identities (local only):
+- opencode.jsonc SHA256 43b33376c8f73ebd5a451adeedebad160ee5cf4a6085d4db2ea7da234b8c87a1
+- .opencode/permissions.jsonc SHA256 738aef12ad975f7170369c62adf30a0f41ff508bd9caa68d35a911001090dc30
+Return precise two-file hashes if a permitted native tool provides them; otherwise mark hashing NOT_RUN for supervisor verification, never invent values or run an unapproved hashing command. Tracked git diff --check does not cover untracked files: inspect their whitespace natively and leave an independent byte/whitespace check to the supervisor.
+Do not read private evidence outside this checkout. The supervisor holds the logs and baseline; no host paths, local permission files or private handoff text should be copied into the public design record. Use portable command descriptions there.
+
+7. Stop
+Return the exact two-file change list, hashes, real measurements and remaining NOT_RUN items. No implementation or remote publication. The exact eventual test commit still needs a real independent GitHub Approve before the shared runner/workflow implementation stage. PR21 approval does not authorize this work or a merge. ADR and current-head independent safety review will apply to future protected-path implementation.

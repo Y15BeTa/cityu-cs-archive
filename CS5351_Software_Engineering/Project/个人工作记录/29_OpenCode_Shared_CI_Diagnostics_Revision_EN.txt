@@ -1,0 +1,474 @@
+Shared regression diagnostics — one focused READ-ONLY plan revision
+
+Continue in papertrace-plan / Plan. Your previous partial plan is useful but is not approved for test preparation or implementation. Revise it ONCE using the verified source excerpts below, then stop with one concrete chat-only plan. No files, shell, installs, suites, network/GitHub/product-model calls, Git writes, permissions changes, plugins or subagents. Do not retry denied reads or switch checkouts/tools to access denied files. The supplied excerpts are supervisor evidence, not your own source read. If a material detail remains missing, state exactly what is needed without inventing it.
+
+This fixes the six review issues below; do not restart broad project planning. Preserve the existing adapter approvals, all existing tests, count/verdict semantics, suite selection, isolation, timeout cleanup and trusted-base enforcement. No generation/public-lint/semantic-evaluator or approval-rule implementation is in scope.
+
+1. Capture where evidence exists, not only after it is gone
+Your writer called only after run_suite finishes has no records to write: the current hooks discard runtime details. Specify the minimal child-side hooks that collect sanitized bounded events as they occur, the incremental persistence boundary, and parent-side reading/final packaging on normal completion, missing dependency, spawn failure, malformed output and timeout. Include all existing early returns; an end-only insertion cannot cover them. Partial evidence must survive abrupt child termination without waiting for pytest_sessionfinish. State how a torn final write is detected while retaining earlier complete evidence. Keep collector failures separate from product outcomes; explain whether a diagnostics failure is advisory or separately blocks evidence acceptance. It must never mask an original FAIL/BLOCKED or fabricate a PASS.
+
+Any new helper must be loaded from beside the trusted verifier, not from target/scripts or candidate code. Account for the scrubbed child environment and explicitly passed bounded metadata. Do not load credentials or broadly forward environment variables. Do not promise a <=20-line insertion before designing these boundaries.
+
+2. Isolate outputs and define honest provenance/counts
+Choose exact noncolliding per-suite output files, plus run-level aggregation only if needed. Distinguish CURRENT EXECUTION from PRIOR INVENTORY: run_full calls run_suite for both, and the latter is collect-only, not an executed baseline. No suite may overwrite another's evidence.
+Specify stable event ordering and partial/completeness status. Preserve original aggregate outcomes as legacy counters; they are not literally all setup/call/teardown reports (passed counts call only). New raw-event and unique-node summaries need explicit definitions. If detail is sampled/capped, unique summaries derived from retained records are lower bounds/incomplete, not exact whole-suite counts. Do not keep unbounded in-memory events or sets to claim bounded output. Show total UTF-8 serialized bytes across all suites including JSON overhead stay within your chosen cap; report dropped/truncated counts without claiming failures cannot be lost at a finite cap.
+Identify target/control SHA, run/attempt, suite and inventory/execution phase. GitHub's GITHUB_JOB is a job key, not a numeric API job ID; do not invent a numeric job ID or missing provenance. Use a nullable/explicitly unknown numeric ID, or an approved source for it, while retaining job key/run/attempt. Local runs need an explicit local provenance mode.
+
+3. Test actual behavior before implementation
+Correct order: revised plan -> student approval -> tests/fixtures/design ONLY -> supervisor validation + exact test commit independent GitHub approval -> shared-tool implementation -> validation/source-safety review -> trusted-base adoption.
+The proposed writer-only tests cannot prove the real hook -> child persistence -> parent -> bundle path. Include small local synthetic pytest child integration tests and controlled timeout/malformed/missing-report cases; these are synthetic offline fixtures, not the full upstream suite. Pure serializer tests remain useful but are insufficient alone. Test that existing outcome counters, status/exit behavior, pending-live, collection-only and cleanup stay unchanged for the same fixtures. Preserve approved tests without edits.
+No module-level import of a missing proposed helper may abort full collection. Resolve availability at test runtime with narrow missing-module classification; let other import errors surface. Do not label every case as import RED: existing workflow-policy assertions may fail without importing the helper, and some controls can pass. Distinguish actual availability RED, behavior RED, existing controls, infrastructure failures and NOT_RUN. All are prospective until measured.
+On timeout, do not assert 'no PASS anywhere': completed events can legitimately be passed. Assert that the suite/run cannot be certified PASS from partial diagnostics, preserving the existing verdict.
+
+4. Precise transport and observable failure handling
+A directory is not an exact file allowlist. Name the permitted sanitized regular files explicitly, prohibit raw stdout/stderr/pytest-report uploads and unexpected files/symlinks. Define path confinement before resolve erases symlink evidence, and distinguish lexical checks from concurrent/OS security guarantees. Refusing paths must not replace a prior test failure with success.
+Do not hard-code 'exactly one upload step with if: failure()' as the desired contract. Decide and test a small status matrix: gate PASS, gate FAIL/BLOCKED, prerequisite step failed/gate never started, diagnostics missing/partial, uploader failed, cancellation. Make the summary/transport conditions consistent with that matrix and the original failing regression step. Do not add continue-on-error to the gate. If success bundles are retained, failure()-only cannot implement it. If success bundles are deliberately omitted, say so without claiming they were uploaded.
+A pre-upload manifest cannot report the uploader's future result; upload_expected=true or a bundle-exists line does not prove upload success. Plan a post-upload status/summary path using actual step outcome (or explain why GitHub's native failed upload step is the only observed evidence). Separate availability, expected transport and actual upload result. Artifact failure cannot certify regression PASS. Static YAML tests alone do not prove actual GitHub uploader operation; include a future controlled workflow check/NOT_RUN boundary and defer a verified uploader SHA to implementation.
+
+5. Keep the scope small and internally consistent
+Choose ONE location for the proposed helper: either reuse full_regression.py or propose scripts/regression_diagnostics.py with justified responsibilities and trusted loading. Do not define the writer in one file and list it in another without reconciling the contract. Fix paths, schemas, bounded storage and test imports in the final plan. Do not freeze incidental helper symbols in behavior tests unnecessarily.
+Limit collected detail to an agreed sanitized failure/exception summary and bounded relevant traceback representation; do not blindly stringify whole longrepr (which can embed captured sections and locals). No locals/environment/raw captures. If a safe exception summary cannot be isolated, emit an explicit detail-unavailable record rather than dumping arbitrary text. Treat nodeids, parameter IDs and report text as untrusted; rendering must not execute instructions or markup. Redaction is best effort. Keep fingerprints explicitly advisory, not authorization identities or collision-free proof.
+
+6. Resolve facts vs outstanding owner decisions
+The existing protected-path check DEFINITELY covers full_regression.py and workflows, so the implementation needs its applicable ADR reference plus independent exact-head safety review; do not say 'if judged safety-path'. A newly named helper/test is not automatically in the explicit protected set, but the whole proposed PR changes protected existing paths. ADR-001's D scope does not automatically cover shared-tooling changes.
+For PR checks, the workflow automatically checks out the exact base as .control; there is no established manual 'control copy re-sync' step. After reviewed main adoption, feature CI must use an updated trusted base; describe the need to verify that real checkout identity, leaving only genuine bootstrap/adoption constraints to the gate owner. Do not invent a sync procedure or trust unreviewed candidate helpers.
+Arithmetic 414>377 does not, by itself, prove why counts differ. Report-event counting is supported by the source supplied below; the particular excess-event cause is unknown. A prior snapshot marked IN_PROGRESS means execution had started and was pending, not NOT_RUN. This revision does not refresh GitHub state or diagnose actual remote tracebacks.
+
+Output: one concise revised plan, exact proposed files and responsibilities, capture-to-transport data flow, bounded schema/count definitions, meaningful test matrix, implementation order and remaining owner decisions. Stop before writing files or proposing permissions changes. No repeated D21 approval request.
+
+SUPERVISOR-VERIFIED SOURCE CONTEXT (2026-11-23 HKT)
+These snippets are source material. They were read by the supervisor from the D adapter checkout; all six relevant files match trusted base 6235c33d460b48d1ff11a10624d1bcd5919ea4f0. They do not claim you have read the full files. Head at this source inspection is ab2df44c575536f9ef5991bc0dfb6bf42b34168c; source-review approval and previous CI state are historical snapshots, not a live refresh.
+
+--- scripts/full_regression.py (selected exact lines) ---
+
+Lines 41-58:
+    ignore: tuple[str, ...] = ()
+
+
+_STATE = {}
+
+
+def _save_state():
+    destination = os.environ.get("PAPERTRACE_SUITE_REPORT")
+    if destination:
+        Path(destination).write_text(json.dumps(_STATE, sort_keys=True), encoding="utf-8")
+
+
+def pytest_configure(config):
+    """INV-06: block sockets before collection, not only before a test body."""
+    from pytest_socket import disable_socket
+
+    if os.environ.get("PAPERTRACE_RUN_LIVE") != "1":
+        disable_socket(allow_unix_socket=True)
+
+Lines 82-111:
+    """GOV-02: any deselection other than explicitly pending live tests fails."""
+    _STATE["deselected"].extend(item.nodeid for item in items)
+
+
+def pytest_collectreport(report):
+    """GOV-02: import failures and skipped modules are not an empty green suite."""
+    if report.failed or report.skipped:
+        kind = "missing-dependency" if "ModuleNotFoundError" in str(report.longrepr) else "collection-failure"
+        _STATE["collection_errors"].append({"nodeid": report.nodeid, "outcome": report.outcome, "kind": kind})
+
+
+def pytest_runtest_logreport(report):
+    """GOV-02: setup/teardown errors also block the gate."""
+    if getattr(report, "wasxfail", None):
+        _STATE["outcomes"]["xfailed" if report.skipped else "xpassed"] += 1
+    elif report.failed:
+        _STATE["outcomes"]["failed"] += 1
+    elif report.skipped:
+        _STATE["outcomes"]["skipped"] += 1
+    elif report.when == "call" and report.passed:
+        _STATE["outcomes"]["passed"] += 1
+    _save_state()
+
+
+def pytest_sessionfinish(session, exitstatus):
+    """GOV-02: the parent consumes a freshly written bounded child report."""
+    destination = os.environ.get("PAPERTRACE_SUITE_REPORT")
+    if destination:
+        Path(destination).write_text(json.dumps(_STATE, sort_keys=True), encoding="utf-8")
+
+
+Lines 113-135:
+def isolated_environment(root, output):
+    """SEC-01/COST-01: no inherited credentials, dotenv, plugins or user caches."""
+    home = output / "home"
+    temporary = output / "tmp"
+    home.mkdir(parents=True, exist_ok=True)
+    temporary.mkdir(parents=True, exist_ok=True)
+    environment = {
+        "PATH": os.defpath, "HOME": str(home), "TMPDIR": str(temporary),
+        "PYTHONNOUSERSITE": "1", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "PYTEST_ADDOPTS": "", "PYTHON_DOTENV_DISABLED": "1", "PYTHONPATH": os.pathsep.join([str(Path(__file__).resolve().parent), str(root / "src")]),
+        "PQA_HOME": str(home / "pqa"), "PQA_OFFLINE_TESTS": "true",
+        "LITELLM_LOCAL_MODEL_COST_MAP": "True", "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1", "TOKENIZERS_PARALLELISM": "false",
+        "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull,
+        "GIT_TERMINAL_PROMPT": "0", "LANG": "C.UTF-8",
+    }
+    tool = os.environ.get("PAPERTRACE_OPENCODE_BINARY") or shutil.which("opencode")
+    fallback = Path.home() / ".opencode/bin/opencode"
+    if not tool and fallback.is_file():
+        tool = str(fallback)
+    if tool and Path(tool).is_absolute() and Path(tool).is_file():
+        environment["PAPERTRACE_OPENCODE_BINARY"] = tool
+    return environment
+
+Lines 138-237:
+def run_suite(root, suite, output, timeout=300, run_live=False, collect_only=False, prior_live=()):
+    """GOV-02: run a whole origin, preserving exact collection and all failures."""
+    root, output = Path(root).resolve(), Path(output).resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    report_path = output / "pytest-report.json"
+    report_path.unlink(missing_ok=True)
+    command = [str(suite.python), "-m", "pytest", "-c", suite.config, "--import-mode=importlib", "-ra", "-q"]
+    for plugin in suite.plugins:
+        command += ["-p", plugin]
+    command += ["-p", "full_regression"]
+    if collect_only:
+        command += ["--collect-only"]
+    command += ["--force-enable-socket"] if run_live else ["--disable-socket", "--allow-unix-socket"]
+    command += [f"--ignore={path}" for path in suite.ignore]
+    command += list(suite.paths)
+    environment = isolated_environment(root, output)
+    environment["PATH"] = str(Path(suite.python).absolute().parent) + os.pathsep + os.defpath
+    if run_live:
+        # Explicit operator action only, after human plan/data/budget approval.
+        # Never discover/load a credential file. CI does not enable this flag.
+        environment["PAPERTRACE_RUN_LIVE"] = "1"
+        environment["PQA_OFFLINE_TESTS"] = "false"
+        for name in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "SEMANTIC_SCHOLAR_API_KEY", "CROSSREF_API_KEY", "NVIDIA_API_KEY"):
+            if name in os.environ:
+                environment[name] = os.environ[name]
+    environment["PAPERTRACE_SUITE_REPORT"] = str(report_path)
+    environment["PAPERTRACE_PRIOR_LIVE"] = json.dumps(list(prior_live))
+    details = {"suite": suite.name, "command": command, "report_path": str(report_path),
+               "collected": [], "outcomes": {"passed": 0, "failed": 0, "skipped": 0}}
+    try:
+        process = subprocess.Popen(command, cwd=root, env=environment, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                   start_new_session=os.name != "nt",
+                                   creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0)
+    except OSError as error:
+        return dict(details, status="BLOCKED", reason=type(error).__name__)
+    timed_out = False
+    try:
+        stdout, stderr = process.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        timed_out = True
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"], capture_output=True, check=False)
+        else:
+            os.killpg(process.pid, signal.SIGTERM)
+        try:
+            stdout, stderr = process.communicate(timeout=2)
+        except subprocess.TimeoutExpired:
+            if os.name != "nt":
+                os.killpg(process.pid, signal.SIGKILL)
+            else:
+                process.kill()
+            stdout, stderr = process.communicate()
+    (output / "stdout.txt").write_bytes(stdout)
+    (output / "stderr.txt").write_bytes(stderr)
+    details.update(returncode=process.returncode, stdout_sha256=sha256(stdout).hexdigest(),
+                   stderr_sha256=sha256(stderr).hexdigest())
+    if timed_out:
+        if report_path.is_file() and report_path.stat().st_size <= 20_000_000:
+            try:
+                details.update(json.loads(report_path.read_text(encoding="utf-8")))
+            except (ValueError, OSError):
+                pass
+        state = "FAIL" if details["outcomes"].get("failed", 0) else "BLOCKED"
+        return dict(details, status=state, reason="Suite timeout; partial inventory/outcomes retained; owned process group stopped")
+    if not report_path.is_file() or report_path.stat().st_size > 20_000_000:
+        return dict(details, status="BLOCKED", reason="No valid fresh pytest report; inspect dependency/collection logs")
+    try:
+        details.update(json.loads(report_path.read_text(encoding="utf-8")))
+    except (ValueError, OSError):
+        return dict(details, status="FAIL", reason="Malformed child report")
+    if details["collection_errors"] and all(item["kind"] == "missing-dependency" for item in details["collection_errors"]):
+        return dict(details, status="BLOCKED", reason="Missing collection dependencies; no full-suite certification")
+    if details["configuration_errors"]:
+        return dict(details, status="FAIL", reason="Pytest configuration masks expected outcomes")
+    if process.returncode not in (0, 5) or details["collection_errors"] or not details["collected"] or any(details["outcomes"][key] for key in ("failed", "skipped", "xfailed", "xpassed")):
+        return dict(details, status="FAIL", reason="Empty, failed, errored or skipped suite")
+    if collect_only:
+        return dict(details, status="PASS", mode="inventory-only", reason="Complete inventory; not a test execution")
+    if set(details["deselected"]) != set(details["pending_live"]):
+        return dict(details, status="FAIL", reason="Unexpected deselection outside pending live cases")
+    if details["outcomes"]["passed"] != len(details["selected"]):
+        return dict(details, status="FAIL", reason="Execution did not account for every selected test")
+    if details["pending_live"]:
+        return dict(details, status="BLOCKED", reason="Live cases inventoried but not authorized/executed")
+    return dict(details, status="PASS", reason="Every collected test executed and passed")
+
+
+def test_files(root, suite):
+    """GOV-02: discover test files, including new and unmarked suites."""
+    found = set()
+    for origin in suite.paths:
+        path = root / origin
+        candidates = [path] if path.is_file() else path.rglob("*.py")
+        for candidate in candidates:
+            name = candidate.relative_to(root).as_posix()
+            if any(name == ignored or name.startswith(ignored.rstrip("/") + "/") for ignored in suite.ignore):
+                continue
+            if candidate.name.startswith("test") or candidate.name.endswith("_test.py"):
+                found.add(name)
+    return sorted(found)
+
+Lines 327-376:
+        try:
+            snapshot_base(root, base, baseline, timeout)
+            generated_metadata = prepare_generated_metadata(root, baseline)
+        except (ValueError, OSError, subprocess.TimeoutExpired) as error:
+            return {"status": "BLOCKED", "reason": "Prior inventory unavailable", "error_type": type(error).__name__,
+                    "suites": reports, "missing_prior": [], "total_collected": 0, "total_passed": 0}
+        for suite in suites:
+            current_files, prior_files = test_files(root, suite), test_files(baseline, suite)
+            if not current_files and not prior_files:
+                reports.append({"suite": suite.name, "status": "NOT_REQUIRED", "collected": [], "reason": "No test files in either tree"})
+                continue
+            if prior_files:
+                inventory = run_suite(baseline, suite, output / (suite.name + "-prior"), timeout, collect_only=True)
+                prior.append(inventory)
+            else:
+                inventory = {"status": "PASS", "collected": []}
+            if current_files:
+                current = run_suite(root, suite, output / suite.name, timeout, run_live,
+                                    prior_live=inventory.get("pending_live", []))
+            else:
+                current = {"suite": suite.name, "status": "FAIL", "collected": [], "reason": "Prior test files removed"}
+            if not current.get("collection_errors") and current["status"] != "BLOCKED":
+                missing.extend(suite.name + ":" + node for node in sorted(set(inventory["collected"]) - set(current["collected"])))
+            reports.append(current)
+    after = tree_digest(root)
+    states = [item["status"] for item in reports + prior]
+    status = "FAIL" if missing or before != after or "FAIL" in states else "BLOCKED" if "BLOCKED" in states else "PASS"
+    if not any(item.get("collected") for item in reports):
+        status = "BLOCKED"
+    summary = {"status": status, "base": base, "source_tree_sha256": before,
+               "generated_metadata": generated_metadata,
+               "inputs_unchanged": before == after, "missing_prior": missing,
+               "total_collected": sum(len(item.get("collected", [])) for item in reports),
+               "total_passed": sum(item.get("outcomes", {}).get("passed", 0) for item in reports),
+               "suites": reports, "prior_inventories": prior, "live_authorized_by_operator": run_live,
+               "limits": ["Offline socket guard is not an OS sandbox", "Collection-only is not a passed prior suite",
+                          "--run-live is an explicit operator action, requiring prior data/model/budget approval"]}
+    (output / "full-regression.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return summary
+
+
+def main(argv=None):
+    """GOV-02: explicit full runner; exit 2 is unmet evidence, not success."""
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--base", required=True, help="Exact full SHA of the prior accepted round")
+    parser.add_argument("--output", type=Path, default=None)
+    parser.add_argument("--team-python", default=sys.executable)
+
+--- scripts/gates.py (selected exact lines) ---
+
+Lines 57-65:
+def support_module(name):
+    """GOV-02: load helpers beside this verifier, never from the target PR tree."""
+    spec = importlib.util.spec_from_file_location("papertrace_gate_support_" + name, Path(__file__).with_name(name + ".py"))
+    if spec is None or spec.loader is None:
+        raise ValueError("Verifier support module unavailable")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+Lines 513-522:
+def regression_gate(ctx):
+    """p10 gate5: actually run all team offline tests; never rename it full prior."""
+    if ctx.scope == "full":
+        report = support_module("full_regression").run_full(
+            ctx.root, ctx.base, ctx.path(".local/full-regression"), timeout=ctx.timeout,
+            runtime_python=ctx.runtime_python, upstream_python=ctx.upstream_python, run_live=ctx.run_live,
+        )
+        return result("regression", report["status"], "Full prior-origin execution with baseline node inventory",
+                      scope="all-prior-origins", full_course_regression=report["status"], **{key: value for key, value in report.items() if key != "status"})
+    runner = support_module("full_regression")
+
+--- scripts/gate_evidence.py (selected exact lines) ---
+
+Lines 19-25:
+PROTECTED_GATE_PATHS = {
+    "scripts/gates.py", "scripts/gate_evidence.py", ".github/workflows/ci.yml",
+    "scripts/ci_events.py", "scripts/full_regression.py", "scripts/semantic_evidence.py", "scripts/semantic_changes.py", "scripts/opencode_support.py", "opencode.jsonc",
+    "test/offline/test_gate_evidence.py", "test/evaluation/cases.json",
+    "test/evaluation/report-schema.json",
+}
+
+
+Lines 55-73:
+
+def _protected_gate_paths(paths):
+    return sorted(
+        path for path in paths
+        if path in PROTECTED_GATE_PATHS or path.startswith(".github/workflows/")
+    )
+
+
+def _running_unchanged_base_verifier(ctx):
+    """ADR-002: candidate self-certification is not a trusted control channel."""
+    try:
+        source = Path(__file__).read_bytes()
+        oid = sha1(f"blob {len(source)}\0".encode() + source, usedforsecurity=False).hexdigest()
+        control_ref = getattr(ctx, "merged_commit", None) or ctx.base
+        return oid == _git_text(ctx, "rev-parse", f"{control_ref}:scripts/gate_evidence.py")
+    except (OSError, AttributeError, _EvidenceBlocked):
+        return False
+
+
+
+Lines 354-379:
+def _safety_review(ctx, client, current, number, changed, participants, allowlist):
+    """GOV-02: safety paths need a real current-head review and accompanying ADR."""
+    safety = [path for path in changed if (
+        path in {"AGENTS.md", "Prompt.md", "opencode.jsonc", "src/papertrace/contracts.py"}
+        or path.startswith((".opencode/", ".agent/", ".github/workflows/", "src/paperqa/", "packages/"))
+        or path in PROTECTED_GATE_PATHS
+        or (path.startswith(("src/papertrace/answer/", "src/papertrace/review/", "src/papertrace/retrieval/", "src/papertrace/library/", "src/papertrace/reports/"))
+            and Path(path).name not in {"view.py", "ui.py", "__init__.py"})
+    )]
+    if not safety:
+        return {}
+    matches = re.findall(r"(?im)^Architecture decision:\s*(docs/architecture/adr/[A-Za-z0-9_.-]+\.md)\s*$", current.get("body") or "")
+    if len(matches) != 1 or ".." in matches[0].split("/"):
+        raise _EvidenceBlocked("architecture-decision-reference-required")
+    adr = matches[0]
+    adr_blob = _require_sha(_git_text(ctx, "rev-parse", f"{ctx.head}:{adr}"), "architecture-decision-missing")
+    review, _ = _select_approval(client, number, ctx.head, participants, allowlist,
+                                 _parse_time(current.get("created_at")), _validate_current_pr_state(ctx, current))
+    return {"safety_paths": safety, "architecture_decision": adr, "architecture_decision_blob": adr_blob,
+            "safety_review_id": review.get("id"), "safety_reviewer": _login(review)}
+
+
+def _validate_current_pr_state(ctx, current):
+    """PR checks require open; post-merge replay requires the server merge binding."""
+    merged = getattr(ctx, "merged_commit", None)
+    if merged:
+
+--- .github/workflows/ci.yml (selected exact lines) ---
+
+Lines 336-366:
+        path: target
+    - name: Select exact prior verifier SHA
+      id: control
+      shell: bash
+      run: "set -euo pipefail\nBASE=\"$PAPERTRACE_BASE\"\nCONTROL=\"$BASE\"\nif [[ \"$PAPERTRACE_EVENT\" == \"push\" || \"$PAPERTRACE_EVENT\"\
+        \ == \"workflow_dispatch\" ]]; then\n  [[ \"$PAPERTRACE_REF\" == \"refs/heads/main\" ]] || { printf '%s\\n' 'Post-merge checks\
+        \ must target main' >&2; exit 1; }\n  if [[ \"$PAPERTRACE_EVENT\" == \"workflow_dispatch\" ]]; then\n    BASE=\"$(git -C target\
+        \ rev-parse \"$PAPERTRACE_HEAD^1\")\"\n  fi\n  # Already merged main is the adopted verifier, never an unmerged PR candidate.\n\
+        \  # Metadata gates still resolve/revalidate the real merged PR; direct push fails.\n  CONTROL=\"$PAPERTRACE_HEAD\"\nfi\n[[\
+        \ \"$BASE\" =~ ^[0-9a-f]{40}$ && \"$BASE\" != \"0000000000000000000000000000000000000000\" ]] || { printf '%s\\n' 'Invalid literal\
+        \ comparison base SHA' >&2; exit 1; }\n[[ \"$CONTROL\" =~ ^[0-9a-f]{40}$ ]] || { printf '%s\\n' 'Invalid literal verifier SHA'\
+        \ >&2; exit 1; }\nprintf 'sha=%s\\nbase=%s\\n' \"$CONTROL\" \"$BASE\" >> \"$GITHUB_OUTPUT\"\n"
+    - name: Checkout exact prior verifier and dependency lock
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        ref: ${{ steps.control.outputs.sha }}
+        fetch-depth: 0
+        persist-credentials: false
+        path: .control
+    - name: Require adopted executable base verifier (never candidate self-certification)
+      shell: bash
+      run: "set -euo pipefail\nif [[ ! -f .control/scripts/gate_evidence.py || ! -f .control/scripts/semantic_evidence.py || ! -f .control/scripts/full_regression.py\
+        \ || ! -f .control/scripts/ci_events.py ]]; then\n  printf '%s\\n' '{\"status\":\"BLOCKED\",\"reason\":\"BASE_VERIFIER_UPGRADE_REQUIRED\"\
+        ,\"instruction\":\"Independent human adoption is required; candidate changes cannot approve themselves\"}'\n  exit 2\nfi\n"
+    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+      with:
+        python-version: 3.14.6
+    - name: Install pinned verifier environment
+      shell: bash
+      run: 'set -euo pipefail
+
+
+Lines 399-416:
+        '
+      working-directory: target
+    - name: Execute gate without provider credentials
+      shell: bash
+      run: 'set -euo pipefail
+
+        BASE="${{ steps.control.outputs.base }}"
+
+        .venv/bin/python .control/scripts/gates.py --root "$GITHUB_WORKSPACE/target" --gate regression --base "$BASE" --head "$PAPERTRACE_HEAD"
+        --scope full --timeout 1200 --runtime-python "$GITHUB_WORKSPACE/target/.venv-runtime/bin/python" --upstream-python "$GITHUB_WORKSPACE/target/.venv-upstream/bin/python"
+        --event-name "$GITHUB_EVENT_NAME" --event-path "$GITHUB_EVENT_PATH"
+
+        '
+      env:
+        PAPERTRACE_PR_NUMBER: ${{ github.event.pull_request.number }}
+  ai-use-log:
+    name: ai-use-log
+    runs-on: ubuntu-latest
+
+--- test/offline/test_full_regression.py (selected exact lines) ---
+
+Lines 1-48:
+"""GOV-02: executable full-suite runner; fixture repositories are synthetic."""
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def runner():
+    path = ROOT / "scripts/full_regression.py"
+    assert path.is_file(), "GOV-02: full regression runner must be implemented"
+    spec = importlib.util.spec_from_file_location("papertrace_full_regression", path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def fixture_suite(tmp_path, source):
+    (tmp_path / "test").mkdir()
+    (tmp_path / "test/test_sample.py").write_text(source, encoding="utf-8")
+    (tmp_path / "pytest.ini").write_text("[pytest]\nmarkers =\n    offline: offline\n    live_api: needs approved provider\n", encoding="utf-8")
+    return runner().Suite("fixture", ("test",), sys.executable, "pytest.ini", ("pytest_socket",))
+
+
+def test_unmarked_test_is_collected_executed_and_failure_blocks(tmp_path):
+    """GOV-02: an unmarked test cannot disappear behind an offline selector."""
+    suite = fixture_suite(tmp_path, "def test_unmarked():\n    assert False\n")
+    report = runner().run_suite(tmp_path, suite, tmp_path / "evidence", timeout=20)
+    assert report["status"] == "FAIL"
+    assert report["collected"] == ["test/test_sample.py::test_unmarked"]
+    assert report["outcomes"]["failed"] == 1
+    assert Path(report["report_path"]).is_file()
+    assert json.loads(Path(report["report_path"]).read_text())["collected"]
+
+
+def test_live_items_remain_in_inventory_but_are_not_called_without_permission(tmp_path):
+    """COST-01: absent live authorization blocks full, without hiding live items."""
+    suite = fixture_suite(tmp_path, '''import pytest
+@pytest.mark.offline
+def test_offline():
+    assert True
+
+def test_unmarked():
+    assert True
+
+Supervisor observation: existing tests use synthetic fixture repositories and real run_suite/run_full; test_ci_events.py also uses yaml.safe_load for static workflow assertions. Do not copy helper imports from the non-package test tree; make the new test file self-contained.
+
+scripts/full_regression.py: 90a813debda77f35db956ec1e32dca6177e95bf8
+scripts/gates.py: 88f6213c2c4aeda6412d174e47fbdc942d5beac2
+scripts/gate_evidence.py: 97472beb85f9ae2bb3bb8b4df34d0500502ea379
+.github/workflows/ci.yml: ca4f9bea45340baceba601c1809c8a15c2a4f80f
+test/offline/test_full_regression.py: 534b7452f8b46fbc110d37c65524f6d89d79cd6f
+test/offline/test_ci_events.py: 8d9c84699281d3f699c509f406e44ad95ebf6eaf

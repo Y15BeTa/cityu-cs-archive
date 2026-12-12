@@ -1,0 +1,92 @@
+{
+  "status": "OFFLINE_REQUEST_VALIDATION_ONLY",
+  "head": "8f0866675157b3e8fdce264ba3cd6e65e8e3892f",
+  "dataset_sha256": "31726e394116c7c12c059253a7a2389c09ff6694ca26f61ba22b44bd767ada0e",
+  "report_schema_sha256": "b4be565a62124117e21bf842411818bac159f7ab3365915bbb4e8e64bee0aff0",
+  "candidate_system_text_sha256": "4b27db3ce01ee417795f3312e024d1305de70955b5bf3e26d3192c4814154fbe",
+  "accepted_candidate_requests": [
+    {
+      "case_id": "QUAL-01",
+      "sent_ids": [
+        "ev-a"
+      ],
+      "possible_repeats": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "case_id": "QUAL-02",
+      "sent_ids": [
+        "ev-a",
+        "ev-b"
+      ],
+      "possible_repeats": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "case_id": "QUAL-03",
+      "sent_ids": [
+        "ev-a"
+      ],
+      "possible_repeats": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "case_id": "QUAL-04",
+      "sent_ids": [
+        "ev-a"
+      ],
+      "possible_repeats": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "case_id": "QUAL-05",
+      "sent_ids": [
+        "ev-a"
+      ],
+      "possible_repeats": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "case_id": "QUAL-06",
+      "sent_ids": [
+        "ev-a"
+      ],
+      "possible_repeats": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "rejected_negative_controls": {
+    "extra_role": "request-message-envelope-mismatch",
+    "changed_system": "request-system-prompt-mismatch",
+    "changed_evidence": "request-question-evidence-or-sent-ids-mismatch",
+    "excluded_evidence": "request-question-evidence-or-sent-ids-mismatch"
+  },
+  "deterministic_cases_in_dataset": [
+    "DET-01",
+    "DET-02",
+    "DET-03",
+    "DET-04"
+  ],
+  "planned_quality_runs": 18,
+  "product_model_calls": 0,
+  "provider_request_capture": "NOT_RUN",
+  "semantic_evaluation": "NOT_RUN"
+}

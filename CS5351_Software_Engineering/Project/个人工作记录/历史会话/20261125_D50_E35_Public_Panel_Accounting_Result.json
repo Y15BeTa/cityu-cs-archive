@@ -1,0 +1,40 @@
+{
+  "D_head": "8f0866675157b3e8fdce264ba3cd6e65e8e3892f",
+  "E_head": "91338a42a3ec239fbf48c33b6dcd32de996af9f9",
+  "public_app_head": "f64baad3668f2ec996d97cd6d66d72d8744d9428",
+  "probe_sha256": "966c3dabcfda44d8677a1b1d4e5a56cf237d45ca0aa1c174f9f0111b3ca3efd3",
+  "product_model_calls": 0,
+  "cases": {
+    "observed": {
+      "accounting_present": true,
+      "attempts_saved_and_exported": 1,
+      "generation_reason": "RESULT_SHAPE_INVALID",
+      "draft_status": "failed",
+      "release_reason": "DRAFT_NOT_RELEASABLE"
+    },
+    "zero": {
+      "accounting_present": true,
+      "attempts_saved_and_exported": 0,
+      "generation_reason": "RESULT_SHAPE_INVALID",
+      "draft_status": "failed",
+      "release_reason": "DRAFT_NOT_RELEASABLE"
+    },
+    "unknown": {
+      "accounting_present": true,
+      "attempts_saved_and_exported": null,
+      "generation_reason": "RESULT_SHAPE_INVALID",
+      "draft_status": "failed",
+      "release_reason": "DRAFT_NOT_RELEASABLE"
+    },
+    "absent": {
+      "accounting_present": false,
+      "attempts_saved_and_exported": null,
+      "generation_reason": "RESULT_SHAPE_INVALID",
+      "draft_status": "failed",
+      "release_reason": "DRAFT_NOT_RELEASABLE"
+    }
+  },
+  "checked_at": "2026-11-25T00:08:31.658327+08:00",
+  "exit": 0,
+  "fixture_scope": "Real C ledger, D service and adapter, #41 render_app, E reports panel, store and exporters. Synthetic B responses, A overview and scripted UI. Probe constructs pending_record from outcome.accounting. Sockets disabled except local Unix sockets."
+}

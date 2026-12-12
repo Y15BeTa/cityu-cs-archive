@@ -1,0 +1,69 @@
+{
+  "baseline_commit": "c692d0dfeac4a0296599f7fe21a253a58b7ac12a",
+  "checkout_mode": "temporary detached local clone",
+  "started_at": "2026-11-25T04:36:10.542010+08:00",
+  "ended_at": "2026-11-25T04:36:27.344806+08:00",
+  "smoke_script_source": "team working tree, copied into detached baseline",
+  "smoke_script_sha256": "caa387543c7ba302ed3cfab82a293caf2102ff639ac5b0f9ec6d9ad9c29e7d9f",
+  "steps": [
+    {
+      "step": "b0-clone",
+      "command": [
+        "git",
+        "clone",
+        "--shared",
+        "--no-checkout",
+        "--",
+        "<team-repo>",
+        "<temporary-root>/upstream"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "b0-checkout",
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "c692d0dfeac4a0296599f7fe21a253a58b7ac12a"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "b0-pin",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "b0-sync",
+      "command": [
+        "/opt/homebrew/bin/uv",
+        "sync",
+        "--frozen",
+        "--offline",
+        "--no-python-downloads",
+        "--python",
+        "<team-repo>/.venv/bin/python"
+      ],
+      "exit": 0
+    },
+    {
+      "step": "b0-smoke",
+      "command": [
+        "<temporary-root>/venv/bin/python",
+        "<temporary-root>/upstream/scripts/paperqa_smoke.py",
+        "--json",
+        "--report",
+        "<evidence-dir>/b0-smoke-report.json"
+      ],
+      "exit": 0
+    }
+  ],
+  "report_file": "b0-smoke-report.json",
+  "report_sha256": "4688d71648d233954b05989623f212dd40842a3fc697c11141be8d8aa0ba83ca",
+  "report_status": "PASS"
+}

@@ -1,0 +1,30 @@
+{
+  "review_reset_during_generation": {
+    "answer_attempts": 1,
+    "draft_status": "failed",
+    "generation_reason": "STALE_REVIEW_DURING_GENERATION",
+    "release_reason": "DRAFT_NOT_RELEASABLE",
+    "answer_body_and_citations_empty": true,
+    "before_and_after_tokens_from_real_ledger": true
+  },
+  "corpus_reimport_during_generation": {
+    "answer_attempts": 1,
+    "draft_status": "draft",
+    "generation_reason": null,
+    "release_status": "blocked",
+    "release_reasons": [
+      "SNAPSHOT_SCOPE_MISMATCH"
+    ],
+    "real_snapshot_identity_changed": true
+  },
+  "previous_history_unchanged": true,
+  "product_model_calls": 0,
+  "pinned_components": {
+    "D": "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+    "app.py": "f64baad3668f2ec996d97cd6d66d72d8744d9428",
+    "library": "30761595",
+    "reports": "91338a42a3ec239fbf48c33b6dcd32de996af9f9"
+  },
+  "checked_component_bytes": true,
+  "probe_sha256": "cc16a1c54291f4ae978de98e8c7213530f367ad5e0f3d8c25a9269aa7f8ae4c6"
+}

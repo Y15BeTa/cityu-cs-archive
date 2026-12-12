@@ -1,0 +1,47 @@
+1
+00:00:00,100 --> 00:00:03,730
+Module D decides which approved evidence may
+reach the
+
+2
+00:00:03,730 --> 00:00:07,541
+answer model, and whether a draft may
+proceed to release.
+
+3
+00:00:07,511 --> 00:00:11,157
+It reads the review ledger for this question
+and this snapshot.
+
+4
+00:00:11,157 --> 00:00:15,649
+If the approved set is empty, D abstains
+before generation.
+
+5
+00:00:15,649 --> 00:00:20,909
+Note what that means: there is no answer
+call, so there is no attempt count at all.
+
+6
+00:00:20,909 --> 00:00:23,995
+Not zero attempts, but no call to count.
+
+7
+00:00:23,995 --> 00:00:30,922
+That distinction matters later, because we
+keep one, zero and unknown as three
+different values.
+
+8
+00:00:30,922 --> 00:00:36,835
+If the evidence is eligible, D asks the
+gateway, then validates the response shape,
+the
+
+9
+00:00:36,835 --> 00:00:43,611
+sent list, the citation mapping and the
+attempt count, and it rechecks the review
+tokens afterwards.
+

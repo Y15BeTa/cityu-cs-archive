@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:01,100
+Scope note.
+
+2
+00:00:01,150 --> 00:00:06,524
+Every module behaviour you saw was offline, on synthetic inputs,
+
+3
+00:00:06,624 --> 00:00:09,140
+with a simulated answer model.
+
+4
+00:00:09,190 --> 00:00:11,940
+Real provider evaluation remains open.
+
+5
+00:00:11,990 --> 00:00:12,950
+Thank you.
+

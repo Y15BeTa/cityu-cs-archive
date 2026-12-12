@@ -1,0 +1,53 @@
+{
+  "D_candidate": "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+  "B_donor": "a9440e6767e9ba90642dbe5cf2bb46a526125540",
+  "exit": 0,
+  "observations": [
+    {
+      "synthetic_token_count": 8999,
+      "configured_trigger": 9000,
+      "prompt_token_counts": 1,
+      "serialization_calls": 1,
+      "aquery_entries": 1,
+      "unchanged_excerpt_in_aquery": true,
+      "refusal": null
+    },
+    {
+      "synthetic_token_count": 9000,
+      "configured_trigger": 9000,
+      "prompt_token_counts": 1,
+      "serialization_calls": 1,
+      "aquery_entries": 1,
+      "unchanged_excerpt_in_aquery": true,
+      "refusal": null
+    },
+    {
+      "synthetic_token_count": 9001,
+      "configured_trigger": 9000,
+      "prompt_token_counts": 1,
+      "serialization_calls": 1,
+      "aquery_entries": 1,
+      "unchanged_excerpt_in_aquery": true,
+      "refusal": null
+    },
+    {
+      "synthetic_token_count": 12000,
+      "configured_trigger": 9000,
+      "prompt_token_counts": 1,
+      "serialization_calls": 1,
+      "aquery_entries": 1,
+      "unchanged_excerpt_in_aquery": true,
+      "refusal": null
+    },
+    {
+      "synthetic_token_count": 12001,
+      "configured_trigger": 9000,
+      "prompt_token_counts": 1,
+      "serialization_calls": 1,
+      "aquery_entries": 0,
+      "unchanged_excerpt_in_aquery": false,
+      "refusal": "INPUT_BUDGET_EXCEEDED"
+    }
+  ],
+  "stderr": ""
+}

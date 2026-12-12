@@ -1,0 +1,82 @@
+{
+  "tool": "Codex",
+  "scope": "Readback of archived QUAL-02 captures and review of a local D5 source transcript",
+  "user_prompt": "我的d部分接下来还有哪些工作呢？现在有一些群成员估计已经睡觉了，现在有哪些是我可以独自完成的？",
+  "followup_user_text": "B同学：",
+  "screenshot_transcription": "三组捕获的 ID、正文和顺序已核对，完整映射在 #59。建议 evaluator 在 B 完成最终消息校验后、调用回答模型 call_single 前，读取实际传入的 system 和 user。固定集 ID 按 dataset_sha256 + case_id 在组装消息前绑定，报告直接从同一份实际捕获取 request、sent_ids 和摘要。我们可以先用这三组对照确认接口。",
+  "capture_checks": [
+    {
+      "capture": "replay-capture.json",
+      "scenario": "forward",
+      "sent_ids": [
+        "ev-284e0d46235d852bf3fe931bbb57f4314c1610479d9d8dc073d42ed2c8c76743",
+        "ev-4fc59eed3e2487e9a6c5ac494ca47c5c8e2ca543422f60b7a6b6f53bf184d3fd"
+      ],
+      "prompt_sha256": "67bb9550ffb45a4ae8efc4ea331c4bb5b8235819009e6d2e7aef1b93dd30f0c7",
+      "d_answer_model_attempts": 1
+    },
+    {
+      "capture": "replay-capture.json",
+      "scenario": "reverse",
+      "sent_ids": [
+        "ev-4fc59eed3e2487e9a6c5ac494ca47c5c8e2ca543422f60b7a6b6f53bf184d3fd",
+        "ev-284e0d46235d852bf3fe931bbb57f4314c1610479d9d8dc073d42ed2c8c76743"
+      ],
+      "prompt_sha256": "73bce723cb4fbf269d0997c93447d1767e3a55940693065300efab17da66f74f",
+      "d_answer_model_attempts": 1
+    },
+    {
+      "capture": "replay-capture.json",
+      "scenario": "trimmed",
+      "sent_ids": [
+        "ev-4fc59eed3e2487e9a6c5ac494ca47c5c8e2ca543422f60b7a6b6f53bf184d3fd"
+      ],
+      "prompt_sha256": "874fea32cbe7e08d623f352fc28f882d8d00da8e90a0a342edfd63989c1e54bd",
+      "d_answer_model_attempts": 1
+    },
+    {
+      "capture": "replay-capture.json",
+      "scenario": "empty",
+      "model_entries": 0,
+      "request_present": false
+    },
+    {
+      "capture": "pr59-published-capture.json",
+      "scenario": "forward",
+      "sent_ids": [
+        "ev-6a610fb805b6ebd0367097f33feceb63c2aa553a5d51640b0fc7596ef20a152d",
+        "ev-c7d7f7085f25e1d1cc78abe63abd576e3e4d1f27e97de97d6b011ce73a46e082"
+      ],
+      "prompt_sha256": "80bab459bb9c17b21641cf59c76736bda7b65ec71bcc11242253109aa3bdf3c7",
+      "d_answer_model_attempts": 1
+    },
+    {
+      "capture": "pr59-published-capture.json",
+      "scenario": "reverse",
+      "sent_ids": [
+        "ev-c7d7f7085f25e1d1cc78abe63abd576e3e4d1f27e97de97d6b011ce73a46e082",
+        "ev-6a610fb805b6ebd0367097f33feceb63c2aa553a5d51640b0fc7596ef20a152d"
+      ],
+      "prompt_sha256": "a45b31bf92ea3ccdf7807b9eb81db210cc5d47363c4e04542fbda28c2407ec58",
+      "d_answer_model_attempts": 1
+    },
+    {
+      "capture": "pr59-published-capture.json",
+      "scenario": "trimmed",
+      "sent_ids": [
+        "ev-c7d7f7085f25e1d1cc78abe63abd576e3e4d1f27e97de97d6b011ce73a46e082"
+      ],
+      "prompt_sha256": "862b5ac60df1046d26d21b7b7853e4f712ebdf424328e608f50f6f28b4c94224",
+      "d_answer_model_attempts": 1
+    },
+    {
+      "capture": "pr59-published-capture.json",
+      "scenario": "empty",
+      "model_entries": 0,
+      "request_present": false
+    }
+  ],
+  "model_calls_this_turn": 0,
+  "open_code_session_sha256": "5a77caec23d0c5e089438d4fb36960a0368dc6dd7aec859275f6a4120b6684ae",
+  "open_code_session_event_count": 98
+}

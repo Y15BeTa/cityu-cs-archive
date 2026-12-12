@@ -1,0 +1,235 @@
+{
+  "D_B_C_offline": {
+    "args": [
+      "-m",
+      "pytest",
+      "-c",
+      "papertrace.pytest.ini",
+      "-q",
+      "--tb=short",
+      "-k",
+      "not l2b",
+      "test/offline/test_d_malformed_generation_accounting.py",
+      "test/offline/test_d_generation_accounting.py",
+      "test/offline/test_answer.py",
+      "test/offline/test_answer_c_integration.py",
+      "test/offline/test_answer_generation.py",
+      "test/offline/test_answer_release.py",
+      "test/offline/test_answer_validated_tokens.py",
+      "test/offline/test_review.py",
+      "test/offline/test_retrieval.py"
+    ],
+    "exit": 4,
+    "stdout": "\nno tests ran in 0.00s\n",
+    "stderr": "ERROR: file or directory not found: test/offline/test_retrieval.py\n\n"
+  },
+  "ruff": {
+    "args": [
+      "-m",
+      "ruff",
+      "check",
+      "--config",
+      "papertrace.ruff.toml",
+      "src/papertrace/answer",
+      "test/offline/test_d_malformed_generation_accounting.py"
+    ],
+    "exit": 0,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  "mypy": {
+    "args": [
+      "-m",
+      "mypy",
+      "--config-file",
+      "mypy.ini",
+      "src/papertrace"
+    ],
+    "exit": 0,
+    "stdout": "Success: no issues found in 18 source files\n",
+    "stderr": ""
+  },
+  "schema": {
+    "args": [
+      "scripts/gates.py",
+      "--gate",
+      "schema"
+    ],
+    "exit": 0,
+    "stdout": "{\"exit_code\": 0, \"full_course_status\": {\"ai-log\": \"NOT_RUN\", \"regression\": \"NOT_RUN\", \"schema\": \"PASS\", \"semantic\": \"NOT_RUN\", \"static\": \"NOT_RUN\", \"test-approval\": \"NOT_RUN\"}, \"remote_enforcement\": \"NOT_DEPLOYED_OR_VERIFIED\", \"results\": [{\"details\": {\"errors\": [], \"limitation\": \"Does not prove implementation of fit criteria or human approval\", \"requirement_count\": 27}, \"gate\": \"schema\", \"status\": \"PASS\", \"summary\": \"Registry structural validation\"}], \"schema_version\": 1, \"scope\": \"initialization\", \"status\": \"PASS\", \"target\": {\"base\": \"c692d0dfeac4a0296599f7fe21a253a58b7ac12a\", \"head\": \"WORKTREE\", \"upstream_baseline\": \"c692d0dfeac4a0296599f7fe21a253a58b7ac12a\"}}\n",
+    "stderr": ""
+  },
+  "focused": {
+    "args": [
+      "-m",
+      "pytest",
+      "-c",
+      "papertrace.pytest.ini",
+      "-q",
+      "--tb=short",
+      "test/offline/test_d_malformed_generation_accounting.py"
+    ],
+    "exit": 0,
+    "stdout": "......                                                                   [100%]\n6 passed in 0.08s\n",
+    "stderr": ""
+  },
+  "D_C_existing_and_new": {
+    "args": [
+      "-m",
+      "pytest",
+      "-c",
+      "papertrace.pytest.ini",
+      "-q",
+      "--tb=short",
+      "test/offline/test_answer.py",
+      "test/offline/test_answer_c_integration.py",
+      "test/offline/test_answer_generation.py",
+      "test/offline/test_answer_release.py",
+      "test/offline/test_answer_validated_tokens.py",
+      "test/offline/test_d_generation_accounting.py",
+      "test/offline/test_d_malformed_generation_accounting.py",
+      "test/offline/test_review.py"
+    ],
+    "exit": 1,
+    "stdout": "........................................................................ [ 27%]\n........................................................................ [ 55%]\n..................FFF................................................... [ 83%]\n...........................................                              [100%]\n=================================== FAILURES ===================================\n__________ test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap] __________\ntest/offline/test_answer_generation.py:2201: in test_gn_d11_l2b_cap_is_checked_on_the_final_prompt\n    fixture = build_l2b_service(\ntest/offline/test_answer_generation.py:2153: in build_l2b_service\n    require_paperqa()\ntest/offline/test_answer_generation.py:159: in require_paperqa\n    module = import_module(\"paperqa.types\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../../../.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n<frozen importlib._bootstrap_external>:763: in exec_module\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\nsrc/paperqa/__init__.py:1: in <module>\n    from lmi import (\nE   ModuleNotFoundError: No module named 'lmi'\n_________ test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap] _________\ntest/offline/test_answer_generation.py:2201: in test_gn_d11_l2b_cap_is_checked_on_the_final_prompt\n    fixture = build_l2b_service(\ntest/offline/test_answer_generation.py:2153: in build_l2b_service\n    require_paperqa()\ntest/offline/test_answer_generation.py:159: in require_paperqa\n    module = import_module(\"paperqa.types\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../../../.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n<frozen importlib._bootstrap_external>:763: in exec_module\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\nsrc/paperqa/__init__.py:1: in <module>\n    from lmi import (\nE   ModuleNotFoundError: No module named 'lmi'\n_______ test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs ________\ntest/offline/test_answer_generation.py:2259: in test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs\n    fixture = build_l2b_service(\ntest/offline/test_answer_generation.py:2153: in build_l2b_service\n    require_paperqa()\ntest/offline/test_answer_generation.py:159: in require_paperqa\n    module = import_module(\"paperqa.types\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../../../.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n<frozen importlib._bootstrap_external>:763: in exec_module\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\nsrc/paperqa/__init__.py:1: in <module>\n    from lmi import (\nE   ModuleNotFoundError: No module named 'lmi'\n=========================== short test summary info ============================\nFAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap]\nFAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap]\nFAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs\n3 failed, 256 passed in 1.22s\n",
+    "stderr": ""
+  },
+  "team_offline_excluding_bridge": {
+    "args": [
+      "-m",
+      "pytest",
+      "-c",
+      "papertrace.pytest.ini",
+      "-q",
+      "--tb=short",
+      "-k",
+      "not l2b",
+      "test/offline"
+    ],
+    "exit": 0,
+    "stdout": "........................................................................ [ 12%]\n........................................................................ [ 24%]\n........................................................................ [ 36%]\n........................................................................ [ 48%]\n........................................................................ [ 61%]\n........................................................................ [ 73%]\n.............................................................ss......... [ 85%]\n........................................................................ [ 97%]\n............                                                             [100%]\n=========================== short test summary info ============================\nSKIPPED [1] test/offline/test_opencode_workflow.py:264: OpenCode executable is not installed\nSKIPPED [1] test/offline/test_opencode_workflow.py:396: OpenCode executable is not installed\n586 passed, 2 skipped, 3 deselected in 26.88s\n",
+    "stderr": ""
+  },
+  "locked_D_C": {
+    "args": [
+      "-m",
+      "pytest",
+      "-p",
+      "pytest_socket",
+      "-p",
+      "no:cacheprovider",
+      "-c",
+      "papertrace.pytest.ini",
+      "-q",
+      "--tb=short",
+      "test/offline/test_answer.py",
+      "test/offline/test_answer_c_integration.py",
+      "test/offline/test_answer_generation.py",
+      "test/offline/test_answer_release.py",
+      "test/offline/test_answer_validated_tokens.py",
+      "test/offline/test_d_generation_accounting.py",
+      "test/offline/test_d_malformed_generation_accounting.py",
+      "test/offline/test_review.py"
+    ],
+    "exit": 1,
+    "stdout": "........................................................................ [ 27%]\n........................................................................ [ 55%]\n..................FFF................................................... [ 83%]\n...........................................                              [100%]\n=================================== FAILURES ===================================\n__________ test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap] __________\ntest/offline/test_answer_generation.py:2201: in test_gn_d11_l2b_cap_is_checked_on_the_final_prompt\n    fixture = build_l2b_service(\ntest/offline/test_answer_generation.py:2153: in build_l2b_service\n    require_paperqa()\ntest/offline/test_answer_generation.py:159: in require_paperqa\n    module = import_module(\"paperqa.types\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n<frozen importlib._bootstrap_external>:763: in exec_module\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\nsrc/paperqa/__init__.py:1: in <module>\n    from lmi import (\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/lmi/__init__.py:6: in <module>\n    from .embeddings import (\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/lmi/embeddings.py:16: in <module>\n    from lmi.utils import get_litellm_retrying_config, is_encoded_image\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/lmi/utils.py:17: in <module>\n    from tqdm.asyncio import tqdm\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/tqdm/__init__.py:3: in <module>\n    from .cli import main  # TODO: remove in v5.0.0\n    ^^^^^^^^^^^^^^^^^^^^^\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/tqdm/cli.py:11: in <module>\n    from .version import __version__\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/tqdm/version.py:8: in <module>\n    __version__ = version('tqdm')\n                  ^^^^^^^^^^^^^^^\n/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/metadata/__init__.py:987: in version\n    return distribution(distribution_name).version\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/importlib_metadata/__init__.py:557: in version\n    return md_none(self.metadata)['Version']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: 'NoneType' object is not subscriptable\n_________ test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap] _________\ntest/offline/test_answer_generation.py:2201: in test_gn_d11_l2b_cap_is_checked_on_the_final_prompt\n    fixture = build_l2b_service(\ntest/offline/test_answer_generation.py:2153: in build_l2b_service\n    require_paperqa()\ntest/offline/test_answer_generation.py:159: in require_paperqa\n    module = import_module(\"paperqa.types\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n<frozen importlib._bootstrap_external>:763: in exec_module\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\nsrc/paperqa/__init__.py:1: in <module>\n    from lmi import (\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/lmi/__init__.py:6: in <module>\n    from .embeddings import (\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/lmi/embeddings.py:16: in <module>\n    from lmi.utils import get_litellm_retrying_config, is_encoded_image\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/lmi/utils.py:17: in <module>\n    from tqdm.asyncio import tqdm\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/tqdm/__init__.py:3: in <module>\n    from .cli import main  # TODO: remove in v5.0.0\n    ^^^^^^^^^^^^^^^^^^^^^\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/tqdm/cli.py:11: in <module>\n    from .version import __version__\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/tqdm/version.py:8: in <module>\n    __version__ = version('tqdm')\n                  ^^^^^^^^^^^^^^^\n/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/metadata/__init__.py:987: in version\n    return distribution(distribution_name).version\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/importlib_metadata/__init__.py:557: in version\n    return md_none(self.metadata)['Version']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: 'NoneType' object is not subscriptable\n_______ test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs ________\ntest/offline/test_answer_generation.py:2259: in test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs\n    fixture = build_l2b_service(\ntest/offline/test_answer_generation.py:2153: in build_l2b_service\n    require_paperqa()\ntest/offline/test_answer_generation.py:159: in require_paperqa\n    module = import_module(\"paperqa.types\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n<frozen importlib._bootstrap_external>:763: in exec_module\n    ???\n<frozen importlib._bootstrap>:491: in _call_with_frames_removed\n    ???\nsrc/paperqa/__init__.py:1: in <module>\n    from lmi import (\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/lmi/__init__.py:6: in <module>\n    from .embeddings import (\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/lmi/embeddings.py:16: in <module>\n    from lmi.utils import get_litellm_retrying_config, is_encoded_image\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/lmi/utils.py:17: in <module>\n    from tqdm.asyncio import tqdm\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/tqdm/__init__.py:3: in <module>\n    from .cli import main  # TODO: remove in v5.0.0\n    ^^^^^^^^^^^^^^^^^^^^^\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/tqdm/cli.py:11: in <module>\n    from .version import __version__\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/tqdm/version.py:8: in <module>\n    __version__ = version('tqdm')\n                  ^^^^^^^^^^^^^^^\n/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/metadata/__init__.py:987: in version\n    return distribution(distribution_name).version\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/importlib_metadata/__init__.py:557: in version\n    return md_none(self.metadata)['Version']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: 'NoneType' object is not subscriptable\n=========================== short test summary info ============================\nFAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap]\nFAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap]\nFAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs\n3 failed, 256 passed in 2.57s\n",
+    "stderr": ""
+  },
+  "locked_smoke": {
+    "args": [
+      "-m",
+      "pytest",
+      "-p",
+      "pytest_socket",
+      "-p",
+      "no:cacheprovider",
+      "-c",
+      "papertrace.pytest.ini",
+      "-q",
+      "--tb=short",
+      "test/integration/test_paperqa_smoke.py"
+    ],
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________ test_offline_paperqa_smoke_proves_positive_and_empty_cases __________\ntest/integration/test_paperqa_smoke.py:40: in test_offline_paperqa_smoke_proves_positive_and_empty_cases\n    assert result.returncode == 0, result.stderr or result.stdout\nE   AssertionError: Traceback (most recent call last):\nE       File \"/private/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-duplicate-sent-bridge-bog3ol4d/snapshot/scripts/paperqa_smoke.py\", line 38, in <module>\nE         from lmi import EmbeddingModel, LLMModel  # noqa: E402\nE         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/lmi/__init__.py\", line 6, in <module>\nE         from .embeddings import (\nE         ...<7 lines>...\nE         )\nE       File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/lmi/embeddings.py\", line 16, in <module>\nE         from lmi.utils import get_litellm_retrying_config, is_encoded_image\nE       File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/lmi/utils.py\", line 17, in <module>\nE         from tqdm.asyncio import tqdm\nE       File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/tqdm/__init__.py\", line 3, in <module>\nE         from .cli import main  # TODO: remove in v5.0.0\nE         ^^^^^^^^^^^^^^^^^^^^^\nE       File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/tqdm/cli.py\", line 11, in <module>\nE         from .version import __version__\nE       File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/tqdm/version.py\", line 8, in <module>\nE         __version__ = version('tqdm')\nE       File \"/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/metadata/__init__.py\", line 987, in version\nE         return distribution(distribution_name).version\nE                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/importlib_metadata/__init__.py\", line 557, in version\nE         return md_none(self.metadata)['Version']\nE                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\nE     TypeError: 'NoneType' object is not subscriptable\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/bin...ta)[\\'Version\\']\\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\\nTypeError: \\'NoneType\\' object is not subscriptable\\n').returncode\n=========================== short test summary info ============================\nFAILED test/integration/test_paperqa_smoke.py::test_offline_paperqa_smoke_proves_positive_and_empty_cases\n1 failed in 2.38s\n",
+    "stderr": ""
+  },
+  "locked_overlay_D_C": {
+    "args": [
+      "-m",
+      "pytest",
+      "-p",
+      "pytest_socket",
+      "-p",
+      "no:cacheprovider",
+      "-c",
+      "papertrace.pytest.ini",
+      "-q",
+      "--tb=short",
+      "test/offline/test_answer.py",
+      "test/offline/test_answer_c_integration.py",
+      "test/offline/test_answer_generation.py",
+      "test/offline/test_answer_release.py",
+      "test/offline/test_answer_validated_tokens.py",
+      "test/offline/test_d_generation_accounting.py",
+      "test/offline/test_d_malformed_generation_accounting.py",
+      "test/offline/test_review.py"
+    ],
+    "exit": 0,
+    "stdout": "........................................................................ [ 27%]\n........................................................................ [ 55%]\n........................................................................ [ 83%]\n...........................................                              [100%]\n259 passed in 4.69s\n",
+    "stderr": ""
+  },
+  "locked_overlay_smoke": {
+    "args": [
+      "-m",
+      "pytest",
+      "-p",
+      "pytest_socket",
+      "-p",
+      "no:cacheprovider",
+      "-c",
+      "papertrace.pytest.ini",
+      "-q",
+      "--tb=short",
+      "test/integration/test_paperqa_smoke.py"
+    ],
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________ test_offline_paperqa_smoke_proves_positive_and_empty_cases __________\ntest/integration/test_paperqa_smoke.py:40: in test_offline_paperqa_smoke_proves_positive_and_empty_cases\n    assert result.returncode == 0, result.stderr or result.stdout\nE   AssertionError: Traceback (most recent call last):\nE       File \"/private/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-duplicate-sent-overlay-ztgutl_z/snapshot/scripts/paperqa_smoke.py\", line 38, in <module>\nE         from lmi import EmbeddingModel, LLMModel  # noqa: E402\nE         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/lmi/__init__.py\", line 6, in <module>\nE         from .embeddings import (\nE         ...<7 lines>...\nE         )\nE       File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/lmi/embeddings.py\", line 16, in <module>\nE         from lmi.utils import get_litellm_retrying_config, is_encoded_image\nE       File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/lmi/utils.py\", line 17, in <module>\nE         from tqdm.asyncio import tqdm\nE       File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/tqdm/__init__.py\", line 3, in <module>\nE         from .cli import main  # TODO: remove in v5.0.0\nE         ^^^^^^^^^^^^^^^^^^^^^\nE       File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/tqdm/cli.py\", line 11, in <module>\nE         from .version import __version__\nE       File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/tqdm/version.py\", line 8, in <module>\nE         __version__ = version('tqdm')\nE       File \"/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/metadata/__init__.py\", line 987, in version\nE         return distribution(distribution_name).version\nE                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/importlib_metadata/__init__.py\", line 557, in version\nE         return md_none(self.metadata)['Version']\nE                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\nE     TypeError: 'NoneType' object is not subscriptable\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/bin...ta)[\\'Version\\']\\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\\nTypeError: \\'NoneType\\' object is not subscriptable\\n').returncode\n=========================== short test summary info ============================\nFAILED test/integration/test_paperqa_smoke.py::test_offline_paperqa_smoke_proves_positive_and_empty_cases\n1 failed in 4.33s\n",
+    "stderr": ""
+  },
+  "metadata_overlay": [
+    "aiohappyeyeballs-2.6.1.dist-info",
+    "aiosignal-1.4.0.dist-info",
+    "annotated_types-0.7.0.dist-info",
+    "certifi-2026.10.23.dist-info",
+    "click-8.3.1.dist-info",
+    "filelock-3.25.2.dist-info",
+    "h11-0.16.0.dist-info",
+    "httpcore-1.0.9.dist-info",
+    "httpx-0.28.1.dist-info",
+    "huggingface_hub-0.36.2.dist-info",
+    "idna-3.20.dist-info",
+    "iniconfig-2.3.0.dist-info",
+    "jinja2-3.1.6.dist-info",
+    "jsonschema-4.26.0.dist-info",
+    "jsonschema_specifications-2025.9.1.dist-info",
+    "mdurl-0.1.2.dist-info",
+    "pluggy-1.6.0.dist-info",
+    "pydantic-2.12.5.dist-info",
+    "pytest-9.0.2.dist-info",
+    "pytest_socket-0.8.1.dist-info",
+    "pytest_timeout-2.4.0.dist-info",
+    "pyyaml-6.0.3.dist-info",
+    "referencing-0.37.0.dist-info",
+    "sniffio-1.3.1.dist-info",
+    "tokenizers-0.22.2.dist-info",
+    "tqdm-4.67.3.dist-info",
+    "typing_extensions-4.15.0.dist-info",
+    "typing_inspection-0.4.2.dist-info",
+    "urllib3-2.6.3.dist-info"
+  ],
+  "locked_overlay_direct_smoke": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-duplicate-sent-overlay-ztgutl_z/snapshot/src/paperqa/settings.py\", line 173, in get_default_pdf_parser\n    from paperqa_pymupdf import parse_pdf_to_pages\nModuleNotFoundError: No module named 'paperqa_pymupdf'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/private/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-duplicate-sent-overlay-ztgutl_z/snapshot/src/paperqa/settings.py\", line 176, in get_default_pdf_parser\n    from paperqa_pypdf import parse_pdf_to_pages  # type: ignore[no-redef,unused-ignore]\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'paperqa_pypdf'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/private/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-duplicate-sent-overlay-ztgutl_z/snapshot/scripts/paperqa_smoke.py\", line 354, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/private/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-duplicate-sent-overlay-ztgutl_z/snapshot/scripts/paperqa_smoke.py\", line 343, in main\n    report = run_smoke()\n  File \"/private/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-duplicate-sent-overlay-ztgutl_z/snapshot/scripts/paperqa_smoke.py\", line 305, in run_smoke\n    report = asyncio.run(_exercise())\n  File \"/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/asyncio/runners.py\", line 205, in run\n    return runner.run(main)\n           ~~~~~~~~~~^^^^^^\n  File \"/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/asyncio/runners.py\", line 128, in run\n    return self._loop.run_until_complete(task)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/asyncio/base_events.py\", line 720, in run_until_complete\n    return future.result()\n           ~~~~~~~~~~~~~^^\n  File \"/private/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-duplicate-sent-overlay-ztgutl_z/snapshot/scripts/paperqa_smoke.py\", line 156, in _exercise\n    settings = _settings()\n  File \"/private/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-duplicate-sent-overlay-ztgutl_z/snapshot/scripts/paperqa_smoke.py\", line 132, in _settings\n    settings = Settings(\n        _env_file=None,\n    ...<10 lines>...\n        prompts={\"pre\": None, \"post\": None, \"answer_iteration_prompt\": None},\n    )\n  File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/pydantic_settings/main.py\", line 292, in __init__\n    super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-d-locked-runtime-_xuge3mt/venv/lib/python3.14/site-packages/pydantic/main.py\", line 250, in __init__\n    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)\n  File \"/private/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-duplicate-sent-overlay-ztgutl_z/snapshot/src/paperqa/settings.py\", line 178, in get_default_pdf_parser\n    raise ImportError(\n    ...<3 lines>...\n    ) from exc\nImportError: To parse PDFs we need a parsing function. Please install either: (1) paper-qa-pypdf via `pip install paper-qa[pypdf]` or (2) paper-qa-pymupdf via `pip install paper-qa[pymupdf]`.\n"
+  }
+}

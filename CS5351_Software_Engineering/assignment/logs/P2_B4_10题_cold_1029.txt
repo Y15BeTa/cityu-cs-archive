@@ -1,0 +1,50 @@
+  Loading config...
+  Loading HumanEvalFix...
+  Args: count=10
+  Running 10 entries with max 2 concurrent workers...
+  [1/10] Python/1  ...
+  [2/10] Python/0  ...
+  [1/10] Python/0  pass (2 steps, ~2715 tok, 21.35s)
+  [3/10] Python/2  ...
+  [2/10] Python/1  pass (2 steps, ~2909 tok, 25.17s)
+  [4/10] Python/3  ...
+  [3/10] Python/2  pass (1 steps, ~1342 tok, 8.24s)
+  [5/10] Python/4  ...
+  [4/10] Python/4  pass (2 steps, ~3353 tok, 12.78s)
+  [6/10] Python/5  ...
+  [5/10] Python/3  pass (1 steps, ~1519 tok, 19.15s)
+  [7/10] Python/6  ...
+  [6/10] Python/5  pass (1 steps, ~1638 tok, 12.01s)
+  [8/10] Python/7  ...
+  [7/10] Python/6  pass (2 steps, ~3439 tok, 14.95s)
+  [9/10] Python/8  ...
+  [8/10] Python/7  pass (1 steps, ~1538 tok, 11.66s)
+  [10/10] Python/9  ...
+  [9/10] Python/8  pass (1 steps, ~1591 tok, 15.36s)
+  [10/10] Python/9  pass (1 steps, ~1624 tok, 15.27s)
+
+  Results saved: /Users/user/Documents/CS5351/assignment/results/benchmark_20261029_190122.md
+
+============================================================
+  BENCHMARK SUMMARY
+============================================================
+  Entries: 10  |  Pass: 10  |  Fail: 0  |  Error: 0
+  Pass rate: 100.0%
+  Tokens: 21,668  |  Steps: 14  |  Wall: 81.3s  |  EntrySum: 155.9s
+  Avg/entry: ~2,166 tok  |  1.4 steps  |  15.6s
+============================================================
+
+  Your baseline vs teacher's code (164 entries, 164 workers):
+  ┌────────────────────┬─────────────┬───────────────────┐
+  │ Metric             │ Your agent  │ Teacher's code    │
+  ├────────────────────┼─────────────┼───────────────────┤
+  │ Total tokens       │      21,668 │           287,196 │
+  │ Avg tok/entry      │       2,166 │             1,740 │
+  │ Wall clock         │       81.3s │             57.0s │
+  │ Avg time/entry     │       15.6s │              3.2s │
+  │ Retry entries      │           0 │                15 │
+  └────────────────────┴─────────────┴───────────────────┘
+
+  Close the gap: improve FIXER_SYSTEM_PROMPT, tune reasoning_effort,
+  add tool descriptions, and experiment with thinking modes.
+============================================================

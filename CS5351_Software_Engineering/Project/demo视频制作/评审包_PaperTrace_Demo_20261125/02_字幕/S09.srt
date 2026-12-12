@@ -1,0 +1,74 @@
+1
+00:00:00,100 --> 00:00:04,058
+Now the engineering, which is what we would
+claim as original.
+
+2
+00:00:04,008 --> 00:00:06,287
+First, requirements are data.
+
+3
+00:00:06,287 --> 00:00:12,911
+Every requirement carries an identifier, a
+category, a fit criterion and a threshold,
+and it is
+
+4
+00:00:12,911 --> 00:00:20,004
+validated against a JSON schema, so a
+requirement cannot be added without
+something testable to check.
+
+5
+00:00:20,024 --> 00:00:23,852
+Twenty seven requirements validate in the
+schema gate today.
+
+6
+00:00:23,852 --> 00:00:26,795
+Second, tests are approved before code.
+
+7
+00:00:26,795 --> 00:00:31,607
+A test proposal is its own pull request; a
+different student reviews it;
+
+8
+00:00:31,607 --> 00:00:36,801
+the implementation must cite that approval;
+and a gate fails when it does not.
+
+9
+00:00:36,821 --> 00:00:39,998
+That is the part that makes review more than
+a signature.
+
+10
+00:00:39,998 --> 00:00:45,820
+Third, six checks are registered as blocking
+gates: test approval, static
+
+11
+00:00:45,820 --> 00:00:51,462
+analysis, schema, semantic evaluation,
+regression, and the A I use log.
+
+12
+00:00:51,482 --> 00:00:58,214
+On main, five of the six pass and regression
+is failing, and four are enforced as
+required checks.
+
+13
+00:00:58,214 --> 00:01:00,180
+We show that board as it is.
+
+14
+00:01:00,180 --> 00:01:02,954
+Here is a historical example of that block.
+
+15
+00:01:02,954 --> 00:01:08,188
+Pull request fifty-nine failed test approval
+before it received an independent approval.
+

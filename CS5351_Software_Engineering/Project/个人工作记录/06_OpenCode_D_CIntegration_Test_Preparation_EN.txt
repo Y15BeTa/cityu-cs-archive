@@ -1,0 +1,81 @@
+Module D: C-to-D integration test preparation — approved local Build-D handoff
+
+The supervising student explicitly replied “批准” on November 21, 2026, approving this exact local test-preparation scope and the narrow workspace/permission setup. The supervising side has completed that setup. Use this brief in a NEW papertrace-build-D session rooted at the worktree below; no further Plan round is needed. Approval covers tests/design preparation only, not adapter/source implementation, Git publication, or independent approval of a future exact test commit.
+
+Review corrections
+
+1. A thin adapter can preserve the existing shared contract, but it still changes a safety-reviewed source path. scripts/gate_evidence.py::_safety_review includes src/papertrace/answer/c_adapter.py. The later implementation PR therefore still needs a genuinely applicable ADR reference and independent review of its exact head. Do not claim that the source change is exempt from safety review. The test-preparation stage does not grant source implementation approval.
+2. Only ModuleNotFoundError whose name is exactly papertrace.answer.c_adapter can be classified as expected adapter-not-implemented RED, after real C and the existing D imports have passed preflight. Other ImportError/ModuleNotFoundError cases are dependency, fixture, or unexpected import problems and must be diagnosed separately. Missing dependencies are BLOCKED; do not label arbitrary import failures as expected product RED. Import-stage RED does not mean behavior assertions executed.
+3. The known complete regression result has matching failure counts to the earlier main run, but neither run retained failure node IDs/assertion output. Do not classify every regression failure as inherited or expected. The shared Ruff I001 is separately reproduced on unchanged files; the full regression's per-node attribution remains unresolved.
+
+Completed local setup — November 21, 2026
+
+- Created local branch codex/d-c-integration-tests and worktree /Users/user/Documents/CS5351/Project/PaperTrace-D-c-integration-tests, at exact HEAD 0fa0d01e4d3ddf26ffdc8200f86c1f53e51e23a6. Two local configuration files have uncommitted supervisor setup changes; leave them untouched and exclude them from any future test proposal commit.
+- Start a new OpenCode session with that worktree as its project root. The prior session reported external_directory denial because the intended worktree was outside its active root. Do not loosen the global external_directory deny rule or access the new tree from the old session.
+- The source commit is a local test-development reference only. The last remote snapshot, November 21 at 18:44 HKT, showed PR #13 unmerged. Recheck remote dependency/publication conditions before any future test PR. Do not assume stacked PR support or include the previous slice's unmerged implementation in a test-only PR.
+- Do not edit the delivery worktree or alter PR #13 as part of this stage. Preserve the original worktree's existing tests/stub_data/.DS_Store deletion.
+
+User-approved native permission changes, applied locally by the supervising side
+
+Within papertrace-build-D only, these exact rules were added to opencode.jsonc:
+  { "action": "read", "resource": "test/offline/test_answer_c_integration.py", "effect": "allow" }
+  { "action": "edit", "resource": "test/offline/test_answer_c_integration.py", "effect": "allow" }
+  { "action": "read", "resource": "src/papertrace/review/__init__.py", "effect": "allow" }
+  { "action": "read", "resource": "src/papertrace/review/service.py", "effect": "allow" }
+
+The same read paths and the new test write path were mirrored in papertrace-build-D's read_additions/write_candidates in .opencode/permissions.jsonc. C source writes remain denied. This is a tracking manifest, not native enforcement. Exact structural comparison confirmed all other configuration is unchanged, including other roles, shell rules, protected paths and global external-directory denial. The coding agent must not change either configuration file. These local governance changes need separate review before any publication and must not be bundled into the test proposal commit.
+
+Verification will be run by the supervising side with the existing interpreter, so this setup does not add shell allow rules, create a .venv/symlink, install dependencies, or put machine-specific interpreter paths into tracked configuration.
+
+Verified local setup evidence — November 21, 2026
+
+The supervising side used the existing interpreter:
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python
+Python 3.14.8; pytest 9.2.0. Real papertrace.review and papertrace.answer.service imports succeeded and their actual module files were verified to reside in the NEW test worktree. Portable static preflight passed; seven local permission-matcher checks passed; exact structural delta and git diff --check passed. Native engine and actual OpenCode read/edit tool execution were NOT_RUN, so these static checks do not prove engine/tool E2E enforcement.
+
+Existing configuration tests: 8 passed, 2 failed in the new worktree. Both failed at the same assertion in test/offline/test_opencode_configuration.py:106 (one test calls the other): it expects D to ask before reading C's service.py; the explicit approved exception now allows that exact read. The unchanged delivery worktree at the same HEAD passed all 10 tests. This is a known local governance/test-expectation mismatch, not expected missing-adapter RED, not inherited from the base, and not an integration-test failure. Do not edit those tests or configuration to obtain green results. Record the mismatch separately for governance review before future publication; it does not authorize broadening any other reads/writes.
+
+The new integration test and design files do not exist yet; their collection and behavior checks are NOT_RUN. No dependency was installed, .venv/symlink created, Git commit/push/PR/merge performed, or model invoked. These local paths are private setup information; do not copy them into project disclosures or committed design records.
+
+Build-stage instructions — approved tests/design preparation only
+
+Use papertrace-build-D in the correct new project root. Read AGENTS.md, Prompt.md, applicable project rules, module-D, integration-contract, the existing D interfaces, and C's two permitted public-interface source files. If native permissions still reject a necessary operation, report the exact block; do not bypass it through shell writes, other roles, external directories, plugins, symlinks, or subagents.
+
+Create only:
+1. test/offline/test_answer_c_integration.py
+2. docs/team/designs/module-D/20261121-d-c-integration-test-plan.md
+
+No checked-in corrupt fixture is needed: derive a corrupt payload by removing the final newline from an actual nonempty synthetic ledger generated by C. Create all runtime ledger material under tmp_path. Do not modify any src file, existing approved test_answer.py/fixtures/plan, C files, contracts, CI/gates, dependencies, governance configuration, or shared AI-use log. Do not commit, push, create PRs, approve reviews, or merge in this coding stage. No network or product-model calls.
+
+Planned future adapter interface, for a testable import target only
+
+The future D-local module is papertrace.answer.c_adapter. Fix its planned API in the test/design proposal as CReviewProjectionAdapter(*, ledger: ReviewLedger), exposing read_projection(question_id). Tests import CReviewProjectionAdapter only inside test execution after dependency preflight and pass a real C ReviewLedger; the returned object is that ledger's projection object. The name and constructor are a D-local testable interface proposal, not an existing implementation or new shared contract. Do not create the module, add a fallback stub, or hide its absence. No mapping/dictionary compatibility framework is needed: the intended adapter returns C's projection object directly. Exceptions propagate unchanged.
+
+Required behavior groups
+
+CT-D-01: Empty existing ledger and absent ledger both produce a valid abstained draft, NO_APPROVED_EVIDENCE, empty approved/sent/cited/body, and the actual current C projection's revision/digest. File absence is not read failure.
+CT-D-02: One accepted synthetic decision through real prepare_decision -> commit_decision produces failed / GENERATION_PATH_NOT_ENABLED, approved exactly matching C's accepted set, and empty sent/cited/body. Generation remains disabled.
+CT-D-03: Cover all-excluded, all-pending, and mixed accepted/excluded/pending evidence; only accepted may enter approved. After resetting a previously accepted item to pending, a subsequent preparation must not reuse that approval. This does not establish verify_current or release race safety.
+CT-D-04: Acceptance for Q1 must not authorize Q2. Assert Q2's own actual projection token and an abstained result with empty approved. Do not rely on invented token values or unnecessary assumptions about independent revision counters.
+CT-D-05: Valid snapshot A bound to the C ledger with a valid request for snapshot B raises ProjectionScopeMismatchError and returns no draft. Include a matching-A normal control. Real contracts must validate all fixture objects before the D behavior is exercised.
+CT-D-06: Start with a real, nonempty valid synthetic C ledger; remove its final newline at its actual tmp_path ledger path. C's real parser must raise ReviewLedgerCorrupted through the adapter and service, with no draft or abstained fallback. Do not assert an invented D wrapper exception or an added __cause__.
+CT-D-07: First verify a normal read of a valid ledger. Inject a specific PermissionError instance only at that ledger path's Path.read_bytes boundary; delegate every other path to the original method. Prove the fault hook was reached and the caller receives that same exception instance, without returning a draft. An additional OSError parameter is allowed. Do not use chmod, delete the file, or fake the entire C projection.
+
+Use real shared contracts and identity helpers for synthetic snapshot/evidence/locator objects. Use real C command preparation/commit paths and actual revision/digest results, not copied hash algorithms or fabricated human approval records. Synthetic reviewers are runtime test data, never GitHub approval. Preserve successful control cases and map the behavior groups to the actual requirements/invariants. Record collected item counts only after real collection; do not promise a fixed count.
+
+Supervising-side verification after file handoff
+
+Use the verified existing interpreter from the new worktree as current directory, with PYTHONDONTWRITEBYTECODE=1 where appropriate. Do not make local-interpreter paths part of committed material. Proposed checks:
+- pytest -c papertrace.pytest.ini -p no:cacheprovider test/offline/test_answer_c_integration.py
+- pytest -c papertrace.pytest.ini -p no:cacheprovider test/offline
+- ruff check --no-cache --config papertrace.ruff.toml src/papertrace test/offline scripts
+- mypy --config-file mypy.ini --cache-dir <task-specific temporary directory> src/papertrace
+- scripts/gates.py --gate schema
+
+These are interpreter arguments, to be invoked by the supervising side with the verified interpreter; they are not an OpenCode shell permission grant. Report real commands, exit codes, collection/setup/import failures and behavioral failures separately. No adapter implementation means expected import-stage RED only when the exact missing-module condition above holds. Do not use top-level pytest.fail, broad expected-failure handling, skip, or a fake adapter to obtain an apparently successful run. Full upstream regression and semantic evaluation remain separate; report NOT_RUN/BLOCKED accurately rather than substituting these checks for them.
+
+Handoff and stopping conditions
+
+Return a file/change summary and the precise planned adapter interface, describe the seven behavior groups and fault injection, and list checks not run by the coding agent. The supervising side will execute verification and integrate genuine disclosure records. Preserve actual OpenCode session evidence without claiming this brief or AI review is student approval.
+
+Stop after tests/design preparation. The next required checkpoint is independent GitHub approval of the exact test commit by another student who did not implement those tests, after an appropriate test-only publication base has been confirmed. Only then may a separately authorized source stage implement c_adapter.py, with its applicable ADR and exact-head independent implementation review. Do not perform any of those later actions now.

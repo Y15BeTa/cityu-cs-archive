@@ -1,0 +1,77 @@
+{
+  "p53_head": "8070044c8f8290ee0dda6a91a0fb47baa12cf02a",
+  "b_head": "d5d43d57e90724b24de6688bc919a66652811a23",
+  "d_head": "8f0866675157b3e8fdce264ba3cd6e65e8e3892f",
+  "case_id": "QUAL-02",
+  "dataset_sha256": "31726e394116c7c12c059253a7a2389c09ff6694ca26f61ba22b44bd767ada0e",
+  "system_sha256": "4b27db3ce01ee417795f3312e024d1305de70955b5bf3e26d3192c4814154fbe",
+  "replay_capture_sha256": "bd9012123fbc21fde8cf8054664ceb971267681dea3413a6668f64df10305e9c",
+  "p53_planned_envelopes": 18,
+  "p53_planned_qual02_fixed_id_control": "PASS",
+  "product_model_calls": 0,
+  "integrated_evaluator_capture": "NOT_RUN",
+  "checks": [
+    {
+      "case": "forward",
+      "model_entries": 1,
+      "d_answer_model_attempts": 1,
+      "network_attempts": 0,
+      "actual_wire_ids": [
+        "ev-284e0d46235d852bf3fe931bbb57f4314c1610479d9d8dc073d42ed2c8c76743",
+        "ev-4fc59eed3e2487e9a6c5ac494ca47c5c8e2ca543422f60b7a6b6f53bf184d3fd"
+      ],
+      "expected_fixed_ids": [
+        "ev-a",
+        "ev-b"
+      ],
+      "request_check": "request-question-evidence-or-sent-ids-mismatch",
+      "system_exact": true
+    },
+    {
+      "case": "reverse",
+      "model_entries": 1,
+      "d_answer_model_attempts": 1,
+      "network_attempts": 0,
+      "actual_wire_ids": [
+        "ev-4fc59eed3e2487e9a6c5ac494ca47c5c8e2ca543422f60b7a6b6f53bf184d3fd",
+        "ev-284e0d46235d852bf3fe931bbb57f4314c1610479d9d8dc073d42ed2c8c76743"
+      ],
+      "expected_fixed_ids": [
+        "ev-b",
+        "ev-a"
+      ],
+      "request_check": "request-question-evidence-or-sent-ids-mismatch",
+      "system_exact": true
+    },
+    {
+      "case": "trimmed",
+      "model_entries": 1,
+      "d_answer_model_attempts": 1,
+      "network_attempts": 0,
+      "actual_wire_ids": [
+        "ev-4fc59eed3e2487e9a6c5ac494ca47c5c8e2ca543422f60b7a6b6f53bf184d3fd"
+      ],
+      "expected_fixed_ids": [
+        "ev-b"
+      ],
+      "request_check": "request-question-evidence-or-sent-ids-mismatch",
+      "system_exact": true
+    },
+    {
+      "case": "empty",
+      "model_entries": 0,
+      "d_answer_model_attempts": null,
+      "network_attempts": 0,
+      "result": "NO_APPROVED_EVIDENCE",
+      "d_accounting_present": false,
+      "request_check": "not applicable to empty refusal"
+    }
+  ],
+  "p53_offline_tests_passed": 86,
+  "p53_targeted_ruff": "PASS",
+  "p56_offline_tests_passed": 9,
+  "b_d_offline_tests_passed": 125,
+  "p53_remote_test_approval_reason": "implementation-changes-unapproved-test-files",
+  "p59_remote_test_approval_job": 138667980121,
+  "p59_remote_test_approval": "SUCCESS"
+}

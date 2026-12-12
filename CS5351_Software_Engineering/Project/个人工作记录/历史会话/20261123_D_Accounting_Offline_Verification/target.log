@@ -1,0 +1,67 @@
+FFFFF..FF..                                                              [100%]
+=================================== FAILURES ===================================
+____________ test_d_preserves_accounting_from_one_gateway_call[one] ____________
+test/offline/test_d_generation_accounting.py:204: in test_d_preserves_accounting_from_one_gateway_call
+    _assert_accounting(outcome.result, accounting)
+test/offline/test_d_generation_accounting.py:185: in _assert_accounting
+    assert hasattr(result, "accounting"), "D adapter must expose the B call's accounting"
+E   AssertionError: D adapter must expose the B call's accounting
+E   assert False
+E    +  where False = hasattr(GenerationCallResult(status='SUCCESS', raw_output='Synthetic answer (b1).', sent_evidence_ids=('ev-7ec6239bba2800d1ece...af87c5b37'),), unknown_citation_keys=(), ambiguous_citation_keys=(), refusal_reason=None, invalid_sent_evidence_ids=()), 'accounting')
+____________ test_d_preserves_accounting_from_one_gateway_call[two] ____________
+test/offline/test_d_generation_accounting.py:204: in test_d_preserves_accounting_from_one_gateway_call
+    _assert_accounting(outcome.result, accounting)
+test/offline/test_d_generation_accounting.py:185: in _assert_accounting
+    assert hasattr(result, "accounting"), "D adapter must expose the B call's accounting"
+E   AssertionError: D adapter must expose the B call's accounting
+E   assert False
+E    +  where False = hasattr(GenerationCallResult(status='SUCCESS', raw_output='Synthetic answer (b1).', sent_evidence_ids=('ev-7ec6239bba2800d1ece...af87c5b37'),), unknown_citation_keys=(), ambiguous_citation_keys=(), refusal_reason=None, invalid_sent_evidence_ids=()), 'accounting')
+__________ test_d_preserves_accounting_from_one_gateway_call[unknown] __________
+test/offline/test_d_generation_accounting.py:204: in test_d_preserves_accounting_from_one_gateway_call
+    _assert_accounting(outcome.result, accounting)
+test/offline/test_d_generation_accounting.py:185: in _assert_accounting
+    assert hasattr(result, "accounting"), "D adapter must expose the B call's accounting"
+E   AssertionError: D adapter must expose the B call's accounting
+E   assert False
+E    +  where False = hasattr(GenerationCallResult(status='SUCCESS', raw_output='Synthetic answer (b1).', sent_evidence_ids=('ev-7ec6239bba2800d1ece...af87c5b37'),), unknown_citation_keys=(), ambiguous_citation_keys=(), refusal_reason=None, invalid_sent_evidence_ids=()), 'accounting')
+_______________ test_d_preserves_absence_of_post_call_accounting _______________
+test/offline/test_d_generation_accounting.py:214: in test_d_preserves_absence_of_post_call_accounting
+    _assert_accounting(outcome.result, None)
+test/offline/test_d_generation_accounting.py:185: in _assert_accounting
+    assert hasattr(result, "accounting"), "D adapter must expose the B call's accounting"
+E   AssertionError: D adapter must expose the B call's accounting
+E   assert False
+E    +  where False = hasattr(GenerationCallResult(status='SUCCESS', raw_output='Synthetic answer (b1).', sent_evidence_ids=('ev-7ec6239bba2800d1ece...af87c5b37'),), unknown_citation_keys=(), ambiguous_citation_keys=(), refusal_reason=None, invalid_sent_evidence_ids=()), 'accounting')
+____________ test_d_preserves_explicit_zero_from_a_gateway_refusal _____________
+test/offline/test_d_generation_accounting.py:223: in test_d_preserves_explicit_zero_from_a_gateway_refusal
+    _assert_accounting(outcome.result, b_result.accounting)
+test/offline/test_d_generation_accounting.py:185: in _assert_accounting
+    assert hasattr(result, "accounting"), "D adapter must expose the B call's accounting"
+E   AssertionError: D adapter must expose the B call's accounting
+E   assert False
+E    +  where False = hasattr(GenerationCallResult(status='REFUSED', raw_output='', sent_evidence_ids=(), citation_aliases=(), unknown_citation_keys=(), ambiguous_citation_keys=(), refusal_reason='EMPTY_APPROVED', invalid_sent_evidence_ids=()), 'accounting')
+_ test_d_keeps_failure_with_post_call_accounting[accounting-unknown-citation] __
+test/offline/test_d_generation_accounting.py:254: in test_d_keeps_failure_with_post_call_accounting
+    _assert_accounting(outcome.result, accounting)
+test/offline/test_d_generation_accounting.py:185: in _assert_accounting
+    assert hasattr(result, "accounting"), "D adapter must expose the B call's accounting"
+E   AssertionError: D adapter must expose the B call's accounting
+E   assert False
+E    +  where False = hasattr(GenerationCallResult(status='SUCCESS', raw_output='Synthetic answer (b1) (b999).', sent_evidence_ids=('ev-7ec6239bba28...37'),), unknown_citation_keys=('b999',), ambiguous_citation_keys=(), refusal_reason=None, invalid_sent_evidence_ids=()), 'accounting')
+___ test_d_keeps_failure_with_post_call_accounting[accounting-invalid-sent] ____
+test/offline/test_d_generation_accounting.py:254: in test_d_keeps_failure_with_post_call_accounting
+    _assert_accounting(outcome.result, accounting)
+test/offline/test_d_generation_accounting.py:185: in _assert_accounting
+    assert hasattr(result, "accounting"), "D adapter must expose the B call's accounting"
+E   AssertionError: D adapter must expose the B call's accounting
+E   assert False
+E    +  where False = hasattr(GenerationCallResult(status='REFUSED', raw_output='', sent_evidence_ids=(), citation_aliases=(), unknown_citation_keys...guous_citation_keys=(), refusal_reason='INVALID_SENT_EVIDENCE', invalid_sent_evidence_ids=('unselected-synthetic-id',)), 'accounting')
+=========================== short test summary info ============================
+FAILED test/offline/test_d_generation_accounting.py::test_d_preserves_accounting_from_one_gateway_call[one]
+FAILED test/offline/test_d_generation_accounting.py::test_d_preserves_accounting_from_one_gateway_call[two]
+FAILED test/offline/test_d_generation_accounting.py::test_d_preserves_accounting_from_one_gateway_call[unknown]
+FAILED test/offline/test_d_generation_accounting.py::test_d_preserves_absence_of_post_call_accounting
+FAILED test/offline/test_d_generation_accounting.py::test_d_preserves_explicit_zero_from_a_gateway_refusal
+FAILED test/offline/test_d_generation_accounting.py::test_d_keeps_failure_with_post_call_accounting[accounting-unknown-citation]
+FAILED test/offline/test_d_generation_accounting.py::test_d_keeps_failure_with_post_call_accounting[accounting-invalid-sent]
+7 failed, 4 passed in 0.10s

@@ -1,0 +1,50 @@
+  Loading config...
+  Loading HumanEvalFix...
+  Args: count=10
+  Running 10 entries with max 2 concurrent workers...
+  [1/10] Python/0  ...
+  [2/10] Python/1  ...
+  [1/10] Python/0  pass (1 steps, ~1176 tok, 8.89s)
+  [3/10] Python/2  ...
+  [2/10] Python/1  pass (2 steps, ~2703 tok, 11.42s)
+  [4/10] Python/3  ...
+  [3/10] Python/3  pass (1 steps, ~1342 tok, 9.8s)
+  [5/10] Python/4  ...
+  [4/10] Python/2  pass (1 steps, ~1217 tok, 13.55s)
+  [6/10] Python/5  ...
+  [5/10] Python/4  pass (1 steps, ~1342 tok, 10.07s)
+  [7/10] Python/6  ...
+  [6/10] Python/5  pass (1 steps, ~1321 tok, 11.44s)
+  [8/10] Python/7  ...
+  [7/10] Python/6  pass (1 steps, ~1439 tok, 10.76s)
+  [9/10] Python/8  ...
+  [8/10] Python/7  pass (1 steps, ~1323 tok, 12.69s)
+  [10/10] Python/9  ...
+  [9/10] Python/8  pass (1 steps, ~1318 tok, 13.8s)
+  [10/10] Python/9  pass (2 steps, ~2836 tok, 11.79s)
+
+  Results saved: /Users/user/Documents/CS5351/assignment/results/benchmark_20261029_195714.md
+
+============================================================
+  BENCHMARK SUMMARY
+============================================================
+  Entries: 10  |  Pass: 10  |  Fail: 0  |  Error: 0
+  Pass rate: 100.0%
+  Tokens: 16,017  |  Steps: 12  |  Wall: 58.4s  |  EntrySum: 114.2s
+  Avg/entry: ~1,601 tok  |  1.2 steps  |  11.4s
+============================================================
+
+  Your baseline vs teacher's code (164 entries, 164 workers):
+  ┌────────────────────┬─────────────┬───────────────────┐
+  │ Metric             │ Your agent  │ Teacher's code    │
+  ├────────────────────┼─────────────┼───────────────────┤
+  │ Total tokens       │      16,017 │           287,196 │
+  │ Avg tok/entry      │       1,601 │             1,740 │
+  │ Wall clock         │       58.4s │             57.0s │
+  │ Avg time/entry     │       11.4s │              3.2s │
+  │ Retry entries      │           0 │                15 │
+  └────────────────────┴─────────────┴───────────────────┘
+
+  Close the gap: improve FIXER_SYSTEM_PROMPT, tune reasoning_effort,
+  add tool descriptions, and experiment with thinking modes.
+============================================================

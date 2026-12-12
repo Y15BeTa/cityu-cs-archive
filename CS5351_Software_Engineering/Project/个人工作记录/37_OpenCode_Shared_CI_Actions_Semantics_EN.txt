@@ -1,0 +1,61 @@
+STATUS: EXECUTED AND ACCEPTED — see38_Shared_CI_Final_Test_Verification.md and39_Shared_CI_Test_Publication_Candidate.md. No further OpenCode revision needed; publication is a separate checkpoint.
+
+Shared diagnostics tests — TWO ACTIONS COMPATIBILITY CORRECTIONS ONLY
+STATUS: READY. Continue the existing papertrace-build-D session with the already student-approved two-file scope. No new Plan, permissions, implementation or publication. The supervisor accepts your CLI test design and the four prior handoff mutants. Preserve that work.
+
+1. Exact input and write scope
+Checkout: /Users/user/Documents/CS5351/Project/PaperTrace-shared-regression-tests
+Branch: codex/shared-regression-tests
+HEAD: 6235c33d460b48d1ff11a10624d1bcd5919ea4f0
+Only edit:
+- test/offline/test_full_regression_diagnostics.py —2275 lines; SHA256 20a8dfad8fac4dc4db0e210d443ccdc1fd0ba0b54a51113d10caba78c8a61ef2
+- docs/team/designs/shared/20261123-regression-diagnostics-plan.md —597 lines; SHA256 3b2280c8c909ff7db5a05a4aa32919f390ea49c5dd94cc930c605d289208f8a6
+Native edits only. No third persistent file; runtime synthetic fixtures remain in tmp_path. Preserve existing supervisor setup modifications and all other files. No src/scripts/workflow/ADR/old tests/fixtures/shared log/config/dependency/permissions edits; no installs, network/live/product-model/upstream full regression, Git writes/commit/push/PR/review/merge, subagents or plugins. This prompt supplies the verified external semantics; no browsing is needed in this restricted author session.
+
+2. Correct the upload guard, including implicit Actions status semantics
+GitHub's official expressions documentation says if a step if-expression contains no status-check function, success() is applied by default. A preceding failed gate is still a preceding failed step after qualification succeeds. Your currently supported outcome-only expression is therefore skipped in the very FAIL/BLOCKED case it should upload. The assertions that failure()/always()/success() must all be absent encode the bug.
+Replace the supported upload form with this narrow explicit contract, binding the actual parsed gate/qualification ids:
+  failure() && !cancelled() && steps.<gate-id>.outcome == 'failure' && steps.<qualify-id>.outcome == 'success'
+You may support the equivalent existing parenthesized gate form. Keep qualification's failure/cancellation policy and summary always(); preserve the original failing gate and exact gate outcome binding. Job-level failure() alone still must not authorize upload. Do not solve by continue-on-error or swallowing the failing exit.
+- Update the positive fixture, checker, positive guard assertions, renamed-id controls, design contract and related negative cases consistently.
+- Add a negative regression for the old outcome-only expression: although its raw predicates are true for gate=failure/qualify=success, it has implicit success() and is not an eligible failed-step guard.
+- Make the bounded state table refer to the parsed supported guard/step ids and explicitly model both status-function handling and cancellation. No generic expression interpreter. Include PASS; actual gate failure plus qualified; failure before/skipped gate; withheld/error/missing; upload failure/summary; and job cancellation AFTER gate already failed while qualification is success. Cancellation is an independent job fact; the gate need not change its recorded outcome. The explicit !cancelled() prevents that upload.
+- Keep the four previous handoff mutants and all legacy/diagnostic/qualification/CLI tests. Their missing future APIs stay runtime availability RED; no fallback/skip/xfail.
+
+3. Opt this six-file upload into hidden-file transport
+The official actions/upload-artifact v4 README states hidden files and files inside hidden directories are excluded by default (v4.4+). Every allowed path here is beneath target/.local. Explicit literal paths alone do not bypass that filter; warn-on-empty can yield no artifact.
+Set with.include-hidden-files: true in the one synthetic diagnostics upload fixture and require the exact enabled input in the checker (YAML true or action input string 'true' are acceptable). Add missing/false negative variants using the same checker. Keep the exact six current-file literal allowlist, regularity/provenance/bounds qualification, overlap scan and unrelated-upload positive. This is a narrow opt-in for already allowlisted material, not permission to upload directories/raw output/secrets or change action versions. Do not add a transport framework or try to implement the action locally.
+
+Official references already checked by the supervisor:
+- https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions
+- https://github.com/actions/upload-artifact/blob/v4/README.md#uploading-hidden-files
+Static checks and documentation-derived state reasoning are not Actions E2E. Do not claim a real job or upload executed.
+
+4. Evidence and documentation
+Preserve all previous measurements as timestamped history. Append this supervisor snapshot separately (2026-11-23 08:56 HKT): new68=36passed/32failed/0skipped; existing50=49passed/1ps failure; full424=385passed/37failed/2skipped; paired356=349passed/5failed/2skipped. All356 old full/paired node states identical; delta exactly68 new. Baseline5=4 narrowed-local-setup contract assertions+1 sandbox ps PermissionError. Author50pass/paired4fail are a different environment observation, not fixes. New/target Ruff PASS; full Ruff only unchanged shared paperqa_smoke.py:37 I001; mypy5/schema/preflight PASS.331 protected tracked, both setup hashes and draft hashes unchanged during independent checks, index empty.
+32 availability failures=20base marker+6qualification-function+5CLI+1real-workflow missing referenced gate id. CLI, tamper and qualification runtime behavior remains NOT_REACHED. Your four former handoff mutants are now correctly rejected. New total is net+16; three old positive parameter ids were replaced when their conditions changed, so do not claim every old52 exact node id remains identical.
+Correct all outcome-only/cancellation and hidden-file claims in the existing English design; keep truthful AI/model self-report, ADR/owner/current-head review and exact independent human test-commit approval checkpoint. Record post-revision results only after running the checks. No host paths in public candidate prose.
+
+5. Exact approved checks — individually from this checkout
+Use the existing interpreter and exact commands below. No installs or denied-command workarounds. Hashes may remain NOT_RUN for supervisor verification. Tracked diff --check does not cover untracked files.
+
+git status --short
+git status --short --branch
+git diff --check
+git diff --stat
+git diff --name-only
+git rev-parse HEAD
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline/test_full_regression_diagnostics.py --collect-only
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline/test_full_regression_diagnostics.py --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline/test_full_regression.py test/offline/test_ci_events.py --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline --ignore=test/offline/test_full_regression_diagnostics.py --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --no-cache --config papertrace.ruff.toml test/offline/test_full_regression_diagnostics.py
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --no-cache --config papertrace.ruff.toml test/offline/test_full_regression.py test/offline/test_ci_events.py scripts/full_regression.py
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --no-cache --config papertrace.ruff.toml src/papertrace test/offline scripts
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m mypy --config-file mypy.ini src/papertrace
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python scripts/gates.py --gate schema
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python scripts/opencode_support.py
+
+6. Stop
+Return the exact two-file revision report, actual counts/exit codes and reached/NOT_REACHED facts. Stop without implementation, commit/push/PR/review/merge. The supervisor will verify these two corrections before clean test-publication preparation. No new Plan or permission request is needed for this same approved scope.

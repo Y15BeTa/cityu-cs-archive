@@ -1,0 +1,112 @@
+{
+  "metadata": {
+    "model": "CS5351/DeepSeek-V4-Flash",
+    "timestamp": "2026-10-06T05:23:24.513212"
+  },
+  "summary": {
+    "total": 10,
+    "passed": 4,
+    "failed": 0,
+    "errors": 6,
+    "total_tokens": 8135,
+    "total_steps": 14,
+    "wall_seconds": 27.152233600616455,
+    "entry_sum_seconds": 126.87
+  },
+  "entries": [
+    {
+      "task_id": "Python/0",
+      "entry_point": "has_close_elements",
+      "status": "error",
+      "error": "<html>\r\n<head><title>429 Too Many Requests</title></head>\r\n<body>\r\n<center><h1>429 Too Many Requests</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>",
+      "steps": 0,
+      "tokens": 0,
+      "duration_s": 5.88
+    },
+    {
+      "task_id": "Python/1",
+      "entry_point": "separate_paren_groups",
+      "status": "pass",
+      "steps": 5,
+      "tokens": 3430,
+      "duration_s": 27.12,
+      "test_output": "",
+      "api_log": "/mnt/f/CS5351/assignment/results/api_log_Python_1.json"
+    },
+    {
+      "task_id": "Python/2",
+      "entry_point": "truncate_number",
+      "status": "pass",
+      "steps": 3,
+      "tokens": 1538,
+      "duration_s": 17.52,
+      "test_output": "",
+      "api_log": "/mnt/f/CS5351/assignment/results/api_log_Python_2.json"
+    },
+    {
+      "task_id": "Python/3",
+      "entry_point": "below_zero",
+      "status": "error",
+      "error": "<html>\r\n<head><title>429 Too Many Requests</title></head>\r\n<body>\r\n<center><h1>429 Too Many Requests</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>",
+      "steps": 0,
+      "tokens": 0,
+      "duration_s": 6.0
+    },
+    {
+      "task_id": "Python/4",
+      "entry_point": "mean_absolute_deviation",
+      "status": "error",
+      "error": "<html>\r\n<head><title>429 Too Many Requests</title></head>\r\n<body>\r\n<center><h1>429 Too Many Requests</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>",
+      "steps": 0,
+      "tokens": 0,
+      "duration_s": 7.62
+    },
+    {
+      "task_id": "Python/5",
+      "entry_point": "intersperse",
+      "status": "error",
+      "error": "<html>\r\n<head><title>429 Too Many Requests</title></head>\r\n<body>\r\n<center><h1>429 Too Many Requests</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>",
+      "steps": 0,
+      "tokens": 0,
+      "duration_s": 6.29
+    },
+    {
+      "task_id": "Python/6",
+      "entry_point": "parse_nested_parens",
+      "status": "error",
+      "error": "<html>\r\n<head><title>429 Too Many Requests</title></head>\r\n<body>\r\n<center><h1>429 Too Many Requests</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>",
+      "steps": 0,
+      "tokens": 0,
+      "duration_s": 23.79
+    },
+    {
+      "task_id": "Python/7",
+      "entry_point": "filter_by_substring",
+      "status": "pass",
+      "steps": 3,
+      "tokens": 1555,
+      "duration_s": 9.63,
+      "test_output": "",
+      "api_log": "/mnt/f/CS5351/assignment/results/api_log_Python_7.json"
+    },
+    {
+      "task_id": "Python/8",
+      "entry_point": "sum_product",
+      "status": "pass",
+      "steps": 3,
+      "tokens": 1612,
+      "duration_s": 16.61,
+      "test_output": "",
+      "api_log": "/mnt/f/CS5351/assignment/results/api_log_Python_8.json"
+    },
+    {
+      "task_id": "Python/9",
+      "entry_point": "rolling_max",
+      "status": "error",
+      "error": "<html>\r\n<head><title>429 Too Many Requests</title></head>\r\n<body>\r\n<center><h1>429 Too Many Requests</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>",
+      "steps": 0,
+      "tokens": 0,
+      "duration_s": 6.41
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+schema_version: 1
+product: PaperTrace — Evidence Review Workbench
+status: implementation-closeout
+scope:
+  workflow:
+  - Import papers
+  - Retrieve candidate evidence with AI
+  - Manually accept or exclude evidence
+  - Answer using only approved evidence
+  - Export traceability reports
+  modules:
+    A: library
+    B: retrieval
+    C: review
+    D: answer
+    E: reports
+  platform: Python + original PaperQA2 + thin adapter + local Streamlit, with one machine, one user, and one writer
+  not_in_scope:
+  - Standalone rewrite of PaperQA2
+  - Large frontend, database server, or cloud platform
+  - Acquiring papers from across the web
+  - Third-party prebuilt pickle indexes
+  - Automatically determining whether scientific claims are true
+  - Physically reclaiming all upstream indexes at runtime
+priorities:
+  Must:
+  - Functional implementation, tests, and an actual OpenCode development process for each of the five modules
+  - Immutable snapshots and a release boundary governed by human authorization
+  - Evidence for D1-D9 and all six gate categories
+  Should:
+  - Better evidence comparison and report readability
+  Could:
+  - More convenient batch operations
+  Wont:
+  - Multiple users, cloud deployment, multimodality, or autonomous agent loops
+tradeoffs:
+- Reduce convenience features first to preserve authorization boundaries, full regression coverage, and truthful disclosure
+- Start with one machine and one writer, and reopen the ADR if concurrent writes are needed
+- Initialization does not count as a formal student OpenCode development contribution
+registry: requirements.yaml
+course_sources:
+  project: CS5351-2026-2027-project.pdf:p3-10
+  introduction: cs5351-2026-2027-introduction.pdf:p5,20-26
+closeout:
+  as_of: '2026-11-25'
+  completed:
+  - Modules A through E merged into main, and all five members completed the supervised OpenCode approval loop
+  - Authorized CS5351/DeepSeek-V4-Flash collection completed with 18 unique request IDs across 18 runs
+  - Main branch protection is active with four required checks
+  open_items:
+  - Complete independent blind scoring and merge PR #85 before upgrading to five of six required checks
+  - Confirm course interpretation of role rotation, the five D5 sessions, and the from-scratch wording
+  - Confirm instructor acceptance of the PaperQA2 extension and course recognition of the historical initialization work

@@ -1,0 +1,236 @@
+diff --git a/docs/team/designs/module-D/20261124-d-malformed-generation-accounting-tests.md b/docs/team/designs/module-D/20261124-d-malformed-generation-accounting-tests.md
+new file mode 100644
+index 0000000..49d3936
+--- /dev/null
++++ b/docs/team/designs/module-D/20261124-d-malformed-generation-accounting-tests.md
+@@ -0,0 +1,68 @@
++# Module D regression proposal for accounting on a rejected gateway result
++
++The supplemental proposal responds to the independent pre-review of Draft PR
++#43 at `c36ad0bffb5b7e7d0465e0b7309e14d2098c400d`.
++`FR-D-03` governs the transfer of observed accounting from B. `FR-D-02` and
++`INV-04` still govern evidence and review scope for the failed draft.
++
++A B result marked `SUCCESS` with duplicate `sent_evidence_ids` reaches the
++real D adapter through a synthetic gateway. D rejects the result as
++`RESULT_SHAPE_INVALID`. The failed draft has empty body, sent IDs and cited
++IDs, and retains the validated review tokens and approved evidence. The
++caller currently loses independently valid B accounting when D discards
++that result.
++
++## Proposed observable behavior
++
++Keep `result` empty and expose optional validated accounting on D's internal
++`AnswerGenerationOutcome.accounting`. The proposal leaves the internal error
++carrier and validation order to the implementation. Preserve the B-reported
++provider and model and exactly one of `1`, explicit `0`, or unknown `None`
++for the modeled cases. If the accounting object is absent, its attempt count
++is a boolean, or its provider is blank, expose no accounting for that case.
++The gateway runs once in every test. Diagnose the rejected output without
++returning the raw answer or saving its citations in the draft.
++
++The tests use a real B result class and seed the accounting template through
++an empty-evidence B Gateway call with a model factory that fails on entry.
++Malformed duplicate IDs and test accounting values are supplied by a
++synthetic gateway response. Product symbols load only when tests run.
++
++## Proposed PR scope statement
++
++> This slice verifies the offline B-to-D accounting handoff and carries
++> observed provider, model and answer-attempt data for diagnostics. The
++> outbound authorization grant, approved budget and attempt limits, and call
++> deadline under INV-07 are separate acceptance work pending reviewer and
++> owner confirmation. Product-model semantic evaluation requires the approved
++> model, dataset and run budget.
++
++## Local verification on November 24, 2026 HKT
++
++| Check | Result |
++| --- | --- |
++| New module collection with selected #42 contract/config files and no D generation source | 6 collected, exit 0 |
++| New module execution on #43 | 3 failed, 3 passed, exit 1 |
++| Existing accounting and generation suites excluding three L2b bridge cases | 126 passed, 3 deselected, exit 0 |
++| Same baseline with the new module | 3 failed, 129 passed, 3 deselected, exit 1 |
++| Ruff on the new file | Pass |
++| Existing approved #42 accounting test and plan | Git blobs match #42, #43 and the working tree |
++
++All three failures reach the assertion that validated accounting is readable
++on the rejected outcome. The earlier assertions for the rejected draft and
++single gateway invocation pass. The missing or invalid accounting controls
++pass. Full offline and upstream suites, remote checks for this proposal,
++product-model calls and semantic evaluation were not run in this session.
++
++## Review and implementation handoff
++
++Freeze the new test and plan as a test-only proposal using the agreed
++publication base. Preserve the existing approved test and plan blobs and
++append the factual AI-use entry at publication. The test proposal requires
++independent approval of its precise GitHub commit. Build the D-local repair
++from that approved test commit using supervised OpenCode, rerun these six
++cases and the accounting and generation suites, and check the locked
++bridge runtime and applicable CI on the final implementation commit.
++
++The current test draft and local verification were prepared by Codex. The
++OpenCode handoff prompt is prepared separately and has not been submitted.
+diff --git a/test/offline/test_d_malformed_generation_accounting.py b/test/offline/test_d_malformed_generation_accounting.py
+new file mode 100644
+index 0000000..457355a
+--- /dev/null
++++ b/test/offline/test_d_malformed_generation_accounting.py
+@@ -0,0 +1,156 @@
++"""D preserves validated accounting when a gateway response is rejected."""
++
++from dataclasses import replace
++from datetime import datetime, timezone
++from hashlib import sha256
++from importlib import import_module
++from types import SimpleNamespace
++
++import pytest
++
++from papertrace.contracts import CorpusSnapshot, DocumentVersion, EvidenceRecord, SourceLocator
++
++
++@pytest.fixture
++def scenario():
++    answer = import_module("papertrace.answer")
++    generation = import_module("papertrace.answer.generation")
++    adapter = import_module("papertrace.answer.b_gateway_adapter")
++    gateway_api = import_module("papertrace.retrieval.gateway")
++    now = datetime(2026, 11, 24, tzinfo=timezone.utc)
++    text = "The synthetic source reports a single observation."
++    doc = DocumentVersion(
++        schema_version=1,
++        document_id="doc-synthetic-diagnostics",
++        version_sha256=sha256(text.encode()).hexdigest(),
++        title="Synthetic diagnostic source",
++        source_name="synthetic.txt",
++        status="ready",
++    )
++    snapshot = CorpusSnapshot(schema_version=1, documents=(doc,), created_at=now)
++    evidence = EvidenceRecord(
++        schema_version=1,
++        snapshot_id=snapshot.snapshot_id,
++        document_id=doc.document_id,
++        version_sha256=doc.version_sha256,
++        locator=SourceLocator(
++            schema_version=1,
++            line_start=1,
++            line_end=1,
++            chunk_id="synthetic-diagnostics-line-1",
++            parser_name="synthetic",
++            parser_version="1",
++        ),
++        excerpt=text,
++        retrieved_at=now,
++    )
++    question_id = "q-synthetic-diagnostics"
++    digest = sha256(b"synthetic reviewed evidence").hexdigest()
++    projection = SimpleNamespace(
++        snapshot_id=snapshot.snapshot_id,
++        question_id=question_id,
++        revision=1,
++        digest=digest,
++        accepted_evidence_ids=(evidence.evidence_id,),
++        events=(),
++    )
++    request = generation.AnswerGenerationRequest(
++        base=answer.AnswerRequest(
++            snapshot=snapshot,
++            question_id=question_id,
++            answer_id="ans-synthetic-diagnostics",
++            requested_at=now,
++            evidence=(evidence,),
++        ),
++        question_text="What does the source report?",
++        selected_evidence_ids=(evidence.evidence_id,),
++        policy=generation.GenerationPolicySpec(
++            provider="requested-provider", model="requested-model"
++        ),
++    )
++
++    def read_projection(requested_question_id):
++        assert requested_question_id == question_id
++        return projection
++
++    def run(accounting):
++        response = gateway_api.GenerationResult(
++            status=gateway_api.GenerationStatus.SUCCESS,
++            raw_output="Rejected synthetic output (b1).",
++            sent_evidence_ids=(evidence.evidence_id, evidence.evidence_id),
++            citation_aliases=(("b1", evidence.evidence_id),),
++            accounting=accounting,
++        )
++        calls = []
++
++        def generate(call_request):
++            calls.append(call_request)
++            return response
++
++        service = generation.AnswerGenerationService(
++            projections=SimpleNamespace(read_projection=read_projection),
++            generation=adapter.BGatewayGenerationAdapter(
++                gateway=SimpleNamespace(generate=generate)
++            ),
++        )
++        outcome = service.run(request)
++        assert len(calls) == 1
++        assert calls[0].selected_evidence_ids == (evidence.evidence_id,)
++        assert outcome.reason == "RESULT_SHAPE_INVALID"
++        assert outcome.result is None
++        assert outcome.draft is not None
++        assert outcome.draft.status == "failed"
++        assert outcome.draft.body == ""
++        assert outcome.draft.sent_evidence_ids == ()
++        assert outcome.draft.citation_evidence_ids == ()
++        assert outcome.draft.approved_evidence_ids == (evidence.evidence_id,)
++        assert outcome.draft.review_revision == 1
++        assert outcome.draft.review_digest == digest
++        return outcome
++
++    def no_model(**kwargs):
++        pytest.fail("Empty-evidence accounting fixture entered the model boundary")
++
++    seed_result = gateway_api.Gateway(
++        adapter=None,
++        source_reader=None,
++        model_factory=SimpleNamespace(create=no_model),
++        clock=lambda: now,
++    ).generate(
++        gateway_api.GenerationRequest(
++            snapshot=snapshot,
++            question=request.question_text,
++            approved_evidence=(),
++            selected_evidence_ids=(),
++            policy=gateway_api.GenerationPolicy(
++                provider="reported-provider", model="reported-model"
++            ),
++        )
++    )
++    assert seed_result.status is gateway_api.GenerationStatus.REFUSED
++    assert seed_result.accounting is not None
++    assert seed_result.accounting.answer_model_attempts == 0
++    return run, seed_result.accounting
++
++
++@pytest.mark.parametrize("attempts", (1, 0, None), ids=("observed", "zero", "unknown"))
++def test_rejected_gateway_result_retains_valid_accounting(scenario, attempts):
++    run, accounting_template = scenario
++    outcome = run(replace(accounting_template, answer_model_attempts=attempts))
++    accounting = getattr(outcome, "accounting", None)
++    assert accounting is not None, "Validated B accounting must survive outside the rejected result"
++    assert (accounting.provider, accounting.model) == ("reported-provider", "reported-model")
++    assert accounting.answer_model_attempts == attempts
++    if attempts is not None:
++        assert type(accounting.answer_model_attempts) is int
++
++
++@pytest.mark.parametrize(
++    "overrides",
++    (None, {"answer_model_attempts": True}, {"provider": " "}),
++    ids=("absent", "boolean-count", "blank-provider"),
++)
++def test_rejected_gateway_result_does_not_invent_accounting(scenario, overrides):
++    run, accounting_template = scenario
++    accounting = None if overrides is None else replace(accounting_template, **overrides)
++    assert getattr(run(accounting), "accounting", None) is None

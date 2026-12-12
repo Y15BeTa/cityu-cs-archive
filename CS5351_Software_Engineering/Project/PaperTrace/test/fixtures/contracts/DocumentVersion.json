@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "provenance": "handwritten; not a model response, human approval, or runtime release",
+  "contract": "DocumentVersion",
+  "data": {
+    "schema_version": 1,
+    "document_id": "doc-synthetic-a",
+    "version_sha256": "91bb7abcd33a9a87dd7945fe9815188a127fda09ae391f1a345fb872a4be3acf",
+    "title": "Synthetic document A: contract example (not a real paper)",
+    "source_name": "synthetic-paper-a.txt",
+    "status": "ready"
+  }
+}

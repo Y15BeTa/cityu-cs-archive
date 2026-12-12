@@ -1,0 +1,35 @@
+{
+  "schema": "papertrace.corpus.v1",
+  "frozen_at": "2026-11-25",
+  "paper_count": 3,
+  "note": "PDFs live in papers/ and are git-ignored. Only this manifest is committed, so the exact bytes can be re-fetched and verified by sha256.",
+  "papers": [
+    {
+      "file": "papers/lost_in_middle_2307.03172.pdf",
+      "arxiv_id": "2307.03172",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "bytes": 747542,
+      "sha256": "653b29619eae2ae4b361d7bdcdc06db4bedcb1b0eabe31814036beca8c1af0b1",
+      "source": "https://arxiv.org/abs/2307.03172",
+      "license": "arXiv non-exclusive licence; not redistributed in this repository"
+    },
+    {
+      "file": "papers/paperqa2_2409.13740.pdf",
+      "arxiv_id": "2409.13740",
+      "title": "Language Agents Achieve Superhuman Synthesis of Scientific Knowledge",
+      "bytes": 1784943,
+      "sha256": "7d45adf85d98a9a2f4e619f4f6c0e380c8ad842d678d50497ab5a20b6ae79f9c",
+      "source": "https://arxiv.org/abs/2409.13740",
+      "license": "arXiv non-exclusive licence; not redistributed in this repository"
+    },
+    {
+      "file": "papers/rag_survey_2312.10997.pdf",
+      "arxiv_id": "2312.10997",
+      "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+      "bytes": 1662567,
+      "sha256": "396a0fadeb4cd40f5c8ccc36b73a0815f6cb4d7f6bfa53b6c48c1f9aba7c7e02",
+      "source": "https://arxiv.org/abs/2312.10997",
+      "license": "arXiv non-exclusive licence; not redistributed in this repository"
+    }
+  ]
+}

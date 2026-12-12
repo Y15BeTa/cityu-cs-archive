@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "provenance": "handwritten; not a model response, human approval, or runtime release",
+  "contract": "ReviewDecision",
+  "data": {
+    "schema_version": 1,
+    "evidence_id": "ev-8017efe76fea1d9d93c149488f7c8fc0cc66f9f769f8969da8776ea48bc97b9e",
+    "snapshot_id": "snap-6f0d5ad0d5ce052433ff1169e741735fee5c3ecce63bd08aa8ebdf7eb51076da",
+    "question_id": "q-synthetic-a",
+    "status": "accepted",
+    "actor_kind": "human",
+    "reviewer_ref": "reviewer-A",
+    "revision": 1,
+    "reason": "synthetic: a simulated structure; it does not represent real human approval.",
+    "decided_at": "2026-01-01T00:02:00Z"
+  }
+}

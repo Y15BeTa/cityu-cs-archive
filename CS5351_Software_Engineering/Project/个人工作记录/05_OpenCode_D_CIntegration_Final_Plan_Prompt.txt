@@ -1,0 +1,59 @@
+请使用 papertrace-plan，基于以下已核查事实，输出 C→D 最小读取适配的最终测试提案。不是重新诊断 slice 1，不重复索要已经提供的 Git/CI 信息；本轮只在回复中输出计划，不写文件、不跑 shell、不联网、不改配置、不做 Git 操作。未授权测试准备或源码实现，也不替学生写批准语句。
+
+一、工作位置与可用证据
+
+项目根目录：/Users/user/Documents/CS5351/Project/PaperTrace-D-slice1-resubmit。
+2026-11-21监督侧只读核对：分支 codex/d-slice1-resubmit，HEAD 0fa0d01e4d3ddf26ffdc8200f86c1f53e51e23a6，工作树干净；已包含 main 6235c33d460b48d1ff11a10624d1bcd5919ea4f0 的真实 C。五个D源码文件与旧c3817ae一致。不要使用旧“本地没有C”的结论，也不要去另一个旧工作树拷贝源码。
+最新已核查远端快照是11-21 18:44：Draft PR #13，未合并；schema/ai-use-log通过，static公共I001失败，test-approval缺适用ADR引用，semantic缺真实评估run，完整回归FAIL。独立实现Approve和测试#3自动标merged后的回放流程仍待处理。本轮不刷新远端，不声称上述状态现在已变化。
+当前0fa0d01只作本次计划和本地接口阅读的代码身份，不等于新测试PR已获可发布基底。#13尚未合并；后续测试PR须避免把上一切片未合并实现一起带入测试提案。由监督侧届时核定受审基底和依赖；不要擅自推断stacked PR受当前gate支持，也不要为此新开PR或改gate。
+
+二、C owner已明确的接口（11-21腾讯文档C行，监督侧已读回）
+
+- 生成资格读取 ledger.projection(question_id)。D若需要read_projection，由D做方法名适配，C不再改；comparison_view只给人看。
+- 只有status为accepted的证据进入accepted_evidence_ids；excluded和pending不授权。
+- 本地真实公开入口papertrace.review导出ReviewLedger、ReviewProjection、ReviewLedgerCorrupted等。ReviewProjection是frozen dataclass，字段含snapshot_id、question_id、revision、digest、accepted_evidence_ids、events；D现有ReviewProjectionView为只读property协议，形状对应。
+- ReviewLedger使用keyword-only ledger_root、snapshot、candidates、clock构造。合成决定经prepare_decision→commit_decision真实路径写入；合成reviewer仅为测试数据，不是学生GitHub审批。
+- C读取账本：路径不存在返回空events；存在则read_bytes并解析。非空且缺尾换行抛ReviewLedgerCorrupted。
+- D当前AnswerService.prepare通过ReviewProjectionPort.read_projection读取一次并直接传播读取异常；无accepted返回abstained/NO_APPROVED_EVIDENCE；有accepted返回failed/GENERATION_PATH_NOT_ENABLED，sent/cited/body仍为空。
+
+三、本次明确采用的最小方案
+
+仅计划D内src/papertrace/answer/c_adapter.py的薄适配：对接C公开projection到D read_projection，返回C投影对象，不复制C逻辑、不从comparison_view推导权限、不做映射/dict兼容框架。保持现有异常原样传播；不引入ReviewStateUnavailableError翻译，不更改共享错误身份。若你认为有具体合同冲突，指出精确条款并停止提出实现，不偷偷扩范围。
+不接B、不生成答案、不实现verify_current/发布门/预算/UI，不修改C、contracts或旧33项测试。本次不证明生成端口/工厂/SDK/HTTP四层零尝试，也不把空sent当成行为观测证据。
+
+四、请落实到最终计划的七组行为
+
+CT-D-01：真实C空账本→合法abstained，approved/sent/cited为空，body为空；revision/digest等于当次C投影，不硬编码。不存在的账本属于此组，不作为读取失败。
+CT-D-02：真实C一条accepted→failed/GENERATION_PATH_NOT_ENABLED，approved严格等于C accepted集合，sent/cited/body为空。
+CT-D-03：覆盖全excluded、全pending及accepted/excluded/pending混合，D只能使用accepted；至少含accepted被重置pending后的后续读取，检验不继续沿用旧批准。仅观察当前读取，不宣称已证明发布竞态或verify_current。
+CT-D-04：Q1接受不泄漏给Q2；Q2返回abstained并携带Q2自己的review token。
+CT-D-05：C投影绑定snapshot A，请求snapshot B→ProjectionScopeMismatchError、无草稿；提供匹配A的正常对照。输入对象本身须通过真实contracts校验，不用非法fixture提前失败冒充D拒绝。
+CT-D-06：tmp_path真实账本路径写合成损坏字节，经C真实解析抛ReviewLedgerCorrupted并原样向调用方传播，无草稿；不要断言并不存在的D包装错误或__cause__。
+CT-D-07：先建立合法账本并验证正常读取；仅在该路径Path.read_bytes边界注入PermissionError/OSError，其他路径照常读取。异常原样传播、无草稿，且确认注入被实际触发。不用chmod，不fake整个projection，不把账本删掉。
+
+每组映射真实FR/INV；参数化数量以后实际collection为准。合成snapshot/evidence按contracts算法构造，C token取真实结果，不重写digest算法、不手工伪造human批准记录。
+
+五、拟议路径、权限与验证（本轮只输出，不执行）
+
+测试准备只拟新增：
+1. test/offline/test_answer_c_integration.py
+2. test/fixtures/answer/corrupted-ledger-no-trailing-newline.jsonl（可用tmp_path现场合成而不新增fixture时说明理由）
+3. docs/team/designs/module-D/20261121-d-c-integration-test-plan.md
+源码期另拟新增src/papertrace/answer/c_adapter.py；当前不写src，不改test/offline/test_answer.py及其获批计划/fixtures。
+
+native事实：papertrace-plan edit/shell deny。build-D目前可写answer/*、旧test_answer.py、answer fixtures/*与D designs/*，未允许新集成测试文件；C源码读取继承ask。未来只提出最小人工配置差异：新测试文件read/edit、C公开__init__.py及service.py只读、单文件pytest精确命令（以及与其一致的追踪清单）。不要自行修改opencode.jsonc或.opencode/permissions.jsonc，不通过其他角色、shell、插件或子代理绕过。
+
+未来验证命令：
+.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_answer_c_integration.py
+.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline
+.venv/bin/python -m ruff check --config papertrace.ruff.toml src/papertrace test/offline scripts
+.venv/bin/python -m mypy --config-file mypy.ini src/papertrace
+.venv/bin/python scripts/gates.py --gate schema
+本轮不运行。此隔离树没有自带.venv，监督侧此前使用原仓库现有解释器验证；未来需确认native允许的实际解释器路径，不创建symlink，不装依赖或用shell绕行。完整上游回归和语义评估分开报告，不以这五项替代。
+
+前置必须确认真实C/D依赖和可用解释器；缺依赖/权限报BLOCKED，不能将fixture setup error或collection error冒充产品RED。适配器缺失时可用例内延迟import，确实发生ImportError则如实标“预期适配器未实现RED/import阶段”，不谎称业务断言已执行；不要用skip或顶层pytest.fail掩盖。实现后再证明这些用例实际运行变绿。
+
+六、输出与停止
+
+输出精简最终提案：测试表、精确路径、异常语义、依赖/权限前置、验证及停止条件。不要重新讨论已解决的旧时序修复，也不重新要求C确认已回复的正常读取接口。共享AI-use log后续由监督侧据真实会话整合，只在设计提案列需披露事实。
+真正下一阶段为：学生批准本精确测试计划与测试准备范围，维护者落实必要native权限/基底/解释器 → 仅准备tests/fixtures/design并验证真实RED → 另一位未参与测试实现的学生对精确测试commit在GitHub真实Approve → 之后才实现D适配器。输出计划后停止，本轮无项目文件变更。

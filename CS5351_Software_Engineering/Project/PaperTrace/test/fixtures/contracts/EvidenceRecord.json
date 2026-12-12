@@ -1,0 +1,26 @@
+{
+  "synthetic": true,
+  "provenance": "handwritten; not a model response, human approval, or runtime release",
+  "contract": "EvidenceRecord",
+  "data": {
+    "schema_version": 1,
+    "snapshot_id": "snap-6f0d5ad0d5ce052433ff1169e741735fee5c3ecce63bd08aa8ebdf7eb51076da",
+    "document_id": "doc-synthetic-a",
+    "version_sha256": "91bb7abcd33a9a87dd7945fe9815188a127fda09ae391f1a345fb872a4be3acf",
+    "locator": {
+      "schema_version": 1,
+      "page_start": null,
+      "page_end": null,
+      "line_start": 1,
+      "line_end": 1,
+      "chunk_id": "chunk-synthetic-a",
+      "parser_name": "synthetic-lines",
+      "parser_version": "1.0"
+    },
+    "excerpt": "SYNTHETIC: this line is only a shared-contract test example, not a real paper or a scientific conclusion.",
+    "retrieved_at": "2026-01-01T00:01:00Z",
+    "advisory_summary": "Synthetic hand-written summary; no review authority.",
+    "upstream_context_id": "synthetic-upstream-context-a",
+    "evidence_id": "ev-8017efe76fea1d9d93c149488f7c8fc0cc66f9f769f8969da8776ea48bc97b9e"
+  }
+}

@@ -1,0 +1,86 @@
+{
+ "segment": "S2",
+ "total": 35.396,
+ "sentences": [
+  {
+   "sentence_id": "S2-01",
+   "text": "Two reference points.",
+   "start": 0.94,
+   "end": 2.364
+  },
+  {
+   "sentence_id": "S2-02",
+   "text": "The baseline is Paper Q A 2 at a pinned commit: on the same three-paper corpus it sends all three retrieved documents into the prompt, including the ones nobody approved.",
+   "start": 2.364,
+   "end": 16.61
+  },
+  {
+   "sentence_id": "S2-03",
+   "text": "Our version inserts a deterministic boundary: only accepted identifiers reach the model, and with an empty approval set it makes zero model calls.",
+   "start": 16.61,
+   "end": 27.531
+  },
+  {
+   "sentence_id": "S2-04",
+   "text": "Eighteen live calls, eighteen unique request identifiers, four of four safety gates passed, zero injection escapes.",
+   "start": 27.531,
+   "end": 35.129
+  }
+ ],
+ "cues": [
+  {
+   "sentence_id": "S2-01",
+   "text": "Two reference points.",
+   "start": 0.94,
+   "end": 2.324
+  },
+  {
+   "sentence_id": "S2-02",
+   "text": "The baseline is Paper Q A 2 at a pinned commit:",
+   "start": 2.364,
+   "end": 6.309
+  },
+  {
+   "sentence_id": "S2-02",
+   "text": "on the same three-paper corpus it sends all three retrieved documents into the prompt,",
+   "start": 6.349,
+   "end": 13.602
+  },
+  {
+   "sentence_id": "S2-02",
+   "text": "including the ones nobody approved.",
+   "start": 13.642,
+   "end": 16.57
+  },
+  {
+   "sentence_id": "S2-03",
+   "text": "Our version inserts a deterministic boundary:",
+   "start": 16.61,
+   "end": 19.983
+  },
+  {
+   "sentence_id": "S2-03",
+   "text": "only accepted identifiers reach the model,",
+   "start": 20.023,
+   "end": 23.168
+  },
+  {
+   "sentence_id": "S2-03",
+   "text": "and with an empty approval set it makes zero model calls.",
+   "start": 23.208,
+   "end": 27.491
+  },
+  {
+   "sentence_id": "S2-04",
+   "text": "Eighteen live calls, eighteen unique request identifiers,",
+   "start": 27.531,
+   "end": 31.29
+  },
+  {
+   "sentence_id": "S2-04",
+   "text": "four of four safety gates passed, zero injection escapes.",
+   "start": 31.33,
+   "end": 35.089
+  }
+ ]
+}

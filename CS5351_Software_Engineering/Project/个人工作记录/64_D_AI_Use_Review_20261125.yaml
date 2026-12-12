@@ -1,0 +1,32 @@
+# Personal draft: candidate entry for docs/ai-use-log.yaml
+# Dedupe id: D-REVIEW-20261125-01
+# Not yet appended to the shared log; verify against the note on review 6046177504.
+- entry_id: D-REVIEW-20261125-01
+  timestamp: '2026-11-25T03:18:22+08:00'
+  tool: Codex Desktop (review and offline verification assistance; Codex session identifier not retrievable)
+  model: gpt-6.2-sol (runtime-reported; provider identity not independently verified)
+  purpose: Targeted review of PR #53 and #56, an offline QUAL-02 replay with B #59 and D #50, and the student-authorized #53 review comment
+  scope:
+  - 'PR #53 head 8070044c8f8290ee0dda6a91a0fb47baa12cf02a'
+  - 'PR #56 head bb6c8be57fe9859f5c9328df47507c0e8c2ab19a'
+  - 'PR #59 B head d5d43d57e90724b24de6688bc919a66652811a23'
+  - 'PR #50 D head 8f0866675157b3e8fdce264ba3cd6e65e8e3892f'
+  - 'GitHub review 6045770610 (COMMENTED) on #53'
+  status: review-commented-not-approval
+  student_decisions:
+  - The student authorized posting the #53 review comment.
+  - This entry does not record an approval or a merge.
+  approvals: []
+  verification:
+  - 'PR #53: 86 offline tests passed and targeted Ruff passed on the exact Git archive.'
+  - 'PR #56: 9 offline tests passed on bb6c8be5.'
+  - 'B #59 and D #50 replay: 125 B/D tests passed; connection instrumentation recorded zero connect attempts; product model calls were zero.'
+  - 'QUAL-02: model entries were 1, 1, 1 and 0 for forward, reverse, trimmed and empty; each nonempty D outcome carried one observed attempt; the empty case returned NO_APPROVED_EVIDENCE before the B port with no accounting object.'
+  - 'The versioned system text matched exactly; the fixed-ID #53 request passed the Gate 4 helper, while each unmodified runtime-ID capture was rejected by it.'
+  - 'Dataset SHA-256 31726e394116c7c12c059253a7a2389c09ff6694ca26f61ba22b44bd767ada0e; system SHA-256 4b27db3ce01ee417795f3312e024d1305de70955b5bf3e26d3192c4814154fbe; replay capture SHA-256 bd9012123fbc21fde8cf8054664ceb971267681dea3413a6668f64df10305e9c.'
+  limitations:
+  - Full CI was not green; the #53 remote test-approval job reported implementation-changes-unapproved-test-files.
+  - The integrated evaluator capture, cumulative acceptance run and authorized real-provider evaluation are NOT_RUN.
+  - 'A later APPROVE, review 6046177504, was posted at the same #53 head after this entry time; it is outside this entry and is not counted in approvals.'
+  - The timestamp and content of the originally supplied YAML were not retrievable from this message; the time above is the review submission time.
+  - This is Codex review evidence, not an OpenCode implementation session or a D5 transcript.

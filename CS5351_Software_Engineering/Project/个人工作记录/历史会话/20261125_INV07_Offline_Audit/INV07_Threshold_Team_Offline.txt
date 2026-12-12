@@ -1,0 +1,49 @@
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 21%]
+........................................................................ [ 29%]
+........................................................................ [ 36%]
+................................................................F....... [ 43%]
+........................................................................ [ 51%]
+...............................F...F.................................... [ 58%]
+........................................................................ [ 65%]
+ss...................................................................... [ 73%]
+........................................................................ [ 80%]
+........................................................................ [ 87%]
+........................................................................ [ 95%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+_ test_all_main_models_share_closed_frozen_versioned_schema[EvidenceRecord-evidence_payload] _
+test/offline/test_contracts.py:507: in test_all_main_models_share_closed_frozen_versioned_schema
+    model(**missing_version)
+src/papertrace/contracts.py:148: in _evidence_id
+    key: data[key]
+         ^^^^^^^^^
+E   KeyError: 'schema_version'
+______________ test_real_lint_type_dependency_and_timeout_faults _______________
+test/offline/test_gates.py:204: in test_real_lint_type_dependency_and_timeout_faults
+    assert module.dependencies_check(ctx)["status"] == "PASS"
+E   AssertionError: assert 'FAIL' == 'PASS'
+E     
+E     - PASS
+E     + FAIL
+__________________ test_static_aggregate_and_cli_fail_closed ___________________
+test/offline/test_gates.py:293: in test_static_aggregate_and_cli_fail_closed
+    assert module.static_gate(context(repository))["status"] == "PASS"
+E   AssertionError: assert 'FAIL' == 'PASS'
+E     
+E     - PASS
+E     + FAIL
+=============================== warnings summary ===============================
+test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap]
+  /private/tmp/baseline-venv/lib/python3.14/site-packages/pytest_socket/__init__.py:115: UserWarning: A test tried to use socket.getaddrinfo.
+    raise SocketBlockedError("A test tried to use socket.getaddrinfo.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] test/offline/test_opencode_workflow.py:264: OpenCode executable is not installed
+SKIPPED [1] test/offline/test_opencode_workflow.py:396: OpenCode executable is not installed
+FAILED test/offline/test_contracts.py::test_all_main_models_share_closed_frozen_versioned_schema[EvidenceRecord-evidence_payload]
+FAILED test/offline/test_gates.py::test_real_lint_type_dependency_and_timeout_faults
+FAILED test/offline/test_gates.py::test_static_aggregate_and_cli_fail_closed
+3 failed, 980 passed, 2 skipped, 1 warning in 118.31s (0:01:58)

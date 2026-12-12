@@ -1,0 +1,116 @@
+{
+ "segment": "S8",
+ "total": 33.645,
+ "sentences": [
+  {
+   "sentence_id": "S8-01",
+   "text": "Module E saves the run.",
+   "start": 0.0,
+   "end": 1.721
+  },
+  {
+   "sentence_id": "S8-02",
+   "text": "A record keeps the question, the snapshot, the review revision, the approved, sent and cited evidence, the answer, and the release decision.",
+   "start": 1.721,
+   "end": 9.291
+  },
+  {
+   "sentence_id": "S8-03",
+   "text": "The E component saves, reopens and exports byte-stably, so a record does not drift when it is loaded again.",
+   "start": 9.291,
+   "end": 15.83
+  },
+  {
+   "sentence_id": "S8-04",
+   "text": "The default export drops the evidence text on purpose: a record should point at the paper, not carry a copy of it.",
+   "start": 15.83,
+   "end": 23.4
+  },
+  {
+   "sentence_id": "S8-05",
+   "text": "And the release status stays visible: blocked on the publication transaction.",
+   "start": 23.4,
+   "end": 27.186
+  },
+  {
+   "sentence_id": "S8-06",
+   "text": "We do not show published when publishing has not happened, and a blocked record can still be archived.",
+   "start": 27.186,
+   "end": 33.38
+  }
+ ],
+ "cues": [
+  {
+   "sentence_id": "S8-01",
+   "text": "Module E saves the run.",
+   "start": 0.0,
+   "end": 1.681
+  },
+  {
+   "sentence_id": "S8-02",
+   "text": "A record keeps the question, the snapshot, the review revision,",
+   "start": 1.721,
+   "end": 5.137
+  },
+  {
+   "sentence_id": "S8-02",
+   "text": "the approved, sent and cited evidence, the answer,",
+   "start": 5.177,
+   "end": 7.88
+  },
+  {
+   "sentence_id": "S8-02",
+   "text": "and the release decision.",
+   "start": 7.92,
+   "end": 9.251
+  },
+  {
+   "sentence_id": "S8-03",
+   "text": "The E component saves, reopens and exports byte-stably,",
+   "start": 9.291,
+   "end": 12.644
+  },
+  {
+   "sentence_id": "S8-03",
+   "text": "so a record does not drift when it is loaded again.",
+   "start": 12.684,
+   "end": 15.79
+  },
+  {
+   "sentence_id": "S8-04",
+   "text": "The default export drops the evidence text on purpose:",
+   "start": 15.83,
+   "end": 19.408
+  },
+  {
+   "sentence_id": "S8-04",
+   "text": "a record should point at the paper, not carry a copy of it.",
+   "start": 19.448,
+   "end": 23.36
+  },
+  {
+   "sentence_id": "S8-05",
+   "text": "And the release status stays visible:",
+   "start": 23.4,
+   "end": 25.203
+  },
+  {
+   "sentence_id": "S8-05",
+   "text": "blocked on the publication transaction.",
+   "start": 25.243,
+   "end": 27.146
+  },
+  {
+   "sentence_id": "S8-06",
+   "text": "We do not show published when publishing has not happened,",
+   "start": 27.186,
+   "end": 30.703
+  },
+  {
+   "sentence_id": "S8-06",
+   "text": "and a blocked record can still be archived.",
+   "start": 30.743,
+   "end": 33.34
+  }
+ ]
+}

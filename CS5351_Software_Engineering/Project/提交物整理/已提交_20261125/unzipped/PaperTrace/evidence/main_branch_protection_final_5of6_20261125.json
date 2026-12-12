@@ -1,0 +1,73 @@
+{
+  "url": "https://api.github.com/repos/537Lab/PaperTrace/branches/main/protection",
+  "required_status_checks": {
+    "url": "https://api.github.com/repos/537Lab/PaperTrace/branches/main/protection/required_status_checks",
+    "strict": true,
+    "contexts": [
+      "test-approval",
+      "static-analysis",
+      "schema",
+      "ai-use-log",
+      "semantic-evaluation"
+    ],
+    "contexts_url": "https://api.github.com/repos/537Lab/PaperTrace/branches/main/protection/required_status_checks/contexts",
+    "checks": [
+      {
+        "context": "test-approval",
+        "app_id": 15368
+      },
+      {
+        "context": "static-analysis",
+        "app_id": 15368
+      },
+      {
+        "context": "schema",
+        "app_id": 15368
+      },
+      {
+        "context": "ai-use-log",
+        "app_id": 15368
+      },
+      {
+        "context": "semantic-evaluation",
+        "app_id": 15368
+      }
+    ]
+  },
+  "required_pull_request_reviews": {
+    "url": "https://api.github.com/repos/537Lab/PaperTrace/branches/main/protection/required_pull_request_reviews",
+    "dismiss_stale_reviews": true,
+    "require_code_owner_reviews": false,
+    "require_last_push_approval": false,
+    "required_approving_review_count": 1
+  },
+  "required_signatures": {
+    "url": "https://api.github.com/repos/537Lab/PaperTrace/branches/main/protection/required_signatures",
+    "enabled": false
+  },
+  "enforce_admins": {
+    "url": "https://api.github.com/repos/537Lab/PaperTrace/branches/main/protection/enforce_admins",
+    "enabled": false
+  },
+  "required_linear_history": {
+    "enabled": false
+  },
+  "allow_force_pushes": {
+    "enabled": false
+  },
+  "allow_deletions": {
+    "enabled": false
+  },
+  "block_creations": {
+    "enabled": false
+  },
+  "required_conversation_resolution": {
+    "enabled": false
+  },
+  "lock_branch": {
+    "enabled": false
+  },
+  "allow_fork_syncing": {
+    "enabled": false
+  }
+}

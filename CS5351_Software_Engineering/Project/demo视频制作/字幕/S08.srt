@@ -1,0 +1,44 @@
+1
+00:00:00,140 --> 00:00:02,380
+Module E saves the run.
+
+2
+00:00:02,430 --> 00:00:06,224
+A record keeps the question, the snapshot, the review revision, the approved,
+
+3
+00:00:06,324 --> 00:00:09,410
+sent and cited evidence, the answer, and the release decision.
+
+4
+00:00:09,460 --> 00:00:13,547
+The E component saves, reopens and exports byte-stably,
+
+5
+00:00:13,647 --> 00:00:17,480
+so a record does not drift when it is loaded again.
+
+6
+00:00:17,530 --> 00:00:20,943
+The default export drops the evidence text on
+
+7
+00:00:20,943 --> 00:00:24,240
+purpose: a record should point at the paper,
+
+8
+00:00:24,380 --> 00:00:26,080
+not carry a copy of it.
+
+9
+00:00:26,130 --> 00:00:29,330
+And the release status stays visible: blocked on the publication transaction.
+
+10
+00:00:29,380 --> 00:00:33,945
+We do not show published when publishing has not happened, and
+
+11
+00:00:34,045 --> 00:00:36,930
+a blocked record can still be archived.
+

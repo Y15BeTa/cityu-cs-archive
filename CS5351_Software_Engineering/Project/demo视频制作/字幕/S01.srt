@@ -1,0 +1,28 @@
+1
+00:00:02,000 --> 00:00:05,460
+This is PaperTrace: evidence accountability on top of Paper Q A 2.
+
+2
+00:00:05,510 --> 00:00:10,574
+The question we answer is narrow and checkable: when an answer cites a paper,
+
+3
+00:00:10,674 --> 00:00:14,396
+can you show which version was read, who approved it, and
+
+4
+00:00:14,496 --> 00:00:16,860
+exactly what text reached the model?
+
+5
+00:00:16,910 --> 00:00:20,290
+Five modules carry that chain, one boundary each.
+
+6
+00:00:20,340 --> 00:00:24,055
+Everything we claim in the next nine minutes is something you can open,
+
+7
+00:00:24,155 --> 00:00:25,770
+in the repository, at a commit.
+

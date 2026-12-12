@@ -1,0 +1,10 @@
+{
+  "base": "8f0866675157b3e8fdce264ba3cd6e65e8e3892f",
+  "branch": "codex/d-answer-panel-tests-20261125",
+  "head": "563dcd3bd7cb6c0d34801b03c10689cb585668a4",
+  "paths": [
+    "test/offline/test_answer.py",
+    "docs/team/designs/module-D/20261125-d-answer-panel-test-plan.md",
+    "docs/ai-use-log.yaml"
+  ]
+}

@@ -1,0 +1,23 @@
+Supervisor verification found one real defect in the standalone preview. Please fix it inside the same two files.
+
+Evidence (Streamlit AppTest, real rerun behavior, run by the supervisor):
+- First load: generation-boundary calls 0, panel shows "No validated answer is displayed for the current scope." OK.
+- Click "Generate answer": 1 call, draft displayed, canonical citation shown, release blocked with PUBLICATION_COMMIT_UNAVAILABLE. OK.
+- Plain rerun after that (no click): the displayed draft disappears and the empty-panel info message returns, and the stored state object is a NEW instance.
+
+Root cause: PreviewState is defined in the script module. Streamlit re-executes the script on every rerun, so the class object is redefined each run and `isinstance(stored, PreviewState)` is always False. The session-state object is therefore rebuilt on every rerun, which loses the retained scope and view. The approved offline test does not catch this because it holds one AnswerPanel directly instead of going through Streamlit reruns.
+
+Required behavior after the fix (same two files, no new files, no changes to the approved test, the approved plan, __init__.py, contracts, dependencies or configuration):
+1. First load: no generation call, empty panel.
+2. One Generate click: exactly one generation-boundary call, draft with canonical citation ids, release blocked with PUBLICATION_COMMIT_UNAVAILABLE, no publication control.
+3. A plain rerun after that: still exactly one total call, and the same draft stays displayed (retained scope and view).
+4. A scope change still clears the previous view and does not generate.
+5. Importing papertrace.answer.view or papertrace.answer.preview still requires no Streamlit at import time.
+
+Fix it in the simplest way that survives real script re-execution (for example a duck-typed or attribute-based check instead of `isinstance` against a locally defined class, or a module-level registry keyed by the session). Do not weaken the tests, do not special-case the AppTest, and do not store anything outside Streamlit session state.
+
+Then re-run and report exit codes:
+- .venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_answer.py
+- .venv/bin/python -m ruff check --config papertrace.ruff.toml src/papertrace/answer
+- git status --short
+Report the exact edits made.

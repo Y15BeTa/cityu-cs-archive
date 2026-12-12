@@ -1,0 +1,146 @@
+EXECUTED AND VERIFIED — 2026-11-22 HKT. Historical authorized handoff; do not resend.
+Current status and publication candidate: 17_D_ValidatedToken_Implementation_Verification.md.
+
+Module D slice 1 — minimal validated-token reuse implementation
+
+Role: papertrace-build-D. This is an implementation handoff, not another Plan task.
+STATUS: AUTHORIZED — the student explicitly confirmed this exact local source-fix
+scope on 2026-11-22 HKT. The supervisor has prepared the checkout and narrow local
+permissions below. Proceed with the approved implementation in Build D; do not
+restart Plan or request the same authorization again. This does not authorize
+commit/push/PR creation/merge, new scope, dependencies or product-model calls.
+
+WORKING DIRECTORY (open this project in OpenCode before pasting this prompt):
+/Users/user/Documents/CS5351/Project/PaperTrace-D-token-fix
+ROLE TO SELECT: papertrace-build-D (not papertrace-plan).
+
+Verified test checkpoint (2026-11-22 HKT)
+- Repository: 537Lab/PaperTrace; test proposal PR #15 remains OPEN and UNMERGED.
+- Exact approved test head: 3f624b5b2f685cd0133291d97206176fe7daa290.
+- GitHub review 6012347031, ziqilin669, APPROVED at 12:49:26 UTC.
+- GitHub review 6012350096, 537Lab, APPROVED at 12:50:01 UTC.
+- GitHub review 6012350518, ziqilin669, APPROVED at 12:50:06 UTC.
+- These are approvals of the exact cumulative test contract, not this implementation,
+  merge, full CI, upstream regression or product-model quality.
+- PR15's approval gate still deliberately reports
+  test-proposal-only-do-not-merge-red-tests; do not merge it to turn that check green.
+
+Supervisor setup COMPLETED; do not repeat or overwrite it
+- Checkout is on branch codex/d-token-fix, HEAD exactly the approved test head
+  3f624b5b2f685cd0133291d97206176fe7daa290; no new implementation commit exists.
+- Five existing answer source files have been restored byte-for-byte from local
+  0fa0d01e4d3ddf26ffdc8200f86c1f53e51e23a6 and individually matched against the
+  remote PR13 head 287a55ca12333133d5fa094d67b1e32cfbd4f148 Git blobs.
+  This is restored historical student implementation, not new Codex code or
+  already-approved replacement implementation. The token defect is still present.
+- The six approved test/fixture/plan blobs from PR15 are unchanged.
+- ADR-001 was restored from exact PR13 head with its existing accepted-limited-scope
+  wording unchanged. It remains limited; no new approval was invented. It does not
+  replace independent source/safety review.
+- Local opencode.jsonc and .opencode/permissions.jsonc are supervisor setup edits.
+  Leave them unchanged and exclude them from any future publication.
+- Only eligibility.py, service.py and the new implementation record are writable by
+  this Build D role. All approved tests/plans/fixtures, other source and AI log are
+  read-only. Global policy and all unrelated role configurations are unchanged.
+- Static preflight and explicit permission matching passed. Instruction-file reads
+  are allowed; four governance files remain unchanged. No installed OpenCode binary
+  was found in this supervisor shell, so actual native-engine loading/tool E2E was
+  NOT_RUN. The checks are configuration evidence, not an OS sandbox guarantee.
+- Do not delete/recreate this directory, switch branch, restore approved files,
+  cherry-pick the old implementation or edit the local setup.
+
+Measured supervisor pre-fix baseline in THIS prepared checkout
+- New token tests: 23 collected; 12 behavioral failures / 11 passed; zero errors.
+- Original D tests: 33 passed.
+- Full offline: 412 collected; 15 failed / 395 passed / 2 skipped; zero errors.
+  The 15 are 12 token RED, two local configuration-contract failures expecting the
+  old broad D write list, and one sandbox PermissionError invoking ps. Do not widen
+  the configured scope or edit the config tests to remove these baseline failures.
+- Configured Ruff on D source and both D test files: PASS.
+- Full Ruff: only pre-existing scripts/paperqa_smoke.py:37 I001.
+- mypy: PASS, ten source files; schema: PASS; diff --check: PASS.
+- Tests used disabled sockets and the existing project interpreter. No product
+  model/live/semantic call, install, commit or push occurred. Post-fix NOT_MEASURED.
+- Raw supervisor evidence: /private/tmp/d-token-fix-before-{tokens,old-D,offline}.xml
+  and /private/tmp/d-token-fix-before-*.log (private, not repository deliverables).
+  This supervisor baseline differs from earlier local setup snapshots; keep their
+  historical results separate rather than replacing them or claiming inheritance.
+
+Read only what is needed
+Read AGENTS.md, Prompt.md, architecture-blueprint.md, .agent/rules.md,
+.opencode/rules.md; module-D ownership; FR-D-01/02 and INV-01/04;
+contracts.py; applicable ADR-001; the five answer sources; both approved D test
+files, fixtures and design records. Do not read credentials, .env, .local,
+unrelated private materials or provider configuration/secrets.
+
+Authorized writable paths for this OpenCode session
+1. src/papertrace/answer/eligibility.py
+2. src/papertrace/answer/service.py
+3. docs/team/designs/module-D/20261122-d-validated-token-implementation.md (new)
+
+Everything else is read-only to this coding session, including model.py, errors.py,
+__init__.py, contracts, all tests/fixtures/approved plans, C/B/E, CI/gates, dependencies,
+permissions, governance, ADRs and the shared AI-use log. The supervisor reconciles
+historical disclosures and adds truthful current disclosures later without changing
+old entries or claiming unknown session/model/approval evidence.
+
+Implement the already proposed minimal design
+- Keep public evaluate_eligibility(projection=..., request=...) -> EligibilityDecision
+  and the exported EligibilityDecision dataclass compatible and unchanged.
+- Retain one validation/eligibility path. Its internal result may carry a D-private
+  immutable assessment containing the decision and the validated revision/digest.
+  The public function remains a thin compatibility wrapper over that path.
+- AnswerService.prepare uses that path exactly once and passes the validated token
+  values to its draft builder. Neither successful outcome reads revision/digest from
+  the original projection a second time.
+- Preserve invalid-first token rejection, scope/provenance/membership checks and
+  existing errors. Do not introduce a second competing validator, weaken validation,
+  or catch faults and return an abstained draft.
+- Preserve empty approved -> abstained/NO_APPROVED_EVIDENCE and nonempty approved ->
+  failed/GENERATION_PATH_NOT_ENABLED, with empty sent/cited/body and no model calls.
+- Do not implement C adapter, generation collaborator, retries, context budgeting,
+  publication, verify_current, concurrency or atomic ledger behavior in this slice.
+  Sequential token reuse alone does not prove freshness or complete release safety.
+
+Verification with the existing interpreter
+Use this exact existing interpreter (do not install/copy an environment):
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python
+The commands below are already allowed for Build D in the local native config.
+Run commands from the prepared checkout, using repository config without overrides:
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_answer_validated_tokens.py
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_answer.py
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --config papertrace.ruff.toml src/papertrace/answer test/offline/test_answer.py test/offline/test_answer_validated_tokens.py
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --config papertrace.ruff.toml src/papertrace test/offline scripts
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m mypy --config-file mypy.ini src/papertrace
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python scripts/gates.py --gate schema
+  git diff --check
+If this OpenCode environment exposes no shell tool, do not bypass it or change
+permissions: implement the authorized edits, report all unexecuted checks as NOT_RUN,
+and return the files for supervisor verification. Do not restart Plan for missing
+shell access. If the tool asks about a command outside the listed set, do not invent
+new command permissions.
+
+Check the new untracked record separately for whitespace. Do not call exit 1 from a
+no-index content difference a whitespace failure if there are no diagnostics.
+
+Acceptance: all 23 new cases and all 33 original D cases pass unchanged. Compare
+whole-suite failures node-by-node with the paired baseline; distinguish new product
+regressions, local setup contracts and sandbox process failures. The known public
+scripts/paperqa_smoke.py:37 I001 is not permission to change that shared file.
+Any new failure attributable to this implementation must be resolved within scope
+or reported honestly; do not delete tests, skip, suppress, loosen gates or permissions.
+Full upstream, product-model/live calls, paid semantic evaluation and OpenCode engine
+E2E are not authorized here; mark unperformed checks NOT_RUN/BLOCKED as appropriate.
+
+Record and stop
+Write a short English implementation record: exact base/approved test head, restored
+source attribution, measured before/after, compatible public API, sequential guarantee
+and exclusions, ADR applicability with still-required independent source review,
+commands/exit codes/failure attribution, factual AI/session evidence and remaining work.
+No host paths, private conversation quotes, secrets or fabricated evidence in public files.
+Report changed files and identities, protected approved-blob checks and real results.
+Do not commit, push, create/edit/review/merge/close a PR or send messages. Stop after
+local implementation and verification. Codex then independently verifies and prepares
+a replacement implementation PR created after the exact test approval, containing
+'Test approval PR: #15' and the applicable ADR reference. Keep PR15 open/unmerged.

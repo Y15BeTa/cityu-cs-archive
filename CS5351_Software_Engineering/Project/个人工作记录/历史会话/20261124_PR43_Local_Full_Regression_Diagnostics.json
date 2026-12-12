@@ -1,0 +1,212 @@
+{
+  "head": "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+  "checked_at": "2026-11-24T03:26:34.515010+08:00",
+  "python": "3.14.8 on macOS arm64",
+  "upstream_dependencies": "uv sync --frozen with the pinned extra pytest-socket plugin",
+  "full_local_run": {
+    "status": "FAIL",
+    "base": "6235c33d460b48d1ff11a10624d1bcd5919ea4f0",
+    "inputs_unchanged": true,
+    "missing_prior": [],
+    "total_collected": 963,
+    "total_passed": 708,
+    "live_authorized_by_operator": false,
+    "suites": [
+      {
+        "suite": "team-offline",
+        "status": "FAIL",
+        "reason": "Empty, failed, errored or skipped suite",
+        "outcomes": {
+          "failed": 4,
+          "passed": 581,
+          "skipped": 0,
+          "xfailed": 0,
+          "xpassed": 0
+        },
+        "returncode": 1,
+        "collected": 585,
+        "pending_live": 0
+      },
+      {
+        "suite": "team-runtime",
+        "status": "PASS",
+        "reason": "Every collected test executed and passed",
+        "outcomes": {
+          "failed": 0,
+          "passed": 1,
+          "skipped": 0,
+          "xfailed": 0,
+          "xpassed": 0
+        },
+        "returncode": 0,
+        "collected": 1,
+        "pending_live": 0
+      },
+      {
+        "suite": "upstream",
+        "status": "FAIL",
+        "reason": "Suite timeout; partial inventory/outcomes retained; owned process group stopped",
+        "outcomes": {
+          "failed": 48,
+          "passed": 126,
+          "skipped": 0,
+          "xfailed": 1,
+          "xpassed": 0
+        },
+        "returncode": -15,
+        "collected": 377,
+        "pending_live": 9
+      }
+    ],
+    "prior_inventories": [
+      {
+        "suite": "team-offline",
+        "status": "PASS",
+        "reason": "Complete inventory; not a test execution",
+        "outcomes": {
+          "failed": 0,
+          "passed": 0,
+          "skipped": 0,
+          "xfailed": 0,
+          "xpassed": 0
+        },
+        "returncode": 0,
+        "collected": 356,
+        "pending_live": 0
+      },
+      {
+        "suite": "team-runtime",
+        "status": "PASS",
+        "reason": "Complete inventory; not a test execution",
+        "outcomes": {
+          "failed": 0,
+          "passed": 0,
+          "skipped": 0,
+          "xfailed": 0,
+          "xpassed": 0
+        },
+        "returncode": 0,
+        "collected": 1,
+        "pending_live": 0
+      },
+      {
+        "suite": "upstream",
+        "status": "PASS",
+        "reason": "Complete inventory; not a test execution",
+        "outcomes": {
+          "failed": 0,
+          "passed": 0,
+          "skipped": 0,
+          "xfailed": 0,
+          "xpassed": 0
+        },
+        "returncode": 0,
+        "collected": 377,
+        "pending_live": 9
+      }
+    ],
+    "upstream_timeout_seconds": 210,
+    "team_offline_failing_nodes": [
+      "test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap]",
+      "test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap]",
+      "test/offline/test_answer_generation.py::test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs",
+      "test/offline/test_semantic_evidence.py::test_runtime_capture_reads_real_current_interpreter_metadata"
+    ]
+  },
+  "split_offline_check": {
+    "head": "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+    "native_opencode": "2.0.12; synthetic loopback model only",
+    "bridge_nodes": [
+      "test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap]",
+      "test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap]",
+      "test/offline/test_answer_generation.py::test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs"
+    ],
+    "all_original_nodes_run_exactly_once": true,
+    "official_gate_changed": false,
+    "runs": {
+      "init": {
+        "exit": 0,
+        "collected": 582,
+        "selected_count": 582,
+        "outcomes": {
+          "failed": 0,
+          "passed": 582,
+          "skipped": 0,
+          "xfailed": 0,
+          "xpassed": 0
+        },
+        "diagnostics": [],
+        "elapsed_seconds": 65.64
+      },
+      "runtime": {
+        "exit": 0,
+        "collected": 3,
+        "selected_count": 3,
+        "outcomes": {
+          "failed": 0,
+          "passed": 3,
+          "skipped": 0,
+          "xfailed": 0,
+          "xpassed": 0
+        },
+        "diagnostics": [],
+        "elapsed_seconds": 5.18
+      }
+    }
+  },
+  "local_generated_metadata_probe": [
+    {
+      "checkout": "frozen build checkout",
+      "pytest_ini_adds_src": true,
+      "generated_egg_info": true,
+      "result": "fail",
+      "duplicate_distribution_identity": true
+    },
+    {
+      "checkout": "frozen build checkout",
+      "pytest_ini_adds_src": false,
+      "generated_egg_info": true,
+      "result": "pass",
+      "duplicate_distribution_identity": false
+    },
+    {
+      "checkout": "clean git archive",
+      "pytest_ini_adds_src": true,
+      "generated_egg_info": false,
+      "result": "pass",
+      "duplicate_distribution_identity": false
+    }
+  ],
+  "upstream_sample_comparison": {
+    "nodes": [
+      "tests/test_agents.py::test_get_directory_index",
+      "tests/test_agents.py::test_resuming_crashed_index_build",
+      "tests/test_agents.py::test_get_directory_index_w_manifest"
+    ],
+    "results": {
+      "main": {
+        "exit": 1,
+        "failure_markers": [
+          "SocketBlockedError"
+        ],
+        "failed_nodes": [
+          "tests/test_agents.py::test_get_directory_index",
+          "tests/test_agents.py::test_resuming_crashed_index_build",
+          "tests/test_agents.py::test_get_directory_index_w_manifest"
+        ]
+      },
+      "pr43": {
+        "exit": 1,
+        "failure_markers": [
+          "SocketBlockedError"
+        ],
+        "failed_nodes": [
+          "tests/test_agents.py::test_get_directory_index",
+          "tests/test_agents.py::test_resuming_crashed_index_build",
+          "tests/test_agents.py::test_get_directory_index_w_manifest"
+        ]
+      }
+    }
+  },
+  "scope": "Local source and test evidence. The remote run did not expose failing nodes."
+}

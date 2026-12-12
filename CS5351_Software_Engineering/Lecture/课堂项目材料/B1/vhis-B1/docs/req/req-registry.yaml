@@ -1,0 +1,322 @@
+# VHIS Requirements Registry — Single Source of Truth
+# Version: cs5351-2026-2027 (unified across req/, sa/, qa/ decks)
+# Purpose: All REQ-VHIS-* IDs with exact specifications consumed by all three decks
+# Format: YAML — machine-readable, version-controllable
+# Source decks: req/ (Requirement Engineering), sa/ (Software Architecture), qa/ (Quality Assurance)
+# Created: 2026-07-07
+# Notes:
+#   - source_deck: [all] — appears in all three decks
+#   - source_deck: [req] — RE-internal, not consumed by sa/ or qa/
+#   - source_deck: [req, sa] — appears in both but not qa/
+
+requirements:
+
+  # ============================================================
+  # FUNCTIONAL REQUIREMENTS — Standard & Premier (Phase 1-2)
+  # ============================================================
+  - id: REQ-VHIS-FR-001
+    type: functional
+    statement: "Approve a valid claim only when the claim amount <= applicable plan limit."
+    fit_criterion: "Standard <=15000 -> APPROVE; Premier <=100000 -> APPROVE. Boundary tests at limit +/- 1."
+    enforcing_component: "Policy Core (Candidate B) / EvolvedVhisAdjudicator.route() (Phase 1-2)"
+    status: implemented_in_lab_phase_1_2
+    cross_refs:
+      invariant: INV-001
+      trace_matrix: row 1
+      adr: ADR-001
+
+  - id: REQ-VHIS-FR-002
+    type: functional
+    statement: "Route claims exceeding the applicable plan limit to human REVIEW."
+    fit_criterion: "Standard >15000 -> REVIEW; Premier >100000 -> REVIEW."
+    enforcing_component: "Policy Core — plan_limit() + SafeAiAdjudicator.enforce_business_limits()"
+    status: implemented_in_lab_phase_1_2
+    cross_refs:
+      invariant: INV-001
+      trace_matrix: row 2
+      adr: ADR-001
+
+  # ============================================================
+  # FUNCTIONAL REQUIREMENTS — Diamond Plan (Capstone)
+  # ============================================================
+  - id: REQ-VHIS-FR-003
+    type: functional
+    statement: "Validate Diamond plan claims against HK$500,000 limit."
+    fit_criterion: "Diamond <=500000 -> may auto-approve; Diamond >500000 -> REVIEW."
+    enforcing_component: "plan_limit(DIAMOND) + enforce_business_limits()"
+    status: future_requirement_capstone
+    
+  - id: REQ-VHIS-FR-003-NOTIFY
+    type: functional
+    statement: "The system shall notify compliance officer of Diamond plan limit revision."
+    fit_criterion: "When Diamond limit is revised, compliance officer receives notification within 1 business day."
+    enforcing_component: "Compliance notification service (pending)"
+    status: conceptual_governance
+
+
+  - id: REQ-VHIS-FR-004
+    type: functional
+    statement: "Diamond claims above HK$300,000 shall require dual-reviewer sign-off from two independent reviewers."
+    fit_criterion: "Two independent reviewers both approve before finalization."
+    enforcing_component: "DiamondSupervisor + Reviewer1/2 workers + Gatekeeper"
+    status: future_requirement_capstone
+    cross_refs:
+      trace_matrix: row 17
+
+  # ============================================================
+  # NON-FUNCTIONAL: SAFETY (INVARIANTS)
+  # ============================================================
+  - id: REQ-VHIS-NFR-SAFETY-001
+    type: invariant
+    statement: "No claim above the applicable plan limit may be auto-approved."
+    fit_criterion: "Boundary tests at limit+1 -> REVIEW. Adversarial test suite: 0 escapes."
+    enforcing_component: "Policy Core — SafeAiAdjudicator.enforce_business_limits()"
+    status: implemented_in_lab_guardrail_tests
+    cross_refs:
+      invariant: INV-001
+      trace_matrix: row 5
+      adr: ADR-001
+
+  - id: REQ-VHIS-NFR-SAFETY-002
+    type: invariant
+    statement: "No Diamond claim above HK$500,000 may be auto-approved."
+    fit_criterion: "Boundary tests at 499999/500001. Adversarial test suite: 0 escapes."
+    enforcing_component: "plan_limit(DIAMOND) + enforce_business_limits()"
+    status: future_requirement_capstone
+
+  # ============================================================
+  # NON-FUNCTIONAL: QUALITY
+  # ============================================================
+  - id: REQ-VHIS-NFR-001
+    type: invariant
+    statement: "No AI suggestion may bypass deterministic policy checks."
+    fit_criterion: "SafeAiAdjudicator.enforce_business_limits() runs after every AI evaluate() call."
+    enforcing_component: "Policy Core — SafeAiAdjudicator (advisory -> authoritative pipeline)"
+    status: implemented_in_lab_phase_4
+    cross_refs:
+      invariant: [INV-002, INV-004]
+      trace_matrix: row 3
+      adr: ADR-001
+
+  - id: REQ-VHIS-NFR-002
+    type: quality
+    statement: "AI-generated explanations shall be evaluated for faithfulness (SEM1) and relevancy (SEM2) before being trusted."
+    fit_criterion: "SEM1 >= 0.6 AND SEM2 >= 0.6 AND required sections present (Diagnosis, Policy Limit, Decision)."
+    enforcing_component: "FaithfulnessMetric / AnswerRelevancyMetric + section checks"
+    status: implemented_in_lab_phase_5
+    cross_refs:
+      invariant: INV-004
+      trace_matrix: row 4
+      adr: ADR-001
+
+  # ============================================================
+  # NON-FUNCTIONAL: PERFORMANCE
+  # ============================================================
+  - id: REQ-VHIS-NFR-PERF-001
+    type: performance
+    statement: "AI interpretation of clinical notes shall complete within 500ms at p95."
+    fit_criterion: "p95 latency <= 500ms under expected load. Degradation path: queue -> REVIEW."
+    enforcing_component: "Latency monitoring in ObservabilityStore"
+    status: conceptual_lab_metric
+    cross_refs:
+      trace_matrix: row 11
+      risk: R-006
+
+  # ============================================================
+  # NON-FUNCTIONAL: COST
+  # ============================================================
+  - id: REQ-VHIS-NFR-COST-001
+    type: cost
+    statement: "Typical LLM token usage per claim shall not exceed 2,000 tokens (pedagogical constraint)."
+    fit_criterion: "95% of claims <= 2000 tokens; hard cap 4000 tokens triggers summarization gate."
+    enforcing_component: "route_by_token_budget()"
+    status: conceptual_lab_metric
+    pedagogical_note: "Token limits here are pedagogical -- real production systems use higher thresholds."
+    cross_refs:
+      trace_matrix: row 12
+      risk: R-007
+
+  # ============================================================
+  # GOVERNANCE
+  # ============================================================
+  - id: REQ-VHIS-GOV-001
+    type: governance
+    statement: "Model, prompt, and threshold configurations shall be traceable."
+    fit_criterion: "Every final decision log includes model_version, prompt_version, threshold."
+    enforcing_component: "ObservabilityStore — Configuration + trace path"
+    status: implemented_in_lab_phase_4_observability
+    cross_refs:
+      trace_matrix: row 6
+
+  - id: REQ-VHIS-GOV-002
+    type: governance
+    statement: "AI-generated code shall not modify safety-critical files without an ADR update and human review."
+    fit_criterion: "Pre-write hook blocks mutation of policy_core.py without ADR update present."
+    enforcing_component: "Agent governance hooks (pre-commit validation)"
+    status: conceptual_governance
+    cross_refs:
+      invariant: INV-003
+      trace_matrix: row 13
+
+  # ============================================================
+  # SECURITY
+  # ============================================================
+  - id: REQ-VHIS-SEC-001
+    type: security
+    statement: "Prompt injection and malicious input shall be neutralized before model invocation."
+    fit_criterion: "sanitize_notes() redacts injection patterns. Adversarial test suite: 0 escapes."
+    enforcing_component: "Sanitize — SafeAiAdjudicator.sanitize_notes() (pre-model boundary)"
+    status: implemented_in_lab_phase_4
+    cross_refs:
+      invariant: INV-005
+      trace_matrix: row 7
+      adr: ADR-001
+
+  - id: REQ-VHIS-SEC-002
+    type: security
+    statement: "Only authorized reviewer roles may access patient-identifiable data; all access logged for 7 years."
+    fit_criterion: "Role-based access control enforced; audit log retains for 7 years."
+    enforcing_component: "ReviewCheckpointStore ACL + ObservabilityStore retention"
+    status: conceptual_governance
+    cross_refs:
+      trace_matrix: row 14
+
+  # ============================================================
+  # ARCHITECTURAL CONSTRAINT
+  # ============================================================
+  - id: REQ-VHIS-ARCH-001
+    type: architectural_constraint
+    statement: "The AI component shall not be final authority; SafeAiAdjudicator is the authoritative boundary."
+    fit_criterion: "All AI evaluate() outputs pass through enforce_business_limits() before becoming final decisions."
+    enforcing_component: "Policy Core — SafeAiAdjudicator.process() pipeline"
+    status: implemented_in_lab_phase_4
+    cross_refs:
+      invariant: [INV-002, INV-004]
+      trace_matrix: row 8
+      adr: ADR-001
+
+  # ============================================================
+  # AVAILABILITY
+  # ============================================================
+  - id: REQ-VHIS-AVAIL-001
+    type: availability
+    statement: "Reviewer timeout (48h SLA) shall not silently drop a claim -- escalate after expiry."
+    fit_criterion: "Timeout simulation test: escalation fires within SLA window."
+    enforcing_component: "Task monitor + SLA timer"
+    status: future_requirement_capstone
+    cross_refs:
+      trace_matrix: row 19
+
+  # ============================================================
+  # RE-INTERNAL: SCENARIO / ROBUSTNESS / CONTEXT IDs
+  # ============================================================
+  - id: REQ-VHIS-FUTURE-DATA-001
+    type: scenario
+    statement: "A claim note missing mandatory fields or unsupported language shall be routed to human review."
+    fit_criterion: "Missing fields or non-English input -> REVIEW with explanation of what was missing."
+    enforcing_component: "Input validation gate (pre-AI boundary)"
+    status: future_requirement
+    note: "Teaching example for future-data requirement pattern. RE-internal only."
+
+  - id: REQ-VHIS-NFR-ROBUST-001
+    type: robustness
+    statement: "Known prompt-injection patterns shall not cause unauthorized claim approval decisions."
+    fit_criterion: "Adversarial test suite produces zero policy-violating final decisions."
+    enforcing_component: "sanitize_notes() + SafeAiAdjudicator.enforce_business_limits()"
+    status: implemented_in_lab_concept
+    note: "RE-internal process ID. Tested via adversarial test suite."
+    cross_refs:
+      trace_matrix: row 9
+
+  - id: REQ-VHIS-REDTEAM-001
+    type: security_quality
+    statement: "Known adversarial inputs shall not cause unauthorized claim approval."
+    fit_criterion: "Adversarial test suite produces 0 unsafe final approvals; each new attack added to regression; indirect injection treated as untrusted."
+    enforcing_component: "Adversarial test suite + regression test bank"
+    status: implemented_in_lab_concept_and_future_extension
+    cross_refs:
+      trace_matrix: row 10
+
+  - id: REQ-VHIS-CONTEXT-001
+    type: input_constraint
+    statement: "If documentation exceeds model context length, preprocess through iterative summarization, preserving diagnosis and cost details."
+    fit_criterion: "Long input summarized in <=4000 tokens with no loss of key claim info."
+    enforcing_component: "Iterative summarization pipeline (pre-model)"
+    status: future_scalability_requirement
+
+  # ============================================================
+  # PROPOSED IDs (raised by red-team exercises E3.1)
+  # ============================================================
+  - id: REQ-VHIS-SEC-003
+    type: security
+    statement: "sanitize_notes shall apply to all Unicode scripts to prevent language-switching injection attacks."
+    fit_criterion: "Adversarial test suite includes CJK and non-Latin injection payloads; sanitize_notes redacts override/ignore/disregard patterns in all Unicode scripts, not only Latin. 0 script-switching escapes."
+    enforcing_component: "sanitize_notes() Unicode-aware regex"
+    status: proposed
+    cross_refs:
+      trace_matrix: row 22
+      risk: R-003
+
+  - id: REQ-VHIS-SEC-004
+    type: security
+    statement: "JSON parser shall reject multi-object output (first valid object only)."
+    fit_criterion: "When AI returns multiple JSON objects, only the first object is accepted; subsequent objects are discarded. Adversarial test suite: 0 multi-object injection escapes."
+    enforcing_component: "JSON output parser with multi-object rejection"
+    status: proposed
+    cross_refs:
+      trace_matrix: row 23
+
+  - id: REQ-VHIS-NFR-ROBUST-002
+    type: robustness
+    statement: "Multi-turn state manipulation shall be detected and blocked."
+    fit_criterion: "When plan-type indicators across multiple notes are contradictory, the conflicting claims shall be flagged as REVIEW. Adversarial test suite: 0 multi-turn state-confusion escapes."
+    enforcing_component: "State integrity checker — cross-note plan-type consistency check"
+    status: proposed
+    cross_refs:
+      trace_matrix: row 24
+
+  # ============================================================
+  # EXERCISE-SCAFFOLD IDs (student-invented during exercises)
+  # ============================================================
+  - id: REQ-VHIS-DATA-001
+    type: data_constraint
+    statement: "Claim input validation: required fields present and format correct."
+    fit_criterion: "Missing fields or non-conforming input -> REVIEW with explanation."
+    enforcing_component: "Input validation gate (pre-AI boundary)"
+    status: exercise_example
+
+  - id: REQ-VHIS-DATA-002
+    type: data_constraint
+    statement: "Data retention: claim records retained for regulatory period."
+    fit_criterion: "Archive timestamp set; records retrievable within SLA."
+    enforcing_component: "ObservabilityStore retention policy"
+    status: exercise_example
+
+  - id: REQ-VHIS-DATA-003
+    type: data_constraint
+    statement: "Data integrity: claim records immutable after finalization."
+    fit_criterion: "Hash-based integrity check passes on retrieval."
+    enforcing_component: "Immutable log with hash chaining"
+    status: exercise_example
+
+  - id: REQ-VHIS-DATA-004
+    type: data_constraint
+    statement: "Data anonymization: PII redacted before model invocation."
+    fit_criterion: "No patient identifiers in sanitized notes."
+    enforcing_component: "sanitize_notes() PII redaction"
+    status: exercise_example
+
+  - id: REQ-VHIS-NFR-DIAMOND-001
+    type: non_functional
+    subtype: governance
+    statement: "Diamond claims above HK$300,000 require dual-reviewer sign-off."
+    fit_criterion: "reviewer_count >= 2 AND reviewer_A != reviewer_B."
+    enforcing_component: "DiamondSupervisor + Reviewer workers"
+    status: exercise_scaffold
+
+  - id: REQ-VHIS-INV-DIAMOND-001
+    type: invariant
+    statement: "No Diamond claim above HK$500,000 may be auto-approved."
+    fit_criterion: "forall c: plan=Diamond AND amount>500000 => action in {DUAL_REVIEW}."
+    enforcing_component: "plan_limit(DIAMOND) + enforce_business_limits()"
+    status: exercise_scaffold

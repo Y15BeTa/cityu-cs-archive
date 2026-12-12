@@ -1,0 +1,7 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   KeyError: 'schema_version'
+/private/tmp/papertrace-inv07-main.xlmrIc/src/papertrace/contracts.py:148: KeyError: 'schema_version'
+=========================== short test summary info ============================
+FAILED test/offline/test_contracts.py::test_all_main_models_share_closed_frozen_versioned_schema[EvidenceRecord-evidence_payload]
+1 failed in 0.06s

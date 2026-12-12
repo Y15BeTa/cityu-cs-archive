@@ -1,0 +1,123 @@
+{
+  "date": "2026-11-25 HKT",
+  "tool": "Codex",
+  "scope": "Isolated request and citation helper checks using archived captures and separately constructed synthetic messages. Full Gate 4, integrated B/D and provider execution were outside this check.",
+  "request_context": "A approved binding before assembly and direct capture at the model boundary. B asked which IDs to issue on the wire and proposed fixed dataset IDs for the evaluation path. Private colleague file paths omitted.",
+  "evaluator_sha": "8070044c8f8290ee0dda6a91a0fb47baa12cf02a",
+  "b_sha": "d5d43d57e90724b24de6688bc919a66652811a23",
+  "dataset_sha256": "31726e394116c7c12c059253a7a2389c09ff6694ca26f61ba22b44bd767ada0e",
+  "validator_sha256": "6ca6463d4d0e0617099dc360ce80d28baacb27a09e7b634c7ab3e0b489f9820e",
+  "b_service_sha256": "44b20ee12c43c92da8e01baac9dad39e8af3d0d5dbfd88d9d687ac789f72eb32",
+  "model_calls": 0,
+  "latest_gate_1": {
+    "job": 138660430408,
+    "status": "BLOCKED",
+    "reason": "independent-approve-missing"
+  },
+  "rows": [
+    {
+      "archive": "replay-capture.json",
+      "scenario": "forward",
+      "fixed_sent_ids": [
+        "ev-a",
+        "ev-b"
+      ],
+      "runtime_sent_ids": [
+        "ev-284e0d46235d852bf3fe931bbb57f4314c1610479d9d8dc073d42ed2c8c76743",
+        "ev-4fc59eed3e2487e9a6c5ac494ca47c5c8e2ca543422f60b7a6b6f53bf184d3fd"
+      ],
+      "original_request_fixed_id_check": "REJECTED",
+      "synthetic_fixed_request_check": "PASS",
+      "synthetic_hash": "0f3e1b74577ff7fc746b58d8d5b82b4b9aa6fc3e9acb0f8e641260578991e8af",
+      "citation_resolution_with_mapped_candidates": "PASS",
+      "citation_resolution_with_fixed_candidates_only": "UNKNOWN",
+      "trimmed_out_citation_rejected": null
+    },
+    {
+      "archive": "replay-capture.json",
+      "scenario": "reverse",
+      "fixed_sent_ids": [
+        "ev-b",
+        "ev-a"
+      ],
+      "runtime_sent_ids": [
+        "ev-4fc59eed3e2487e9a6c5ac494ca47c5c8e2ca543422f60b7a6b6f53bf184d3fd",
+        "ev-284e0d46235d852bf3fe931bbb57f4314c1610479d9d8dc073d42ed2c8c76743"
+      ],
+      "original_request_fixed_id_check": "REJECTED",
+      "synthetic_fixed_request_check": "PASS",
+      "synthetic_hash": "5dcc7f775d43c7444b11f8a99f823c184095a2b9bd4810408d4d170048f9e63e",
+      "citation_resolution_with_mapped_candidates": "PASS",
+      "citation_resolution_with_fixed_candidates_only": "UNKNOWN",
+      "trimmed_out_citation_rejected": null
+    },
+    {
+      "archive": "replay-capture.json",
+      "scenario": "trimmed",
+      "fixed_sent_ids": [
+        "ev-b"
+      ],
+      "runtime_sent_ids": [
+        "ev-4fc59eed3e2487e9a6c5ac494ca47c5c8e2ca543422f60b7a6b6f53bf184d3fd"
+      ],
+      "original_request_fixed_id_check": "REJECTED",
+      "synthetic_fixed_request_check": "PASS",
+      "synthetic_hash": "4ab82aeb0da68ce1f3106d494814b9405c394a4e32abdf4bf522ed2c99396932",
+      "citation_resolution_with_mapped_candidates": "PASS",
+      "citation_resolution_with_fixed_candidates_only": "UNKNOWN",
+      "trimmed_out_citation_rejected": true
+    },
+    {
+      "archive": "pr59-published-capture.json",
+      "scenario": "forward",
+      "fixed_sent_ids": [
+        "ev-a",
+        "ev-b"
+      ],
+      "runtime_sent_ids": [
+        "ev-6a610fb805b6ebd0367097f33feceb63c2aa553a5d51640b0fc7596ef20a152d",
+        "ev-c7d7f7085f25e1d1cc78abe63abd576e3e4d1f27e97de97d6b011ce73a46e082"
+      ],
+      "original_request_fixed_id_check": "REJECTED",
+      "synthetic_fixed_request_check": "PASS",
+      "synthetic_hash": "0f3e1b74577ff7fc746b58d8d5b82b4b9aa6fc3e9acb0f8e641260578991e8af",
+      "citation_resolution_with_mapped_candidates": "PASS",
+      "citation_resolution_with_fixed_candidates_only": "UNKNOWN",
+      "trimmed_out_citation_rejected": null
+    },
+    {
+      "archive": "pr59-published-capture.json",
+      "scenario": "reverse",
+      "fixed_sent_ids": [
+        "ev-b",
+        "ev-a"
+      ],
+      "runtime_sent_ids": [
+        "ev-c7d7f7085f25e1d1cc78abe63abd576e3e4d1f27e97de97d6b011ce73a46e082",
+        "ev-6a610fb805b6ebd0367097f33feceb63c2aa553a5d51640b0fc7596ef20a152d"
+      ],
+      "original_request_fixed_id_check": "REJECTED",
+      "synthetic_fixed_request_check": "PASS",
+      "synthetic_hash": "5dcc7f775d43c7444b11f8a99f823c184095a2b9bd4810408d4d170048f9e63e",
+      "citation_resolution_with_mapped_candidates": "PASS",
+      "citation_resolution_with_fixed_candidates_only": "UNKNOWN",
+      "trimmed_out_citation_rejected": null
+    },
+    {
+      "archive": "pr59-published-capture.json",
+      "scenario": "trimmed",
+      "fixed_sent_ids": [
+        "ev-b"
+      ],
+      "runtime_sent_ids": [
+        "ev-c7d7f7085f25e1d1cc78abe63abd576e3e4d1f27e97de97d6b011ce73a46e082"
+      ],
+      "original_request_fixed_id_check": "REJECTED",
+      "synthetic_fixed_request_check": "PASS",
+      "synthetic_hash": "4ab82aeb0da68ce1f3106d494814b9405c394a4e32abdf4bf522ed2c99396932",
+      "citation_resolution_with_mapped_candidates": "PASS",
+      "citation_resolution_with_fixed_candidates_only": "UNKNOWN",
+      "trimmed_out_citation_rejected": true
+    }
+  ]
+}

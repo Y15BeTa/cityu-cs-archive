@@ -1,0 +1,103 @@
+Role: papertrace-plan. READ-ONLY planning task; do not implement or edit files.
+
+Repository: /Users/user/Documents/CS5351/Project/PaperTrace
+Private progress source: /Users/user/Documents/CS5351/Project/个人工作记录/进度日志.md
+Do not copy personal absolute paths into the team repository or public artifacts.
+
+Goal
+Prepare the smallest concrete next step for Module D, owned by YU XXXX:
+(1) explain the existing slice-1 delivery blockers; and
+(2) propose a separately reviewable C-to-D integration test plan.
+Do not expand this task into completing all generation and release features.
+
+Read applicable AGENTS.md, Prompt.md, architecture-blueprint.md,
+.opencode/rules.md, .agent/rules.md, docs/team/module-D.md,
+relevant integration-contract.md sections, and only the relevant requirement,
+ADR and test-approval policy sections. Never modify human-maintained rules.
+
+Known snapshot, checked 2026-11-20 around 20:00 HKT; verify local facts again
+and distinguish them from this remote snapshot:
+- D test PR #3: head 29b2133829666c25b42688ae7e5b42ac6130cbd8.
+  537Lab APPROVED that head at 2026-11-19T04:03:57Z.
+- D implementation PR #6: head c3817ae676eb7c7a0ee8790b42c04232c19212e6.
+  537Lab APPROVED that head at 2026-11-19T04:04:30Z.
+  PR #6 was created at 2026-11-18T10:15:18Z, before the currently visible
+  test approval; its implementation commits also predate that approval.
+  Run 44455775297 rejected test-approval with
+  implementation-pr-first-server-observation-not-after-approval-and-merge.
+  GitHub now reports CONFLICTING / DIRTY. The conflicting paths have not
+  been diagnosed in this task.
+- The read-only Protocol fix and two shared AI-use disclosures already exist.
+  PR #6 ai-use-log and schema passed. Do not list those fixes as still pending.
+  Static lint and regression failed; semantic evaluation was BLOCKED because
+  unique real evaluation evidence was missing. Do not claim all failures
+  are expected RED or that an approval makes the PR merge-ready.
+- C PR #7 is merged. Remote main checked at
+  1b03c491628d39b6b3f881356424afb1e18d3bd8.
+  Its run 44707200324 failed approval evidence replay, static and regression.
+  Local origin/main may still be older; no automatic fetch/pull is authorized.
+- B PR #9 is a B1 test proposal at
+  4e88d04d7c35b92cf665e1f5be025e9d5584a1db, not an implemented port.
+  It had no review at this snapshot; its concrete D/B signatures remain
+  proposed, and its test approval is a separate student's real action.
+- D slice 1 has no generation collaborator. AnswerService.prepare reads
+  read_projection(question_id), checks eligibility, and returns abstained or
+  failed / GENERATION_PATH_NOT_ENABLED. Actual C integration is unverified.
+
+Read-only investigation
+1. Inspect git status, branch and exact HEAD. Preserve all user changes,
+   including the existing deletion of tests/stub_data/.DS_Store.
+2. Inspect src/papertrace/answer/, test/offline/test_answer.py and the D design
+   record. Report existing behavior versus missing behavior accurately.
+3. Check whether the approved C objects are already available as local Git
+   objects. Read exact C objects through git show only if available; do not
+   read an old branch as if it were current main. If unavailable, state the
+   narrow missing input instead of fetching or guessing.
+4. The remote C interface inspected by the supervisor was:
+   ReviewService.projection(question_id) -> frozen ReviewProjection with
+   snapshot_id, question_id, revision, events, accepted_evidence_ids, digest,
+   and additional per-evidence fields;
+   verify_current(question_id, revision, digest) -> None, rejecting stale or
+   mismatched tokens; damaged ledgers raise ReviewLedgerCorrupted.
+   D currently expects read_projection(question_id), so a thin adapter is
+   proposed. No direct production integration has been demonstrated yet.
+5. If local Git objects permit, identify the precise conflicting paths with
+   read-only comparisons. Do not checkout, merge, rebase, cherry-pick, reset,
+   commit, rewrite dates, create a replacement PR or alter CI.
+
+Output in Chinese, with proposed formal plan/test descriptions in English
+1. A short evidence table: observed locally / remote snapshot / unverified.
+2. Delivery track: exact existing blockers, probable owner and the specific
+   maintainer decision needed. Preserve the actual implementation and
+   approval chronology; neither a new PR number nor a later approval proves
+   that the old implementation was written after independent test approval.
+   Do not propose weakening gates or fabricating approval evidence.
+3. Development track: the smallest C-to-D integration test proposal only.
+   Map requirements/invariants and list exact proposed read/write paths.
+   Keep the already approved D tests unchanged. Propose a separate D-local
+   integration test file and synthetic fixtures, subject to the student's
+   plan approval and a non-author's approval of its exact test commit.
+4. Cover real C ledger behavior for no decisions, accepted and excluded
+   evidence; question/snapshot scoping; corrupted/read-failed ledger handling;
+   and continued pre-generation refusal / no enabled generation path.
+   Use temporary synthetic data only. Do not turn a read failure into an
+   empty approved set or claim this slice proves the final publication race
+   is closed. State how a no-call assertion would observe actual attempts.
+5. Explain whether and where the thin adapter should live under D's boundary.
+   Any cross-module orchestration, shared-contract or security-path change
+   must be identified for the relevant owner/ADR review, not silently added.
+6. List the exact meaningful offline commands proposed for a later authorized
+   test-preparation/implementation phase, with expected RED versus environment
+   failures distinguished. Do not run tests or install dependencies now.
+7. List the remaining D roadmap in order: sent/context/budget handling,
+   controlled B generation with a fake port first, raw citation mapping,
+   freshness/release checks, and final UI/E integration. Keep these as later
+   slices, not an implementation authorization in this task.
+8. End with the first two-minute human action and the narrow approval needed
+   to move into test preparation. STOP after the plan.
+
+Authorization limits
+Read-only local inspection only. No file edits, src implementation, test
+changes, network access, package/model calls, credentials/.local/private
+runtime reads, Git mutations, external messages, GitHub approvals or merges.
+No subagents or delegation. A Plan response is not approval to implement.

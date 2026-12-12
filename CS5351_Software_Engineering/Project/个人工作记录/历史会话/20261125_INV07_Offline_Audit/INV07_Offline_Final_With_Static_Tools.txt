@@ -1,0 +1,136 @@
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 22%]
+........................................................................ [ 30%]
+........................................................................ [ 37%]
+................................................................F....... [ 45%]
+.............................................................FFFFFFFFFFF [ 53%]
+FFFFF..........................F..FF......F............................. [ 60%]
+................................................................ss...... [ 68%]
+........................................................................ [ 75%]
+........................................................................ [ 83%]
+........................................................................ [ 91%]
+........................................................................ [ 98%]
+.............                                                            [100%]
+=================================== FAILURES ===================================
+E   KeyError: 'schema_version'
+/private/tmp/papertrace-inv07-proposal.r2uAm6/src/papertrace/contracts.py:148: KeyError: 'schema_version'
+E   AssertionError: assert 'BLOCKED' == 'FAIL'
+      
+      - FAIL
+      + BLOCKED
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:33: AssertionError: assert 'BLOCKED' == 'FAIL'
+E   assert 0 == 3
+     +  where 0 = len([])
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:56: assert 0 == 3
+E   AssertionError: assert 'BLOCKED' == 'PASS'
+      
+      - PASS
+      + BLOCKED
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:69: AssertionError: assert 'BLOCKED' == 'PASS'
+E   AssertionError: assert 'BLOCKED' == 'FAIL'
+      
+      - FAIL
+      + BLOCKED
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:82: AssertionError: assert 'BLOCKED' == 'FAIL'
+E   AssertionError: assert 'BLOCKED' == 'PASS'
+      
+      - PASS
+      + BLOCKED
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:103: AssertionError: assert 'BLOCKED' == 'PASS'
+E   AssertionError: assert 'BLOCKED' == 'FAIL'
+      
+      - FAIL
+      + BLOCKED
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:114: AssertionError: assert 'BLOCKED' == 'FAIL'
+E   AssertionError: assert 'SocketBlockedError' in '/private/tmp/papertrace-inv07-runtime.xU7LNz/bin/python: No module named pytest\n'
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:125: AssertionError: assert 'SocketBlockedError' in '/private/tmp/papertrace-inv07-runtime.xU7LNz/bin/python: No module named pytest\n'
+E   KeyError: 'collection_errors'
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:133: KeyError: 'collection_errors'
+E   AssertionError: assert 'BLOCKED' == 'FAIL'
+      
+      - FAIL
+      + BLOCKED
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:142: AssertionError: assert 'BLOCKED' == 'FAIL'
+E   AssertionError: assert 'BLOCKED' == 'PASS'
+      
+      - PASS
+      + BLOCKED
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:153: AssertionError: assert 'BLOCKED' == 'PASS'
+E   AssertionError: fixture child did not start before timeout
+    assert False
+     +  where False = exists()
+     +    where exists = PosixPath('/private/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/pytest-of-user/pytest-290/test_timeout_stops_owned_test_0/child.pid').exists
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:173: AssertionError: fixture child did not start before timeout
+E   KeyError: 'pending_live'
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:204: KeyError: 'pending_live'
+E   AssertionError: assert 'BLOCKED' == 'FAIL'
+      
+      - FAIL
+      + BLOCKED
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:217: AssertionError: assert 'BLOCKED' == 'FAIL'
+E   AssertionError: assert 'BLOCKED' == 'PASS'
+      
+      - PASS
+      + BLOCKED
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:234: AssertionError: assert 'BLOCKED' == 'PASS'
+E   AssertionError: {'base': 'f995a8fb730bb5404cb4681a7fd30431eb42543e', 'generated_metadata': [{'path': 'src/fixture_version/version.py',...t a passed prior suite', '--run-live is an explicit operator action, requiring prior data/model/budget approval'], ...}
+    assert 'BLOCKED' == 'PASS'
+      
+      - PASS
+      + BLOCKED
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:255: AssertionError: {'base': 'f995a8fb730bb5404cb4681a7fd30431eb42543e', 'generated_metadata': [{'path': 'src/fixture_version/version.py',...t a passed prior suite', '--run-live is an explicit operator action, requiring prior data/model/budget approval'], ...}
+E   assert 0 == 2
+     +  where 0 = len([])
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_full_regression.py:270: assert 0 == 2
+E   AssertionError: assert 'FAIL' == 'PASS'
+      
+      - PASS
+      + FAIL
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_gates.py:196: AssertionError: assert 'FAIL' == 'PASS'
+E   AssertionError: assert 'BLOCKED' == 'PASS'
+      
+      - PASS
+      + BLOCKED
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_gates.py:259: AssertionError: assert 'BLOCKED' == 'PASS'
+E   AssertionError: assert 'FAIL' == 'PASS'
+      
+      - PASS
+      + FAIL
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_gates.py:293: AssertionError: assert 'FAIL' == 'PASS'
+E   AssertionError: assert 'BLOCKED' == 'PASS'
+      
+      - PASS
+      + BLOCKED
+/private/tmp/papertrace-inv07-proposal.r2uAm6/test/offline/test_gates.py:344: AssertionError: assert 'BLOCKED' == 'PASS'
+=============================== warnings summary ===============================
+test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap]
+  /private/tmp/baseline-venv/lib/python3.14/site-packages/pytest_socket/__init__.py:115: UserWarning: A test tried to use socket.getaddrinfo.
+    raise SocketBlockedError("A test tried to use socket.getaddrinfo.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] test/offline/test_opencode_workflow.py:264: OpenCode executable is not installed
+SKIPPED [1] test/offline/test_opencode_workflow.py:396: OpenCode executable is not installed
+FAILED test/offline/test_contracts.py::test_all_main_models_share_closed_frozen_versioned_schema[EvidenceRecord-evidence_payload]
+FAILED test/offline/test_full_regression.py::test_unmarked_test_is_collected_executed_and_failure_blocks
+FAILED test/offline/test_full_regression.py::test_live_items_remain_in_inventory_but_are_not_called_without_permission
+FAILED test/offline/test_full_regression.py::test_explicit_operator_live_authorization_can_complete_a_full_fixture_suite
+FAILED test/offline/test_full_regression.py::test_xpass_cannot_be_reported_as_zero_regression
+FAILED test/offline/test_full_regression.py::test_full_runner_can_pass_a_complete_prior_fixture_suite
+FAILED test/offline/test_full_regression.py::test_prior_test_node_cannot_be_deleted_inside_an_existing_file
+FAILED test/offline/test_full_regression.py::test_collection_cannot_open_sockets_even_in_conftest_import
+FAILED test/offline/test_full_regression.py::test_missing_import_is_reported_as_environment_blockage_not_test_pass
+FAILED test/offline/test_full_regression.py::test_configured_deselection_is_not_silently_accepted
+FAILED test/offline/test_full_regression.py::test_full_runner_preserves_relative_venv_interpreter_across_prior_cwd
+FAILED test/offline/test_full_regression.py::test_timeout_stops_owned_test_descendants
+FAILED test/offline/test_full_regression.py::test_prior_live_marker_cannot_be_removed_to_execute_without_permission
+FAILED test/offline/test_full_regression.py::test_runxfail_configuration_cannot_mask_an_expected_failure_marker
+FAILED test/offline/test_full_regression.py::test_offline_child_keeps_only_an_explicit_opencode_tool_locator
+FAILED test/offline/test_full_regression.py::test_prior_snapshot_reuses_real_build_generated_version_metadata
+FAILED test/offline/test_full_regression.py::test_timeout_keeps_collected_inventory_and_already_executed_outcomes
+FAILED test/offline/test_gates.py::test_real_lint_type_dependency_and_timeout_faults
+FAILED test/offline/test_gates.py::test_regression_executes_every_team_offline_test_and_rejects_fail_skip_empty
+FAILED test/offline/test_gates.py::test_static_aggregate_and_cli_fail_closed
+FAILED test/offline/test_gates.py::test_full_regression_gate_can_execute_all_origins_without_a_permanent_block
+21 failed, 926 passed, 2 skipped, 1 warning in 31.47s

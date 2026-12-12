@@ -1,0 +1,110 @@
+{
+ "segment": "S4",
+ "total": 44.032,
+ "sentences": [
+  {
+   "sentence_id": "S4-01",
+   "text": "Module B puts retrieval and generation behind one boundary, and guards it twice.",
+   "start": 1.02,
+   "end": 6.382
+  },
+  {
+   "sentence_id": "S4-02",
+   "text": "Before the call, only the evidence D selected may be sent.",
+   "start": 6.382,
+   "end": 10.919
+  },
+  {
+   "sentence_id": "S4-03",
+   "text": "After the call, B compares what the model says it used against that set, and any identifier outside it is rejected, with the invalid ids travelling upward with the refusal.",
+   "start": 10.919,
+   "end": 23.293
+  },
+  {
+   "sentence_id": "S4-04",
+   "text": "Evidence crossing the boundary must carry the document identifier, the locator, and the exact text, not a summary.",
+   "start": 23.293,
+   "end": 30.717
+  },
+  {
+   "sentence_id": "S4-05",
+   "text": "And if the answer model cannot be reached, B reports the failure instead of quietly switching to another model: a silent switch makes two runs look comparable when they are not.",
+   "start": 30.717,
+   "end": 43.503
+  }
+ ],
+ "cues": [
+  {
+   "sentence_id": "S4-01",
+   "text": "Module B puts retrieval and generation behind one boundary,",
+   "start": 1.02,
+   "end": 4.985
+  },
+  {
+   "sentence_id": "S4-01",
+   "text": "and guards it twice.",
+   "start": 5.025,
+   "end": 6.342
+  },
+  {
+   "sentence_id": "S4-02",
+   "text": "Before the call, only the evidence D selected may be sent.",
+   "start": 6.382,
+   "end": 10.879
+  },
+  {
+   "sentence_id": "S4-03",
+   "text": "After the call,",
+   "start": 10.919,
+   "end": 11.977
+  },
+  {
+   "sentence_id": "S4-03",
+   "text": "B compares what the model says it used against that set,",
+   "start": 12.017,
+   "end": 16.078
+  },
+  {
+   "sentence_id": "S4-03",
+   "text": "and any identifier outside it is rejected,",
+   "start": 16.118,
+   "end": 19.153
+  },
+  {
+   "sentence_id": "S4-03",
+   "text": "with the invalid ids travelling upward with the refusal.",
+   "start": 19.193,
+   "end": 23.253
+  },
+  {
+   "sentence_id": "S4-04",
+   "text": "Evidence crossing the boundary must carry the document identifier,",
+   "start": 23.293,
+   "end": 27.589
+  },
+  {
+   "sentence_id": "S4-04",
+   "text": "the locator, and the exact text, not a summary.",
+   "start": 27.629,
+   "end": 30.677
+  },
+  {
+   "sentence_id": "S4-05",
+   "text": "And if the answer model cannot be reached,",
+   "start": 30.717,
+   "end": 33.746
+  },
+  {
+   "sentence_id": "S4-05",
+   "text": "B reports the failure instead of quietly switching to another model:",
+   "start": 33.786,
+   "end": 38.714
+  },
+  {
+   "sentence_id": "S4-05",
+   "text": "a silent switch makes two runs look comparable when they are not.",
+   "start": 38.754,
+   "end": 43.463
+  }
+ ]
+}

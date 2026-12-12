@@ -1,0 +1,62 @@
+{
+ "segment": "S12",
+ "total": 26.395,
+ "sentences": [
+  {
+   "sentence_id": "S12-01",
+   "text": "Scope note.",
+   "start": 0.0,
+   "end": 2.177
+  },
+  {
+   "sentence_id": "S12-02",
+   "text": "Every module behaviour you saw was offline, on synthetic inputs, with a simulated answer model.",
+   "start": 2.177,
+   "end": 18.502
+  },
+  {
+   "sentence_id": "S12-03",
+   "text": "Real provider evaluation remains open.",
+   "start": 18.502,
+   "end": 23.943
+  },
+  {
+   "sentence_id": "S12-04",
+   "text": "Thank you.",
+   "start": 23.943,
+   "end": 26.12
+  }
+ ],
+ "cues": [
+  {
+   "sentence_id": "S12-01",
+   "text": "Scope note.",
+   "start": 0.0,
+   "end": 2.137
+  },
+  {
+   "sentence_id": "S12-02",
+   "text": "Every module behaviour you saw was offline, on synthetic inputs,",
+   "start": 2.177,
+   "end": 13.252
+  },
+  {
+   "sentence_id": "S12-02",
+   "text": "with a simulated answer model.",
+   "start": 13.292,
+   "end": 18.462
+  },
+  {
+   "sentence_id": "S12-03",
+   "text": "Real provider evaluation remains open.",
+   "start": 18.502,
+   "end": 23.903
+  },
+  {
+   "sentence_id": "S12-04",
+   "text": "Thank you.",
+   "start": 23.943,
+   "end": 26.08
+  }
+ ]
+}

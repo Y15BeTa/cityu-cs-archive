@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stdout": "{\n  \"snapshot_matches\": true,\n  \"zero_approval_abstains\": true,\n  \"simulated_answer_attempts\": 1,\n  \"review_revision\": 1,\n  \"draft\": \"draft\",\n  \"release_status\": \"blocked\",\n  \"release_reason\": \"PUBLICATION_COMMIT_UNAVAILABLE\",\n  \"review_reset_blocks_old_draft\": true,\n  \"saved_and_reopened\": true,\n  \"default_json_markdown_export_without_excerpts\": true,\n  \"persisted_archive_unchanged_after_reset\": true,\n  \"product_model_calls\": 0\n}\n",
+  "stderr": ""
+}

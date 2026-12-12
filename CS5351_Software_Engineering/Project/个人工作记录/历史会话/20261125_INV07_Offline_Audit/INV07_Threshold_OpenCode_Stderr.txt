@@ -1,0 +1,1 @@
+[93m[1m! [0mpermission requested: shell (git -C /private/tmp/papertrace-inv07-threshold-impl.TXL3fM log --oneline -5, git -C /private/tmp/papertrace-inv07-threshold-impl.TXL3fM status --short); auto-rejecting

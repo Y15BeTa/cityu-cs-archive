@@ -1,0 +1,56 @@
+1
+00:00:00,140 --> 00:00:02,979
+A synthetic answer model returns one malformed
+
+2
+00:00:02,979 --> 00:00:05,717
+response: the same evidence identifier twice,
+
+3
+00:00:05,857 --> 00:00:08,230
+with valid diagnostics for one attempt.
+
+4
+00:00:08,280 --> 00:00:12,640
+On revision forty three, D rejects the draft, correctly, and
+
+5
+00:00:12,740 --> 00:00:16,110
+the record of that attempt disappears with it.
+
+6
+00:00:16,160 --> 00:00:19,630
+On revision fifty, the same input is still rejected, and
+
+7
+00:00:19,730 --> 00:00:21,210
+the count survives: one.
+
+8
+00:00:21,260 --> 00:00:23,420
+Both revisions refuse.
+
+9
+00:00:23,470 --> 00:00:27,030
+Only one of them leaves evidence of what happened.
+
+10
+00:00:27,080 --> 00:00:34,148
+The repair was driven by an approved test first: three new cases fail on forty three,
+
+11
+00:00:34,248 --> 00:00:36,390
+and all six pass on fifty.
+
+12
+00:00:36,440 --> 00:00:40,245
+The fix also keeps one attempt, zero attempts, and
+
+13
+00:00:40,345 --> 00:00:44,854
+an unknown count as three different values, so we tried and
+
+14
+00:00:44,954 --> 00:00:47,950
+failed never looks like we never tried.
+

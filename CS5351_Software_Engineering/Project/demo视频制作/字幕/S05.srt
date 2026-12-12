@@ -1,0 +1,48 @@
+1
+00:00:00,140 --> 00:00:02,123
+Module C is the human gate, and
+
+2
+00:00:02,223 --> 00:00:05,330
+the only place where evidence becomes approved.
+
+3
+00:00:05,380 --> 00:00:10,289
+Decisions are written to an append only ledger, each with a revision and
+
+4
+00:00:10,389 --> 00:00:13,400
+a digest that covers the whole decision set.
+
+5
+00:00:13,450 --> 00:00:14,822
+With an empty review,
+
+6
+00:00:14,922 --> 00:00:20,060
+the request stops before the generation port: no model call, and no draft.
+
+7
+00:00:20,110 --> 00:00:25,149
+If a person revokes an accepted item while the answer is being generated,
+
+8
+00:00:25,249 --> 00:00:29,866
+the revision moves, and the draft that was in flight becomes stale,
+
+9
+00:00:29,966 --> 00:00:32,380
+so it is cleared rather than saved.
+
+10
+00:00:32,430 --> 00:00:36,242
+C also gives the reviewer both sides of a comparison,
+
+11
+00:00:36,342 --> 00:00:40,130
+with the original text and the version it came from.
+
+12
+00:00:40,180 --> 00:00:42,830
+A model can never approve its own evidence.
+

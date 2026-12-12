@@ -1,0 +1,40 @@
+1
+00:00:00,100 --> 00:00:02,743
+Two reference points before we compare.
+
+2
+00:00:02,693 --> 00:00:07,303
+First, the baseline: Paper Q A 2 at a pinned
+commit.
+
+3
+00:00:07,303 --> 00:00:12,459
+Its answer carries citations, and nothing
+else — no field for which version of
+
+4
+00:00:12,459 --> 00:00:17,530
+a paper was read, who approved the citation,
+or which text reached the model.
+
+5
+00:00:17,550 --> 00:00:21,183
+We mark that as a requirement gap, not as a
+re-run.
+
+6
+00:00:21,183 --> 00:00:23,735
+Second, our own definition.
+
+7
+00:00:23,735 --> 00:00:30,584
+Without the requirement does not mean a
+different program; it means the same
+pipeline with one check removed.
+
+8
+00:00:30,584 --> 00:00:37,264
+We will show that twice: Module C with an
+empty review ledger, and Module D across two
+revisions.
+

@@ -1,0 +1,184 @@
+exit_code: 1
+.................................FFFFFFFFFFFFF                           [100%]
+=================================== FAILURES ===================================
+______________ test_panel_open_and_rerun_do_not_generate_or_write ______________
+test/offline/test_answer.py:919: in test_panel_open_and_rerun_do_not_generate_or_write
+    panel, projections, current, generation = build_panel(
+test/offline/test_answer.py:889: in build_panel
+    panel = panel_symbol("view", "AnswerPanel")(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:719: in panel_symbol
+    module = panel_module(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:710: in panel_module
+    assert spec is not None, (
+E   AssertionError: FR-D-03/INV-04: proposed panel module papertrace.answer.view is not implemented (expected RED during the approved test-preparation stage)
+E   assert None is not None
+_____ test_explicit_generate_calls_boundary_once_and_rerun_reuses_display ______
+test/offline/test_answer.py:948: in test_explicit_generate_calls_boundary_once_and_rerun_reuses_display
+    panel, projections, current, generation = build_panel(
+test/offline/test_answer.py:889: in build_panel
+    panel = panel_symbol("view", "AnswerPanel")(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:719: in panel_symbol
+    module = panel_module(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:710: in panel_module
+    assert spec is not None, (
+E   AssertionError: FR-D-03/INV-04: proposed panel module papertrace.answer.view is not implemented (expected RED during the approved test-preparation stage)
+E   assert None is not None
+___ test_generate_without_approved_evidence_shows_refusal_and_skips_boundary ___
+test/offline/test_answer.py:979: in test_generate_without_approved_evidence_shows_refusal_and_skips_boundary
+    panel, projections, current, generation = build_panel(
+test/offline/test_answer.py:889: in build_panel
+    panel = panel_symbol("view", "AnswerPanel")(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:719: in panel_symbol
+    module = panel_module(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:710: in panel_module
+    assert spec is not None, (
+E   AssertionError: FR-D-03/INV-04: proposed panel module papertrace.answer.view is not implemented (expected RED during the approved test-preparation stage)
+E   assert None is not None
+__ test_blocked_release_keeps_draft_visible_and_offers_no_publication_control __
+test/offline/test_answer.py:1012: in test_blocked_release_keeps_draft_visible_and_offers_no_publication_control
+    panel, projections, current, generation = build_panel(
+test/offline/test_answer.py:889: in build_panel
+    panel = panel_symbol("view", "AnswerPanel")(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:719: in panel_symbol
+    module = panel_module(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:710: in panel_module
+    assert spec is not None, (
+E   AssertionError: FR-D-03/INV-04: proposed panel module papertrace.answer.view is not implemented (expected RED during the approved test-preparation stage)
+E   assert None is not None
+_ test_repeated_sent_ids_suppress_output_and_show_validated_accounting[observed-one] _
+test/offline/test_answer.py:1062: in test_repeated_sent_ids_suppress_output_and_show_validated_accounting
+    panel, _, _, generation = build_panel(
+test/offline/test_answer.py:889: in build_panel
+    panel = panel_symbol("view", "AnswerPanel")(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:719: in panel_symbol
+    module = panel_module(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:710: in panel_module
+    assert spec is not None, (
+E   AssertionError: FR-D-03/INV-04: proposed panel module papertrace.answer.view is not implemented (expected RED during the approved test-preparation stage)
+E   assert None is not None
+_ test_repeated_sent_ids_suppress_output_and_show_validated_accounting[observed-zero] _
+test/offline/test_answer.py:1062: in test_repeated_sent_ids_suppress_output_and_show_validated_accounting
+    panel, _, _, generation = build_panel(
+test/offline/test_answer.py:889: in build_panel
+    panel = panel_symbol("view", "AnswerPanel")(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:719: in panel_symbol
+    module = panel_module(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:710: in panel_module
+    assert spec is not None, (
+E   AssertionError: FR-D-03/INV-04: proposed panel module papertrace.answer.view is not implemented (expected RED during the approved test-preparation stage)
+E   assert None is not None
+_ test_repeated_sent_ids_suppress_output_and_show_validated_accounting[unknown-count] _
+test/offline/test_answer.py:1062: in test_repeated_sent_ids_suppress_output_and_show_validated_accounting
+    panel, _, _, generation = build_panel(
+test/offline/test_answer.py:889: in build_panel
+    panel = panel_symbol("view", "AnswerPanel")(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:719: in panel_symbol
+    module = panel_module(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:710: in panel_module
+    assert spec is not None, (
+E   AssertionError: FR-D-03/INV-04: proposed panel module papertrace.answer.view is not implemented (expected RED during the approved test-preparation stage)
+E   assert None is not None
+_ test_repeated_sent_ids_suppress_output_and_show_validated_accounting[absent-accounting] _
+test/offline/test_answer.py:1062: in test_repeated_sent_ids_suppress_output_and_show_validated_accounting
+    panel, _, _, generation = build_panel(
+test/offline/test_answer.py:889: in build_panel
+    panel = panel_symbol("view", "AnswerPanel")(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:719: in panel_symbol
+    module = panel_module(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:710: in panel_module
+    assert spec is not None, (
+E   AssertionError: FR-D-03/INV-04: proposed panel module papertrace.answer.view is not implemented (expected RED during the approved test-preparation stage)
+E   assert None is not None
+____ test_scope_change_clears_previous_result_without_generation[question] _____
+test/offline/test_answer.py:1107: in test_scope_change_clears_previous_result_without_generation
+    panel, projections, _, generation = build_panel(
+test/offline/test_answer.py:889: in build_panel
+    panel = panel_symbol("view", "AnswerPanel")(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:719: in panel_symbol
+    module = panel_module(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:710: in panel_module
+    assert spec is not None, (
+E   AssertionError: FR-D-03/INV-04: proposed panel module papertrace.answer.view is not implemented (expected RED during the approved test-preparation stage)
+E   assert None is not None
+____ test_scope_change_clears_previous_result_without_generation[snapshot] _____
+test/offline/test_answer.py:1107: in test_scope_change_clears_previous_result_without_generation
+    panel, projections, _, generation = build_panel(
+test/offline/test_answer.py:889: in build_panel
+    panel = panel_symbol("view", "AnswerPanel")(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:719: in panel_symbol
+    module = panel_module(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:710: in panel_module
+    assert spec is not None, (
+E   AssertionError: FR-D-03/INV-04: proposed panel module papertrace.answer.view is not implemented (expected RED during the approved test-preparation stage)
+E   assert None is not None
+____ test_scope_change_clears_previous_result_without_generation[revision] _____
+test/offline/test_answer.py:1107: in test_scope_change_clears_previous_result_without_generation
+    panel, projections, _, generation = build_panel(
+test/offline/test_answer.py:889: in build_panel
+    panel = panel_symbol("view", "AnswerPanel")(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:719: in panel_symbol
+    module = panel_module(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:710: in panel_module
+    assert spec is not None, (
+E   AssertionError: FR-D-03/INV-04: proposed panel module papertrace.answer.view is not implemented (expected RED during the approved test-preparation stage)
+E   assert None is not None
+_____ test_scope_change_clears_previous_result_without_generation[digest] ______
+test/offline/test_answer.py:1107: in test_scope_change_clears_previous_result_without_generation
+    panel, projections, _, generation = build_panel(
+test/offline/test_answer.py:889: in build_panel
+    panel = panel_symbol("view", "AnswerPanel")(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:719: in panel_symbol
+    module = panel_module(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:710: in panel_module
+    assert spec is not None, (
+E   AssertionError: FR-D-03/INV-04: proposed panel module papertrace.answer.view is not implemented (expected RED during the approved test-preparation stage)
+E   assert None is not None
+_________ test_preview_entrypoint_keeps_streamlit_out_of_module_scope __________
+test/offline/test_answer.py:1137: in test_preview_entrypoint_keeps_streamlit_out_of_module_scope
+    module = panel_module("preview")
+             ^^^^^^^^^^^^^^^^^^^^^^^
+test/offline/test_answer.py:710: in panel_module
+    assert spec is not None, (
+E   AssertionError: FR-D-03/INV-04: proposed panel module papertrace.answer.preview is not implemented (expected RED during the approved test-preparation stage)
+E   assert None is not None
+=========================== short test summary info ============================
+FAILED test/offline/test_answer.py::test_panel_open_and_rerun_do_not_generate_or_write
+FAILED test/offline/test_answer.py::test_explicit_generate_calls_boundary_once_and_rerun_reuses_display
+FAILED test/offline/test_answer.py::test_generate_without_approved_evidence_shows_refusal_and_skips_boundary
+FAILED test/offline/test_answer.py::test_blocked_release_keeps_draft_visible_and_offers_no_publication_control
+FAILED test/offline/test_answer.py::test_repeated_sent_ids_suppress_output_and_show_validated_accounting[observed-one]
+FAILED test/offline/test_answer.py::test_repeated_sent_ids_suppress_output_and_show_validated_accounting[observed-zero]
+FAILED test/offline/test_answer.py::test_repeated_sent_ids_suppress_output_and_show_validated_accounting[unknown-count]
+FAILED test/offline/test_answer.py::test_repeated_sent_ids_suppress_output_and_show_validated_accounting[absent-accounting]
+FAILED test/offline/test_answer.py::test_scope_change_clears_previous_result_without_generation[question]
+FAILED test/offline/test_answer.py::test_scope_change_clears_previous_result_without_generation[snapshot]
+FAILED test/offline/test_answer.py::test_scope_change_clears_previous_result_without_generation[revision]
+FAILED test/offline/test_answer.py::test_scope_change_clears_previous_result_without_generation[digest]
+FAILED test/offline/test_answer.py::test_preview_entrypoint_keeps_streamlit_out_of_module_scope
+13 failed, 33 passed in 0.47s
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/user/Documents/CS5351/Project/PaperTrace/.venv, got /Users/user/Documents/CS5351/Project/PaperTrace-D-answer-panel/../PaperTrace/.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/user/Documents/CS5351/Project/PaperTrace/.venv, got /Users/user/Documents/CS5351/Project/PaperTrace-D-answer-panel/../PaperTrace/.venv

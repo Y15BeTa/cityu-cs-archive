@@ -1,0 +1,40 @@
+{
+  "modules": {
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-c",
+      "papertrace.pytest.ini",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "test/offline/test_d_generation_accounting.py",
+      "test/offline/test_answer.py",
+      "test/offline/test_answer_c_integration.py",
+      "test/offline/test_answer_generation.py",
+      "test/offline/test_answer_release.py",
+      "test/offline/test_answer_validated_tokens.py",
+      "test/offline/test_review.py"
+    ],
+    "exit": 0,
+    "stdout": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 85%]\n.....................................                                    [100%]\n253 passed in 8.14s\n",
+    "stderr": ""
+  },
+  "runtime_smoke": {
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-c",
+      "papertrace.pytest.ini",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "test/integration/test_paperqa_smoke.py"
+    ],
+    "exit": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 8.47s\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,116 @@
+{
+ "segment": "S5",
+ "total": 49.389,
+ "sentences": [
+  {
+   "sentence_id": "S5-01",
+   "text": "Module C is the human gate, and the only place where evidence becomes approved.",
+   "start": 0.0,
+   "end": 6.14
+  },
+  {
+   "sentence_id": "S5-02",
+   "text": "Decisions are written to an append only ledger, each with a revision and a digest that covers the whole decision set.",
+   "start": 6.14,
+   "end": 15.349
+  },
+  {
+   "sentence_id": "S5-03",
+   "text": "With an empty review, the request stops before the generation port: no model call, and no draft.",
+   "start": 15.349,
+   "end": 22.804
+  },
+  {
+   "sentence_id": "S5-04",
+   "text": "If a person revokes an accepted item while the answer is being generated, the revision moves, and the draft that was in flight becomes stale, so it is cleared rather than saved.",
+   "start": 22.804,
+   "end": 36.838
+  },
+  {
+   "sentence_id": "S5-05",
+   "text": "C also gives the reviewer both sides of a comparison, with the original text and the version it came from.",
+   "start": 36.838,
+   "end": 45.608
+  },
+  {
+   "sentence_id": "S5-06",
+   "text": "A model can never approve its own evidence.",
+   "start": 45.608,
+   "end": 49.117
+  }
+ ],
+ "cues": [
+  {
+   "sentence_id": "S5-01",
+   "text": "Module C is the human gate,",
+   "start": 0.0,
+   "end": 2.085
+  },
+  {
+   "sentence_id": "S5-01",
+   "text": "and the only place where evidence becomes approved.",
+   "start": 2.125,
+   "end": 6.1
+  },
+  {
+   "sentence_id": "S5-02",
+   "text": "Decisions are written to an append only ledger,",
+   "start": 6.14,
+   "end": 9.831
+  },
+  {
+   "sentence_id": "S5-02",
+   "text": "each with a revision and a digest that covers the whole decision set.",
+   "start": 9.871,
+   "end": 15.309
+  },
+  {
+   "sentence_id": "S5-03",
+   "text": "With an empty review, the request stops before the generation port:",
+   "start": 15.349,
+   "end": 20.567
+  },
+  {
+   "sentence_id": "S5-03",
+   "text": "no model call, and no draft.",
+   "start": 20.607,
+   "end": 22.764
+  },
+  {
+   "sentence_id": "S5-04",
+   "text": "If a person revokes an accepted item while the answer is being generated,",
+   "start": 22.804,
+   "end": 28.618
+  },
+  {
+   "sentence_id": "S5-04",
+   "text": "the revision moves, and the draft that was in flight becomes stale,",
+   "start": 28.658,
+   "end": 33.991
+  },
+  {
+   "sentence_id": "S5-04",
+   "text": "so it is cleared rather than saved.",
+   "start": 34.031,
+   "end": 36.798
+  },
+  {
+   "sentence_id": "S5-05",
+   "text": "C also gives the reviewer both sides of a comparison,",
+   "start": 36.838,
+   "end": 41.225
+  },
+  {
+   "sentence_id": "S5-05",
+   "text": "with the original text and the version it came from.",
+   "start": 41.265,
+   "end": 45.568
+  },
+  {
+   "sentence_id": "S5-06",
+   "text": "A model can never approve its own evidence.",
+   "start": 45.608,
+   "end": 49.077
+  }
+ ]
+}

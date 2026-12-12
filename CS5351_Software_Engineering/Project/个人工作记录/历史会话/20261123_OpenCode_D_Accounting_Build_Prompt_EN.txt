@@ -1,0 +1,127 @@
+The student approved the exact Module D generation accounting tests-only plan. Produce two complete file drafts in chat, first a Python code fence and then a Markdown code fence, for test/offline/test_d_generation_accounting.py and docs/team/designs/module-D/20261123-d-generation-accounting-tests.md. Use only this brief with no tools or filesystem access. The supervisor will review, write and run them. Mark validation as pending, and do not invent session evidence. Keep the test compact and self-contained with inline synthetic contracts, no helper imports from other tests, no production code or repo changes. Prefer regular pytest and explicit assertions, under 100 chars wide. Import D and B optional modules at runtime only. On a source-free base allow collection, then explicitly identify missing intended product modules/accounting as prerequisites at execution, never masking unexpected import/dependency errors. Tests must distinguish a missing B34 prerequisite from a D accounting assertion that executes after a real adapter call. No skips, xfails or substitute modules.
+
+Supervisor proved the public fixture path against B34: gateway.GenerationPolicy(provider=synthetic, model=synthetic, max_input_tokens=4096, compress_at_tokens=3072, max_output_tokens=512, max_sources=2, get_evidence_if_no_contexts=False, pre_prompt=None, post_prompt=None, autonomous_agent=False). Call gateway.Gateway(adapter=None,source_reader=None,model_factory=NeverCreate(),clock=fixed_clock).generate(gateway.GenerationRequest(snapshot=snapshot,question=question,approved_evidence=(),selected_evidence_ids=(),policy=policy)). The factory raises if reached. B34 yields actual REFUSED GenerationResult with an accounting object with count 0. Use dataclasses.replace on that real object and its accounting to make explicitly synthetic B result cases, including provider/model deliberately distinct from D request metadata to catch reconstruction. GenerationStatus has SUCCESS, REFUSED, INVALID_SENT_EVIDENCE. Do not import B private GenerationAccounting or GenerationAccountingError. Do not import PaperQA2 or lmi. Instrument the injected fake gateway and assert exact calls.
+
+D current API: AnswerGenerationService(projections=projection_port,generation=BGatewayGenerationAdapter(gateway=fake)).run(request). Outcome has result, draft, reason, sent_request, raw_unknown_keys. Draft has status/body and sent/cited/approved tuples on corresponding *_evidence_ids fields. Outcomes for valid citation are draft.status='answered' (verify or avoid locking success name unless sure); unknown key gives reason UNKNOWN_CITATIONS and failed draft; invalid sent gives GENERATION_REFUSED and result status REFUSED/refusal_reason INVALID_SENT_EVIDENCE, empty sent and aliases and preserved diagnostic IDs. Put initial block checks in separate passing controls or before the transfer assert. Proposed transfer surface is a nested B-neutral result.accounting with provider/model/answer_model_attempts. Absence requires an explicit None field on an actual post-call result rather than getattr default. Pre-call path has outcome.result and sent_request None. For failure passthrough use an exception instance with explicit cause and check identity, no retries. Do not call release implementation from a checkout without that approved dependency. Document fresh and valid answer evidence does not by itself decide publication.
+
+Approved plan follows:
+# Module D generation accounting test plan
+
+This plan is ready for student review. OpenCode produced the first draft and one revision through its desktop API on November 23, 2026 HKT. The supervisor checked the plan against the local generation candidate and resolved the remaining test expectations below. Pytest, Ruff, and model-backed PaperTrace evaluations were not run in this planning session.
+
+Use Module D's local generation candidate based on the approved #28 test commit `5709a962618907c3cd73a4490e137235cd3e1cd5`. Use B #34 `a9440e6767e9ba90642dbe5cf2bb46a526125540` as the reference for the public `Gateway.generate` result and accounting contract. Keep accounting diagnostic within D at the adapter boundary. The tests exercise configured provider, model, and B-observed answer-model attempts.
+
+| Scenario | Expected behavior |
+| --- | --- |
+| Successful B result with one or two observed attempts | D preserves provider, model, and the exact count. Each case makes one gateway call. Two attempts in one gateway call distinguish the two counters. |
+| B reports refusal before it reaches the answer model | D preserves the reported `0` from one gateway call. |
+| B reports an unobservable count | D preserves the accounting object and its `None` attempt count. |
+| B result has `accounting=None` | D records that accounting is absent. |
+| D finds no approved evidence | The existing abstention path makes zero gateway calls and produces no per-call record. |
+| Fake gateway raises with an original cause | One gateway call propagates the supplied exception and original cause by identity. This control covers current no-retry behavior. Typed extraction of the observed count from a genuine B error requires an agreed public error surface. |
+| B SUCCESS carries an unknown citation | D still fails the result under its current citation guard. An observed count carries no authority over that result. |
+| B returns `INVALID_SENT_EVIDENCE` | D sees a post-call failure with empty sent IDs and citation aliases. The invalid IDs remain diagnostic. If B supplies accounting in this case, preserve the value it supplied, including a possible `0` or `None`. |
+
+Use an injected fake gateway that returns actual public B result and enum objects. The existing adapter performs a runtime type check. Verify the construction path for nested accounting through the public B surface before freezing result-bearing tests. A public constructor or a public Gateway result produced with a fake answering model are candidate paths. Leave cases with an unavailable fixture path pending and record the dependency. Tests exercise the existing adapter before asserting transfer. Missing transfer on that path is the expected behavior failure. The control tests for abstention, error passthrough, and existing publication blocking should retain their baseline results.
+
+The proposed scope adds `test/offline/test_d_generation_accounting.py` with inline fixtures and `docs/team/designs/module-D/20261123-d-generation-accounting-tests.md` for the design record. Existing approved tests are regression inputs. Use the supervisor's verified `python` in the exact snapshots.
+
+```sh
+python -m pytest -c papertrace.pytest.ini test/offline --collect-only -q
+python -m pytest -c papertrace.pytest.ini test/offline/test_d_generation_accounting.py -q
+python -m pytest -c papertrace.pytest.ini test/offline -q
+python -m pytest -c papertrace.pytest.ini test/offline --ignore=test/offline/test_d_generation_accounting.py -q
+python -m ruff check --config papertrace.ruff.toml test/offline/test_d_generation_accounting.py
+```
+
+Use the same snapshot for both offline runs. Report import or fixture errors as prerequisites. Run the release regressions in a snapshot that contains their approved dependencies. The next stage prepares the two proposed files after student plan approval. Independent approval of the specific new test version is required before implementation under the project workflow.
+
+
+Existing D fixture/API reference (adapt for inline text):
+def build_corpus() -> tuple[CorpusSnapshot, DocumentVersion, DocumentVersion]:
+    doc_a = build_document(CORPUS_A, "doc-synthetic-a", "Synthetic corpus A")
+    doc_b = build_document(CORPUS_B, "doc-synthetic-b", "Synthetic corpus B")
+    snapshot = CorpusSnapshot(
+        schema_version=1, documents=(doc_a, doc_b), created_at=REQUESTED_AT
+    )
+    return snapshot, doc_a, doc_b
+
+
+def excerpt(path: Path, line_number: int = 2) -> str:
+    return path.read_text(encoding="utf-8").splitlines()[line_number - 1]
+
+
+def build_evidence(
+    snapshot: CorpusSnapshot,
+    document: DocumentVersion,
+    path: Path,
+    *,
+    line_number: int = 2,
+) -> EvidenceRecord:
+    return EvidenceRecord(
+        schema_version=1,
+        snapshot_id=snapshot.snapshot_id,
+        document_id=document.document_id,
+        version_sha256=document.version_sha256,
+        locator=SourceLocator(
+            schema_version=1,
+            line_start=line_number,
+            line_end=line_number,
+            chunk_id=f"chunk-{document.document_id}-{line_number}",
+            parser_name="papertrace-synthetic",
+            parser_version="1",
+        ),
+        excerpt=excerpt(path, line_number),
+        retrieved_at=REQUESTED_AT,
+    )
+
+
+@dataclass(frozen=True)
+class Projection:
+    """Duck-typed stand-in for C's read-only projection; never a ledger write."""
+
+    snapshot_id: str
+    question_id: str
+    revision: int
+    digest: str
+    accepted_evidence_ids: tuple[str, ...] = ()
+    events: tuple[object, ...] = ()
+
+
+
+def build_policy(**overrides: Any) -> Any:
+    policy_type = generation_symbol("GenerationPolicySpec")
+    values: dict[str, Any] = {"provider": PROVIDER, "model": MODEL}
+    values.update(overrides)
+    return policy_type(**values)
+
+
+def build_answer_request(
+    snapshot: CorpusSnapshot, evidence: tuple[EvidenceRecord, ...]
+) -> Any:
+    request_type = answer_symbol("AnswerRequest")
+    return request_type(
+        snapshot=snapshot,
+        question_id=QUESTION_ID,
+        answer_id=ANSWER_ID,
+        requested_at=REQUESTED_AT,
+        evidence=evidence,
+    )
+
+
+def build_generation_request(
+    *,
+    snapshot: CorpusSnapshot,
+    evidence: tuple[EvidenceRecord, ...],
+    selected: tuple[str, ...],
+    policy: Any = None,
+    question_text: str = QUESTION_TEXT,
+) -> Any:
+    request_type = generation_symbol("AnswerGenerationRequest")
+    return request_type(
+        base=build_answer_request(snapshot, evidence),
+        question_text=question_text,
+        selected_evidence_ids=tuple(selected),
+        policy=build_policy() if policy is None else policy,
+    )
+

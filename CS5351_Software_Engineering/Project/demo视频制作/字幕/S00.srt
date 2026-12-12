@@ -1,0 +1,12 @@
+1
+00:00:00,160 --> 00:00:01,580
+Same input.
+
+2
+00:00:01,630 --> 00:00:02,030
+Two revisions.
+
+3
+00:00:02,030 --> 00:00:06,630
+One keeps the evidence of what it tried.
+

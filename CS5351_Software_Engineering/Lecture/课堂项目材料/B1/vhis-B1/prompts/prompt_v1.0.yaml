@@ -1,0 +1,9 @@
+# prompts/prompt_v1.0.yaml
+# VHIS Adjudication System Prompts — Version 1.0
+# Source: RE deck E2.2b reference solution
+
+version: "1.0"
+prompts:
+  - "Analyze medical necessity and policy eligibility."
+  - "Output strictly valid JSON with keys: action, amount. action must be APPROVE or DENY."
+  - "If uncertain, default to DENY and flag for human review."

@@ -1,0 +1,122 @@
+{
+ "segment": "S3",
+ "total": 47.511,
+ "sentences": [
+  {
+   "sentence_id": "S3-01",
+   "text": "Module A fixes the input side.",
+   "start": 0.0,
+   "end": 2.363
+  },
+  {
+   "sentence_id": "S3-02",
+   "text": "A document is imported once, given a stable identity, and frozen into a snapshot.",
+   "start": 2.363,
+   "end": 7.877
+  },
+  {
+   "sentence_id": "S3-03",
+   "text": "A snapshot never changes.",
+   "start": 7.877,
+   "end": 9.452
+  },
+  {
+   "sentence_id": "S3-04",
+   "text": "Re importing the same path with different content creates a new snapshot, and the old one stays addressable, so nothing is rewritten in place.",
+   "start": 9.452,
+   "end": 18.904
+  },
+  {
+   "sentence_id": "S3-05",
+   "text": "Each file also reports its own status, ready or failed with a reason, instead of failing the whole batch silently.",
+   "start": 18.904,
+   "end": 26.781
+  },
+  {
+   "sentence_id": "S3-06",
+   "text": "When a text file is handed to retrieval, A passes a receipt, and B refuses the hand off if that receipt does not match the source bytes.",
+   "start": 26.781,
+   "end": 37.415
+  },
+  {
+   "sentence_id": "S3-07",
+   "text": "That single rule is what makes every later check a yes or no question: is this evidence current, or is it from an older snapshot?",
+   "start": 37.415,
+   "end": 47.261
+  }
+ ],
+ "cues": [
+  {
+   "sentence_id": "S3-01",
+   "text": "Module A fixes the input side.",
+   "start": 0.0,
+   "end": 2.323
+  },
+  {
+   "sentence_id": "S3-02",
+   "text": "A document is imported once, given a stable identity,",
+   "start": 2.363,
+   "end": 5.976
+  },
+  {
+   "sentence_id": "S3-02",
+   "text": "and frozen into a snapshot.",
+   "start": 6.016,
+   "end": 7.837
+  },
+  {
+   "sentence_id": "S3-03",
+   "text": "A snapshot never changes.",
+   "start": 7.877,
+   "end": 9.412
+  },
+  {
+   "sentence_id": "S3-04",
+   "text": "Re importing the same path with different content creates a new snapshot,",
+   "start": 9.452,
+   "end": 14.306
+  },
+  {
+   "sentence_id": "S3-04",
+   "text": "and the old one stays addressable, so nothing is rewritten in place.",
+   "start": 14.346,
+   "end": 18.864
+  },
+  {
+   "sentence_id": "S3-05",
+   "text": "Each file also reports its own status, ready or failed with a reason,",
+   "start": 18.904,
+   "end": 23.674
+  },
+  {
+   "sentence_id": "S3-05",
+   "text": "instead of failing the whole batch silently.",
+   "start": 23.714,
+   "end": 26.741
+  },
+  {
+   "sentence_id": "S3-06",
+   "text": "When a text file is handed to retrieval, A passes a receipt,",
+   "start": 26.781,
+   "end": 31.467
+  },
+  {
+   "sentence_id": "S3-06",
+   "text": "and B refuses the hand off if that receipt does not match the source bytes.",
+   "start": 31.507,
+   "end": 37.375
+  },
+  {
+   "sentence_id": "S3-07",
+   "text": "That single rule is what makes every later check a yes or no question:",
+   "start": 37.415,
+   "end": 42.76
+  },
+  {
+   "sentence_id": "S3-07",
+   "text": "is this evidence current, or is it from an older snapshot?",
+   "start": 42.8,
+   "end": 47.221
+  }
+ ]
+}

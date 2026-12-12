@@ -1,0 +1,62 @@
+STATUS: EXECUTED — reviewed at 2026-11-23 08:56 HKT. See 36_Shared_CI_Transport_Closure_Verification.md; next use 37_OpenCode_Shared_CI_Actions_Semantics_EN.txt in the existing Build session. Do not resend this prompt.
+
+Shared diagnostics tests — CLOSE THE TRANSPORT HANDOFF ONLY
+STATUS: READY. Continue the current papertrace-build-D session under the already student-approved two-file scope. No new Plan or permission changes. Most prior revisions are accepted; this prompt fixes the remaining connection between qualification, the CLI, and the workflow upload.
+
+1. Identity and allowed files
+Checkout: /Users/user/Documents/CS5351/Project/PaperTrace-shared-regression-tests
+Branch: codex/shared-regression-tests
+HEAD: 6235c33d460b48d1ff11a10624d1bcd5919ea4f0
+Edit ONLY the existing drafts:
+- test/offline/test_full_regression_diagnostics.py —1787 lines, SHA256 31494b9df73df315be10eb6584e3d1cf7dcbeca8378bdb4e13bf769308faa680
+- docs/team/designs/shared/20261123-regression-diagnostics-plan.md —477 lines, SHA256 8383e4895a32f4d3fa9b71e46673c497b36390c5077ada2255a353edf0c51277
+Use native edits. Keep synthetic fixtures under tmp_path. No third persistent file, production code, src/scripts/workflow/ADR/existing tests/fixtures/shared log/dependency/config/permissions edits; no installs, network/live/product-model/upstream full regression, Git writes/commit/push/PR/review/merge, subagents or plugins. Preserve the existing base-diagnostics, subtests, linked tamper, budget, qualification-function and legacy-control intentions. Do not redesign the collector or create a general Actions-expression/shell engine.
+
+2. The remaining reproduced gap (not a new feature request)
+The new validator rejects the earlier substring condition tricks, but all four following mutated workflows are still accepted:
+A. qualification run is only a comment mentioning .control/scripts/full_regression.py --qualify-diagnostics, followed by printing {"status":"withheld","files":[]} and exit0; no validator runs.
+B. qualification validates a different root (other-tree) while upload reads target.
+C. a second always()-guarded diagnostics upload is inserted before the gate; the checker only counts uploads after qualification.
+D. the actual regression gate has if:false; failure() is job-level and does not establish that this gate executed/failed.
+The qualification function returning files=[] does not remove the original hard-coded upload paths. A successful CLI process printing withheld would therefore still enable the current upload guard. No current test exercises the CLI/exit mapping or expected_identity forwarding. Fix these linked points in the same two drafts; do not add unrelated requirements.
+
+3. Freeze the minimal proposed CLI/function connection, then test it
+Keep the existing qualification function and six behavioural tests. Document one minimal proposed CLI invocation in the existing full_regression.py script that identifies the same target root and output directory as the upload, and obtains expected_identity from independent trusted metadata rather than accepting candidate manifest self-description as proof. Choose one explicit status protocol: qualified authorizes transport; withheld and any validation error do not. If upload uses step.outcome=='success', CLI must exit0 ONLY on qualified and nonzero on withheld/error; if a separate qualified output is used, the upload condition must require its exact true value and CLI/error behavior must still be explicit. files=[] alone is insufficient when those six physical paths remain.
+Add runtime feature-gated tests of the REAL proposed module.main(argv) CLI wrapper. You may monkeypatch its actual qualification-call boundary to return qualified/withheld or raise a controlled error, with proof of invocation and exact root/output/expected_identity arguments. This isolates CLI control flow; it is not a validator fallback. Include a withheld case where the six physical files still exist, so mistakenly uploading their paths cannot be disguised by helper deletion. Cover independent metadata mismatch/absence and make the resulting decision explicit. Keep the existing function-level negative/provenance tests: no production qualification implementation in helpers, no top-level missing API import, no skip/xfail, and no hiding unrelated exceptions. Missing future support is a precise availability RED.
+
+4. Bind the static workflow checker to the actual chain
+- Inspect executable non-comment command tokens/lines for a narrow supported trusted invocation, with the same root/output and trusted metadata inputs as the proposed CLI; comments, echo/printf, wrong-root/output, or an earlier exit cannot masquerade as qualification. Define an explicit supported command form rather than trying to interpret arbitrary shell. Real YAML and synthetic mutations must use the same checker.
+- Scan the complete actual workflow for diagnostics upload steps and reject unguarded duplicates before qualification/in another job or overlapping broader raw-material uploads. Do not limit counting to the post-qualification window.
+- Give the actual gate an explicit referenced step id and bind eligibility to its outcome, so a pre-gate failure or skipped/if:false gate does not authorize upload. Support only explicit reviewed condition forms. Ensure job/gate conditions cannot permanently skip the supposedly required chain unnoticed.
+- Apply the qualification-status protocol to the upload guard, not just a loose successful process. Keep original failing gate exit, exact six current-suite file allowlist and summary after upload failure.
+- Add the four A-D negative mutants above, plus positive renamed-step/metadata cases to avoid locking incidental names. The CLI and condition tests must share the documented status contract.
+- Add a small parameterized state table tied to the parsed supported real references: PASS; gate FAIL/BLOCKED + qualified; failure before gate/skipped gate; withheld/error/missing diagnostics; upload failure; cancellation. Only actual eligible gate execution + qualified material permits upload. Summary remains reachable and records actual upload.outcome. Cancellation may conservatively withhold uploads and record unknown/partial availability; if allowed, bind it to actual current-gate/current-run evidence. Do not claim a pure state table is Actions E2E.
+
+5. Documentation and evidence
+Retain prior author/supervisor measurements as history. Append the snapshot below separately, then record post-closure results only after running them. Remove the unsupported claim that withholding merely empties an in-memory file list or that current static checks already establish every scenario. Explain how physical files remain ineligible and how CLI result reaches workflow gating. Keep truthful self-reported model attribution, protected-path ADR/owner/current-head review requirements and exact human GitHub test approval checkpoint. No host paths/private quotes in the public candidate.
+
+Supervisor revision snapshot (2026-11-23 08:28 HKT): new52=25passed/27failed/0skip (20base marker,6transport marker/entry,1real-workflow availability); existing50=49passed/1ps failure; full408=374passed/32failed/2skip; paired356=349passed/5failed/2skip. All356 old node states identical. Baseline5 is4 local narrowed-setup assertions +1 sandbox ps PermissionError. Author50pass and paired4fail are different environment observations, not code fixes. New/target Ruff PASS; full Ruff only unchanged shared paperqa_smoke.py:37 I001; mypy5/schema/static preflight PASS.331 protected tracked and setup bytes unchanged, index empty. Student drafts unchanged during supervisor verification. Actual behavior behind missing markers, linked tamper execution and Actions E2E remain NOT_REACHED/NOT_RUN.
+
+6. Approved checks — individually, from this checkout
+Use the existing interpreter and exact commands below. No installs or denied-command workarounds. Hashes may remain NOT_RUN for supervisor verification. Tracked diff --check does not cover untracked files.
+
+git status --short
+git status --short --branch
+git diff --check
+git diff --stat
+git diff --name-only
+git rev-parse HEAD
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline/test_full_regression_diagnostics.py --collect-only
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline/test_full_regression_diagnostics.py --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline/test_full_regression.py test/offline/test_ci_events.py --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline --ignore=test/offline/test_full_regression_diagnostics.py --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --no-cache --config papertrace.ruff.toml test/offline/test_full_regression_diagnostics.py
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --no-cache --config papertrace.ruff.toml test/offline/test_full_regression.py test/offline/test_ci_events.py scripts/full_regression.py
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --no-cache --config papertrace.ruff.toml src/papertrace test/offline scripts
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m mypy --config-file mypy.ini src/papertrace
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python scripts/gates.py --gate schema
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python scripts/opencode_support.py
+
+7. Stop
+Return only the two-file revision report with actual checks/exit codes/counts, which assertions/faults were reached, remaining NOT_RUN and the new CLI/status/condition protocol. No runner/workflow implementation or commit/push/PR/review/merge. The supervisor will audit this small closure before freezing a clean test-publication candidate. A real independent human Approve of the eventual precise test commit is still required; PR21 approval is unrelated.

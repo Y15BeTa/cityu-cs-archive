@@ -1,0 +1,32 @@
+exit_code: 1
+I001 [*] Import block is un-sorted or un-formatted
+  --> scripts/paperqa_smoke.py:37:1
+   |
+35 |       "litellm.litellm_core_utils.get_model_cost_map"
+36 |   ).get_model_cost_map_source_info
+37 | / from aviary.core import Message  # noqa: E402
+38 | | from lmi import EmbeddingModel, LLMModel  # noqa: E402
+39 | | from lmi.types import LLMResult  # noqa: E402
+40 | | from pydantic import PrivateAttr  # noqa: E402
+41 | |
+42 | | from paperqa import Docs, Settings  # noqa: E402
+43 | | from paperqa.prompts import CANNOT_ANSWER_PHRASE  # noqa: E402
+44 | | from paperqa.types import PQASession  # noqa: E402
+45 | | from paperqa.version import __version__ as PAPERQA_VERSION  # noqa: E402
+   | |__________________________________________________________^
+46 |
+47 |   APPROVED_FACT = (
+   |
+help: Organize imports
+   |
+39 | from lmi.types import LLMResult  # noqa: E402
+40 + from paperqa.version import __version__ as PAPERQA_VERSION  # noqa: E402
+41 | from pydantic import PrivateAttr  # noqa: E402
+--------------------------------------------------------------------------------
+45 | from paperqa.types import PQASession  # noqa: E402
+   - from paperqa.version import __version__ as PAPERQA_VERSION  # noqa: E402
+46 |
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

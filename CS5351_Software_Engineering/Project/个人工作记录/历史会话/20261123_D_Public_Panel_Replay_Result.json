@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-11-23T16:06:07.161071+00:00",
+  "refs": {
+    "app.py": "f64baad3668f2ec996d97cd6d66d72d8744d9428",
+    "library": "30761595",
+    "reports": "91338a42a3ec239fbf48c33b6dcd32de996af9f9"
+  },
+  "verified_component_blobs": {
+    "app.py": "08f7df5c88e63b2cb28f178a00691949174d3a0c",
+    "library/__init__.py": "c861e5310f9dd8fb78fc032dd99baf681f0b11b7",
+    "library/ports.py": "093493e927ab87b6601bf025c3569923c5fb1f4c",
+    "library/service.py": "8204010b43c1e7a3e1e378970f68fd62716493fb",
+    "library/sources.py": "2b2b79c422c40ea41a6fbf9d246e621889d769c4",
+    "library/storage.py": "7004b685d52d1acc85d055847d3c4ccb0bf53842",
+    "library/view.py": "6e5f0e64d3e3bf1d988ccfb541db09a85596ab8f",
+    "reports/__init__.py": "e4e497c2a1621e891bf8a4041c528de14eec5500",
+    "reports/export.py": "736b269cda2ed4c83254faef93c3e1176b59e0d2",
+    "reports/preview.py": "8222e1f750035b4bb9144dc21defa6cf04f753f1",
+    "reports/record.py": "c805186fa6ec3a72fc3695221140edcd195e8007",
+    "reports/store.py": "dc4b87ebe8c9a022ca7193dececfcd08cfba4f1c",
+    "reports/view.py": "dba05203627291833d1c055cdd26bfc913c97c61"
+  },
+  "exit": 0,
+  "result": {
+    "public_render_app": true,
+    "real_reports_panel": true,
+    "fake_ui_and_answer_model": true,
+    "snapshot_id_passed": true,
+    "abstention_before_review": true,
+    "simulated_answer_attempts": 1,
+    "failed_attempt_accounting_preserved": 1,
+    "failed_attempt_cause_preserved": true,
+    "click_required_for_save": true,
+    "upstream_error_disables_save": true,
+    "reopened_record_matches": true,
+    "exports_omit_original_excerpt": true,
+    "stored_review_tokens_match": true,
+    "duplicate_save_and_navigation_preserve_history": true,
+    "reset_blocks_old_draft": true,
+    "release": "blocked / PUBLICATION_COMMIT_UNAVAILABLE",
+    "product_model_calls": 0
+  },
+  "stderr": ""
+}

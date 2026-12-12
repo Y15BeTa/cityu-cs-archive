@@ -1,0 +1,69 @@
+Shared full-regression diagnostics — ONE FOCUSED REVISION, TEST PREPARATION ONLY
+STATUS: EXECUTED. Revision received and verified in 34_Shared_CI_Test_Revision_Verification.md. Most changes accepted; continue only the transport closure in 35_OpenCode_Shared_CI_Transport_Closure_EN.txt. Do not resend this prompt.
+
+1. Exact checkout, input identity and protected scope
+Work ONLY in /Users/user/Documents/CS5351/Project/PaperTrace-shared-regression-tests
+Branch: codex/shared-regression-tests
+HEAD: 6235c33d460b48d1ff11a10624d1bcd5919ea4f0
+Role: papertrace-build-D, locally narrowed to shared diagnostics test preparation in this checkout.
+Edit ONLY:
+- test/offline/test_full_regression_diagnostics.py (current 1287 lines; SHA256 c7eb63a8f6d97345fbe6c276e620b77c12d1e8f67b322b7816141686e575da77)
+- docs/team/designs/shared/20261123-regression-diagnostics-plan.md (current 349 lines; SHA256 47b0db03ed8f013ceb56c6ff0c0919e144edcc9fa920de4d8c492bdada005f6a)
+Use native reads/edits. No third persistent file; synthetic repositories/material belong under tmp_path during tests. No src/, scripts/, workflows, ADR, existing tests, fixtures, dependencies, locks, shared AI log, config or permission edits. The two modified setup files are supervisor-local and excluded from delivery. No installs, network/live/product-model/upstream full-regression execution, Git writes/commit/push/PR/review/merge, subagents or plugins. Do not bypass denied reads or commands. Preserve the existing 9 passing control intentions and all substantive diagnostic constraints; strengthen faulty tests without removing assertions merely to turn green.
+
+2. Fix the actual built-in subtests prerequisite
+The existing interpreter is pytest9.2.0. The supervisor verified _pytest.subtests exists and subtests is a default plugin; external pytest_subtests is absent but unnecessary. A real run_suite synthetic child with only pytest_socket successfully executes the built-in subtests fixture. For three subcases with one failure, current legacy outcomes were failed=2, passed=2 with no collection errors (report counts, not unique test counts).
+Replace the external-plugin find_spec/pytest.skip gate and the explicit pytest_subtests plugin request. Use the installed built-in fixture without installation. Keep a real child and prove the fixture runs. Missing diagnostic functionality remains exact availability RED; do not pretend the diagnostic assertions executed. When the feature exists, require the failed subcase report to be visible as such, rather than counting only an ordinary parent-test failure. Preserve the legacy runner verdict/counting behavior; do not edit it. No new skip/xfail/fallback for an available runtime.
+
+3. Repair the linked tamper fault (current test lines877-925)
+Current code selects an env value if it contains "diagnostics". Since pytest temp paths include that word, it can choose HOME. The supervisor demonstrated that tamper-fired and evidence/home/events.jsonl + manifest.json exist while the intended evidence/diagnostics manifest does not. A sentinel alone did not prove the real fault boundary fired.
+Pass/derive the exact expected current-suite diagnostics/events path from the parent fixture, or validate a unique diagnostic env key AND its exact expected value. Assert current-run binding and correct regular target before faulting. Do not guess via substrings, arbitrary env values or permissive fallback. The child must append the torn bytes to the actual event stream and tamper with the intended manifest; produce the fault proof only after those writes and verify the parent observed the correct paths/content. A missing feature must be narrowly classified before claiming any injection worked. Do not add or implement diagnostic code as a test helper fallback.
+
+4. Replace substring-only workflow assertions with effective contract checks
+All existing three transport checks accept these invalid synthetic workflows:
+- upload if: failure() || true (also uploads on success)
+- upload if: failure() && false (never uploads)
+- summary if: always() && false (never summarizes)
+- a diagnostics upload/summary in an unrelated job containing no regression gate.
+Correct this in the same test file. Locate the actual regression job and gate by meaningful command/step references, then validate the ordered trusted validation -> upload -> summary chain. Apply the checks to real ci.yml AND positive/negative synthetic YAML mutations; do not test an isolated helper without connecting it to the real workflow.
+Use a narrow explicit supported condition contract, or a small safe expression subset with explicit refusal of unsupported expressions. No eval/exec and no general Actions-expression framework. Test PASS/no upload, FAIL/BLOCKED with valid bundle, prerequisites failing before gate, absent/partial diagnostics, failed upload and cancellation. The original gate failing exit must survive; summary must actually be reachable after upload failure. Bound your model to what static YAML can establish and retain real Actions E2E NOT_RUN. Record actual uploader outcome, not only a conclusion possibly rewritten by continue-on-error. Owner-selected action version and incidental helper/step names must remain flexible where the actual references establish the behavior. Cancellation policy can stay narrow/explicit; unknown is not successful upload.
+
+5. Add the missing pre-upload qualification constraint
+Six literal allowed filenames alone do not validate their content or ownership. The accepted final scope requires checking current-run provenance, regular files, symlink/escaping paths and byte/aggregate caps BEFORE transport. Existing pre-run cleanup and manifest schema tests do not prove this transport boundary.
+Add the minimal proposed runner/transport handoff contract needed to express this, in the same two files, and connect it to the actual parent runner path/proposed validation entry and real YAML sequence/condition. The future implementation remains concentrated in the existing runner; do not add another production module/script or implement a validator in test fallback helpers. Avoid locking incidental helper names: use the actual runner chain or a clearly documented minimal proposed entry, feature-gated at runtime. Synthetic positive current-valid and negative stale/unknown provenance, symlink/escape and oversized-material cases must demonstrate the actual fault boundary and prevent unqualified files reaching the uploader. Keep the exact six current-suite file allowlist; exclude prior/rogue/raw/env material. Do not replace legacy gate results when diagnostics are invalid. Safely qualified partial material may be allowed or explicitly withheld, consistently documented and tested. Guards are check-time/single-writer assurances, not concurrent OS security.
+
+6. Update the English design truthfully
+Keep the author's measured results as historical observations, and append the supervisor PRE-REVISION snapshot below separately. Correct the subtest limitation, actual injection coverage, workflow matrix and upload qualification mappings. After changes, mark post-revision checks NOT_RUN until measured. Do not claim RED behavior assertions behind missing features were reached. Change the absolute "complete lines atomically" statement to a single-writer best-effort guarantee with explicit possible torn tail on interruption. Mark assistant model/provider identity self-reported and not independently verified. Offline product/live/network checks do not measure the assistant's own provider inference. No host paths, credentials, private conversation quotations or invented session/approval/costs in the public design.
+Future changes to the two existing workflow tests identified in design section10 remain an owner-reviewed implementation task; do not edit them now. Exact future test commit needs independent human GitHub Approve; PR21 approval is unrelated. Protected implementation still needs applicable ADR/current-head safety review/trusted-main adoption.
+
+Supervisor PRE-REVISION snapshot (2026-11-23 07:29 HKT):
+- new32: 9 passed /22 failed /1 skipped, 0 collection errors. Failures:19 runner marker availability +3 workflow availability; existing subtest skip is the prerequisite bug above.
+- existing50:49 passed /1 failed (ps PermissionError).
+- full388:358 passed /27 failed /3 skipped.
+- paired356:349 passed /5 failed /2 skipped; 356 old node states identical between full and paired. Delta exactly new32.
+- baseline5 =4 local narrowed-setup configuration assertions +1 ps sandbox failure. Author50/0 and baseline4 were different environment observations, not fixes.
+- new/target Ruff PASS; full Ruff only unchanged scripts/paperqa_smoke.py:37 I001. mypy5 PASS; schema PASS with remote enforcement NOT_DEPLOYED_OR_VERIFIED; static preflight PASS. 331 protected tracked files, two setup hashes, input bytes and index unchanged. This is static permission validation, not native-engine E2E.
+
+7. Exact allowed verification commands (run separately from this checkout)
+Use only the existing interpreter and approved commands below; no environment installation or shell workaround. If blocked, report NOT_RUN for the supervisor. Hashes can remain NOT_RUN if no native hashing command is available. Tracked diff --check does not cover untracked files; inspect whitespace natively.
+
+git status --short
+git status --short --branch
+git diff --check
+git diff --stat
+git diff --name-only
+git rev-parse HEAD
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline/test_full_regression_diagnostics.py --collect-only
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline/test_full_regression_diagnostics.py --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline/test_full_regression.py test/offline/test_ci_events.py --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini -p no:cacheprovider --disable-socket -q test/offline --ignore=test/offline/test_full_regression_diagnostics.py --tb=short
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --no-cache --config papertrace.ruff.toml test/offline/test_full_regression_diagnostics.py
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --no-cache --config papertrace.ruff.toml test/offline/test_full_regression.py test/offline/test_ci_events.py scripts/full_regression.py
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --no-cache --config papertrace.ruff.toml src/papertrace test/offline scripts
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m mypy --config-file mypy.ini src/papertrace
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python scripts/gates.py --gate schema
+/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python scripts/opencode_support.py
+
+8. Stop
+Return the exact two-file change list, real collected/executed counts/exit codes, RED classifications and which assertions/faults were actually reached, baseline attribution, input/output identity if available, and remaining NOT_RUN. Do not commit/push/create or review a PR or implement runner/workflow code. The supervisor will verify the revision and only then prepare any clean test-publication candidate.

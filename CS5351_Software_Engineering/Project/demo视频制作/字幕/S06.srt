@@ -1,0 +1,48 @@
+1
+00:00:00,180 --> 00:00:05,756
+Module D decides which approved evidence may reach the answer model, and
+
+2
+00:00:05,856 --> 00:00:08,880
+whether a draft may proceed to release.
+
+3
+00:00:08,930 --> 00:00:13,020
+It reads the review ledger for this question and this snapshot.
+
+4
+00:00:13,070 --> 00:00:16,810
+If the approved set is empty, D abstains before generation.
+
+5
+00:00:16,860 --> 00:00:22,512
+So there is no answer call, and no attempt count: not zero attempts, but
+
+6
+00:00:22,612 --> 00:00:23,920
+no call to count.
+
+7
+00:00:23,970 --> 00:00:27,845
+That distinction matters later, because we keep one, zero and
+
+8
+00:00:27,945 --> 00:00:30,111
+unknown as three different values.
+
+9
+00:00:30,161 --> 00:00:33,357
+If the evidence is eligible, D asks the gateway,
+
+10
+00:00:33,457 --> 00:00:38,437
+then validates the response shape, the sent list, the citation mapping and
+
+11
+00:00:38,537 --> 00:00:41,920
+the attempt count, and rechecks the review tokens.
+
+12
+00:00:41,970 --> 00:00:46,950
+The panel is a standalone entry point, not wired into E persistence.
+

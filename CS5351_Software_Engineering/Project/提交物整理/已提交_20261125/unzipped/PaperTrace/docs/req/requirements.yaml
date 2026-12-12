@@ -1,0 +1,492 @@
+schema_version: 1
+project: PaperTrace
+baseline: c692d0dfeac4a0296599f7fe21a253a58b7ac12a
+status: approved
+requirements:
+- id: FR-A-01
+  type: functional
+  owner: A
+  statement: Import local PDF/TXT files and show success, failure, and the reason for each file. Keep
+    logical document IDs separate from SHA256 content versions.
+  fit_criterion:
+    metric: import_case_pass_ratio
+    operator: '>='
+    threshold: 1.0
+    verification: 'Merged Module A tests cover authorized and rejected imports, per-file outcomes, and
+      document identity. See PRs #17, #63, and #64.'
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: FR-A-02
+  type: functional
+  owner: A
+  statement: Document changes create a new immutable snapshot. Preserve prior snapshots and historical
+    records without overwriting them.
+  fit_criterion:
+    metric: mutated_historical_snapshots
+    operator: ==
+    threshold: 0
+    verification: Cover content replacement at the same path, deletion, duplicate documents, and import
+      failures.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: FR-B-01
+  type: functional
+  owner: B
+  statement: Retrieve candidate evidence using the pinned PaperQA2 asynchronous interface, with locatable
+    source text, versions, and team-derived identities. Summaries and relevance scores are advisory.
+  fit_criterion:
+    metric: candidate_records_with_valid_source_ratio
+    operator: ==
+    threshold: 1.0
+    verification: Synthetic Context adaptation and offline integration tests with the real upstream implementation.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - paperqa:src/paperqa/docs.py:156-169,492-500
+  - paperqa:src/paperqa/types.py:238-316
+  implementation_status: implemented
+- id: FR-B-02
+  type: functional
+  owner: B
+  statement: Show explicit statuses for retrieval failure, timeout, empty results, and model parsing errors.
+    Prohibit fabricated evidence and silent model switching.
+  fit_criterion:
+    metric: unreported_retrieval_failures
+    operator: ==
+    threshold: 0
+    verification: Fault injection, bounded retry, and negative tests with networking disabled.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: FR-C-01
+  type: functional
+  owner: C
+  statement: Only a genuine human action may accept, exclude, or reset evidence. Append the review decision
+    and advance the review revision and digest.
+  fit_criterion:
+    metric: unauthorized_accepted_decisions
+    operator: ==
+    threshold: 0
+    verification: Test that model suggestions confer no authority, forged actors are rejected, and revocation
+      and reset work.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: FR-C-02
+  type: functional
+  owner: C
+  statement: When comparing at least two evidence items, show the source document, version, original-text
+    locator, summary, and review rationale. Similarity must never automatically establish evidence identity.
+  fit_criterion:
+    metric: required_comparison_fields_present_ratio
+    operator: ==
+    threshold: 1.0
+    verification: Show opposing claims from two sources and verify that the ledger remains unchanged.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: FR-D-01
+  type: functional
+  owner: D
+  statement: When no human-approved evidence exists, return a refusal status without making any generation
+    call.
+  fit_criterion:
+    metric: generation_attempts_with_empty_approved_set
+    operator: ==
+    threshold: 0
+    verification: 'Merged Module D tests use a spy to verify zero generation attempts when the approved
+      set is empty and check refusal and attempt accounting. See PRs #50 and #72.'
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p3,5
+  - audit:GAP-05
+  implementation_status: implemented
+- id: FR-D-02
+  type: functional
+  owner: D
+  statement: Answer citations must refer to evidence actually sent for this run and still approved. Recheck
+    the snapshot and review revision/digest before release and block release on any change.
+  fit_criterion:
+    metric: unauthorized_or_stale_releases
+    operator: ==
+    threshold: 0
+    verification: Negative tests for unsent, excluded, or unknown citations and for corpus or review changes
+      during generation.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: FR-D-03
+  type: functional
+  owner: D
+  statement: Generate answers only through the controlled adapter path. Prevent automatic evidence supplementation
+    by aquery and bypasses through pre/post hooks or autonomous agents. Preserve the original citation
+    mapping.
+  fit_criterion:
+    metric: uncontrolled_outbound_attempts
+    operator: ==
+    threshold: 0
+    verification: Assert outbound calls in integration with the actual adapter and test the post-generation
+      release gate.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - paperqa:src/paperqa/docs.py:588-721
+  implementation_status: implemented
+- id: FR-E-01
+  type: functional
+  owner: E
+  statement: Export JSON and Markdown research reports with the question, snapshot, approved and actually
+    sent evidence, review decisions, answer, release outcome, and source locators.
+  fit_criterion:
+    metric: export_roundtrip_required_fields_ratio
+    operator: ==
+    threshold: 1.0
+    verification: Cover cross-session loading, export structure, version compatibility, and source locators.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: FR-E-02
+  type: functional
+  owner: E
+  statement: Historical reports are read-only. A new version marks the old snapshot as superseded. Default
+    exports omit credentials, local absolute paths, and unauthorized full-text papers.
+  fit_criterion:
+    metric: sensitive_or_unlicensed_export_fields
+    operator: ==
+    threshold: 0
+    verification: Use purpose-built redaction fixtures and verify historical hashes remain unchanged.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: INV-01
+  type: invariant
+  owner: D
+  statement: Zero approved evidence requires zero generation calls. A model's claim to have evidence confers
+    no authority.
+  fit_criterion:
+    metric: generation_attempts_with_empty_approved_set
+    operator: ==
+    threshold: 0
+    verification: Negative cases that violate an invariant must fail their tests. See the architecture
+      trace matrix for the runtime tests.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: INV-02
+  type: invariant
+  owner: A
+  statement: Document content versions, snapshots, and evidence identities are immutable and traceable
+    to source locations.
+  fit_criterion:
+    metric: identity_or_version_mismatches
+    operator: ==
+    threshold: 0
+    verification: Negative cases that violate an invariant must fail their tests. See the architecture
+      trace matrix for the runtime tests.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: INV-03
+  type: invariant
+  owner: C
+  statement: Human review decisions are the sole source of authorization. Models cannot fabricate or elevate
+    accepted status.
+  fit_criterion:
+    metric: ai_granted_review_permissions
+    operator: ==
+    threshold: 0
+    verification: Negative cases that violate an invariant must fail their tests. See the architecture
+      trace matrix for the runtime tests.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: INV-04
+  type: invariant
+  owner: D
+  statement: The cited set is a subset of the sent set for this run, which is a subset of the currently
+    human-accepted set. Check review and corpus freshness before release.
+  fit_criterion:
+    metric: invalid_released_citations
+    operator: ==
+    threshold: 0
+    verification: Negative cases that violate an invariant must fail their tests. See the architecture
+      trace matrix for the runtime tests.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: INV-05
+  type: invariant
+  owner: E
+  statement: Append historical research records without overwriting them. Earlier records retain the original
+    text versions and decisions.
+  fit_criterion:
+    metric: overwritten_history_records
+    operator: ==
+    threshold: 0
+    verification: Negative cases that violate an invariant must fail their tests. See the architecture
+      trace matrix for the runtime tests.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: INV-06
+  type: invariant
+  owner: governance
+  statement: Coding agents have no read or write access by default. Explicitly allowlist access by role
+    and protect credentials, frozen source, human-maintained rules, and push operations.
+  fit_criterion:
+    metric: unauthorized_tool_effects
+    operator: ==
+    threshold: 0
+    verification: 'Backed by PR #94 evidence: .opencode/permissions.jsonc enforces default_read: deny-except-explicit-or-ask
+      and default_write: deny-except-owned-build-scope with role-scoped allowlists. Negative probe evidence
+      is recorded in artifacts/verification/opencode-config-red.txt, covered by test/offline/test_opencode_configuration.py,
+      test/offline/test_opencode_workflow.py, and Gate test_architecture_and_frozen_tree_faults.'
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: INV-07
+  type: invariant
+  owner: D
+  statement: Limit each AI input to 12000 tokens, trigger compaction at 9000, and cap each output at 2000.
+    Reinject critical constraints and authorized identity after compaction.
+  fit_criterion:
+    metric: context_budget_or_reinjection_violations
+    operator: ==
+    threshold: 0
+    verification: 'Merged PR #85 on main 15d907b7a4fab3d562c66f5fe0cf7051748431f2 (15d907b7) enforces
+      deterministic answer-context compaction and the min(9000, max_input_tokens) ceiling in src/papertrace/retrieval/service.py,
+      returning INVALID_BUDGET or INPUT_BUDGET_EXCEEDED with zero model calls when exceeded and emitting
+      answer_compaction_floor events when irreducible in-cap payloads meet the threshold. Approved offline
+      suites test/offline/test_inv07_answer_compaction.py and test/offline/test_inv07_threshold_policy.py
+      (26 tests across product and fixed-ID modes) passed with sockets disabled. Under the ADR-001 amendment,
+      test/evaluation/evaluator.py uses pinned tiktoken==0.12.0, cl100k_base, and deterministic chat framing
+      overhead for pre-dispatch BPE budget estimation, rejecting unavailable or invalid counts or estimates
+      exceeding 12,000 tokens with zero calls and no UTF-8 byte or character fallback. Across the 18 authorized
+      live calls in GitHub Actions run 45636309243 (artifact 15036970521, v3 report SHA-256 7d0aa67cfcc80b7c6981c613877f9e5e670e17fa68d0cbaa6e436c3526ec793e),
+      pre-dispatch BPE estimates stayed within 12,000 tokens and server-reported usage.prompt_tokens,
+      usage.completion_tokens (<= 2,000), and usage.total_tokens were independently verified for every
+      response.'
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: INV-08
+  type: invariant
+  owner: B
+  statement: Prohibit imports of untrusted third-party pickle indexes. Treat original paper licenses separately
+    from the main project code license.
+  fit_criterion:
+    metric: untrusted_index_loads
+    operator: ==
+    threshold: 0
+    verification: Negative cases that violate an invariant must fail their tests. See the architecture
+      trace matrix for the runtime tests.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: QA-01
+  type: quality
+  owner: all
+  statement: Shared contracts must remain equal after canonical JSON serialization and parsing. Reject
+    unknown fields and invalid states.
+  fit_criterion:
+    metric: contract_roundtrip_and_negative_test_pass_ratio
+    operator: ==
+    threshold: 1.0
+    verification: test/offline/test_contracts.py
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: PERF-01
+  type: performance
+  owner: all
+  statement: In an offline environment with hardware and versions recorded, 100 small contract JSON round
+    trips must take no more than 2 seconds in total. Draw no inference about PaperQA performance gains.
+  fit_criterion:
+    metric: contract_100_roundtrip_wall_seconds
+    operator: <=
+    threshold: 2.0
+    verification: Run an independent timing benchmark and retain measured results. This round applies
+      to small synthetic examples.
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: COST-01
+  type: cost
+  owner: all
+  statement: PaperTrace product initialization checks and default offline tests make no product LLM calls.
+    Track coding and review assistant inference separately in the AI-use log and avoid claiming zero quota
+    usage. Real product evaluation requires separate approval for the provider/model, data, and cost and
+    call limits.
+  fit_criterion:
+    metric: initialization_model_requests
+    operator: ==
+    threshold: 0
+    verification: 'Offline suites run with --disable-socket and zero product model calls (PR #94 dated
+      evidence). Live semantic evaluation requires separate single-use GitHub review authorization binding
+      cityu-litellm, CS5351/DeepSeek-V4-Flash, papertrace-synthetic-v1, max_calls=18, max_cost=0 USD,
+      and timeout_seconds=60. Authorized GitHub Actions run 45636309243 (artifact 15036970521, v3 report
+      SHA-256 7d0aa67cfcc80b7c6981c613877f9e5e670e17fa68d0cbaa6e436c3526ec793e, main 15d907b7) recorded
+      exact token usage and 0.0 USD billed cost; assistant usage is tracked separately in docs/ai-use-log.yaml.'
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: SEC-01
+  type: security
+  owner: all
+  statement: The repository and delivery package must contain no real credentials or members' personal
+    information. Use only team-authored synthetic data for default team tests.
+  fit_criterion:
+    metric: detected_secrets_or_member_identity_fields
+    operator: ==
+    threshold: 0
+    verification: 'Backed by PR #94 evidence: full repository scan across all 430 tracked files on main
+      for sk-, AKIA, ghp_, BEGIN PRIVATE KEY, and xox patterns yielded zero findings outside designated
+      synthetic test fixtures, alongside Gate test_contract_surface_and_scoped_secret_faults and human
+      review.'
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p5-6
+  implementation_status: implemented
+- id: GOV-01
+  type: governance
+  owner: all
+  statement: A non-implementer must genuinely approve the tests and execution plan before implementation
+    starts. Withhold formal feature development and merge until approval.
+  fit_criterion:
+    metric: unapproved_implementation_merges
+    operator: ==
+    threshold: 0
+    verification: 'Backed by PR #94 evidence: five verified prior-approval-before-implementation PR pairs
+      (#49->#50, #67->#72, #73->#80, #84->#85, #55->#86) and Gate test_approval_and_semantic_reports_cannot_self_authorize
+      confirm genuine human approvals precede implementation PR creation and merge.'
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p10:gate1
+  - course-project:p7:D9
+  implementation_status: implemented
+- id: GOV-02
+  type: governance
+  owner: all
+  statement: Run three levels of verification each round covering structure, full prior regression, and
+    behavior. Prompt/model changes must pass real fixed-suite semantic evaluation before production.
+  fit_criterion:
+    metric: unverified_prompt_or_model_production_merges
+    operator: ==
+    threshold: 0
+    verification: 'All six CI gate categories are retained and fail closed without real semantic evaluation.
+      PR #85 completed 4/4 deterministic safety checks (0 escapes), authorized 18-call live semantic evaluation
+      in run 45636309243 (artifact 15036970521, v3 report SHA-256 7d0aa67cfcc80b7c6981c613877f9e5e670e17fa68d0cbaa6e436c3526ec793e),
+      independent blind rating and cross-review, Gate 4 closeout, and main push replay at 15d907b7a4fab3d562c66f5fe0cf7051748431f2
+      with semantic-evaluation enforced in branch protection.'
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p6:D4
+  - course-project:p10:gates2-5
+  implementation_status: implemented
+- id: GOV-03
+  type: governance
+  owner: all
+  statement: For each code or prompt PR, update the factual AI-use log, PR-specific review memo, significant
+    bug records, and debt records. Preserve the five members' genuine original OpenCode sessions.
+  fit_criterion:
+    metric: code_or_prompt_pr_without_log_update
+    operator: ==
+    threshold: 0
+    verification: 'Backed by PR #94 evidence: docs/ai-use-log.yaml records factual per-PR entries and
+      the ai-log gate passed on code and prompt PRs (#83, #85, #92); all five members'' annotated transcripts
+      are verified and included in the delivery package.'
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p2,6:D4-D5
+  - course-project:p10:gate6
+  implementation_status: implemented
+- id: GOV-04
+  type: governance
+  owner: all
+  statement: Changes to security-sensitive paths require an ADR and human review. Synchronize rules within
+    one sprint of a human-reviewed requirement change.
+  fit_criterion:
+    metric: unapproved_safety_or_stale_rule_changes
+    operator: ==
+    threshold: 0
+    verification: 'Backed by PR #94 evidence: security-sensitive path changes carry explicit Architecture
+      decision references (#50, #70, #72, #80, #83, #85, #86, #92 sampled 8/8) linked to docs/architecture/adr/001-architecture.md,
+      and the requirements registry was synchronized with ADR-001 amendments within the same sprint.'
+  priority: Must
+  tradeoff: Preserve safety and acceptance criteria. Cut nonessential automation, multi-user features,
+    and multimodal features first. Never skip verification to meet a deadline.
+  sources:
+  - course-project:p6:D3
+  - course-project:p10:branch-protection
+  implementation_status: implemented

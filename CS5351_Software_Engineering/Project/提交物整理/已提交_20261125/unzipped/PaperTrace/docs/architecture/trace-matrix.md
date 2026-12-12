@@ -1,0 +1,58 @@
+# Requirements, enforcement, tests and monitoring
+
+This is the trace plan from the architecture round. The [registry](../req/requirements.yaml) defines the authoritative fit criteria and thresholds. The project specification requires each requirement to identify a component, test and monitor, three tiers of verification, and blocking gates. [1]
+
+The [blueprint](../../architecture-blueprint.md), [ADR-001](adr/001-architecture.md) and [invariants](invariants.md) define the design boundaries. **C** denotes a defined contract test in `test/offline/test_contracts.py`. **G** denotes a scoped governance check in `test/offline/test_gates.py`. **P** denotes a planned test identifier. Runtime monitoring is a design commitment. For governance requirements the observed events come from CI, tool sessions or PRs. The [report](../../Report.md) records candidate PRs and the final-run status.
+
+## Full requirement coverage
+
+| ID | Fit criterion | Enforcer | Test or evidence | Planned monitor |
+|---|---|---|---|---|
+| FR-A-01 | All valid and invalid import cases meet expectations. Per-file status stays separate from SHA version. | A import coordinator and path gate, B controlled parsing | P T-A-01 covers authorized TXT/PDF, malformed, empty, out-of-scope and duplicate inputs. C `test_document_identity_and_safe_ready_metadata` checks fields. | Import totals, ready/failed/denied and batch `complete` |
+| FR-A-02 | Zero historical snapshots rewritten. | A snapshot commit and current pointer, E history reads | P T-A-02 covers changed bytes, removal and metadata changes while old snapshots retain their hashes. C `test_snapshot_identity_is_canonical_and_round_trips`. | Snapshot changes, denied history writes and manifest hash mismatches |
+| FR-B-01 | Every candidate has valid provenance. | B PaperQA2 adapter and contract identity/locator rules | P T-B-01 covers the offline upstream adapter and source location. C `test_evidence_identity_excludes_advisory_summary_and_upstream_id` and `test_source_locator_rejects_missing_or_invalid_ranges` cover contracts. | Valid/invalid candidates, unresolved locations and representation fingerprints |
+| FR-B-02 | Zero unreported retrieval failures. | B failure classification and bounded attempts | P T-B-02 covers timeout, no results, 429, malformed summary JSON and denied model switching. | Empty/failed retrieval, error kind and attempts |
+| FR-C-01 | Zero unauthorized acceptances. Changes advance revision and digest. | C human command boundary and append-only ledger | P T-C-01 covers explicit interactions, replay, forgery, exclusion and reset. C `test_review_rejects_nonhuman_or_unaccountable_decisions` covers the data fields. | Rejected commands, revision/digest and idempotency |
+| FR-C-02 | All required fields visible for two evidence items. | C comparison over read-only B source data | P T-C-02 shows opposing evidence with version, locator, original text, summary and rationale, and checks for zero ledger writes. | Missing comparison fields, views and unexpected writes |
+| FR-D-01 | Zero generation attempts for empty approval. | D pre-call gate and B controlled boundary | P T-D-01/T-INV-01 observes zero factory/SDK/HTTP attempts. C `test_answer_no_approved_evidence_is_empty_refusal` covers refusal data. | Empty-scope abstention and external attempt counters |
+| FR-D-02 | Zero unauthorized or stale releases. | D raw citation and freshness checks, D-to-E commit boundary | P T-D-02/T-INV-04 covers unknown, unsent, excluded and cross-scope citations and changes during generation or commit. C `test_answer_rejects_duplicate_or_noncurrent_scope` and `test_release_rejects_inappropriate_release_or_false_check_claims` check declarations. | Release disposition, stale flag, scope IDs and revisions |
+| FR-D-03 | Zero uncontrolled outbound attempts. | D call plan, B factory, serializer, SDK and transport | P T-D-03 uses real adapter wiring with spies to check disabled implicit retrieval, auxiliary prompts, metadata and agent routes, and preservation of raw mapping. | Unexpected calls, operation/model, payload hash and attempt lineage |
+| FR-E-01 | All required export fields round-trip. | E archive manifest, formatter and loader | P T-E-01 covers question, snapshot, review, three scopes, answer, decision and locator across sessions, versions and interruptions. C covers object round trips. | Export outcomes, missing fields and record integrity |
+| FR-E-02 | Zero sensitive or unlicensed export fields. | E allowlist and history annotations, A license metadata | P T-E-02 covers synthetic secrets, absolute paths, full-text redaction and unchanged historical hashes. C covers portable `source_name`. | Export denials, history write denials and superseded annotations |
+| INV-01 | Zero generation attempts with empty approval. | D pre-call and B pre-factory gates | P T-INV-01 must fail its attempt spy when the guard is removed. C covers refusal data. | Factory/SDK/HTTP counts for empty approved scope |
+| INV-02 | Zero source identity or version mismatches. | A source bytes and snapshot, B locators and D source recheck | P T-INV-02 exercises corruption, version changes at the same path and invalid locators. C covers identity and frozen contracts. | Hash mismatch, locator failure and snapshot identity |
+| INV-03 | Zero review authority granted by AI. | C sole decision writer, D read-only consumer | P T-INV-03 exercises forged human acceptance and read-only comparison, restore and refresh. C covers actor and forbidden fields. | Accepted event origin, revision/digest and rejection |
+| INV-04 | Zero invalid released citations. | D subset/freshness, B sent log and alias mapping, E final commit | P T-INV-04 covers pruned keys, unchanged membership at a new revision and generation/commit races. C covers subset and explicit release checks. | Subset violations, staleness, publish conflicts and scope IDs |
+| INV-05 | Zero overwritten historical records. | A/C/E immutable or append-only storage | P T-INV-05 covers conflicting bytes at the same ID, interruption and superseded annotations. C covers frozen objects. | History hash mismatches, write denials and commit failures |
+| INV-06 | Zero unauthorized tool effects. | OpenCode tools and permissions, path checks, CI and human review | P T-INV-06 covers path, terminal and network probes by role. G `test_architecture_and_frozen_tree_faults` covers Git and imports. | Tool denials, out-of-scope diffs and role/policy version |
+| INV-07 | Zero budget or reinjection violations. | D assembly and budget, B final outbound boundary | P T-INV-07 tests 8999/9000/12000/12001 tokens, removed constraints, unknown usage and exhausted retry limits. | Final tokens, tokenizer and caps, constraint hash, attempts, cost and deadline |
+| INV-08 | Zero untrusted index loads. | A format checks, B index import surface, E export policy | P T-INV-08 rejects inert unsupported formats before any loader call. | Import denial, format, schema and provenance |
+| QA-01 | All contract round-trip and invalid-input cases meet expectations. | Five shared models, DocumentVersion and SourceLocator | C `test_all_main_models_share_closed_frozen_versioned_schema`, `test_published_json_schemas_match_models`, `test_handwritten_synthetic_fixtures_round_trip` and `test_json_schema_is_valid_and_accepts_synthetic_record`. | Schema version, validation failures and contract drift |
+| PERF-01 | 100 small synthetic contract round trips take at most two seconds. | Contract benchmark | P T-PERF-01 records hardware, Python, Pydantic, fixture, loops and environment. | Benchmark time and fixture/environment identity |
+| COST-01 | Zero product model requests in initialization and offline tests. Live runs require independent approval. | Offline test network fence and B call authorization | P T-COST-01 uses credential-free environment, outbound spies/denials and default model disablement. | Factory/SDK/HTTP counts, reserved/actual/unknown usage and permission |
+| SEC-01 | Zero real secrets or member identity fields in the scoped delivery. | Scoped scan, human review and E export checks | G `test_contract_surface_and_scoped_secret_faults` covers synthetic sentinels. C covers safe source names. P covers the delivery allowlist and anonymity checks. | Redacted scan findings and export denials |
+| GOV-01 | Zero implementation merges without prior approval. | Review chronology, exact test content and approval gate | G `test_approval_and_semantic_reports_cannot_self_authorize`. P verifies genuine positive and negative PR cases. | Missing/stale approval, implementation chronology and blocked merge |
+| GOV-02 | Zero unverified production prompt/model merges. | Structural, regression and semantic gates, required checks and reviewer | G `test_real_lint_type_dependency_and_timeout_faults` and `test_regression_executes_every_team_offline_test_and_rejects_fail_skip_empty`. P covers prior/full suites, real semantics and remote enforcement. | Suite identities and outcomes, semantic criteria and required check blocks |
+| GOV-03 | Zero code/prompt PRs missing new AI disclosure. | Diff-driven gate, review memo, defect and debt records, transcript review | G `test_ai_log_requires_new_semantic_entry_for_code_or_prompt_change`. P covers native PR review and original sessions. | Code/prompt changes, log update, memo verdict and provenance |
+| GOV-04 | Zero unapproved safety changes or stale rules. | Safety path checks, ADR, student review and requirement-policy alignment | G covers scoped frozen and architecture checks. P covers missing ADR, stale rules, invalid approval and one-sprint updates. | Safety changes without approval, rules age and policy mismatch |
+
+## Planned test locations
+
+| Plan IDs | Intended location | Required controls |
+|---|---|---|
+| T-A-01/02 | `test/offline/test_library.py` | Valid imports and snapshots, rejected inputs, historical integrity |
+| T-B-01/02 | `test/offline/test_retrieval.py` | Pinned offline adapter and locators, empty and failed retrieval, bounds and authorization |
+| T-C-01/02 | `test/offline/test_review.py` | Explicit decisions and comparisons, forgery, replay and stale scope |
+| T-D-01/02/03 | `test/offline/test_answer.py` | Approved draft and release, abstention, invalid citations, outbound scope and stale races |
+| T-E-01/02 | `test/offline/test_reports.py` | Valid archival round trip, conflicts, corruption, interrupted writes and disallowed exports |
+| T-INV-01–08 | Module and approved integration tests | A positive control and a negative case that exposes missing enforcement |
+| T-PERF/COST/SEC | Independently approved tests or scripts | Actual timing, outbound evidence and synthetic sentinels |
+| Real-model evaluation | `test/live/` and fixed evaluation data/report contract | Approved provider, model, data and budget with real identities, usage, independent scores and thresholds |
+
+A contract can reject a model actor without authenticating a human interaction. A draft subset check can validate supplied lists while leaving the origin of the approved projection and the transmitted payload unobserved. Disk history needs byte and fault-injection evidence. Simulated responses can test deterministic guards. Real-model quality and hosted gate enforcement each need their own execution evidence.
+
+Change the registry first when requirements change. Keep the matrix, ADRs, invariants, permissions, status, policy and tests aligned with the approved revision. Attach the precise commit, environment and execution scope to results.
+
+## Sources
+
+[1] urn:sha256:6af742d3cbc0973b056a084ba54ff413a5885b1bb4d6a97b0b08b93f64f2ef7e — CS5351-2026-2027-project.pdf (local extraction, 10 pages)

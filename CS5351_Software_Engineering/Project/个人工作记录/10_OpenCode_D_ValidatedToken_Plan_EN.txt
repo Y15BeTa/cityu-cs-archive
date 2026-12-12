@@ -1,0 +1,111 @@
+Module D slice 1: validated projection-token reuse — READ-ONLY PLAN
+
+Role: papertrace-plan. Read the project instructions first. Produce one focused
+plan and stop. This message does not authorize edits, test preparation, source
+implementation, commits, publication, model calls, or permission changes.
+
+Working directory:
+/Users/user/Documents/CS5351/Project/PaperTrace-D-slice1-resubmit
+
+Identity and review context
+- The supervisor read this checkout at HEAD
+  0fa0d01e4d3ddf26ffdc8200f86c1f53e51e23a6 on 2026-11-22.
+- The remotely reviewed D implementation is Draft PR #13, exact head
+  287a55ca12333133d5fa094d67b1e32cfbd4f148. Its additional commit contains
+  documentation changes; do not pretend the local HEAD is the remote HEAD.
+- A student reported in WeChat at 09:32 HKT on 2026-11-22 that the 33 D tests,
+  D Ruff, mypy and diff checks passed, but withheld approval and requested a
+  regression-test-first fix. This is a reported technical review, not an
+  independent GitHub Approve. The supervisor did not rerun those checks today.
+- GitHub still reports failing test-approval, static-analysis,
+  semantic-evaluation and regression checks. Those are separate acceptance work.
+- Keep semantic evaluation BLOCKED/NOT_RUN: no product-model, data or budget
+  authorization has been granted. Do not fabricate evaluation evidence.
+
+The narrow concern
+In eligibility.py, _validate_shape reads and validates revision/digest into a
+local immutable object. evaluate_eligibility returns an EligibilityDecision
+that does not carry those tokens. AnswerService.prepare then passes the original
+projection to _draft, which reads revision/digest again. ReviewProjectionView
+is structural and allows properties; do not assume every conforming collaborator
+has the immutability of C's current frozen dataclass.
+
+Plan the smallest change so every successful slice-1 draft uses the SAME token
+values that were validated for the eligibility decision. Do not fix this by
+weakening token validation or assuming a trusted caller will never change values.
+This is a sequential snapshot-consistency guarantee within one prepare call;
+it is not a claim of atomic ledger reads, concurrent safety, verify_current,
+publication freshness or a complete release protocol.
+
+Read only what is needed
+- AGENTS.md, Prompt.md, architecture-blueprint.md, .agent/rules.md and
+  .opencode/rules.md; never edit governance or native tool configuration.
+- docs/team/module-D.md, relevant FR-D-01/02 and INV-01/04 requirements,
+  applicable existing ADR, and src/papertrace/contracts.py.
+- src/papertrace/answer/{model,eligibility,service,errors,__init__}.py.
+- test/offline/test_answer.py and relevant test/fixtures/answer/ files.
+- docs/ci/gates.md, minimal-gates documentation and relevant test-approval
+  verifier logic only as needed to identify publication constraints.
+- Supervisor report 08 in the private records directory may be read for the
+  separate C-to-D proposal's identity and exclusions; it is not a coding prompt.
+Do not read credentials, .env, .local, unrelated private files or model data.
+
+Required test design
+Propose an additive D-owned regression test file and an English design record;
+keep all previously approved test/fixture/plan blobs unchanged. A candidate name
+is test/offline/test_answer_validated_tokens.py, subject to native permissions
+and explicit approval of the eventual test-only scope.
+
+Specify observable assertions for:
+1. Stable valid projection controls, both accepted and empty-approved paths.
+2. Synthetic stateful revision and digest properties that return valid token A
+   on the first read and a different valid token B on any later read. Draft
+   fields must retain A, for both eligible/failed and ineligible/abstained paths.
+   Vary revision and digest independently so one field cannot mask the other.
+3. A second-read trap (such as a deterministic exception) and read counters
+   that show the successful request never re-reads either validated token.
+   Avoid private-function mocking, sleeps, threads and real network/model calls.
+4. Initially invalid revision/digest still fail closed with the existing shape
+   error and no draft; retaining a snapshot must not bypass validation.
+5. Existing approved-set, refusal, empty sent/cited/body and zero-generation
+   behavior is preserved. Do not add a generation collaborator or C adapter.
+
+Explain which assertions should actually fail on the current implementation
+and why. Missing-import or collection failures are not evidence of this bug.
+Do not claim a RED reproduction or passing behavior before executing tests.
+
+Implementation proposal, not implementation
+Compare the smallest D-local ways of conveying validated tokens to the draft
+builder. State any public D-local API compatibility impact, exact proposed
+source paths and ADR applicability. Do not change shared contracts, C/B/E,
+frozen upstream, dependencies, permissions, CI or gate thresholds. Do not copy
+private validator logic into a second competing validation path.
+
+Publication and approval checkpoint
+PR #13 is unmerged and main currently lacks its answer module. The local
+implementation branch must not be published as a test-only proposal. Identify
+a gate-compatible test-only base and the subsequent implementation ancestry,
+approved-blob and chronology requirements before recommending a branch/PR flow.
+Do not assume stacked PR support or that updating PR #3 automatically satisfies
+those requirements. If the adopted procedure cannot support the proposed flow,
+state the exact workflow-owner decision required instead of changing gates.
+Any proposal based on main without D imports must label that dependency BLOCKED,
+not claim a behavioral RED reproduction. Supervisor-local evaluation against
+the reviewed implementation must be reported separately from published content.
+
+After student approval of this plan, a later Build stage may prepare ONLY the
+agreed additive tests/design. Source changes require another student's actual
+GitHub Approve of the exact new test commit plus the later implementation scope
+authorization. Earlier PR #3 approvals do not approve newly added regression tests.
+
+Verification plan and deliverable
+List exact proposed offline commands using the existing approved interpreter;
+include focused new tests, existing D tests, team offline regression, configured
+Ruff, mypy, schema and diff checks. Separate expected behavioral RED, unrelated
+regression failures, environment blocks and NOT_RUN semantic/upstream checks.
+No installation, paid/live calls, commits, push, PR mutation or approvals.
+
+Return a short English plan: issue and invariant mapping; exact read/write scope;
+test cases and expected failure mechanism; minimal source design; publication
+dependencies; verification commands; real disclosure/session evidence to retain;
+and the next human checkpoint. Stop there without writing any files.

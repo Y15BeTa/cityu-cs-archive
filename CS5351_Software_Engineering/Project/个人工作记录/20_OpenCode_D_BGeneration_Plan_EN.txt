@@ -1,0 +1,142 @@
+READ-ONLY PLAN: Module D generation collaborator and B-to-D offline integration
+
+Recipient: OpenCode papertrace-plan. This is a NEW generation slice, not a repeat
+of the approved token fix or the existing C-to-D adapter test proposal.
+
+Return a concrete plan and a short B-owner interface checklist in chat. Do not
+edit files, create tests/source, commit, push, create/review/merge PRs, install
+anything, change permissions, or invoke a product model/live/network path.
+This prompt authorizes read-only planning only. Do not ask for broad write access.
+
+Verified handoff, 2026-11-23 HKT
+
+- D PR19 head 3d536aa2382f3c4b803dd2b7caf0dd1fe95aed82 is independently
+  approved for slice1/token reuse only. Its 56 D cases passed previously.
+- D cumulative C-to-D test PR20 head
+  f26e4fc2768de44da556b204295c2dfa2b94f10c is OPEN, unmerged and awaiting
+  independent test approval. It contains no D implementation. Its 15 new tests
+  collect normally; on approved D19 source, 2 controls pass and 13 stop at
+  missing-adapter availability assertions. Adapter-mediated behavior is NOT_REACHED.
+- B PR16 head 7a66e600d6238bd4fb6c89188c9f870ba403cbbb is Draft/open/unmerged.
+  Review6013119912 formally APPROVED that exact head. Remote test-approval,
+  schema and AI-use-log pass. The prior test-ancestor blocker is resolved.
+  B reports 61 module tests passing; this planning session does not remeasure them.
+- Shared lint/regression and the real semantic evaluator remain separate work.
+  Do not wait for these to prepare this plan, and do not fix shared code here.
+- Keep PR9/15/16/19/20 open and unmerged. No current approval authorizes this
+  new generation capability or modification of already approved tests.
+
+Read context
+
+Read applicable AGENTS.md, Prompt.md, docs/team/module-D.md, the relevant
+requirements/invariants, src/papertrace/contracts.py, the B/D section of
+docs/team/integration-contract.md, and applicable ADRs. Read D's approved
+service.py/model.py/eligibility.py at the exact PR19 identity.
+The existing D checkout is:
+/Users/user/Documents/CS5351/Project/PaperTrace-D-token-fix
+It has two pre-existing local OpenCode setup edits; preserve them.
+Do not switch/reset it or assume that local B files equal approved PR16.
+If approved B source is not accessible through existing read tools, use the
+verified interface excerpt below and list the remaining source-read prerequisite.
+Do not invent an available checkout, widen permissions, fetch remotely, or turn
+one missing read into a repeated investigation/Plan loop.
+
+Verified B public port (PR16 exact head above)
+
+Gateway.generate(self, request: GenerationRequest) -> GenerationResult
+Public imports are from papertrace.retrieval.gateway, not B-private service internals.
+
+GenerationRequest fields:
+  snapshot: CorpusSnapshot
+  question: str
+  approved_evidence: tuple[EvidenceRecord, ...]
+  selected_evidence_ids: tuple[str, ...]
+  policy: GenerationPolicy
+  review_revision: int = 0
+  review_digest: str = ""
+
+GenerationPolicy fields:
+  provider, model
+  max_input_tokens=12000, compress_at_tokens=9000, max_output_tokens=2000
+  max_sources=None
+  get_evidence_if_no_contexts=False, pre_prompt=None, post_prompt=None
+  autonomous_agent=False
+
+GenerationResult fields:
+  status: GenerationStatus (REFUSED / SUCCESS / AMBIGUOUS_CITATIONS)
+  raw_output, sent_evidence_ids, citation_aliases
+  unknown_citation_keys, ambiguous_citation_keys, refusal_reason
+There are NO call-accounting/usage/finish-reason fields in this current result.
+These types are B-owned port types, not new shared contracts.
+
+Resolve these concrete design points
+
+1. D's existing AnswerRequest has question_id but NO question text, policy or
+   generation collaborator. Explain the D-local input/port extension needed to
+   supply actual question text and bind it to the reviewed question identity.
+   Never substitute question_id for question text or accept model-provided identity.
+2. Preserve all approved slice1/token/C-adapter tests byte-for-byte. Existing
+   AnswerService.prepare has a deliberate no-generation contract. Propose an
+   explicit opt-in entry point/wrapper that preserves that default behavior and
+   public EligibilityDecision/evaluate_eligibility compatibility. Do not silently
+   enable generation for old callers or edit approved assertions to make it pass.
+3. D owns approved/selected input, budget, prompt policy, raw-citation validation,
+   freshness and release decisions. B owns the mechanical call and actual-sent/
+   alias evidence. D must never import paperqa or write C/B/E/A internals.
+4. Identify the exact pre-call and post-call freshness reads. The token-reuse
+   fix means one read per validated assessment, NOT a ban on a new, explicit
+   post-call assessment. Distinguish sequential freshness from the final
+   publication/save race; do not claim transactional publication without an
+   approved orchestration/commit interface. No E save or released result in a
+   draft-only slice; identify the remaining release milestone explicitly.
+5. Propose a minimal accounting checklist for B confirmation: call/request ID,
+   provider/model and policy identity, attempted/completed/failed calls, actual
+   token usage and its availability, elapsed time, termination/truncation evidence,
+   and selected-versus-actual-sent identity. Separate measured zero from unknown.
+   Do not add fields to B types or shared contracts in this plan; flag any B-owned
+   extension/ADR approval needed. Trace the available final-payload observer and
+   accounting path; if missing, state the prerequisite rather than fake assurance.
+
+Proposed test plan (design only; no test files yet)
+
+Map each group to FR-D-01/02/03, INV-01/03/04/05/07, COST-01 as applicable:
+
+- No review/all pending/all excluded/empty selection: zero Gateway.generate calls,
+  zero factory construction, zero SDK attempts and zero HTTP attempts. Use spies
+  that observe actual boundaries, not counters disconnected from the call path.
+- One/multiple accepted items: exact snapshot/question/tokens and approved set in
+  the request; selected is a deliberate subset. Observe the final serialized
+  payload and actual sent; pending/excluded text must never be present.
+- Raw valid citations, unknown keys, ambiguous keys, cited-but-not-sent items,
+  fabricated sent IDs and foreign-snapshot/version input: fail closed with
+  diagnostics retained; cited subset sent subset approved is checked by D.
+- B refusal, exception/timeout, empty output and unavailable truncation evidence:
+  explicit non-release behavior, no automatic retry/provider fallback or invented
+  usage. Identify which outcomes the current port can actually expose.
+- Same service reused across a C reset; stale snapshot/revision/digest before
+  generation and during the call: no stale release. Keep validated-token regression.
+- Final-payload cap boundaries, selection becoming empty, safe settings/new-session
+  policy, no auto evidence/pre/post/autonomous agent, and model-policy binding.
+- Two integration levels: D with an observing fake public port; D with real
+  approved B Gateway and injected fake factory/models using synthetic UTF-8 TXT.
+  Label fake Docs versus actual frozen upstream integration accurately. Use no keys,
+  credentials, paid calls or real documents; forbid socket access when running later.
+- Collection works without unmerged B/D implementations on a test-only base.
+  Missing dependencies become narrow runtime prerequisite assertions, not global
+  collection failure or permissive stubs/skip/xfail. On assembled source, record
+  actual behavior reached separately from availability RED.
+
+Required output
+
+Provide one bounded proposal: exact future read/write paths, input/output port,
+normal/negative test matrix with assertions and instrumentation, requirement IDs,
+applicable ADR/owner decisions, isolated baseline/assembly prerequisites, existing
+offline verification commands and explicit stop conditions. List shared CI work
+separately. Include a short B-owner checklist (question binding, policy/payload,
+accounting and failure/truncation evidence), identifying confirmed versus proposed.
+
+The next phase, only after the student approves this precise plan, is test/fixture/
+design preparation. Another uninvolved student must then formally Approve the
+exact new test commit before any source implementation. Implementation must follow
+the approved test ancestry/blob/timing rules and receive independent source review.
+Do not retroactively extend PR19 or PR20 approval. Stop after the plan.

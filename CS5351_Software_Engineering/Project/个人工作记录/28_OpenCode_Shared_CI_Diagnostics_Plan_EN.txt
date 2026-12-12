@@ -1,0 +1,56 @@
+Shared regression diagnostics — READ-ONLY PLAN / chat output only
+
+Use papertrace-plan in the existing PaperTrace-D-c-adapter checkout. This is planning for shared tooling, not authorization to implement it with a D build role. Read applicable AGENTS.md and Prompt.md first. Keep all existing local changes intact. If native read permissions deny a required tracked file, name the missing file and give a partial plan; do not grant permissions or use another tool/path to bypass the denial.
+
+1. Scope and stop point
+Prepare ONE minimal, concrete change plan that makes real regression failures inspectable without changing gate verdicts or test selection. Output the plan in chat, then stop. Do not write files (including temporary scripts), edit source/tests/workflows/ADR/logs/configuration, install anything, run suites, call GitHub/network/product models/live tests, commit/push/review/merge, or use subagents/plugins. Do not read .local/, credentials, provider settings, private records or actual runtime data. The evidence below is sufficient for this planning stage. Normal requests by the coding assistant to its own provider are distinct from PaperTrace product-model evaluation; do not claim no AI/provider use.
+
+2. Verified identity and evidence supplied by the supervisor
+Checkout HEAD: ab2df44c575536f9ef5991bc0dfb6bf42b34168c (PR #21, Draft/open/unmerged). Trusted main/base: 6235c33d460b48d1ff11a10624d1bcd5919ea4f0. Two local restricted setup edits are present and must remain unchanged. PR #21 has independent exact-head APPROVED review 6014854354 (2026-11-23 06:26:32 HKT); test-approval now passes. This approval covers only the C-to-D adapter, not shared tooling changes or generation.
+
+Captured completed regression: run 45075430367, job 137371485693 (preserve this job identity; the run has subsequently been rerun). Native gate JSON records:
+- team-offline: 427 collected/selected; 426 passed, 1 failed, 0 skipped.
+- team-runtime: 1 passed.
+- upstream: 377 collected, 368 selected; 324 passed, 82 failed, 7 skipped, 1 xfailed; 9 pending-live.
+- no collection/configuration errors; missing_prior=[]; inputs_unchanged=true.
+- no uploaded artifacts; failure nodeids/phases/assertions are absent from the exposed result.
+The upstream outcome fields sum to 414, exceeding both the collected and selected inventories. Source inspection shows counters count pytest report events, not deduplicated unique tests. Do not call this 82 distinct failed tests. The actual cause of excess events is not established without per-event data; setup/teardown/subtest explanations remain hypotheses.
+
+At supervisor refresh 2026-11-23 06:31 HKT, review-triggered run 45077741441 regression was still IN_PROGRESS; do not assign the captured older job's totals to that run. Static retains the independently bound shared scripts/paperqa_smoke.py:37 I001; seven other static checks pass. Semantic is BLOCKED by missing-unique-semantic-evaluation-run, with real semantic evaluation NOT_RUN. Do not attribute the remote team failure to a locally observed ps sandbox error from matching counts alone, or declare upstream failures wholly inherited.
+
+3. Narrow read set and source anchors
+Read only the applicable rules and these tracked files (plus a directly referenced tracked helper only when needed and permitted):
+- scripts/full_regression.py
+- scripts/gates.py (regression entry and report propagation)
+- scripts/gate_evidence.py (protected-path and safety/approval rules only)
+- .github/workflows/ci.yml (regression job)
+- test/offline/test_full_regression.py
+- test/offline/test_ci_events.py
+- docs/ci/gates.md; relevant requirement/ADR entries if needed for traceability.
+Do not import or execute these modules for this read-only plan. Report the checkout identity using permitted read-only Git commands only if available; no Git writes.
+
+At the trusted base, the six first files have Git blobs respectively:
+90a813debda77f35db956ec1e32dca6177e95bf8
+88f6213c2c4aeda6412d174e47fbdc942d5beac2
+97472beb85f9ae2bb3bb8b4df34d0500502ea379
+ca4f9bea45340baceba601c1809c8a15c2a4f80f
+534b7452f8b46fbc110d37c65524f6d89d79cd6f
+8d9c84699281d3f699c509f406e44ad95ebf6eaf
+
+Existing behavior to verify from source:
+- pytest_runtest_logreport preserves aggregate outcomes but not nodeid/when/longrepr. Failed setup/teardown reports can increment failed; passed is counted for call reports.
+- run_suite already writes stdout.txt, stderr.txt and pytest-report.json beneath its output directory. The final result publishes hashes, not those streams.
+- CI runs the trusted .control/scripts/gates.py against target. Regression output is under target/.local/full-regression/, not the workspace-level .local/.
+- The workflow has no diagnostic artifact upload step. Changing candidate scripts alone does not cause the trusted-base verifier to execute them.
+- The baseline inventories are collection-only; they do NOT prove an executed baseline has the same failures.
+
+4. Required plan (concrete, minimal, no implementation)
+A. Explain the verified evidence loss and remaining unknowns. Separate facts, hypotheses and NOT_RUN. Preserve existing aggregate counters, exit codes, verdicts, selection, pending-live policy, no-network isolation and timeout process cleanup. Do not fix count semantics in this diagnostic slice.
+B. Propose a bounded diagnostic schema and exact writer/reader locations. Include suite, nodeid, phase/when, outcome, event identity/order, failure kind, sanitized bounded detail, truncation/dropped-event indicators, captured/missing/partial status and provenance tying the output to exact target/control SHA and CI run/job/attempt. Distinguish report-event counts from unique-node summaries; include a way to handle/report subtest events if the installed plugin supplies them, without guessing the current 82 failures' cause. Include collection failures and partial timeout evidence. Missing diagnostics cannot turn a failing/blocked suite into PASS.
+C. Choose explicit limits (per event, per suite, total files/bytes) with reasons. Treat nodeids, parameter IDs, exception strings and captured output as untrusted. Do not capture locals/environment or upload arbitrary stdout by default. Explain path/secret minimization, safe rendering, deterministic fingerprints, path confinement and symlink handling. Redaction is limited; do not claim it guarantees removal of every secret. Prefer a small sanitized diagnostic bundle, preserving existing raw local evidence policy.
+D. Propose an exact new tests-only file, e.g. test/offline/test_full_regression_diagnostics.py, synthetic fixtures and one plan record. Preserve existing approved tests. Cover call failure; setup/teardown failure; multiple phases on the same node; applicable subtest reporting; collection/missing dependency; timeout with partial evidence; long/untrusted output and truncation; path/symlink escape; unavailable diagnostics/artifacts; and successful suites unchanged. Give expected RED classification and meaningful assertions, then future verification commands using an existing approved interpreter. None are to run now.
+E. Give a narrow future workflow transport plan with an explicit allowlist under target/.local/full-regression/. It must work after a failing regression step, retain the original gate failure, record missing/upload failure distinctly, avoid uploading all .local/, environments, home, caches or credentials, and bind evidence to job/attempt. Explain which workflow/harness tests verify this. Do not invent an action commit pin; selecting and verifying a supported pinned uploader is an implementation-stage item.
+F. Describe trusted-base adoption: independently reviewed shared-tooling PR, applicable owner/safety/ADR review and exact tests-first approval before implementation; adoption into main before feature PR CI can use it. Do not change the workflow to trust unreviewed candidate scripts. Identify any existing bootstrap/adoption constraints requiring the gate owner, without proposing a bypass. Keep approval, safety and post-merge replay semantics outside this slice.
+G. End with exact proposed files, implementation order, tests/validation, remaining human decisions and stop point. If one component is unnecessary, justify omitting it. No broad framework, new dependency or public lint/semantic/generation fix is part of this plan. GOV-02 is the obvious regression traceability anchor; verify exact relevant IDs rather than inventing requirement coverage.
+
+Stop after the chat-only plan. The student's approval of that plan would authorize a later narrowly scoped test-preparation stage, not immediate shared tooling implementation. No repeated D adapter approval request is needed.

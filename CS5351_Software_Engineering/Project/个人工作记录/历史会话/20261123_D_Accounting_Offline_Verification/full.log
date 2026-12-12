@@ -1,0 +1,822 @@
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+..................FFF.FFFFFFFFFFFFFFFFFFFFFFFFFFFFF..................... [ 36%]
+........................................................................ [ 49%]
+........................................................................ [ 61%]
+........................................FFFFF..FF....................... [ 73%]
+..........................................................ss............ [ 86%]
+........................................................................ [ 98%]
+.........                                                                [100%]
+=================================== FAILURES ===================================
+__________ test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap] __________
+test/offline/test_answer_generation.py:2201: in test_gn_d11_l2b_cap_is_checked_on_the_final_prompt
+    fixture = build_l2b_service(
+test/offline/test_answer_generation.py:2153: in build_l2b_service
+    require_paperqa()
+test/offline/test_answer_generation.py:159: in require_paperqa
+    module = import_module("paperqa.types")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:491: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:938: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:763: in exec_module
+    ???
+<frozen importlib._bootstrap>:491: in _call_with_frames_removed
+    ???
+src/paperqa/__init__.py:1: in <module>
+    from lmi import (
+E   ModuleNotFoundError: No module named 'lmi'
+_________ test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap] _________
+test/offline/test_answer_generation.py:2201: in test_gn_d11_l2b_cap_is_checked_on_the_final_prompt
+    fixture = build_l2b_service(
+test/offline/test_answer_generation.py:2153: in build_l2b_service
+    require_paperqa()
+test/offline/test_answer_generation.py:159: in require_paperqa
+    module = import_module("paperqa.types")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:491: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:938: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:763: in exec_module
+    ???
+<frozen importlib._bootstrap>:491: in _call_with_frames_removed
+    ???
+src/paperqa/__init__.py:1: in <module>
+    from lmi import (
+E   ModuleNotFoundError: No module named 'lmi'
+_______ test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs ________
+test/offline/test_answer_generation.py:2259: in test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs
+    fixture = build_l2b_service(
+test/offline/test_answer_generation.py:2153: in build_l2b_service
+    require_paperqa()
+test/offline/test_answer_generation.py:159: in require_paperqa
+    module = import_module("paperqa.types")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1314: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:491: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:938: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:763: in exec_module
+    ???
+<frozen importlib._bootstrap>:491: in _call_with_frames_removed
+    ???
+src/paperqa/__init__.py:1: in <module>
+    from lmi import (
+E   ModuleNotFoundError: No module named 'lmi'
+____________________ test_release_gate_module_prerequisite _____________________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:478: in test_release_gate_module_prerequisite
+    module = release_module()
+             ^^^^^^^^^^^^^^^^
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+______ test_malformed_instantiated_draft_raises_contract_validation_error ______
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:488: in test_malformed_instantiated_draft_raises_contract_validation_error
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_ test_legacy_answer_service_result_blocks_without_reading_current[abstained] __
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:522: in test_legacy_answer_service_result_blocks_without_reading_current
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+___ test_legacy_answer_service_result_blocks_without_reading_current[failed] ___
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:522: in test_legacy_answer_service_result_blocks_without_reading_current
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_______ test_all_checks_pass_blocks_with_publication_commit_unavailable ________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:563: in test_all_checks_pass_blocks_with_publication_commit_unavailable
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_______ test_snapshot_scope_mismatch_blocks_before_projection_assessment _______
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:605: in test_snapshot_scope_mismatch_blocks_before_projection_assessment
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+____ test_projection_scope_mismatch_maps_to_review_scope_mismatch[snapshot] ____
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:636: in test_projection_scope_mismatch_maps_to_review_scope_mismatch
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+____ test_projection_scope_mismatch_maps_to_review_scope_mismatch[question] ____
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:636: in test_projection_scope_mismatch_maps_to_review_scope_mismatch
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+________________ test_review_revision_is_checked_before_digest _________________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:665: in test_review_revision_is_checked_before_digest
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_ test_historical_approved_id_outside_new_trusted_set_is_evidence_scope[reset-with-empty-citation] _
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:713: in test_historical_approved_id_outside_new_trusted_set_is_evidence_scope
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_ test_historical_approved_id_outside_new_trusted_set_is_evidence_scope[exclude-with-citation] _
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:713: in test_historical_approved_id_outside_new_trusted_set_is_evidence_scope
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_____ test_draft_claimed_foreign_provenance_is_evidence_provenance_invalid _____
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:748: in test_draft_claimed_foreign_provenance_is_evidence_provenance_invalid
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_____________________ test_empty_citation_is_not_traceable _____________________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:780: in test_empty_citation_is_not_traceable
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+___________ test_projection_shape_error_becomes_release_input_error ____________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:811: in test_projection_shape_error_becomes_release_input_error
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_________ test_unknown_current_accepted_id_becomes_release_input_error _________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:840: in test_unknown_current_accepted_id_becomes_release_input_error
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_____ test_trusted_accepted_foreign_provenance_becomes_release_input_error _____
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:863: in test_trusted_accepted_foreign_provenance_becomes_release_input_error
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_________ test_malformed_bundle_becomes_release_input_error[two-tuple] _________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:892: in test_malformed_bundle_becomes_release_input_error
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_______ test_malformed_bundle_becomes_release_input_error[none-evidence] _______
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:892: in test_malformed_bundle_becomes_release_input_error
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_______ test_malformed_bundle_becomes_release_input_error[none-snapshot] _______
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:892: in test_malformed_bundle_becomes_release_input_error
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_______________ test_port_errors_propagate_unchanged[permission] _______________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:918: in test_port_errors_propagate_unchanged
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+________________ test_port_errors_propagate_unchanged[oserror] _________________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:918: in test_port_errors_propagate_unchanged
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_____________ test_real_corrupted_ledger_propagates_without_repair _____________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:939: in test_real_corrupted_ledger_propagates_without_repair
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_________________ test_gate_does_not_retry_a_malformed_bundle __________________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:962: in test_gate_does_not_retry_a_malformed_bundle
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+________________ test_gate_uses_only_the_first_captured_bundle _________________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:979: in test_gate_uses_only_the_first_captured_bundle
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_______________ test_changing_projection_exposes_duplicate_reads _______________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:1010: in test_changing_projection_exposes_duplicate_reads
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+________ test_sequential_ledger_changes_do_not_mutate_returned_decision ________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:1058: in test_sequential_ledger_changes_do_not_mutate_returned_decision
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_______ test_impossible_sent_and_citation_relations_are_contract_errors ________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:1119: in test_impossible_sent_and_citation_relations_are_contract_errors
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+______________ test_release_module_source_does_not_import_paperqa ______________
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:1166: in test_release_module_source_does_not_import_paperqa
+    module = release_module()
+             ^^^^^^^^^^^^^^^^
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+_____ test_release_import_is_isolated_from_paperqa_in_a_fresh_interpreter ______
+test/offline/test_answer_release.py:68: in release_module
+    module = import_module("papertrace.answer.release")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/user/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1406: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1371: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1335: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'papertrace.answer.release'
+
+During handling of the above exception, another exception occurred:
+test/offline/test_answer_release.py:1186: in test_release_import_is_isolated_from_paperqa_in_a_fresh_interpreter
+    release_module()
+test/offline/test_answer_release.py:71: in release_module
+    pytest.fail(
+E   Failed: expected RED: proposed module papertrace.answer.release is not implemented (approved test-preparation stage); no fallback is used
+____________ test_d_preserves_accounting_from_one_gateway_call[one] ____________
+test/offline/test_d_generation_accounting.py:204: in test_d_preserves_accounting_from_one_gateway_call
+    _assert_accounting(outcome.result, accounting)
+test/offline/test_d_generation_accounting.py:185: in _assert_accounting
+    assert hasattr(result, "accounting"), "D adapter must expose the B call's accounting"
+E   AssertionError: D adapter must expose the B call's accounting
+E   assert False
+E    +  where False = hasattr(GenerationCallResult(status='SUCCESS', raw_output='Synthetic answer (b1).', sent_evidence_ids=('ev-7ec6239bba2800d1ece...af87c5b37'),), unknown_citation_keys=(), ambiguous_citation_keys=(), refusal_reason=None, invalid_sent_evidence_ids=()), 'accounting')
+____________ test_d_preserves_accounting_from_one_gateway_call[two] ____________
+test/offline/test_d_generation_accounting.py:204: in test_d_preserves_accounting_from_one_gateway_call
+    _assert_accounting(outcome.result, accounting)
+test/offline/test_d_generation_accounting.py:185: in _assert_accounting
+    assert hasattr(result, "accounting"), "D adapter must expose the B call's accounting"
+E   AssertionError: D adapter must expose the B call's accounting
+E   assert False
+E    +  where False = hasattr(GenerationCallResult(status='SUCCESS', raw_output='Synthetic answer (b1).', sent_evidence_ids=('ev-7ec6239bba2800d1ece...af87c5b37'),), unknown_citation_keys=(), ambiguous_citation_keys=(), refusal_reason=None, invalid_sent_evidence_ids=()), 'accounting')
+__________ test_d_preserves_accounting_from_one_gateway_call[unknown] __________
+test/offline/test_d_generation_accounting.py:204: in test_d_preserves_accounting_from_one_gateway_call
+    _assert_accounting(outcome.result, accounting)
+test/offline/test_d_generation_accounting.py:185: in _assert_accounting
+    assert hasattr(result, "accounting"), "D adapter must expose the B call's accounting"
+E   AssertionError: D adapter must expose the B call's accounting
+E   assert False
+E    +  where False = hasattr(GenerationCallResult(status='SUCCESS', raw_output='Synthetic answer (b1).', sent_evidence_ids=('ev-7ec6239bba2800d1ece...af87c5b37'),), unknown_citation_keys=(), ambiguous_citation_keys=(), refusal_reason=None, invalid_sent_evidence_ids=()), 'accounting')
+_______________ test_d_preserves_absence_of_post_call_accounting _______________
+test/offline/test_d_generation_accounting.py:214: in test_d_preserves_absence_of_post_call_accounting
+    _assert_accounting(outcome.result, None)
+test/offline/test_d_generation_accounting.py:185: in _assert_accounting
+    assert hasattr(result, "accounting"), "D adapter must expose the B call's accounting"
+E   AssertionError: D adapter must expose the B call's accounting
+E   assert False
+E    +  where False = hasattr(GenerationCallResult(status='SUCCESS', raw_output='Synthetic answer (b1).', sent_evidence_ids=('ev-7ec6239bba2800d1ece...af87c5b37'),), unknown_citation_keys=(), ambiguous_citation_keys=(), refusal_reason=None, invalid_sent_evidence_ids=()), 'accounting')
+____________ test_d_preserves_explicit_zero_from_a_gateway_refusal _____________
+test/offline/test_d_generation_accounting.py:223: in test_d_preserves_explicit_zero_from_a_gateway_refusal
+    _assert_accounting(outcome.result, b_result.accounting)
+test/offline/test_d_generation_accounting.py:185: in _assert_accounting
+    assert hasattr(result, "accounting"), "D adapter must expose the B call's accounting"
+E   AssertionError: D adapter must expose the B call's accounting
+E   assert False
+E    +  where False = hasattr(GenerationCallResult(status='REFUSED', raw_output='', sent_evidence_ids=(), citation_aliases=(), unknown_citation_keys=(), ambiguous_citation_keys=(), refusal_reason='EMPTY_APPROVED', invalid_sent_evidence_ids=()), 'accounting')
+_ test_d_keeps_failure_with_post_call_accounting[accounting-unknown-citation] __
+test/offline/test_d_generation_accounting.py:254: in test_d_keeps_failure_with_post_call_accounting
+    _assert_accounting(outcome.result, accounting)
+test/offline/test_d_generation_accounting.py:185: in _assert_accounting
+    assert hasattr(result, "accounting"), "D adapter must expose the B call's accounting"
+E   AssertionError: D adapter must expose the B call's accounting
+E   assert False
+E    +  where False = hasattr(GenerationCallResult(status='SUCCESS', raw_output='Synthetic answer (b1) (b999).', sent_evidence_ids=('ev-7ec6239bba28...37'),), unknown_citation_keys=('b999',), ambiguous_citation_keys=(), refusal_reason=None, invalid_sent_evidence_ids=()), 'accounting')
+___ test_d_keeps_failure_with_post_call_accounting[accounting-invalid-sent] ____
+test/offline/test_d_generation_accounting.py:254: in test_d_keeps_failure_with_post_call_accounting
+    _assert_accounting(outcome.result, accounting)
+test/offline/test_d_generation_accounting.py:185: in _assert_accounting
+    assert hasattr(result, "accounting"), "D adapter must expose the B call's accounting"
+E   AssertionError: D adapter must expose the B call's accounting
+E   assert False
+E    +  where False = hasattr(GenerationCallResult(status='REFUSED', raw_output='', sent_evidence_ids=(), citation_aliases=(), unknown_citation_keys...guous_citation_keys=(), refusal_reason='INVALID_SENT_EVIDENCE', invalid_sent_evidence_ids=('unselected-synthetic-id',)), 'accounting')
+=========================== short test summary info ============================
+SKIPPED [1] test/offline/test_opencode_workflow.py:264: OpenCode executable is not installed
+SKIPPED [1] test/offline/test_opencode_workflow.py:396: OpenCode executable is not installed
+FAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[at-cap]
+FAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_cap_is_checked_on_the_final_prompt[over-cap]
+FAILED test/offline/test_answer_generation.py::test_gn_d11_l2b_repeated_runs_use_fresh_sessions_and_fresh_docs
+FAILED test/offline/test_answer_release.py::test_release_gate_module_prerequisite
+FAILED test/offline/test_answer_release.py::test_malformed_instantiated_draft_raises_contract_validation_error
+FAILED test/offline/test_answer_release.py::test_legacy_answer_service_result_blocks_without_reading_current[abstained]
+FAILED test/offline/test_answer_release.py::test_legacy_answer_service_result_blocks_without_reading_current[failed]
+FAILED test/offline/test_answer_release.py::test_all_checks_pass_blocks_with_publication_commit_unavailable
+FAILED test/offline/test_answer_release.py::test_snapshot_scope_mismatch_blocks_before_projection_assessment
+FAILED test/offline/test_answer_release.py::test_projection_scope_mismatch_maps_to_review_scope_mismatch[snapshot]
+FAILED test/offline/test_answer_release.py::test_projection_scope_mismatch_maps_to_review_scope_mismatch[question]
+FAILED test/offline/test_answer_release.py::test_review_revision_is_checked_before_digest
+FAILED test/offline/test_answer_release.py::test_historical_approved_id_outside_new_trusted_set_is_evidence_scope[reset-with-empty-citation]
+FAILED test/offline/test_answer_release.py::test_historical_approved_id_outside_new_trusted_set_is_evidence_scope[exclude-with-citation]
+FAILED test/offline/test_answer_release.py::test_draft_claimed_foreign_provenance_is_evidence_provenance_invalid
+FAILED test/offline/test_answer_release.py::test_empty_citation_is_not_traceable
+FAILED test/offline/test_answer_release.py::test_projection_shape_error_becomes_release_input_error
+FAILED test/offline/test_answer_release.py::test_unknown_current_accepted_id_becomes_release_input_error
+FAILED test/offline/test_answer_release.py::test_trusted_accepted_foreign_provenance_becomes_release_input_error
+FAILED test/offline/test_answer_release.py::test_malformed_bundle_becomes_release_input_error[two-tuple]
+FAILED test/offline/test_answer_release.py::test_malformed_bundle_becomes_release_input_error[none-evidence]
+FAILED test/offline/test_answer_release.py::test_malformed_bundle_becomes_release_input_error[none-snapshot]
+FAILED test/offline/test_answer_release.py::test_port_errors_propagate_unchanged[permission]
+FAILED test/offline/test_answer_release.py::test_port_errors_propagate_unchanged[oserror]
+FAILED test/offline/test_answer_release.py::test_real_corrupted_ledger_propagates_without_repair
+FAILED test/offline/test_answer_release.py::test_gate_does_not_retry_a_malformed_bundle
+FAILED test/offline/test_answer_release.py::test_gate_uses_only_the_first_captured_bundle
+FAILED test/offline/test_answer_release.py::test_changing_projection_exposes_duplicate_reads
+FAILED test/offline/test_answer_release.py::test_sequential_ledger_changes_do_not_mutate_returned_decision
+FAILED test/offline/test_answer_release.py::test_impossible_sent_and_citation_relations_are_contract_errors
+FAILED test/offline/test_answer_release.py::test_release_module_source_does_not_import_paperqa
+FAILED test/offline/test_answer_release.py::test_release_import_is_isolated_from_paperqa_in_a_fresh_interpreter
+FAILED test/offline/test_d_generation_accounting.py::test_d_preserves_accounting_from_one_gateway_call[one]
+FAILED test/offline/test_d_generation_accounting.py::test_d_preserves_accounting_from_one_gateway_call[two]
+FAILED test/offline/test_d_generation_accounting.py::test_d_preserves_accounting_from_one_gateway_call[unknown]
+FAILED test/offline/test_d_generation_accounting.py::test_d_preserves_absence_of_post_call_accounting
+FAILED test/offline/test_d_generation_accounting.py::test_d_preserves_explicit_zero_from_a_gateway_refusal
+FAILED test/offline/test_d_generation_accounting.py::test_d_keeps_failure_with_post_call_accounting[accounting-unknown-citation]
+FAILED test/offline/test_d_generation_accounting.py::test_d_keeps_failure_with_post_call_accounting[accounting-invalid-sent]
+39 failed, 544 passed, 2 skipped in 34.50s

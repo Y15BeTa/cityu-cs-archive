@@ -1,0 +1,1 @@
+[93m[1m! [0mpermission requested: shell (git -C /private/tmp/papertrace-inv07-proposal.r2uAm6 status --short --branch, echo "---", git -C /private/tmp/papertrace-inv07-proposal.r2uAm6 log --oneline -8); auto-rejecting

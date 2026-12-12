@@ -1,0 +1,44 @@
+1
+00:00:00,120 --> 00:00:06,150
+Agent governance is the same idea applied to the AI that writes our code.
+
+2
+00:00:06,200 --> 00:00:09,320
+The repository has a machine readable permission file.
+
+3
+00:00:09,370 --> 00:00:13,682
+The agent may edit these paths, and not those, and
+
+4
+00:00:13,782 --> 00:00:18,320
+the human only files are listed and never generated.
+
+5
+00:00:18,370 --> 00:00:23,818
+Every session is logged with an entry id, the tool, the model and
+
+6
+00:00:23,918 --> 00:00:27,880
+the purpose, and that log is a gate of its own.
+
+7
+00:00:27,930 --> 00:00:30,830
+A sensitive change needs a human review and
+
+8
+00:00:30,930 --> 00:00:34,020
+an architecture decision before it can merge.
+
+9
+00:00:34,070 --> 00:00:37,818
+And when a reviewer rejects an implementation,
+
+10
+00:00:37,918 --> 00:00:42,083
+the correction is a new commit with its own review,
+
+11
+00:00:42,183 --> 00:00:44,810
+not a quiet edit to the old one.
+

@@ -1,0 +1,182 @@
+{
+ "segment": "S10",
+ "total": 81.067,
+ "sentences": [
+  {
+   "sentence_id": "S10-01",
+   "text": "Traceability is a chain you can open, and this chain closes on one requirement: an unreported failure must be zero.",
+   "start": 0.792,
+   "end": 11.15
+  },
+  {
+   "sentence_id": "S10-02",
+   "text": "The requirement row names the enforcing component, B retrieval and answer gateway.",
+   "start": 11.15,
+   "end": 17.365
+  },
+  {
+   "sentence_id": "S10-03",
+   "text": "It names the test that has to prove it, T B zero two, and the test says what it proves: a rejected response keeps its accounting.",
+   "start": 17.365,
+   "end": 30.83
+  },
+  {
+   "sentence_id": "S10-04",
+   "text": "The approval is separate from the implementation.",
+   "start": 30.83,
+   "end": 34.456
+  },
+  {
+   "sentence_id": "S10-05",
+   "text": "The test was proposed in pull request sixty nine, reviewed and approved by another student, and kept open, because a test-only proposal does not force-merge.",
+   "start": 34.456,
+   "end": 47.403
+  },
+  {
+   "sentence_id": "S10-06",
+   "text": "The implementation is pull request seventy, merged to main at this commit; its overlay added a hundred passing tests on top of the baseline suite.",
+   "start": 47.403,
+   "end": 60.351
+  },
+  {
+   "sentence_id": "S10-07",
+   "text": "The row carries two statuses, and they are different.",
+   "start": 60.351,
+   "end": 65.012
+  },
+  {
+   "sentence_id": "S10-08",
+   "text": "The requirement is implemented; its test is still planned, not passed.",
+   "start": 65.012,
+   "end": 70.709
+  },
+  {
+   "sentence_id": "S10-09",
+   "text": "Where the work is not done, the row says so.",
+   "start": 70.709,
+   "end": 75.888
+  },
+  {
+   "sentence_id": "S10-10",
+   "text": "Every arrow is a link: requirement, test, commit, gate, reviewer.",
+   "start": 75.888,
+   "end": 81.067
+  }
+ ],
+ "cues": [
+  {
+   "sentence_id": "S10-01",
+   "text": "Traceability is a chain you can open,",
+   "start": 0.792,
+   "end": 4.144
+  },
+  {
+   "sentence_id": "S10-01",
+   "text": "and this chain closes on one requirement:",
+   "start": 4.184,
+   "end": 7.902
+  },
+  {
+   "sentence_id": "S10-01",
+   "text": "an unreported failure must be zero.",
+   "start": 7.942,
+   "end": 11.11
+  },
+  {
+   "sentence_id": "S10-02",
+   "text": "The requirement row names the enforcing component,",
+   "start": 11.15,
+   "end": 14.946
+  },
+  {
+   "sentence_id": "S10-02",
+   "text": "B retrieval and answer gateway.",
+   "start": 14.986,
+   "end": 17.325
+  },
+  {
+   "sentence_id": "S10-03",
+   "text": "It names the test that has to prove it, T B zero two,",
+   "start": 17.365,
+   "end": 22.944
+  },
+  {
+   "sentence_id": "S10-03",
+   "text": "and the test says what it proves:",
+   "start": 22.984,
+   "end": 26.443
+  },
+  {
+   "sentence_id": "S10-03",
+   "text": "a rejected response keeps its accounting.",
+   "start": 26.483,
+   "end": 30.79
+  },
+  {
+   "sentence_id": "S10-04",
+   "text": "The approval is separate from the implementation.",
+   "start": 30.83,
+   "end": 34.416
+  },
+  {
+   "sentence_id": "S10-05",
+   "text": "The test was proposed in pull request sixty nine,",
+   "start": 34.456,
+   "end": 38.509
+  },
+  {
+   "sentence_id": "S10-05",
+   "text": "reviewed and approved by another student, and kept open,",
+   "start": 38.549,
+   "end": 43.187
+  },
+  {
+   "sentence_id": "S10-05",
+   "text": "because a test-only proposal does not force-merge.",
+   "start": 43.227,
+   "end": 47.363
+  },
+  {
+   "sentence_id": "S10-06",
+   "text": "The implementation is pull request seventy,",
+   "start": 47.403,
+   "end": 51.229
+  },
+  {
+   "sentence_id": "S10-06",
+   "text": "merged to main at this commit;",
+   "start": 51.269,
+   "end": 53.927
+  },
+  {
+   "sentence_id": "S10-06",
+   "text": "its overlay added a hundred passing tests on top of the baseline suite.",
+   "start": 53.967,
+   "end": 60.311
+  },
+  {
+   "sentence_id": "S10-07",
+   "text": "The row carries two statuses, and they are different.",
+   "start": 60.351,
+   "end": 64.972
+  },
+  {
+   "sentence_id": "S10-08",
+   "text": "The requirement is implemented; its test is still planned, not passed.",
+   "start": 65.012,
+   "end": 70.669
+  },
+  {
+   "sentence_id": "S10-09",
+   "text": "Where the work is not done, the row says so.",
+   "start": 70.709,
+   "end": 75.848
+  },
+  {
+   "sentence_id": "S10-10",
+   "text": "Every arrow is a link: requirement, test, commit, gate, reviewer.",
+   "start": 75.888,
+   "end": 81.027
+  }
+ ]
+}

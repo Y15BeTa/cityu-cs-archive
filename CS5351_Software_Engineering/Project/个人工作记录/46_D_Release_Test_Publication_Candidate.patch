@@ -1,0 +1,1641 @@
+diff --git a/docs/ai-use-log.yaml b/docs/ai-use-log.yaml
+index 0bc2785028a2d684c63e7b2df75ab4fe8966b9a9..8f734b0e3c68c3841f54471cda3a8e6c0d974f84 100644
+--- a/docs/ai-use-log.yaml
++++ b/docs/ai-use-log.yaml
+@@ -404,3 +404,23 @@ entries:
+   - Two skips concern unavailable OpenCode executable checks; remote unknown regression failures are not relabeled local sandbox failures
+   - No full upstream/live/real semantic/native-engine E2E or remote candidate CI; scoped local PASS does not certify merge readiness
+   - Original author design is preserved; candidate design adds dated measured supervisor evidence; complete raw coding-session retention is not independently audited
++- entry_id: "D-RELEASE-TESTPREP-20261123-01"
++  timestamp: "2026-11-23T11:00:36+08:00"
++  tool: "OpenCode, papertrace-build-D"
++  model: "deepseek/deepseek-flash (runtime-reported), max"
++  purpose: "Prepare deterministic D release-check tests and design"
++  scope: ["test/offline/test_answer_release.py", "docs/team/designs/module-D/20261123-d-release-gate-plan.md"]
++  status: "local test proposal awaiting independent approval of the exact GitHub commit"
++  approvals: ["Student authorized local preparation of the two test and design files."]
++  verification: ["OpenCode reported file edits. Supervisor measured the missing-module prerequisite separately."]
++  limitations: ["Release behavior is unmeasured.", "The authorization covers test preparation. Independent approval of this test proposal is pending."]
++- entry_id: "D-RELEASE-TESTPREP-SUPERVISOR-20261123-01"
++  timestamp: "2026-11-23T11:55:33+08:00"
++  tool: "OpenAI Codex desktop"
++  model: "GPT-6 (system-reported family)"
++  purpose: "Verify local D release tests and assemble isolated test proposal"
++  scope: ["test/offline/test_answer_release.py", "docs/team/designs/module-D/20261123-d-release-gate-plan.md", "docs/ai-use-log.yaml"]
++  status: "test proposal candidate awaiting publication and independent review"
++  approvals: []
++  verification: ["Earlier supervisor run collected 456 cases on each base. All 29 new cases reached the missing release module prerequisite, and the 427 original assembled-baseline node outcomes matched.", "The candidate uses the prior PR #20 test head and preserves the authored test and design bytes."]
++  limitations: ["Release implementation and product model evaluation remain outside this proposal.", "The disclosure records local verification. GitHub review is pending."]
+diff --git a/docs/team/designs/module-D/20261123-d-release-gate-plan.md b/docs/team/designs/module-D/20261123-d-release-gate-plan.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..4194a290d7276fdc371c47e3efd1a2d73fea98be
+--- /dev/null
++++ b/docs/team/designs/module-D/20261123-d-release-gate-plan.md
+@@ -0,0 +1,400 @@
++# Module D design record: deterministic release checks (test-preparation draft)
++
++| Item | Value |
++|---|---|
++| Date | 2026-11-23 |
++| Phase | **Test preparation only**; no `src/` file was written |
++| Status | Supervisor verified collection and prerequisite RED on both bases. Local test proposal awaiting packaging and independent approval of the exact GitHub test commit |
++| Module | D `answer` |
++| Slice | Release gate over one captured `(CorpusSnapshot, ReviewProjectionView, evidence)` bundle |
++| Base commit | `ab2df44c575536f9ef5991bc0dfb6bf42b34168c` |
++| Test file | `test/offline/test_answer_release.py` |
++| This record | `docs/team/designs/module-D/20261123-d-release-gate-plan.md` |
++
++## 1. Authorization, scope and non-goals
++
++The supervising student approved the two-file test-preparation step for the reviewed
++release-check plan. That approval covers only the two files above. It is **not** an
++approval of any test commit, any `src/` implementation, any merge, or any provider/model
++call.
++
++Explicitly unchanged and outside this edit scope:
++
++- all files under `src/`, including `src/papertrace/contracts.py`;
++- existing tests, fixtures and offline configuration;
++- CI, workflows, permissions, ADRs, the shared AI-use log and Git state;
++- dependencies, lockfiles and any network or provider configuration.
++
++Explicitly outside the test scope:
++
++- B generation, raw-output parsing, citation-key mapping and pagination;
++- E report persistence, history and export;
++- real provider/product model invocation, delegation or network access;
++- claims of an atomic A/C snapshot read or a release transaction.
++
++No fallback implementation, `skip`/`xfail`, `sys.path` manipulation, `sys.modules`
++replacement, or module import hook is used in the test process.
++
++## 2. Target result
++
++A researcher asks D to decide whether one already-produced `AnswerDraft` may be treated
++as a release candidate for the captured snapshot and C projection. D must:
++
++1. revalidate the draft against the shared `AnswerDraft` contract before trusting it;
++2. block any structurally valid non-draft without reading A or C;
++3. read exactly one captured bundle through `read_current(question_id=...)`;
++4. compare the draft's snapshot identity, then run the existing
++   `assess_eligibility` path over the captured C projection;
++5. compare the validated review revision and digest;
++6. check claimed evidence provenance and membership, then citation traceability;
++7. return a `ReleaseDecision` whose check flags and reason codes state exactly what
++   was verified.
++
++Even when all five checks pass, D does **not** release. The maximum outcome in this
++slice is `blocked` with `PUBLICATION_COMMIT_UNAVAILABLE`, because persistence and the
++final consistency boundary belong to E and application orchestration, not to D's
++release check.
++
++## 3. Proposed D-local interface
++
++The future public test target is `papertrace.answer.release`. These names are proposed
++D-local interfaces, not a shared-contract change:
++
++```python
++class ReleaseInputError(Exception):
++    """The captured input cannot be checked safely; no ReleaseDecision is produced."""
++
++
++class ReleaseGate:
++    def __init__(self, *, current, clock) -> None: ...
++    def check(self, *, draft) -> ReleaseDecision: ...
++
++
++class CurrentPort(Protocol):
++    def read_current(
++        self, question_id: str
++    ) -> tuple[CorpusSnapshot, ReviewProjectionView, tuple[EvidenceRecord, ...]]: ...
++```
++
++The gate reuses `AnswerDraft` and `ReleaseDecision` from
++`src/papertrace/contracts.py`; it does not add fields, enums or a second decision
++model. `stale` remains a blocked reason, never a new `ReleaseDecision.status` value.
++
++The reconstructed `AnswerRequest` uses:
++
++- the captured `CorpusSnapshot` and captured evidence tuple;
++- the validated draft's `question_id` and `answer_id`;
++- the same fixed clock time used for `ReleaseDecision.decided_at`.
++
++## 4. Fixed check order and result matrix
++
++The first failing stage decides the outcome; later stages do not run. "Bundle reads"
++counts calls to `read_current` for that check.
++
++| # | Stage | Condition | Outcome | Flags (snapshot/review/evidence/citation/answer) | Bundle reads |
++|---|---|---|---|---|---|
++| 0 | Contract revalidation | malformed `AnswerDraft`, including an already-instantiated but malformed instance | contract `pydantic.ValidationError`; no decision | — | 0 |
++| 1 | Answer gate | contract-valid `AnswerDraft` whose `status` is `abstained` or `failed` | `blocked` / `DRAFT_NOT_RELEASABLE` | F/F/F/F/F | 0 |
++| 2 | Captured read | one `read_current` call using the draft's `question_id` | bundle captured | — | 1 |
++| 3 | Snapshot | draft snapshot ID differs from the captured snapshot ID | `blocked` / `SNAPSHOT_SCOPE_MISMATCH` | F/F/F/F/T | 1 |
++| 4 | Review scope | `assess_eligibility` raises `ProjectionScopeMismatchError` | `blocked` / `REVIEW_SCOPE_MISMATCH` | T/F/F/F/T | 1 |
++| 5 | Review revision | draft revision differs from the validated projection revision | `blocked` / `REVIEW_REVISION_STALE` | T/F/F/F/T | 1 |
++| 6 | Review digest | draft digest differs from the validated projection digest | `blocked` / `REVIEW_DIGEST_MISMATCH` | T/F/F/F/T | 1 |
++| 7 | Evidence provenance | a draft-claimed evidence ID maps to a captured record whose snapshot/document/version provenance does not match the captured snapshot | `blocked` / `EVIDENCE_PROVENANCE_INVALID` | T/T/F/F/T | 1 |
++| 8 | Evidence membership | draft approved/sent sets are outside the current validated accepted set | `blocked` / `EVIDENCE_SCOPE_MISMATCH` | T/T/F/F/T | 1 |
++| 9 | Citation | citation set is empty or not a traceable subset of the sent/accepted set | `blocked` / `NO_TRACEABLE_CITATION` | T/T/T/F/T | 1 |
++| 10 | All checks pass | snapshot, review, evidence and citation checks all pass | `blocked` / `PUBLICATION_COMMIT_UNAVAILABLE`; no `released` | T/T/T/T/T | 1 |
++
++The answer flag is a draft-level precondition: it is `true` for every contract-valid
++draft, including drafts that later fail snapshot, review, evidence or citation checks.
++It is `false` only for a non-draft, where the earlier stages were never evaluated.
++
++`ReleaseDecision` fields are bound to the draft under check: `answer_id`,
++`snapshot_id`, `question_id`, `review_revision` and `review_digest` come from the
++validated draft, so a stale decision records the revision/digest that the draft
++claimed, not a later projection value.
++
++## 5. Input errors and propagated failures
++
++No `ReleaseDecision` is produced in these cases:
++
++| Condition | Expected behavior | Cause chaining |
++|---|---|---|
++| Malformed captured bundle (wrong arity, non-snapshot, non-evidence) | `ReleaseInputError` | chained where available; not asserted for every arity case |
++| `assess_eligibility` raises `ProjectionShapeError` | `ReleaseInputError` | `ProjectionShapeError` chained |
++| A currently accepted ID is absent from the captured evidence tuple (`UnknownAcceptedEvidenceError`) | `ReleaseInputError` | `UnknownAcceptedEvidenceError` chained |
++| Currently accepted trusted evidence has invalid provenance (`EvidenceProvenanceError`) | `ReleaseInputError` | `EvidenceProvenanceError` chained |
++| The current port raises `PermissionError` or `OSError` | the same exception object propagates | unchanged |
++| A real C ledger raises `ReviewLedgerCorrupted` | the same exception type propagates; the ledger file is not repaired | unchanged |
++
++`ProjectionScopeMismatchError` is deliberately **not** an input error: it is a
++review-scope mismatch and maps to the blocked decision in row 4 of the matrix.
++
++A read failure or malformed bundle is attempted once. The gate does not retry, does
++not read a second bundle, and does not silently substitute a blank projection.
++
++## 6. Runtime negatives versus contract-revalidation negatives
++
++The following relations can never be valid runtime inputs because `AnswerDraft`
++rejects them before the gate can decide:
++
++- `sent_evidence_ids` outside `approved_evidence_ids`;
++- `citation_evidence_ids` outside `sent_evidence_ids`.
++
++They are tested as contract-revalidation cases, including an already-instantiated
++malformed draft created through `model_construct` and then passed to the gate. The
++gate must raise the actual contract `ValidationError` and read zero bundles.
++
++Runtime negatives are structurally valid drafts, including:
++
++- a historical approved ID that remains in the draft's approved/sent sets but is no
++  longer in the new trusted accepted set, with the draft's revision/digest equal to
++  the new projection (evidence scope);
++- a draft that claims a captured record with foreign provenance (evidence provenance);
++- an explicit empty-citation draft whose evidence memberships are otherwise valid
++  (citation traceability).
++
++## 7. Test inventory
++
++`test/offline/test_answer_release.py` defines 23 test functions; with parametrization it
++defines 29 cases (authoring count, not a measured collection).
++
++| Test | Cases | What it substantiates |
++|---|---|---|
++| `test_release_gate_module_prerequisite` | 1 | Only explicit prerequisite assertion for the exact missing release module |
++| `test_malformed_instantiated_draft_raises_contract_validation_error` | 1 | Revalidation before any read; actual contract `ValidationError` |
++| `test_legacy_answer_service_result_blocks_without_reading_current` | 2 | Real `AnswerService.prepare` abstained/failed results; `DRAFT_NOT_RELEASABLE`; zero reads |
++| `test_all_checks_pass_blocks_with_publication_commit_unavailable` | 1 | Five true flags; blocked `PUBLICATION_COMMIT_UNAVAILABLE`; exact clock time; no release; no ledger write |
++| `test_snapshot_scope_mismatch_blocks_before_projection_assessment` | 1 | Snapshot comparison before projection assessment; F/F/F/F/T |
++| `test_projection_scope_mismatch_maps_to_review_scope_mismatch` | 2 | `ProjectionScopeMismatchError` becomes blocked `REVIEW_SCOPE_MISMATCH` |
++| `test_review_revision_is_checked_before_digest` | 1 | Revision before digest; `REVIEW_REVISION_STALE` then `REVIEW_DIGEST_MISMATCH` |
++| `test_historical_approved_id_outside_new_trusted_set_is_evidence_scope` | 2 | Real reset/excluded ledger state; stale approved ID; evidence check before citation |
++| `test_draft_claimed_foreign_provenance_is_evidence_provenance_invalid` | 1 | Draft-claimed foreign provenance; `EVIDENCE_PROVENANCE_INVALID` |
++| `test_empty_citation_is_not_traceable` | 1 | Explicit empty-citation runtime negative; `NO_TRACEABLE_CITATION` |
++| `test_projection_shape_error_becomes_release_input_error` | 1 | `ProjectionShapeError` wrapped with cause |
++| `test_unknown_current_accepted_id_becomes_release_input_error` | 1 | `UnknownAcceptedEvidenceError` wrapped with cause |
++| `test_trusted_accepted_foreign_provenance_becomes_release_input_error` | 1 | `EvidenceProvenanceError` wrapped with cause |
++| `test_malformed_bundle_becomes_release_input_error` | 3 | Wrong arity, non-evidence and non-snapshot bundles |
++| `test_port_errors_propagate_unchanged` | 2 | Same `PermissionError`/`OSError` object propagates; one read |
++| `test_real_corrupted_ledger_propagates_without_repair` | 1 | Real C ledger `ReviewLedgerCorrupted` propagates; bytes unchanged |
++| `test_gate_does_not_retry_a_malformed_bundle` | 1 | No fallback read after a malformed bundle |
++| `test_gate_uses_only_the_first_captured_bundle` | 1 | No second read for freshness; captured bundle is final |
++| `test_changing_projection_exposes_duplicate_reads` | 1 | Revision, digest, accepted membership and other required attributes read once; `verify_current` not called; claims use the first validated values |
++| `test_sequential_ledger_changes_do_not_mutate_returned_decision` | 1 | Two/three checks on one gate; real accept then reset; old decision unchanged |
++| `test_impossible_sent_and_citation_relations_are_contract_errors` | 1 | Contract-revalidation negatives; gate revalidates and reads zero bundles |
++| `test_release_module_source_does_not_import_paperqa` | 1 | Static structural supplement: no `paperqa` import in the release module source |
++| `test_release_import_is_isolated_from_paperqa_in_a_fresh_interpreter` | 1 | Fresh child interpreter imports D without importing PaperQA |
++
++The changing-projection test does not read any trap property before calling the gate.
++It asserts getter counts only after the call, and it never invokes the trap's
++`verify_current`; it only asserts that the gate did not call it. No test monkeypatches
++`assess_eligibility` or replaces module functions; the trap is a duck-typed projection
++passed through the real validation path.
++
++## 8. Requirement and invariant mapping
++
++Only the D-side, offline-substantiated portions are claimed.
++
++| ID | Substantiated by this test preparation | Not claimed |
++|---|---|---|
++| `FR-D-01` | Non-draft/empty-approved drafts are blocked before any current read; the legacy abstained and failed results are exercised | Model factory, SDK and HTTP attempt counters; those are B/integration observations |
++| `FR-D-02` | Snapshot, review revision/digest, evidence provenance/membership and citation traceability are checked; stale and mismatched cases do not release | Real generation-time race with A/C writers; raw model-output citation parsing |
++| `INV-01` | D-side early stop and zero bundle read for a non-draft; no generation collaborator exists in this slice | Zero factory/SDK/HTTP attempts in a live generation chain |
++| `INV-02` | Snapshot/evidence identities are used; foreign provenance is rejected; contract revalidation is exercised | A's storage, snapshot swap or actual source-file existence |
++| `INV-03` | D consumes C's projection and real ledger state; no model or UI value can create an accepted set inside D | Human authenticity of C's ledger commands; that remains C's authority |
++| `INV-04` | `cited ⊆ sent ⊆ approved` is enforced through contract revalidation plus D checks; freshness tokens are compared; no `released` is produced | Atomic final E commit / release transaction |
++| `QA-01` | `AnswerDraft` revalidation and `ReleaseDecision` JSON roundtrip for the tested objects | Roundtrip/negative coverage for all five shared contracts |
++| offline `COST-01` | No product model, credential or network call is made; the child-interpreter test observes PaperQA import isolation | A production zero-billing or zero-outbound-attempt proof |
++
++`FR-D-03` is not claimed as complete by the static import scan. The scan is a
++supplementary structural observation about D's release module source, not proof of
++the B adapter's controlled generation path.
++
++## 9. ADR-001 scope
++
++ADR-001 is `accepted-limited-scope` for the current D slice 1, the C→D projection
++boundary and the B→D generation boundary. This test-preparation draft:
++
++- exercises only the C→D read model and D's release decision;
++- does not change the ADR, the shared contracts, the B adapter or any permission;
++- does not approve an implementation PR, a merge, a real provider/model call, or any
++  future ADR extension;
++- does not treat the student's approval of this two-file test preparation as test-
++  commit approval or source-implementation approval.
++
++The release gate is within D's existing answer/publication responsibility. The test
++does not expand ADR-001 to E persistence, B generation internals, or application
++orchestration.
++
++## 10. What still requires A, C, E and application coordination
++
++| Boundary | Still required | This test preparation does not provide |
++|---|---|---|
++| A | A current-snapshot pointer and an atomic snapshot read; real managed source files | Real A state; tests use synthetic captured snapshots |
++| C | Authentic human ledger commands, full replay and concurrent revision changes during a check | Human approval; tests use a real synthetic ledger in `tmp_path` |
++| E | Report persistence, history and the final freshness recheck under the single-writer boundary | Any persistence decision; D's maximum is blocked `PUBLICATION_COMMIT_UNAVAILABLE` |
++| B | Controlled generation, raw-output/citation mapping, actual sent payload and zero-attempt accounting | Generation or pagination; outside the test scope |
++| Application orchestration | Atomic A+C capture, release transaction or compare-and-swap, single-writer critical section | An atomic snapshot or release transaction; the gate checks only one captured bundle |
++
++## 11. Verification status: measured versus delegated
++
++This agent did **not** execute pytest, Ruff, mypy, the schema gate or any Git command
++in this session. No test result, pass, collection count or exit code is claimed.
++
++| Check | Status in this session | Notes |
++|---|---|---|
++| Source/document review | Performed by the agent | Read `AGENTS.md`, `Prompt.md`, module-D notes, contracts, requirements, ADR-001, integration contract, existing D/C tests and C service |
++| Targeted pytest for this file | **NOT_RUN**; delegated to supervisor | Expected RED at the explicit prerequisite assertion |
++| Legacy D/C regression (`test_answer.py`, `test_review.py`) | **NOT_RUN**; delegated | No source or existing-test changes in this session |
++| Paired offline baseline (`test/offline`) | **NOT_RUN**; delegated | No baseline result is claimed |
++| Configured Ruff | **NOT_RUN**; delegated | Test file is intentionally Ruff-shaped; not measured |
++| mypy | **NOT_RUN**; unchanged `src/` | No `src/` change; not part of this delegated set |
++| Schema gate | **NOT_RUN**; unchanged contract/schema | No contract or schema change; not part of this delegated set |
++| Source/scope integrity | **NOT_RUN**; delegated | Only the two authorized files were written by this agent |
++
++Delegated offline commands for the supervisor (relative to the project root):
++
++```sh
++.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_answer_release.py
++.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_answer.py test/offline/test_review.py
++.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline
++.venv/bin/python -m ruff check --config papertrace.ruff.toml src/papertrace test/offline scripts
++```
++
++The supervisor should also check that the diff contains exactly the two authorized
++paths and that no `src/`, contract, CI, ADR, AI-log, permission or Git setting changed.
++
++Some non-target reads (directory listings, a local `conftest.py` and the initialization
++status file) were denied by the native permission boundary during authoring. The agent
++did not bypass those denials. Neither authorized target file was blocked.
++
++### Intended first failure
++
++With the current base and no `papertrace.answer.release`, the first collected test,
++`test_release_gate_module_prerequisite`, fails through the explicit prerequisite
++assertion:
++
++```text
++expected RED: proposed module papertrace.answer.release is not implemented
++(approved test-preparation stage); no fallback is used
++```
++
++Every other case fails through the same helper, not through a collection error. A
++`ModuleNotFoundError` for the leaf or its `papertrace.answer` parent is the only case
++converted into this explicit assertion; unrelated transitive import errors propagate.
++
++## 12. Review notes and open decisions
++
++1. **Evidence-stage order.** The draft matrix checks provenance of a draft-claimed
++   record before membership in the current accepted set, so
++   `EVIDENCE_PROVENANCE_INVALID` and `EVIDENCE_SCOPE_MISMATCH` are distinguishable.
++   A reviewer should confirm this order is the intended reading of "check evidence
++   then citation membership". If membership is intended first, the foreign-provenance
++   runtime negative would instead return `EVIDENCE_SCOPE_MISMATCH`, and the test should
++   be changed before implementation.
++2. **One clock value per check.** The all-pass test asserts one clock call and the
++   sequential test asserts one call per check across three checks, each with a decision
++   time equal to the injected fixed clock. If the intended gate reads the clock more
++   than once per check, these assertions are too strict.
++3. **Decision token binding.** The tests assert that blocked decisions carry the
++   draft's claimed revision/digest, not the current projection's. This is the
++   contract reading of a decision bound to the specific draft.
++4. **`verify_current` boundary.** D does not call C's `verify_current`; it compares the
++   validated revision/digest from the one captured projection. The trap asserts this
++   call count is zero. A reviewer should confirm this is the intended non-CAS scope.
++5. **Fresh-interpreter isolation.** The isolation test runs a child interpreter from
++   the project's `src` import root; it does not mutate the test process's `sys.path`,
++   `sys.modules` or environment. It observes import-time PaperQA isolation only, not
++   runtime behavior.
++6. **No E persistence.** The all-pass outcome is intentionally blocked. If a later
++   slice adds a release transaction, that is a new plan and new approval, not a change
++   to this matrix.
++7. **Decision time for early blocks.** The shared assertion helper expects every
++   returned decision, including `DRAFT_NOT_RELEASABLE` and early blocked stages, to use
++   the injected clock time. If a different time source is intended for non-generated
++   drafts, that assertion is too strict.
++
++## 13. Agent/model disclosure and proposed AI-use log entry
++
++Factual disclosure:
++
++- Tool/session: OpenCode desktop session, agent role `papertrace-build-D`
++  (test-preparation stage).
++- Runtime model label: "DeepSeek V4.1 Flash 1017" (provider `deepseek`; model ID
++  `deepseek-flash`), not independently verified by this project.
++- The agent read project documents, wrote only the two authorized files, and made no
++  `src/` edit, commit, push, merge, network call, product-model call or delegation.
++- The supervising student approved the two-file test-preparation step for the reviewed
++  release-check plan. This is not the independent test-commit approval, does not prove
++  code correctness, and does not authorize source implementation.
++- The supervisor is delegated to run the offline checks; this record does not claim
++  those checks were run by the agent.
++
++Proposed entry for the shared AI-use log, **not applied**; the shared log is outside
++this edit scope and awaits its editor:
++
++```yaml
++- entry_id: D-RELEASE-TESTPREP-20261123-01
++  timestamp: null  # exact time not recorded; entry date 2026-11-23
++  tool: OpenCode desktop session, agent role papertrace-build-D (test-preparation stage)
++  model: deepseek-flash (provider deepseek; runtime label "DeepSeek V4.1 Flash 1017", not independently verified)
++  purpose: Offline release-gate tests and design record for module D; no src implementation
++  scope:
++  - test/offline/test_answer_release.py
++  - docs/team/designs/module-D/20261123-d-release-gate-plan.md
++  status: local-test-proposal-verified-at-prerequisite-awaiting-exact-commit-approval
++  verification:
++  - Not executed by the agent; delegated to the supervisor
++  limitations:
++  - Not an independent test-commit approval
++  - Not a real human approval, product-model evaluation or production security proof
++  - No src/contract/CI/ADR/AI-log/permission/Git changes
++```
++
++## 14. Limitations and non-claims
++
++- The test module imports only the standard library, `pytest` and `pydantic` at
++  module level; all `papertrace` modules are resolved lazily inside tests, so
++  collection remains safe before `papertrace.answer.release` exists.
++- The supervisor measured the prerequisite RED below. Behavior verification requires
++  the implementation. Independent approval applies to the exact published test commit.
++- The gate checks one captured bundle. It does not prove that A and C were read
++  atomically, that the bundle was fresh at the instant of a later E write, or that a
++  release transaction exists.
++- The real C ledger tests use synthetic reviewers, reasons and decisions. They do not
++  represent a real human review or prove C's authenticity guarantees.
++- The import-isolation test is a structural/supplementary observation, not proof that
++  a future generation adapter makes zero outbound attempts.
++- D does not produce `released` in this slice and does not decide E persistence.
++- No semantic faithfulness, relevance or model-quality claim is made.
++
++## 15. Revision record
++
++| Date | Change |
++|---|---|
++| 2026-11-23 | Initial test-preparation draft: matrix, test inventory, invariant mapping, ADR-001 scope, A/C/E coordination, factual verification status |
++
++
++## 16. Supervisor verification of the final test draft
++
++The OpenCode authoring session ended before running checks. The supervisor tested SHA256
++`96c744a2190afdb9e3bd90d68d171e8b65704fe882598237b1a2e422ac05e3f9` using the existing project interpreter and disabled test sockets. The
++assembled base was `ab2df44c575536f9ef5991bc0dfb6bf42b34168c`. A fresh source-free
++archive used `f26e4fc2768de44da556b204295c2dfa2b94f10c`.
++
++| Check | Measured result |
++|---|---|
++| Full offline collection on each base | 456 collected with zero collection errors |
++| Target run on each base | All 29 failed at the explicit missing `papertrace.answer.release` prerequisite |
++| Assembled offline suite | 421 passed, 33 failed, 2 skipped |
++| Assembled paired baseline | 421 passed, 4 failed, 2 skipped. The original 427 nodes kept the same outcomes |
++| Configured Ruff on the new file | Passed on both bases |
++| Full configured Ruff | Existing `scripts/paperqa_smoke.py:37` I001 |
++
++A temporary fixture probe reached the `check` call boundary in all 26 behavior cases and
++stopped there. The probe verified fixture construction. `ReleaseGate` behavior remains
++unmeasured. The assembled baseline failures were four local configuration contract
++assertions. HEAD, index entries and all 349 protected tracked files matched preflight.
++
++The next reviewable delivery is a test-only commit. A student who did not implement
++these tests must approve that exact commit before source implementation begins.
+diff --git a/test/offline/test_answer_release.py b/test/offline/test_answer_release.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..8d0954c215050f6350838056b1bd88e7eb05ac11
+--- /dev/null
++++ b/test/offline/test_answer_release.py
+@@ -0,0 +1,1201 @@
++"""Module D release gate: deterministic freshness and traceability checks.
++
++Traceability: FR-D-01, FR-D-02, INV-01, INV-02, INV-03, INV-04, QA-01,
++offline COST-01. The proposed D-local interface is fixed in
++``docs/team/designs/module-D/20261123-d-release-gate-plan.md``.
++
++This is a test-preparation artifact. ``papertrace.answer.release`` does not
++exist yet, so every case fails through ``release_module()`` with the explicit
++prerequisite assertion instead of a collection error. No product model, network,
++human approval, B generation, pagination or E publishing is exercised.
++"""
++
++from __future__ import annotations
++
++import ast
++import subprocess
++import sys
++from collections.abc import Callable, Sequence
++from dataclasses import dataclass, field
++from datetime import datetime, timezone
++from functools import lru_cache
++from hashlib import sha256
++from importlib import import_module
++from pathlib import Path
++from types import SimpleNamespace
++from typing import Any
++
++import pytest
++from pydantic import ValidationError
++
++QUESTION_ID = "q-synthetic-release"
++OTHER_QUESTION_ID = "q-synthetic-release-other"
++ANSWER_ID = "ans-synthetic-release"
++REVIEWER = "reviewer-SYNTHETIC"
++REASON = "synthetic offline release-gate fixture; not a real human approval"
++CORPUS_TIME = datetime(2026, 11, 23, 0, 0, tzinfo=timezone.utc)
++GENERATED_AT = datetime(2026, 11, 23, 11, 0, tzinfo=timezone.utc)
++CHECK_TIME = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
++DIGEST_ONE = "a" * 64
++DIGEST_TWO = "b" * 64
++PROJECT_ROOT = Path(__file__).resolve().parents[2]
++
++_DOC_A_TEXT = (
++    "Synthetic release fixture A.\n"
++    "The synthetic resonance cell stores 12 units of daylight energy.\n"
++    "Only synthetic text is used in this offline test.\n"
++)
++_DOC_B_TEXT = (
++    "Synthetic release fixture B.\n"
++    "The synthetic resonance cell releases 3 units of daylight energy per cycle.\n"
++    "Only synthetic text is used in this offline test.\n"
++)
++_DOC_C_TEXT = (
++    "Synthetic release fixture C.\n"
++    "The synthetic control cell records no daylight energy transfer.\n"
++    "Only synthetic text is used in this offline test.\n"
++)
++
++_EXPECTED_MISSING = ("papertrace.answer", "papertrace.answer.release")
++
++
++# --------------------------------------------------------------------------- #
++# Lazy imports: collection is safe before D's release module exists.
++# --------------------------------------------------------------------------- #
++def release_module() -> Any:
++    """Resolve the future release module; only its exact absence is a RED assert."""
++    try:
++        module = import_module("papertrace.answer.release")
++    except ModuleNotFoundError as error:
++        if error.name in _EXPECTED_MISSING:
++            pytest.fail(
++                "expected RED: proposed module papertrace.answer.release is not "
++                "implemented (approved test-preparation stage); no fallback is used"
++            )
++        raise
++    return module
++
++
++def release_symbol(name: str) -> Any:
++    value = getattr(release_module(), name, None)
++    assert value is not None, f"proposed Module D release interface {name!r} is missing"
++    return value
++
++
++def contract_symbol(name: str) -> Any:
++    return getattr(import_module("papertrace.contracts"), name)
++
++
++def answer_symbol(name: str) -> Any:
++    return getattr(import_module("papertrace.answer"), name)
++
++
++def review_symbol(name: str) -> Any:
++    return getattr(import_module("papertrace.review"), name)
++
++
++# --------------------------------------------------------------------------- #
++# Inline synthetic contracts and a real C ledger.
++# --------------------------------------------------------------------------- #
++def make_document(
++    text: str, *, document_id: str, title: str, source_name: str
++) -> Any:
++    return contract_symbol("DocumentVersion")(
++        schema_version=1,
++        document_id=document_id,
++        version_sha256=sha256(text.encode("utf-8")).hexdigest(),
++        title=title,
++        source_name=source_name,
++        status="ready",
++    )
++
++
++def make_evidence(
++    snapshot: Any,
++    document: Any,
++    text: str,
++    *,
++    chunk_id: str,
++    line_number: int = 2,
++) -> Any:
++    return contract_symbol("EvidenceRecord")(
++        schema_version=1,
++        snapshot_id=snapshot.snapshot_id,
++        document_id=document.document_id,
++        version_sha256=document.version_sha256,
++        locator=contract_symbol("SourceLocator")(
++            schema_version=1,
++            line_start=line_number,
++            line_end=line_number,
++            chunk_id=chunk_id,
++            parser_name="papertrace-synthetic",
++            parser_version="1",
++        ),
++        excerpt=text.splitlines()[line_number - 1],
++        retrieved_at=CORPUS_TIME,
++    )
++
++
++@lru_cache(maxsize=1)
++def synthetic_corpus() -> tuple[Any, Any, Any, Any, Any]:
++    doc_a = make_document(
++        _DOC_A_TEXT,
++        document_id="doc-synthetic-release-a",
++        title="Synthetic release corpus A",
++        source_name="synthetic-release-a.txt",
++    )
++    doc_b = make_document(
++        _DOC_B_TEXT,
++        document_id="doc-synthetic-release-b",
++        title="Synthetic release corpus B",
++        source_name="synthetic-release-b.txt",
++    )
++    snapshot = contract_symbol("CorpusSnapshot")(
++        schema_version=1, documents=(doc_a, doc_b), created_at=CORPUS_TIME
++    )
++    evidence_a = make_evidence(
++        snapshot, doc_a, _DOC_A_TEXT, chunk_id="chunk-release-a-2"
++    )
++    evidence_b = make_evidence(
++        snapshot, doc_b, _DOC_B_TEXT, chunk_id="chunk-release-b-2"
++    )
++    return snapshot, doc_a, doc_b, evidence_a, evidence_b
++
++
++@lru_cache(maxsize=1)
++def foreign_snapshot() -> tuple[Any, Any]:
++    doc_c = make_document(
++        _DOC_C_TEXT,
++        document_id="doc-synthetic-release-c",
++        title="Synthetic release corpus C",
++        source_name="synthetic-release-c.txt",
++    )
++    snapshot = contract_symbol("CorpusSnapshot")(
++        schema_version=1, documents=(doc_c,), created_at=CORPUS_TIME
++    )
++    evidence_c = make_evidence(
++        snapshot, doc_c, _DOC_C_TEXT, chunk_id="chunk-release-c-2"
++    )
++    return snapshot, evidence_c
++
++
++def make_draft(
++    *,
++    snapshot: Any,
++    approved: Sequence[str],
++    sent: Sequence[str],
++    citation: Sequence[str],
++    review_revision: int,
++    review_digest: str,
++    status: str = "draft",
++    body: str = "Synthetic answer body for the offline release gate.",
++    refusal_reason: str | None = None,
++    question_id: str = QUESTION_ID,
++    answer_id: str = ANSWER_ID,
++) -> Any:
++    return contract_symbol("AnswerDraft")(
++        schema_version=1,
++        answer_id=answer_id,
++        snapshot_id=snapshot.snapshot_id,
++        question_id=question_id,
++        review_revision=review_revision,
++        review_digest=review_digest,
++        approved_evidence_ids=tuple(approved),
++        sent_evidence_ids=tuple(sent),
++        citation_evidence_ids=tuple(citation),
++        status=status,
++        body=body,
++        refusal_reason=refusal_reason,
++        generated_at=GENERATED_AT,
++    )
++
++
++@dataclass(frozen=True)
++class Projection:
++    """Structurally valid stand-in for C's read-only projection."""
++
++    snapshot_id: str
++    question_id: str
++    revision: int
++    digest: str
++    accepted_evidence_ids: tuple[str, ...]
++    events: tuple[object, ...] = ()
++
++
++def projection_for(
++    snapshot: Any,
++    *,
++    revision: int = 1,
++    digest: str = DIGEST_ONE,
++    accepted: Sequence[str] = (),
++    question_id: str = QUESTION_ID,
++    snapshot_id: str | None = None,
++) -> Projection:
++    return Projection(
++        snapshot_id=snapshot.snapshot_id if snapshot_id is None else snapshot_id,
++        question_id=question_id,
++        revision=revision,
++        digest=digest,
++        accepted_evidence_ids=tuple(accepted),
++        events=(object(),) if revision > 0 else (),
++    )
++
++
++class FixedClock:
++    """Deterministic check clock; counts calls for the one-time-per-check claim."""
++
++    def __init__(self, value: datetime = CHECK_TIME) -> None:
++        self.value = value
++        self.calls = 0
++
++    def __call__(self) -> datetime:
++        self.calls += 1
++        return self.value
++
++
++def make_gate(current: object, clock: Any | None = None) -> Any:
++    return release_symbol("ReleaseGate")(
++        current=current,
++        clock=FixedClock() if clock is None else clock,
++    )
++
++
++def make_real_ledger(root: Path, snapshot: Any, evidence: Sequence[Any]) -> Any:
++    return review_symbol("ReviewLedger")(
++        ledger_root=root,
++        snapshot=snapshot,
++        candidates=tuple(evidence),
++        clock=FixedClock(GENERATED_AT),
++    )
++
++
++def commit(
++    ledger: Any,
++    evidence_id: str,
++    *,
++    action: str,
++    expected_revision: int,
++    question_id: str = QUESTION_ID,
++) -> Any:
++    intent = ledger.prepare_decision(
++        question_id=question_id,
++        evidence_id=evidence_id,
++        action=action,
++        reviewer_ref=REVIEWER,
++        reason=REASON,
++        expected_revision=expected_revision,
++        command_id=f"cmd-{action}-{expected_revision:04d}",
++    )
++    return ledger.commit_decision(intent)
++
++
++@dataclass
++class LedgerProjectionPort:
++    ledger: Any
++
++    def read_projection(self, question_id: str) -> Any:
++        return self.ledger.projection(question_id)
++
++
++# --------------------------------------------------------------------------- #
++# Current ports and projection traps.
++# --------------------------------------------------------------------------- #
++@dataclass
++class FixedCurrent:
++    bundle: object
++    reads: list[str] = field(default_factory=list)
++
++    def read_current(self, question_id: str) -> object:
++        self.reads.append(question_id)
++        if isinstance(self.bundle, BaseException):
++            raise self.bundle
++        return self.bundle
++
++
++@dataclass
++class SequenceCurrent:
++    bundles: Sequence[object]
++    reads: list[str] = field(default_factory=list)
++
++    def read_current(self, question_id: str) -> object:
++        self.reads.append(question_id)
++        index = min(len(self.reads) - 1, len(self.bundles) - 1)
++        bundle = self.bundles[index]
++        if isinstance(bundle, BaseException):
++            raise bundle
++        return bundle
++
++
++@dataclass
++class LedgerCurrent:
++    ledger: Any
++    snapshot: Any
++    evidence: tuple[Any, ...]
++    reads: list[str] = field(default_factory=list)
++
++    def read_current(self, question_id: str) -> object:
++        self.reads.append(question_id)
++        return (self.snapshot, self.ledger.projection(question_id), self.evidence)
++
++
++@dataclass
++class NeverReadCurrent:
++    reads: list[str] = field(default_factory=list)
++
++    def read_current(self, question_id: str) -> object:
++        self.reads.append(question_id)
++        raise AssertionError("current must not be read before the draft is releasable")
++
++
++class ExplodingProjection:
++    """Fails if the gate touches the projection before the snapshot check."""
++
++    def __getattr__(self, name: str) -> object:
++        raise AssertionError(
++            f"projection attribute {name!r} read before snapshot scope check"
++        )
++
++
++class TrapProjection:
++    """Returns a different value on every read to expose duplicate reads."""
++
++    def __init__(
++        self,
++        *,
++        snapshot_id: str,
++        question_id: str,
++        revisions: Sequence[int],
++        digests: Sequence[str],
++        accepted: Sequence[Sequence[str]],
++        events: Sequence[Sequence[object]],
++    ) -> None:
++        self._snapshot_ids = (snapshot_id,)
++        self._question_ids = (question_id,)
++        self._revisions = tuple(revisions)
++        self._digests = tuple(digests)
++        self._accepted = tuple(tuple(item) for item in accepted)
++        self._events = tuple(tuple(item) for item in events)
++        self.read_counts = {
++            name: 0
++            for name in (
++                "revision",
++                "digest",
++                "accepted_evidence_ids",
++                "snapshot_id",
++                "question_id",
++                "events",
++            )
++        }
++        self.verify_calls = 0
++
++    def _next(self, name: str, values: Sequence[Any]) -> Any:
++        index = min(self.read_counts[name], len(values) - 1)
++        self.read_counts[name] += 1
++        return values[index]
++
++    @property
++    def snapshot_id(self) -> str:
++        return self._next("snapshot_id", self._snapshot_ids)
++
++    @property
++    def question_id(self) -> str:
++        return self._next("question_id", self._question_ids)
++
++    @property
++    def revision(self) -> int:
++        return self._next("revision", self._revisions)
++
++    @property
++    def digest(self) -> str:
++        return self._next("digest", self._digests)
++
++    @property
++    def accepted_evidence_ids(self) -> tuple[str, ...]:
++        return self._next("accepted_evidence_ids", self._accepted)
++
++    @property
++    def events(self) -> tuple[object, ...]:
++        return self._next("events", self._events)
++
++    def verify_current(self, *args: object, **kwargs: object) -> None:
++        self.verify_calls += 1
++        raise AssertionError("release gate must not call verify_current")
++
++
++# --------------------------------------------------------------------------- #
++# Assertion helpers.
++# --------------------------------------------------------------------------- #
++def assert_blocked(
++    decision: Any,
++    *,
++    reason: str,
++    flags: tuple[bool, bool, bool, bool, bool],
++) -> None:
++    assert decision.status == "blocked"
++    assert decision.status != "released"
++    assert decision.reason_codes == (reason,)
++    actual = (
++        decision.snapshot_check_passed,
++        decision.review_check_passed,
++        decision.evidence_check_passed,
++        decision.citation_check_passed,
++        decision.answer_check_passed,
++    )
++    assert actual == flags, f"unexpected check flags for {reason}: {actual!r}"
++    assert decision.decided_at == CHECK_TIME
++
++
++def chained_cause(error: BaseException) -> BaseException | None:
++    return error.__cause__ or error.__context__
++
++
++def assert_input_error(
++    call: Callable[[], Any], *, cause: type[BaseException] | None = None
++) -> Any:
++    with pytest.raises(release_symbol("ReleaseInputError")) as excinfo:
++        call()
++    if cause is not None:
++        assert isinstance(chained_cause(excinfo.value), cause)
++    return excinfo.value
++
++
++def valid_draft_for(projection: Any, snapshot: Any, evidence_id: str) -> Any:
++    return make_draft(
++        snapshot=snapshot,
++        approved=(evidence_id,),
++        sent=(evidence_id,),
++        citation=(evidence_id,),
++        review_revision=projection.revision,
++        review_digest=projection.digest,
++    )
++
++
++# --------------------------------------------------------------------------- #
++# Prerequisite: the future module and its two public names.
++# --------------------------------------------------------------------------- #
++def test_release_gate_module_prerequisite() -> None:
++    """The only explicit prerequisite assertion: exact module absence is RED."""
++    module = release_module()
++    assert getattr(module, "ReleaseGate", None) is not None
++    assert getattr(module, "ReleaseInputError", None) is not None
++
++
++# --------------------------------------------------------------------------- #
++# 1. Contract revalidation and non-draft gate.
++# --------------------------------------------------------------------------- #
++def test_malformed_instantiated_draft_raises_contract_validation_error() -> None:
++    """FR-D-02/QA-01: revalidate before any trusted read, even for instances."""
++    release_module()
++    snapshot, _, _, evidence_a, _ = synthetic_corpus()
++    draft_type = contract_symbol("AnswerDraft")
++    malformed = draft_type.model_construct(
++        schema_version=1,
++        answer_id=ANSWER_ID,
++        snapshot_id=snapshot.snapshot_id,
++        question_id=QUESTION_ID,
++        review_revision=0,
++        review_digest=DIGEST_ONE,
++        approved_evidence_ids=(evidence_a.evidence_id,),
++        sent_evidence_ids=(evidence_a.evidence_id,),
++        citation_evidence_ids=(evidence_a.evidence_id,),
++        status="draft",
++        body="Synthetic body.",
++        refusal_reason=None,
++        generated_at=GENERATED_AT,
++    )
++    assert isinstance(malformed, draft_type)
++    with pytest.raises(ValidationError):
++        draft_type.model_validate(malformed)
++
++    current = NeverReadCurrent()
++    with pytest.raises(ValidationError) as excinfo:
++        make_gate(current).check(draft=malformed)
++    assert not isinstance(excinfo.value, release_symbol("ReleaseInputError"))
++    assert current.reads == []
++
++
++@pytest.mark.parametrize("legacy_status", ["abstained", "failed"])
++def test_legacy_answer_service_result_blocks_without_reading_current(
++    tmp_path: Path, legacy_status: str
++) -> None:
++    """FR-D-01/INV-01: a real legacy non-draft is not releasable; zero reads."""
++    release_module()
++    snapshot, _, _, evidence_a, evidence_b = synthetic_corpus()
++    ledger = make_real_ledger(tmp_path, snapshot, (evidence_a, evidence_b))
++    request = answer_symbol("AnswerRequest")(
++        snapshot=snapshot,
++        question_id=QUESTION_ID,
++        answer_id=ANSWER_ID,
++        requested_at=GENERATED_AT,
++        evidence=(evidence_a, evidence_b),
++    )
++    if legacy_status == "failed":
++        projection = commit(
++            ledger, evidence_a.evidence_id, action="accept", expected_revision=0
++        )
++        assert projection.accepted_evidence_ids == (evidence_a.evidence_id,)
++    service = answer_symbol("AnswerService")(
++        projections=LedgerProjectionPort(ledger)
++    )
++    draft = service.prepare(request)
++    assert draft.status == legacy_status
++
++    current = NeverReadCurrent()
++    decision = make_gate(current).check(draft=draft)
++    assert_blocked(
++        decision, reason="DRAFT_NOT_RELEASABLE", flags=(False, False, False, False, False)
++    )
++    assert decision.answer_id == draft.answer_id
++    assert decision.snapshot_id == draft.snapshot_id
++    assert decision.question_id == draft.question_id
++    assert decision.review_revision == draft.review_revision
++    assert decision.review_digest == draft.review_digest
++    assert current.reads == []
++
++
++# --------------------------------------------------------------------------- #
++# 2. All checks pass: D still does not release; E owns persistence.
++# --------------------------------------------------------------------------- #
++def test_all_checks_pass_blocks_with_publication_commit_unavailable(
++    tmp_path: Path,
++) -> None:
++    """FR-D-02/INV-04: all five checks pass but D never returns released."""
++    release_module()
++    snapshot, _, _, evidence_a, evidence_b = synthetic_corpus()
++    ledger = make_real_ledger(tmp_path, snapshot, (evidence_a, evidence_b))
++    projection = commit(
++        ledger, evidence_a.evidence_id, action="accept", expected_revision=0
++    )
++    draft = valid_draft_for(projection, snapshot, evidence_a.evidence_id)
++    current = FixedCurrent((snapshot, projection, (evidence_a, evidence_b)))
++    clock = FixedClock()
++    gate = make_gate(current, clock)
++    ledger_bytes = {path.name: path.read_bytes() for path in tmp_path.glob("*.jsonl")}
++    files_before = sorted(path.name for path in tmp_path.iterdir())
++    draft_before = draft.model_dump()
++
++    decision = gate.check(draft=draft)
++
++    assert_blocked(
++        decision,
++        reason="PUBLICATION_COMMIT_UNAVAILABLE",
++        flags=(True, True, True, True, True),
++    )
++    release_decision_type = contract_symbol("ReleaseDecision")
++    assert isinstance(decision, release_decision_type)
++    assert release_decision_type.model_validate_json(decision.model_dump_json()) == decision
++    assert decision.answer_id == draft.answer_id
++    assert decision.snapshot_id == draft.snapshot_id
++    assert decision.question_id == draft.question_id
++    assert decision.review_revision == draft.review_revision
++    assert decision.review_digest == draft.review_digest
++    assert decision.decided_at == CHECK_TIME
++    assert clock.calls == 1
++    assert current.reads == [QUESTION_ID]
++    assert draft.model_dump() == draft_before
++    assert {path.name: path.read_bytes() for path in tmp_path.glob("*.jsonl")} == ledger_bytes
++    assert sorted(path.name for path in tmp_path.iterdir()) == files_before
++
++
++# --------------------------------------------------------------------------- #
++# 3. Snapshot, review, evidence and citation stage negatives.
++# --------------------------------------------------------------------------- #
++def test_snapshot_scope_mismatch_blocks_before_projection_assessment() -> None:
++    """FR-D-02/INV-04: snapshot identity is compared before trusted projection reads."""
++    release_module()
++    snapshot, _, _, evidence_a, _ = synthetic_corpus()
++    foreign, foreign_evidence = foreign_snapshot()
++    draft = make_draft(
++        snapshot=snapshot,
++        approved=(evidence_a.evidence_id,),
++        sent=(evidence_a.evidence_id,),
++        citation=(evidence_a.evidence_id,),
++        review_revision=1,
++        review_digest=DIGEST_ONE,
++    )
++    current = FixedCurrent((foreign, ExplodingProjection(), (foreign_evidence,)))
++
++    decision = make_gate(current).check(draft=draft)
++
++    assert_blocked(
++        decision,
++        reason="SNAPSHOT_SCOPE_MISMATCH",
++        flags=(False, False, False, False, True),
++    )
++    assert decision.snapshot_id == draft.snapshot_id
++    assert decision.review_revision == draft.review_revision
++    assert decision.review_digest == draft.review_digest
++    assert current.reads == [QUESTION_ID]
++
++
++@pytest.mark.parametrize("scope_case", ["snapshot", "question"])
++def test_projection_scope_mismatch_maps_to_review_scope_mismatch(
++    scope_case: str,
++) -> None:
++    """FR-D-02/INV-04: ProjectionScopeMismatchError becomes the blocked outcome."""
++    release_module()
++    snapshot, _, _, evidence_a, _ = synthetic_corpus()
++    foreign, _ = foreign_snapshot()
++    if scope_case == "snapshot":
++        projection = projection_for(snapshot, snapshot_id=foreign.snapshot_id)
++    else:
++        projection = projection_for(snapshot, question_id=OTHER_QUESTION_ID)
++    draft = make_draft(
++        snapshot=snapshot,
++        approved=(evidence_a.evidence_id,),
++        sent=(evidence_a.evidence_id,),
++        citation=(evidence_a.evidence_id,),
++        review_revision=projection.revision,
++        review_digest=projection.digest,
++    )
++    current = FixedCurrent((snapshot, projection, (evidence_a,)))
++
++    decision = make_gate(current).check(draft=draft)
++
++    assert_blocked(
++        decision,
++        reason="REVIEW_SCOPE_MISMATCH",
++        flags=(True, False, False, False, True),
++    )
++    assert current.reads == [QUESTION_ID]
++
++
++def test_review_revision_is_checked_before_digest(tmp_path: Path) -> None:
++    """FR-D-02/INV-04: revision first, then digest; both use validated tokens."""
++    release_module()
++    snapshot, _, _, evidence_a, evidence_b = synthetic_corpus()
++    ledger = make_real_ledger(tmp_path, snapshot, (evidence_a, evidence_b))
++    first = commit(ledger, evidence_a.evidence_id, action="accept", expected_revision=0)
++    draft_one = valid_draft_for(first, snapshot, evidence_a.evidence_id)
++    second = commit(ledger, evidence_a.evidence_id, action="exclude", expected_revision=1)
++    assert second.revision == 2
++    assert second.accepted_evidence_ids == ()
++    current = LedgerCurrent(ledger, snapshot, (evidence_a, evidence_b))
++    gate = make_gate(current)
++
++    stale = gate.check(draft=draft_one)
++    assert_blocked(
++        stale,
++        reason="REVIEW_REVISION_STALE",
++        flags=(True, False, False, False, True),
++    )
++    assert stale.review_revision == draft_one.review_revision
++    assert stale.review_digest == draft_one.review_digest
++
++    digest_only = make_draft(
++        snapshot=snapshot,
++        approved=(evidence_a.evidence_id,),
++        sent=(evidence_a.evidence_id,),
++        citation=(evidence_a.evidence_id,),
++        review_revision=second.revision,
++        review_digest=first.digest,
++    )
++    mismatched = gate.check(draft=digest_only)
++    assert_blocked(
++        mismatched,
++        reason="REVIEW_DIGEST_MISMATCH",
++        flags=(True, False, False, False, True),
++    )
++    assert mismatched.review_revision == digest_only.review_revision
++    assert mismatched.review_digest == digest_only.review_digest
++    assert current.reads == [QUESTION_ID, QUESTION_ID]
++
++
++@pytest.mark.parametrize(
++    ("action", "with_citation"),
++    [("reset", False), ("exclude", True)],
++    ids=["reset-with-empty-citation", "exclude-with-citation"],
++)
++def test_historical_approved_id_outside_new_trusted_set_is_evidence_scope(
++    tmp_path: Path, action: str, with_citation: bool
++) -> None:
++    """FR-D-02/INV-04: a structurally valid stale approved set fails evidence scope."""
++    release_module()
++    snapshot, _, _, evidence_a, evidence_b = synthetic_corpus()
++    ledger = make_real_ledger(tmp_path, snapshot, (evidence_a, evidence_b))
++    commit(ledger, evidence_a.evidence_id, action="accept", expected_revision=0)
++    projection = commit(
++        ledger, evidence_a.evidence_id, action=action, expected_revision=1
++    )
++    assert projection.accepted_evidence_ids == ()
++    citation = (evidence_a.evidence_id,) if with_citation else ()
++    draft = make_draft(
++        snapshot=snapshot,
++        approved=(evidence_a.evidence_id,),
++        sent=(evidence_a.evidence_id,),
++        citation=citation,
++        review_revision=projection.revision,
++        review_digest=projection.digest,
++    )
++    current = FixedCurrent((snapshot, projection, (evidence_a, evidence_b)))
++
++    decision = make_gate(current).check(draft=draft)
++
++    assert_blocked(
++        decision,
++        reason="EVIDENCE_SCOPE_MISMATCH",
++        flags=(True, True, False, False, True),
++    )
++    assert decision.review_revision == projection.revision
++    assert decision.review_digest == projection.digest
++    assert current.reads == [QUESTION_ID]
++
++
++def test_draft_claimed_foreign_provenance_is_evidence_provenance_invalid(
++    tmp_path: Path,
++) -> None:
++    """FR-D-02/INV-02: claimed evidence with foreign provenance is not traceable."""
++    release_module()
++    snapshot, _, _, evidence_a, evidence_b = synthetic_corpus()
++    foreign, foreign_evidence = foreign_snapshot()
++    assert foreign.snapshot_id != snapshot.snapshot_id
++    ledger = make_real_ledger(tmp_path, snapshot, (evidence_a, evidence_b))
++    projection = commit(
++        ledger, evidence_a.evidence_id, action="accept", expected_revision=0
++    )
++    draft = make_draft(
++        snapshot=snapshot,
++        approved=(foreign_evidence.evidence_id,),
++        sent=(foreign_evidence.evidence_id,),
++        citation=(foreign_evidence.evidence_id,),
++        review_revision=projection.revision,
++        review_digest=projection.digest,
++    )
++    current = FixedCurrent(
++        (snapshot, projection, (evidence_a, evidence_b, foreign_evidence))
++    )
++
++    decision = make_gate(current).check(draft=draft)
++
++    assert_blocked(
++        decision,
++        reason="EVIDENCE_PROVENANCE_INVALID",
++        flags=(True, True, False, False, True),
++    )
++    assert current.reads == [QUESTION_ID]
++
++
++def test_empty_citation_is_not_traceable(tmp_path: Path) -> None:
++    """FR-D-02/INV-04: an explicit empty-citation draft is blocked, not released."""
++    release_module()
++    snapshot, _, _, evidence_a, evidence_b = synthetic_corpus()
++    ledger = make_real_ledger(tmp_path, snapshot, (evidence_a, evidence_b))
++    projection = commit(
++        ledger, evidence_a.evidence_id, action="accept", expected_revision=0
++    )
++    draft = make_draft(
++        snapshot=snapshot,
++        approved=(evidence_a.evidence_id,),
++        sent=(evidence_a.evidence_id,),
++        citation=(),
++        review_revision=projection.revision,
++        review_digest=projection.digest,
++    )
++    current = FixedCurrent((snapshot, projection, (evidence_a, evidence_b)))
++
++    decision = make_gate(current).check(draft=draft)
++
++    assert_blocked(
++        decision,
++        reason="NO_TRACEABLE_CITATION",
++        flags=(True, True, True, False, True),
++    )
++    assert current.reads == [QUESTION_ID]
++
++
++# --------------------------------------------------------------------------- #
++# 4. Input errors: malformed bundle, projection shape, membership, provenance.
++# --------------------------------------------------------------------------- #
++def test_projection_shape_error_becomes_release_input_error() -> None:
++    """FR-D-02: assess_eligibility shape failure is an input error, not a decision."""
++    release_module()
++    snapshot, _, _, evidence_a, _ = synthetic_corpus()
++    projection = SimpleNamespace(
++        snapshot_id=snapshot.snapshot_id,
++        question_id=QUESTION_ID,
++        digest=DIGEST_ONE,
++        accepted_evidence_ids=(),
++        events=(),
++    )
++    draft = make_draft(
++        snapshot=snapshot,
++        approved=(evidence_a.evidence_id,),
++        sent=(evidence_a.evidence_id,),
++        citation=(evidence_a.evidence_id,),
++        review_revision=1,
++        review_digest=DIGEST_ONE,
++    )
++    current = FixedCurrent((snapshot, projection, (evidence_a,)))
++
++    assert_input_error(
++        lambda: make_gate(current).check(draft=draft),
++        cause=answer_symbol("ProjectionShapeError"),
++    )
++
++    assert current.reads == [QUESTION_ID]
++
++
++def test_unknown_current_accepted_id_becomes_release_input_error() -> None:
++    """FR-D-02: a trusted accepted ID absent from the captured evidence is input error."""
++    release_module()
++    snapshot, _, _, evidence_a, _ = synthetic_corpus()
++    stranger = "ev-" + "f" * 64
++    projection = projection_for(snapshot, accepted=(stranger,))
++    draft = make_draft(
++        snapshot=snapshot,
++        approved=(evidence_a.evidence_id,),
++        sent=(evidence_a.evidence_id,),
++        citation=(evidence_a.evidence_id,),
++        review_revision=projection.revision,
++        review_digest=projection.digest,
++    )
++    current = FixedCurrent((snapshot, projection, (evidence_a,)))
++
++    assert_input_error(
++        lambda: make_gate(current).check(draft=draft),
++        cause=answer_symbol("UnknownAcceptedEvidenceError"),
++    )
++    assert current.reads == [QUESTION_ID]
++
++
++def test_trusted_accepted_foreign_provenance_becomes_release_input_error() -> None:
++    """FR-D-02/INV-02: invalid provenance of current trusted evidence is input error."""
++    release_module()
++    snapshot, _, _, evidence_a, _ = synthetic_corpus()
++    _, foreign_evidence = foreign_snapshot()
++    projection = projection_for(
++        snapshot, accepted=(foreign_evidence.evidence_id,)
++    )
++    draft = make_draft(
++        snapshot=snapshot,
++        approved=(evidence_a.evidence_id,),
++        sent=(evidence_a.evidence_id,),
++        citation=(evidence_a.evidence_id,),
++        review_revision=projection.revision,
++        review_digest=projection.digest,
++    )
++    current = FixedCurrent((snapshot, projection, (evidence_a, foreign_evidence)))
++
++    assert_input_error(
++        lambda: make_gate(current).check(draft=draft),
++        cause=answer_symbol("EvidenceProvenanceError"),
++    )
++    assert current.reads == [QUESTION_ID]
++
++
++@pytest.mark.parametrize(
++    "case",
++    ["two-tuple", "none-evidence", "none-snapshot"],
++)
++def test_malformed_bundle_becomes_release_input_error(case: str) -> None:
++    """FR-D-02: a malformed captured bundle is a typed input error, not a decision."""
++    release_module()
++    snapshot, _, _, evidence_a, _ = synthetic_corpus()
++    projection = projection_for(snapshot, accepted=(evidence_a.evidence_id,))
++    draft = valid_draft_for(projection, snapshot, evidence_a.evidence_id)
++    if case == "two-tuple":
++        captured: object = (snapshot, projection)
++    elif case == "none-evidence":
++        captured = (snapshot, projection, None)
++    else:
++        captured = (None, projection, (evidence_a,))
++    current = FixedCurrent(captured)
++
++    assert_input_error(lambda: make_gate(current).check(draft=draft))
++    assert current.reads == [QUESTION_ID]
++
++
++# --------------------------------------------------------------------------- #
++# 5. Propagation and no fallback.
++# --------------------------------------------------------------------------- #
++@pytest.mark.parametrize(
++    "error",
++    [PermissionError("synthetic permission denied"), OSError("synthetic io failure")],
++    ids=["permission", "oserror"],
++)
++def test_port_errors_propagate_unchanged(error: OSError) -> None:
++    """FR-D-02: port I/O failures propagate as the same object; no draft or fallback."""
++    release_module()
++    snapshot, _, _, evidence_a, _ = synthetic_corpus()
++    draft = make_draft(
++        snapshot=snapshot,
++        approved=(evidence_a.evidence_id,),
++        sent=(evidence_a.evidence_id,),
++        citation=(evidence_a.evidence_id,),
++        review_revision=1,
++        review_digest=DIGEST_ONE,
++    )
++    current = FixedCurrent(error)
++
++    with pytest.raises(type(error)) as excinfo:
++        make_gate(current).check(draft=draft)
++
++    assert excinfo.value is error
++    assert current.reads == [QUESTION_ID]
++
++
++def test_real_corrupted_ledger_propagates_without_repair(tmp_path: Path) -> None:
++    """FR-D-02/INV-04: a real corrupted C ledger propagates; D does not repair it."""
++    release_module()
++    snapshot, _, _, evidence_a, evidence_b = synthetic_corpus()
++    ledger = make_real_ledger(tmp_path, snapshot, (evidence_a, evidence_b))
++    projection = commit(
++        ledger, evidence_a.evidence_id, action="accept", expected_revision=0
++    )
++    draft = valid_draft_for(projection, snapshot, evidence_a.evidence_id)
++    files = sorted(tmp_path.glob("*.jsonl"))
++    assert len(files) == 1
++    path = files[0]
++    path.write_bytes(path.read_bytes()[:-10])
++    before = path.read_bytes()
++    current = LedgerCurrent(ledger, snapshot, (evidence_a, evidence_b))
++
++    with pytest.raises(review_symbol("ReviewLedgerCorrupted")):
++        make_gate(current).check(draft=draft)
++
++    assert current.reads == [QUESTION_ID]
++    assert path.read_bytes() == before
++
++
++def test_gate_does_not_retry_a_malformed_bundle() -> None:
++    """FR-D-02: one captured read; a malformed bundle is not retried or replaced."""
++    release_module()
++    snapshot, _, _, evidence_a, _ = synthetic_corpus()
++    projection = projection_for(snapshot, accepted=(evidence_a.evidence_id,))
++    draft = valid_draft_for(projection, snapshot, evidence_a.evidence_id)
++    current = SequenceCurrent(
++        [
++            (snapshot, projection),
++            (snapshot, projection, (evidence_a,)),
++        ]
++    )
++
++    assert_input_error(lambda: make_gate(current).check(draft=draft))
++    assert current.reads == [QUESTION_ID]
++
++
++def test_gate_uses_only_the_first_captured_bundle() -> None:
++    """FR-D-02/INV-04: no second read for freshness; the captured bundle is final."""
++    release_module()
++    snapshot, _, _, evidence_a, _ = synthetic_corpus()
++    first = projection_for(snapshot, accepted=(evidence_a.evidence_id,))
++    second = projection_for(
++        snapshot,
++        revision=2,
++        digest=DIGEST_TWO,
++        accepted=(),
++    )
++    draft = valid_draft_for(first, snapshot, evidence_a.evidence_id)
++    current = SequenceCurrent(
++        [
++            (snapshot, first, (evidence_a,)),
++            (snapshot, second, (evidence_a,)),
++        ]
++    )
++
++    decision = make_gate(current).check(draft=draft)
++
++    assert_blocked(
++        decision,
++        reason="PUBLICATION_COMMIT_UNAVAILABLE",
++        flags=(True, True, True, True, True),
++    )
++    assert decision.review_revision == first.revision
++    assert decision.review_digest == first.digest
++    assert current.reads == [QUESTION_ID]
++
++
++def test_changing_projection_exposes_duplicate_reads() -> None:
++    """FR-D-02/INV-04: revision, digest and accepted membership are read once."""
++    release_module()
++    snapshot, _, _, evidence_a, _ = synthetic_corpus()
++    trap = TrapProjection(
++        snapshot_id=snapshot.snapshot_id,
++        question_id=QUESTION_ID,
++        revisions=(1, 2),
++        digests=(DIGEST_ONE, DIGEST_TWO),
++        accepted=((evidence_a.evidence_id,), ()),
++        events=((object(),), ()),
++    )
++    draft = make_draft(
++        snapshot=snapshot,
++        approved=(evidence_a.evidence_id,),
++        sent=(evidence_a.evidence_id,),
++        citation=(evidence_a.evidence_id,),
++        review_revision=1,
++        review_digest=DIGEST_ONE,
++    )
++    current = FixedCurrent((snapshot, trap, (evidence_a,)))
++
++    decision = make_gate(current).check(draft=draft)
++
++    assert_blocked(
++        decision,
++        reason="PUBLICATION_COMMIT_UNAVAILABLE",
++        flags=(True, True, True, True, True),
++    )
++    assert decision.review_revision == 1
++    assert decision.review_digest == DIGEST_ONE
++    assert trap.read_counts == {
++        "revision": 1,
++        "digest": 1,
++        "accepted_evidence_ids": 1,
++        "snapshot_id": 1,
++        "question_id": 1,
++        "events": 1,
++    }
++    assert trap.verify_calls == 0
++    assert current.reads == [QUESTION_ID]
++
++
++# --------------------------------------------------------------------------- #
++# 6. Sequential state and immutability of a returned decision.
++# --------------------------------------------------------------------------- #
++def test_sequential_ledger_changes_do_not_mutate_returned_decision(
++    tmp_path: Path,
++) -> None:
++    """INV-04: two checks on one gate see state changes; old decision is immutable."""
++    release_module()
++    snapshot, _, _, evidence_a, evidence_b = synthetic_corpus()
++    ledger = make_real_ledger(tmp_path, snapshot, (evidence_a, evidence_b))
++    first = commit(ledger, evidence_a.evidence_id, action="accept", expected_revision=0)
++    draft_one = valid_draft_for(first, snapshot, evidence_a.evidence_id)
++    current = LedgerCurrent(ledger, snapshot, (evidence_a, evidence_b))
++    clock = FixedClock()
++    gate = make_gate(current, clock)
++
++    decision_one = gate.check(draft=draft_one)
++    assert_blocked(
++        decision_one,
++        reason="PUBLICATION_COMMIT_UNAVAILABLE",
++        flags=(True, True, True, True, True),
++    )
++    decision_one_snapshot = decision_one.model_dump()
++    assert current.reads == [QUESTION_ID]
++
++    second = commit(ledger, evidence_a.evidence_id, action="reset", expected_revision=1)
++    assert second.revision == 2
++    assert second.accepted_evidence_ids == ()
++
++    decision_two = gate.check(draft=draft_one)
++    assert_blocked(
++        decision_two,
++        reason="REVIEW_REVISION_STALE",
++        flags=(True, False, False, False, True),
++    )
++    assert decision_two.review_revision == draft_one.review_revision
++    assert decision_two.review_digest == draft_one.review_digest
++    assert current.reads == [QUESTION_ID, QUESTION_ID]
++    assert decision_one.model_dump() == decision_one_snapshot
++    assert decision_one.status == "blocked"
++    assert decision_one.reason_codes == ("PUBLICATION_COMMIT_UNAVAILABLE",)
++
++    draft_after_reset = make_draft(
++        snapshot=snapshot,
++        approved=(evidence_a.evidence_id,),
++        sent=(evidence_a.evidence_id,),
++        citation=(evidence_a.evidence_id,),
++        review_revision=second.revision,
++        review_digest=second.digest,
++    )
++    decision_three = gate.check(draft=draft_after_reset)
++    assert_blocked(
++        decision_three,
++        reason="EVIDENCE_SCOPE_MISMATCH",
++        flags=(True, True, False, False, True),
++    )
++    assert decision_three.review_revision == draft_after_reset.review_revision
++    assert decision_three.review_digest == draft_after_reset.review_digest
++    assert current.reads == [QUESTION_ID, QUESTION_ID, QUESTION_ID]
++    assert clock.calls == 3
++    assert decision_one.model_dump() == decision_one_snapshot
++
++
++# --------------------------------------------------------------------------- #
++# 7. Contract-revalidation cases that cannot be runtime negatives.
++# --------------------------------------------------------------------------- #
++def test_impossible_sent_and_citation_relations_are_contract_errors() -> None:
++    """QA-01/INV-04: sent outside approved and cited outside sent never reach D."""
++    release_module()
++    snapshot, _, _, evidence_a, evidence_b = synthetic_corpus()
++    draft_type = contract_symbol("AnswerDraft")
++    common = {
++        "schema_version": 1,
++        "answer_id": ANSWER_ID,
++        "snapshot_id": snapshot.snapshot_id,
++        "question_id": QUESTION_ID,
++        "review_revision": 1,
++        "review_digest": DIGEST_ONE,
++        "status": "draft",
++        "body": "Synthetic body.",
++        "generated_at": GENERATED_AT,
++    }
++    with pytest.raises(ValidationError):
++        draft_type(
++            **common,
++            approved_evidence_ids=(evidence_a.evidence_id,),
++            sent_evidence_ids=(evidence_b.evidence_id,),
++            citation_evidence_ids=(),
++        )
++    with pytest.raises(ValidationError):
++        draft_type(
++            **common,
++            approved_evidence_ids=(evidence_a.evidence_id,),
++            sent_evidence_ids=(evidence_a.evidence_id,),
++            citation_evidence_ids=(evidence_b.evidence_id,),
++        )
++
++    malformed = draft_type.model_construct(
++        **common,
++        approved_evidence_ids=(evidence_a.evidence_id,),
++        sent_evidence_ids=(evidence_b.evidence_id,),
++        citation_evidence_ids=(),
++        refusal_reason=None,
++    )
++    current = NeverReadCurrent()
++    with pytest.raises(ValidationError):
++        make_gate(current).check(draft=malformed)
++    assert current.reads == []
++
++
++# --------------------------------------------------------------------------- #
++# 8. Import isolation: a fresh interpreter, not the rest of this test process.
++# --------------------------------------------------------------------------- #
++def test_release_module_source_does_not_import_paperqa() -> None:
++    """FR-D-03 (structural supplement): D's release module has no paperqa import."""
++    module = release_module()
++    source = Path(module.__file__).read_text(encoding="utf-8")
++    found: list[str] = []
++    for node in ast.walk(ast.parse(source)):
++        if isinstance(node, ast.Import):
++            names = [alias.name for alias in node.names]
++        elif isinstance(node, ast.ImportFrom):
++            if node.module is None:
++                continue
++            names = [node.module]
++        else:
++            continue
++        found.extend(
++            name for name in names if name == "paperqa" or name.startswith("paperqa.")
++        )
++    assert found == []
++
++
++def test_release_import_is_isolated_from_paperqa_in_a_fresh_interpreter() -> None:
++    """COST-01/FR-D-03: a child interpreter imports D without importing PaperQA."""
++    release_module()
++    code = (
++        "import sys\n"
++        "import papertrace.answer.release\n"
++        "print('paperqa' in sys.modules)\n"
++    )
++    result = subprocess.run(
++        [sys.executable, "-c", code],
++        cwd=PROJECT_ROOT / "src",
++        capture_output=True,
++        text=True,
++        timeout=60,
++        check=False,
++    )
++    assert result.returncode == 0, result.stderr
++    assert result.stdout.strip() == "False"

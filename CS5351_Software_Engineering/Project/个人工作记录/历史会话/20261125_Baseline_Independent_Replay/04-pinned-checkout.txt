@@ -1,0 +1,1 @@
+HEAD is now at c692d0d Publish PaperQA packages through PyPI Trusted Publishing (#1370)

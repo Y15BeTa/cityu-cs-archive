@@ -1,0 +1,14 @@
+# Exact text sent to OpenCode (session prompt)
+
+Sent: 2026-11-25 12:5x HKT
+Agent: papertrace-build-D
+Model: deepseek/deepseek-flash
+Worktree: PaperTrace-D-answer-panel-67 (branch codex/d-answer-panel-implementation @ 563dcd3bd7cb6c0d34801b03c10689cb585668a4)
+Test approval: PR #67, review by ziqilin669 at 2026-11-25T03:20:32Z
+Source: implementation-prompt.en.md lines 5 and 7, verbatim.
+
+---
+
+Use `papertrace-build-D`. Read the project rules and `docs/team/designs/module-D/20261125-d-answer-panel-test-plan.md` on the pinned test commit. Implement the panel per sections 2, 4, and 5 and satisfy the 13 appended cases. Only write `src/papertrace/answer/view.py` and `src/papertrace/answer/preview.py`. Preserve the approved test and plan blobs. Leave shared entrypoints, contracts, dependencies, configuration, CI, and other modules outside this slice. Use the existing D services with synthetic fixtures and a deterministic counting double at the generation port. Product model budget is zero. Keep Streamlit optional at import time. No publication action or persistence is in scope.
+
+Retain only the current scope and view across Streamlit reruns. Read the draft and canonical citations from D's validated outcome and the attempt count from `outcome.accounting`. Follow the approved behavior on first render, scope changes, abstention, rejection and blocked release. Stop with an explanation if the approved tests require an interface or scope change. Do not publish or approve anything. Return the exact file changes, checks actually run, failures, and session provenance to the supervisor.

@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-11-24T05:23:41.190397+08:00",
+  "pr": 45,
+  "head": "48ff74d5a3702bb35e039514fcbda8bbd8589eca",
+  "base": "6235c33d460b48d1ff11a10624d1bcd5919ea4f0",
+  "test_blob": "d8b94a80a4324607bb1abe2ddc0ade130d1f8c86",
+  "baseline": {
+    "exit": 1,
+    "stdout": "F.                                                                       [100%]\n=================================== FAILURES ===================================\n________________ test_paperqa_smoke_passes_configured_ruff_lint ________________\n\n    def test_paperqa_smoke_passes_configured_ruff_lint():\n        result = subprocess.run(\n            [\n                sys.executable,\n                \"-m\",\n                \"ruff\",\n                \"check\",\n                \"--config\",\n                str(ROOT / \"papertrace.ruff.toml\"),\n                str(SMOKE_SCRIPT),\n            ],\n            capture_output=True,\n            text=True,\n            check=False,\n        )\n        assert \"No module named ruff\" not in result.stderr, f\"TOOL_MISSING: ruff\\n{result.stderr}\"\n        output = result.stdout + result.stderr\n>       assert result.returncode == 0, output\nE       AssertionError: I001 [*] Import block is un-sorted or un-formatted\nE           --> scripts/paperqa_smoke.py:37:1\nE            |\nE         35 |       \"litellm.litellm_core_utils.get_model_cost_map\"\nE         36 |   ).get_model_cost_map_source_info\nE         37 | / from aviary.core import Message  # noqa: E402\nE         38 | | from lmi import EmbeddingModel, LLMModel  # noqa: E402\nE         39 | | from lmi.types import LLMResult  # noqa: E402\nE         40 | | from pydantic import PrivateAttr  # noqa: E402\nE         41 | |\nE         42 | | from paperqa import Docs, Settings  # noqa: E402\nE         43 | | from paperqa.prompts import CANNOT_ANSWER_PHRASE  # noqa: E402\nE         44 | | from paperqa.types import PQASession  # noqa: E402\nE         45 | | from paperqa.version import __version__ as PAPERQA_VERSION  # noqa: E402\nE            | |__________________________________________________________^\nE         46 |\nE         47 |   APPROVED_FACT = (\nE            |\nE         help: Organize imports\nE            |\nE         39 | from lmi.types import LLMResult  # noqa: E402\nE            - from pydantic import PrivateAttr  # noqa: E402\nE            -\nE         40 | from paperqa import Docs, Settings  # noqa: E402\nE         41 | from paperqa.prompts import CANNOT_ANSWER_PHRASE  # noqa: E402\nE         42 | from paperqa.types import PQASession  # noqa: E402\nE         43 | from paperqa.version import __version__ as PAPERQA_VERSION  # noqa: E402\nE         44 + from pydantic import PrivateAttr  # noqa: E402\nE         45 |\nE            |\nE         \nE         Found 1 error.\nE         [*] 1 fixable with `--fix`.\nE         \nE       assert 1 == 0\nE        +  where 1 = CompletedProcess(args=['/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python', '-m', 'ruff', 'check', ...rom pydantic import PrivateAttr  # noqa: E402\\n45 |\\n   |\\n\\nFound 1 error.\\n[*] 1 fixable with `--fix`.\\n', stderr='').returncode\n\ntest/offline/test_smoke_lint_baseline.py:27: AssertionError\n=========================== short test summary info ============================\nFAILED test/offline/test_smoke_lint_baseline.py::test_paperqa_smoke_passes_configured_ruff_lint\n1 failed, 1 passed in 0.36s\n"
+  },
+  "proposed_minimal_control": {
+    "temporary_i001_autofix": "Found 1 error (1 fixed, 0 remaining).\n",
+    "exit": 0,
+    "stdout": "..                                                                       [100%]\n2 passed in 0.18s\n"
+  },
+  "test_ruff": {
+    "exit": 0,
+    "stdout": "All checks passed!\n"
+  },
+  "scope": "isolated two-test verification; shared branch and approvals unchanged"
+}

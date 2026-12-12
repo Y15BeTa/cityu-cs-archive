@@ -1,0 +1,104 @@
+{
+ "segment": "S11",
+ "total": 40.766,
+ "sentences": [
+  {
+   "sentence_id": "S11-01",
+   "text": "Agent governance is the same idea applied to the AI that writes our code.",
+   "start": 0.0,
+   "end": 5.435
+  },
+  {
+   "sentence_id": "S11-02",
+   "text": "The repository has a machine readable permission file.",
+   "start": 5.435,
+   "end": 8.541
+  },
+  {
+   "sentence_id": "S11-03",
+   "text": "The agent may edit these paths, and not those, and the human only files are listed and never generated.",
+   "start": 8.541,
+   "end": 15.918
+  },
+  {
+   "sentence_id": "S11-04",
+   "text": "Every session is logged with an entry id, the tool, the model and the purpose, and that log is a gate of its own.",
+   "start": 15.918,
+   "end": 25.236
+  },
+  {
+   "sentence_id": "S11-05",
+   "text": "A sensitive change needs a human review and an architecture decision before it can merge.",
+   "start": 25.236,
+   "end": 31.06
+  },
+  {
+   "sentence_id": "S11-06",
+   "text": "And when a reviewer rejects an implementation, the correction is a new commit with its own review, not a quiet edit to the old one.",
+   "start": 31.06,
+   "end": 40.766
+  }
+ ],
+ "cues": [
+  {
+   "sentence_id": "S11-01",
+   "text": "Agent governance is the same idea applied to the AI that writes our code.",
+   "start": 0.0,
+   "end": 5.395
+  },
+  {
+   "sentence_id": "S11-02",
+   "text": "The repository has a machine readable permission file.",
+   "start": 5.435,
+   "end": 8.501
+  },
+  {
+   "sentence_id": "S11-03",
+   "text": "The agent may edit these paths, and not those,",
+   "start": 8.541,
+   "end": 11.828
+  },
+  {
+   "sentence_id": "S11-03",
+   "text": "and the human only files are listed and never generated.",
+   "start": 11.868,
+   "end": 15.878
+  },
+  {
+   "sentence_id": "S11-04",
+   "text": "Every session is logged with an entry id, the tool,",
+   "start": 15.918,
+   "end": 20.121
+  },
+  {
+   "sentence_id": "S11-04",
+   "text": "the model and the purpose, and that log is a gate of its own.",
+   "start": 20.161,
+   "end": 25.196
+  },
+  {
+   "sentence_id": "S11-05",
+   "text": "A sensitive change needs a human review and an architecture decision before it can merge.",
+   "start": 25.236,
+   "end": 31.02
+  },
+  {
+   "sentence_id": "S11-06",
+   "text": "And when a reviewer rejects an implementation,",
+   "start": 31.06,
+   "end": 34.481
+  },
+  {
+   "sentence_id": "S11-06",
+   "text": "the correction is a new commit with its own review,",
+   "start": 34.521,
+   "end": 38.318
+  },
+  {
+   "sentence_id": "S11-06",
+   "text": "not a quiet edit to the old one.",
+   "start": 38.358,
+   "end": 40.726
+  }
+ ]
+}

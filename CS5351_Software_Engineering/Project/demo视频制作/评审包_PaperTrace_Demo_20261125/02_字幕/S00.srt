@@ -1,0 +1,23 @@
+1
+00:00:00,100 --> 00:00:01,767
+Start with the result.
+
+2
+00:00:01,717 --> 00:00:06,430
+The same malformed response reaches two
+revisions of one module.
+
+3
+00:00:06,430 --> 00:00:07,823
+Both refuse it.
+
+4
+00:00:07,823 --> 00:00:11,626
+One keeps the diagnostic accounting, the
+other loses it.
+
+5
+00:00:11,626 --> 00:00:15,128
+The rest of this video explains why that
+difference matters.
+

@@ -1,0 +1,21 @@
+# PaperTrace Static Startup Prompt
+
+Read enough context in the order specified by `AGENTS.md`. The default `papertrace-plan` role is the read-only planning entry point. This prompt grants no authorization to complete the entire project unattended.
+
+## Plan — Return Only the Plan, Then Stop
+1. Identify the single feature module you own and the small change proposed for this round. Map requirement IDs, invariant IDs, and measurable fit criteria.
+2. List the exact paths to read and propose editing, frozen areas, input/output contracts, and dependencies. If configuration denies an action, stop and request narrow manual authorization from the student. Never expand your own permissions.
+3. Design positive, negative, regression, and behavioral tests. Identify which cases can use offline simulation and which require a real model or remote access. State the budget, call count, and stop conditions.
+4. List implementation steps, checks for each step, review checkpoints for someone other than the author, recovery procedures, and where evidence for this round will be recorded.
+5. Return only the plan and stop until the student personally approves that exact plan. After approval, use the same module's Build role to prepare tests, with all src/ writes prohibited. Source implementation can begin only after another student who did not implement the tests genuinely approves the exact test commit on GitHub.
+
+## Human Review — Approval by a Real Person
+The student must personally review and approve the exact plan. Build may then prepare only that module's tests/, fixtures/, and design records. Another student who did not implement the tests must submit an actual GitHub Approve review tied to the exact test commit. The test proposal PR may remain open and RED. Create the implementation PR from the test head branch and include the exact line `Test approval PR: #N` in its description. Rejection, silence, model-generated approval statements, and role permissions confer no authority. Retain authentic records without fabricating approvals.
+
+## Build — Test Preparation and Source Implementation Under the Same Module Role
+Once the student has genuinely approved the plan, a human selects the appropriate role from `papertrace-build-A` through `papertrace-build-E` and attaches the exact plan in a new session. First generate or edit only stand-alone tests/, fixtures/, and design records for that module. All writes to `src/` are prohibited during this phase even if native tool permissions allow them. Run the authorized offline RED checks. The test proposal PR may stay open and RED without merging for approval. The same Build role may implement source for the module only after another student who did not implement the tests genuinely approves the exact test commit on GitHub. Create the implementation PR from the test head branch and include `Test approval PR: #N` in its description. After the student confirms the module scope and exact routine offline commands once, routine edits within scope need no individual authorization. Stop immediately before crossing boundaries involving shared contracts, other modules, dependencies, paid calls or costs, or security-sensitive paths.
+
+Roles and permissions define only role and path scope. They neither record nor prove student identity or approval. The ban on src writes during test preparation is a behavioral constraint, including where source paths are allowed by permissions. It adds no role, permission gate, OS sandbox, or identity service. Rules match lexical paths. Preflight can reject symlinks that exist at check time and provides no permanent isolation.
+
+## Verify — Independent Reporting
+Run trusted static preflight, the full existing offline regression suite, and type, lint, and schema checks. Submit the actual diff and exit codes. Report prior regressions blocked by missing environment or authorization as BLOCKED and real behavioral evaluations that were never run as NOT_RUN. An engine API probe establishes only API behavior. A local fake-model tool loop demonstrates the simulated tool path only. Neither establishes genuine human approval, real model quality, or course completion. After student inspection, proceed to independent human PR review. Agents must not push, merge, or publish.

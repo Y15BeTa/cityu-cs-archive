@@ -1,0 +1,60 @@
+{
+  "commit": "c692d0dfeac4a0296599f7fe21a253a58b7ac12a",
+  "tag": "papertrace-upstream-baseline",
+  "started_hkt": "2026-11-25T04:32:35.035460+08:00",
+  "ended_hkt": "2026-11-25T04:32:36.130304+08:00",
+  "available_python": "Python 3.14.8",
+  "project_source": "git archive",
+  "locked_env_steps": [
+    {
+      "step": "01-locked-upstream-setup",
+      "command": [
+        "/opt/homebrew/bin/uv",
+        "sync",
+        "--frozen",
+        "--offline",
+        "--no-python-downloads",
+        "--python",
+        "/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python"
+      ],
+      "exit": 1
+    }
+  ],
+  "full_upstream_run_attempted": false,
+  "credential_env": "allowlist",
+  "pytest_network_guard": "pytest-socket, UNIX domain only",
+  "result": {
+    "suite": "upstream-collection-preflight",
+    "command": [
+      "/Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-c",
+      "pyproject.toml",
+      "--import-mode=importlib",
+      "-ra",
+      "-q",
+      "-p",
+      "pytest_socket",
+      "-p",
+      "full_regression",
+      "--collect-only",
+      "--disable-socket",
+      "--allow-unix-socket",
+      "tests",
+      "packages"
+    ],
+    "report_path": "/private/var/folders/7f/_wqjqwg50zq6lgh5s73l2ghh0000gn/T/papertrace-baseline-bmgfx7ba/preflight/pytest-report.json",
+    "collected": [],
+    "outcomes": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "returncode": 4,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "86858c45b1964a8f52f0d7a990d7cd3c2dbdf654f2cc4061bb085e59ca380c7d",
+    "status": "BLOCKED",
+    "reason": "No valid fresh pytest report; inspect dependency/collection logs"
+  }
+}

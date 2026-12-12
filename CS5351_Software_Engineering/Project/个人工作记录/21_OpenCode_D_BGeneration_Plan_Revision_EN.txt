@@ -1,0 +1,153 @@
+TARGETED READ-ONLY REVISION — Module D generation / B-to-D test plan
+
+Use papertrace-plan. Revise the plan returned from prompt20 once, in chat only.
+Keep its opt-in, draft-only scope and preserve legacy AnswerService.prepare.
+No file edits, tests/source generation, shell/network, permission changes,
+installation, commit/push/PR/review/merge or product-model calls are authorized.
+This is review feedback, not approval of the plan or of a future test commit.
+
+The supervisor inspected approved source directly. Use the excerpts below as
+supervisor-supplied evidence and retain your external_directory denial disclosure.
+Do not claim you read the denied checkout or ask for broad external access.
+Do not defer all source-shape confirmation until implementation: the test plan
+must already target the actual API. No need to repeat earlier Plan discovery.
+
+1. Correct the D source facts and the port shapes
+
+Approved D identity: 3d536aa2382f3c4b803dd2b7caf0dd1fe95aed82.
+model.py blob 87fa9c906d84661f94e353ce433afbe3aeb2b577
+eligibility.py blob 11e62e9aee9614f15293b17cc5006cb6f017e012
+service.py blob e83a054ecdff73824784b66d67e5f12048409baa
+
+The internal frozen EligibilityAssessment has exactly:
+  decision: EligibilityDecision
+  revision: int
+  digest: str
+It has NO question_id or snapshot_id. EligibilityDecision keeps exactly
+eligible, approved_evidence_ids, reason. assess_eligibility(*, projection,
+request: AnswerRequest) validates projection question_id/snapshot_id against
+request, accepted membership and evidence provenance, and returns that assessment.
+evaluate_eligibility remains the public compatibility wrapper. AnswerService
+calls assess once and copies validated tokens, without projection token re-reads.
+
+Use that validation path; do not assert assessment.question_id or add fields to
+approved types. A fresh post-call assessment is a distinct validation operation.
+Do not put raw projection references in diagnostics to read their tokens later.
+
+B's approved GenerationRequest contains snapshot, question, approved_evidence,
+selected_evidence_ids, policy, review_revision, review_digest. It has NO question_id.
+Your GN-D-02 must distinguish D's own question binding/call record from the actual
+B request. Preserve question_id in D context; question carries actual text.
+State that the trusted caller's id-to-text association is an input precondition,
+not independently authenticated by bundling both strings into a frozen object.
+
+Replace GenerationPort.generate(object)->object and vague untyped records with
+explicit signatures/field lists. Choose one small typed D-neutral request/result
+and a public-B conversion adapter, or another precise compatible typed strategy.
+Do not recreate shared contracts or require B's private service internals.
+Define policy types, allowed result states, diagnostic fields and validation of
+external result shapes, including bool-as-int/duplicates/unknown IDs where relevant.
+If using Pydantic, account for arbitrary structural policy objects explicitly;
+frozen/extra-forbid alone does not validate an arbitrary object's attributes.
+Show API shapes only, not executable implementation or test code.
+
+2. Keep a meaningful budget boundary without expanding into compression work
+
+Do not exclude ALL budget validation. Preserve a bounded slice: validate numeric
+policy/caps and safe settings before entering B; reject invalid policy with zero
+port calls. No new tokenizer dependency or compression implementation is needed.
+
+Verified B already has _validate_policy/_validate_session_policy and, in its
+concrete bridge, uses the injected answer model's count_tokens on final prompt
+text before Docs.aquery. Plan how fake count_tokens plus the real approved B
+bridge can observe at-cap and over-cap behavior. Label exact reachability;
+Gateway plus an arbitrary fake factory alone does not exercise that bridge.
+Compression, actual token usage and production-model window certification may
+remain deferred; do not claim full INV-07 satisfaction from policy equality.
+
+Policy has no new_session flag. Fresh-session construction is factory/bridge
+behavior, not a field you can echo. A lazy public-B adapter is a valid isolation
+choice; do not claim any top-level B import necessarily imports paperqa. In the
+verified approved B service, upstream imports are dynamic inside execution.
+
+3. Make authorization/result/freshness assertions unambiguous
+
+Require selected subset approved and actual sent subset selected subset approved;
+check cited subset actual sent. Include malicious actual-sent metadata containing
+an approved-but-unselected item. Never silently intersect/filter a bad reported
+set or unknown raw citation and then return a successful draft.
+Specify how D checks raw citation keys against the mapping; validating only B's
+summary of unknown keys is insufficient. Keep raw evidence in diagnostics, not
+in a failed AnswerDraft that forbids body/citations.
+
+GN-D-04 currently says every case including VALID citations fails closed. Correct
+it: valid input is a positive control; malformed/unknown/ambiguous cases fail.
+For ordinary malformed inputs, define a narrow failed outcome or documented
+exception. Ledger corruption/read errors must not become an empty-authority
+abstention. Do not swallow unexpected exceptions with a broad success fallback.
+
+An immutable requested snapshot and two C assessments do not independently prove
+that A's CURRENT snapshot pointer is unchanged. Either name an injectable trusted
+current-snapshot reader and its dependency/owner, or limit this slice's claim to
+review-projection freshness and explicitly defer current-library freshness.
+Keep release disabled and distinguish this from publication/save atomicity.
+When a post-call assessment raises scope/provenance/ledger exceptions rather than
+returning a token pair, state and test the fail-closed outcome precisely.
+
+4. Define the two integration levels and honest observability
+
+L1: observing D-neutral fake port; count coordinator calls and inspect D request.
+L2a: real approved B Gateway with injected fake factory/session; observe the B
+request/conversion, factory.create/ask calls, actual selected/sent and raw aliases.
+L2b, if included for cap/session claims: real B concrete bridge + fake Docs and
+fake injected models/count_tokens. Observe final serialization/aquery boundary;
+label fake upstream execution, not actual wire/provider behavior.
+
+For zero-call tests, distinguish a fixture-created factory object from an actual
+factory.create invocation. Specify reachable spies for each claimed layer and a
+socket fence for later checks. Zero D port calls is valuable but is not measured
+SDK/HTTP accounting. Do not merely attach disconnected counters to assert zero.
+Absence of usage/termination evidence remains unknown, not measured zero.
+Truncation cannot be accepted as a release candidate without real evidence;
+this slice remains draft-only and any unresolved result is explicitly unverified.
+
+5. Freeze a small test-preparation scope and preserve approvals
+
+Future test-preparation paths, after student approval of the revised plan:
+  test/offline/test_answer_generation.py
+  docs/team/designs/module-D/20261123-d-generation-collaborator-plan.md
+Reuse existing synthetic fixture material or tmp_path/in-file helpers; do not
+leave an open-ended '+ minimal fixtures' write scope. Keep approved tests,
+PR19 source behavior, PR20, contracts, B/C/A/E, CI/deps/permissions unchanged.
+No implementation path or __init__ export edits in test preparation.
+
+Preserve source-free collection with narrow runtime prerequisite assertions;
+missing modules are ordinary assertion failures categorized as prerequisites,
+not pytest collection errors or a fabricated built-in BLOCKED pytest status.
+Do not classify the existing shared lint/upstream failures as expected product RED.
+Classify baseline failures from paired measurements, not by a general inheritance
+claim. Reuse existing approved interpreter/commands later; never install one.
+
+Implementation still needs the newly approved test head's ancestry/blob/timing
+checks and applicable safety ADR + independent exact-head source review. Do not
+weaken gates or rewrite dates. Existing gate required_commits is computed as
+rev-list head ^test_anchor ^base, not every prior source commit indiscriminately;
+assembling unmerged source dependencies needs a supervisor preflight, not invented
+history or an extra approval attributed to this Plan. The general timing concern
+in your plan was valid; keep it without overclaiming an assembly has passed.
+
+6. Return one revised plan and one short B-owner checklist, then stop
+
+Include revised typed port shapes, exact test paths and GN groups with positive
+controls, observers and failure outcomes, the bounded scope/remaining milestones,
+requirements/ADR decisions and a verifiable source-assembly prerequisite.
+
+Keep B accounting/result extensions as owner decisions and label fields absent
+today. A new ADR is not automatically required for every metadata field; use the
+applicable architecture/safety process with B/affected owners. Do not invent the
+accounting interface or block all offline tests on absent real usage evidence.
+
+The revised plan must be actionable for the next two-file TEST-PREPARATION phase.
+It is not authority to begin that phase: wait for the student's actual approval;
+then a separate exact new test commit needs independent GitHub Approve before
+source implementation. No C adapter approval or implementation is implied here.

@@ -1,0 +1,25 @@
+Authorization update from the supervising student, 2026-11-25 (HKT). The supervisor verified the following on GitHub; you do not need GitHub access.
+
+(1) Independent test approval evidence for PR #67:
+- PR #67 "test(D): propose standalone answer panel acceptance"
+- Approved test head commit: 563dcd3bd7cb6c0d34801b03c10689cb585668a4 (this worktree's current HEAD)
+- Approving student who did not write these tests: ziqilin669
+- Review PRR_kwDOVtJ17M8AAAABaLCMEQ (database id 6051367953), state APPROVED, submitted 2026-11-25T03:20:32Z
+- The implementation PR body will contain the exact line: Test approval PR: #67
+The precondition you asked for in section 5 item 1 is satisfied.
+
+(2) Shell permission: this session is now authorized to run exactly these offline commands, and nothing else:
+- .venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_answer.py
+- .venv/bin/python -m pytest -c papertrace.pytest.ini test/offline
+- .venv/bin/python -m ruff check --config papertrace.ruff.toml src/papertrace test/offline scripts
+- .venv/bin/python -m mypy --config-file mypy.ini src/papertrace
+- .venv/bin/python scripts/gates.py --gate schema
+- git diff --check
+- git status --short
+Do not run git add, git commit, git push, any network request, any dependency installation, or any command outside that list. Report the exit code of each command you run.
+
+(3) Scope re-confirmed: create only src/papertrace/answer/view.py and src/papertrace/answer/preview.py, implementing plan sections 2, 4 and 5 and satisfying the 13 appended cases. Do not modify the approved test file, the approved plan, __init__.py exports, contracts, dependencies, configuration, CI, or any other module. Preserve the approved test and plan blobs exactly.
+
+(4) Product model budget stays zero: synthetic fixtures plus a deterministic counting double at the generation port only. Keep Streamlit optional at import time. No publication action, no persistence.
+
+Proceed now: implement the two files, then run the commands in order and report the exact file changes, each command's result, and any failure you could not resolve. Stop instead of widening scope or changing an approved interface.

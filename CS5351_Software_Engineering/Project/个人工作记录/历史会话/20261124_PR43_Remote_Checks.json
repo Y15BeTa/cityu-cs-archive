@@ -1,0 +1,923 @@
+{
+  "head": "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+  "timestamp": "2026-11-23T16:14:53.628Z",
+  "jobs": {
+    "approval": {
+      "job": 137830064261,
+      "gate": {
+        "exit_code": 2,
+        "full_course_status": {
+          "ai-log": "NOT_RUN",
+          "regression": "NOT_RUN",
+          "schema": "NOT_RUN",
+          "semantic": "NOT_RUN",
+          "static": "NOT_RUN",
+          "test-approval": "BLOCKED"
+        },
+        "remote_enforcement": "NOT_DEPLOYED_OR_VERIFIED",
+        "results": [
+          {
+            "details": {
+              "changed_paths": [
+                "src/papertrace/answer/__init__.py",
+                "src/papertrace/answer/b_gateway_adapter.py",
+                "src/papertrace/answer/c_adapter.py",
+                "src/papertrace/answer/eligibility.py",
+                "src/papertrace/answer/errors.py",
+                "src/papertrace/answer/generation.py",
+                "src/papertrace/answer/model.py",
+                "src/papertrace/answer/release.py",
+                "src/papertrace/answer/service.py",
+                "src/papertrace/retrieval/__init__.py",
+                "src/papertrace/retrieval/gateway.py",
+                "src/papertrace/retrieval/service.py",
+                "src/papertrace/retrieval/view.py",
+                "test/fixtures/answer/synthetic-corpus-a.txt",
+                "test/fixtures/answer/synthetic-corpus-b.txt",
+                "test/offline/test_answer.py",
+                "test/offline/test_answer_c_integration.py",
+                "test/offline/test_answer_generation.py",
+                "test/offline/test_answer_release.py",
+                "test/offline/test_answer_validated_tokens.py",
+                "test/offline/test_d_generation_accounting.py"
+              ],
+              "pr_number": 43,
+              "reason": "independent-approve-missing"
+            },
+            "gate": "test-approval",
+            "status": "BLOCKED",
+            "summary": "Required live GitHub approval evidence is unavailable"
+          }
+        ],
+        "schema_version": 1,
+        "scope": "full",
+        "status": "BLOCKED",
+        "target": {
+          "base": "6235c33d460b48d1ff11a10624d1bcd5919ea4f0",
+          "head": "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+          "upstream_baseline": "c692d0dfeac4a0296599f7fe21a253a58b7ac12a"
+        }
+      },
+      "summary": [
+        "2026-11-23T16:13:36.2424811Z {\"exit_code\": 2, \"full_course_status\": {\"ai-log\": \"NOT_RUN\", \"regression\": \"NOT_RUN\", \"schema\": \"NOT_RUN\", \"semantic\": \"NOT_RUN\", \"static\": \"NOT_RUN\", \"test-approval\": \"BLOCKED\"}, \"remote_enforcement\": \"NOT_DEPLOYED_OR_VERIFIED\", \"results\": [{\"details\": {\"changed_paths\": [\"src/papertrace/answer/__init__.py\", \"src/papertrace/answer/b_gateway_adapter.py\", \"src/papertrace/answer/c_adapter.py\", \"src/papertrace/answer/eligibility.py\", \"src/papertrace/answer/errors.py\", \"src/papertrace/answer/generation.py\", \"src/papertrace/answer/model.py\", \"src/papertrace/answer/release.py\", \"src/papertrace/answer/service.py\", \"src/papertrace/retrieval/__init__.py\", \"src/papertrace/retrieval/gateway.py\", \"src/papertrace/retrieval/service.py\", \"src/papertrace/retrieval/view.py\", \"te",
+        "2026-11-23T16:13:36.2606235Z ##[error]Process completed with exit code 2."
+      ]
+    },
+    "static": {
+      "job": 137830064159,
+      "gate": {
+        "exit_code": 1,
+        "full_course_status": {
+          "ai-log": "NOT_RUN",
+          "regression": "NOT_RUN",
+          "schema": "NOT_RUN",
+          "semantic": "NOT_RUN",
+          "static": "FAIL",
+          "test-approval": "NOT_RUN"
+        },
+        "remote_enforcement": "NOT_DEPLOYED_OR_VERIFIED",
+        "results": [
+          {
+            "details": {
+              "checks": [
+                {
+                  "details": {
+                    "output_bytes": 1263,
+                    "returncode": 1,
+                    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                    "stdout_sha256": "409a1e341be8fedccc9ace82ff031fd68d5879ec169d344ef94033624f2bc7ca"
+                  },
+                  "gate": "lint",
+                  "status": "FAIL",
+                  "summary": "Command completed"
+                },
+                {
+                  "details": {
+                    "output_bytes": 44,
+                    "returncode": 0,
+                    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                    "stdout_sha256": "88fe827c636a04c691d60cb768a7ac3077b3f88379842e946f181a3ad3f821ea"
+                  },
+                  "gate": "types",
+                  "status": "PASS",
+                  "summary": "Command completed"
+                },
+                {
+                  "details": {
+                    "errors": [],
+                    "limitation": "Version/metadata consistency only; no online advisory scan, hash/provenance or full upstream environment certification",
+                    "locked_packages": 25
+                  },
+                  "gate": "dependencies",
+                  "status": "PASS",
+                  "summary": "Initialization environment matches exact pins"
+                },
+                {
+                  "details": {
+                    "baseline": "c692d0dfeac4a0296599f7fe21a253a58b7ac12a",
+                    "changed_paths": []
+                  },
+                  "gate": "frozen-baseline",
+                  "status": "PASS",
+                  "summary": "Upstream baseline byte integrity"
+                },
+                {
+                  "details": {
+                    "errors": [],
+                    "limitation": "AST fitness function, not a Python sandbox; live adapter spy/integration still required"
+                  },
+                  "gate": "architecture",
+                  "status": "PASS",
+                  "summary": "AST import boundary"
+                },
+                {
+                  "details": {
+                    "limitation": "AST surface presence only; round-trip/negative tests run in initialization regression, not module integration",
+                    "missing": []
+                  },
+                  "gate": "contract-api",
+                  "status": "PASS",
+                  "summary": "Shared five-contract API presence"
+                },
+                {
+                  "details": {
+                    "findings": [],
+                    "limitation": "Heuristics are incomplete; no private environment or whole upstream scan, no guarantee of absence"
+                  },
+                  "gate": "secrets",
+                  "status": "PASS",
+                  "summary": "Changed-team-file secret heuristic"
+                },
+                {
+                  "details": {
+                    "limitation": "Portable configuration check; not OS isolation or model-driven runtime enforcement",
+                    "output_bytes": 2928,
+                    "returncode": 0,
+                    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                    "stdout_sha256": "9a2e2c45b1c5029e27a4272507eec47437b1f51b9957be448eadcd2ec1a05c55"
+                  },
+                  "gate": "permissions",
+                  "status": "PASS",
+                  "summary": "Command completed"
+                }
+              ],
+              "limitation": "Static fitness and exact initialization pins; not a vulnerability certification or proof of live AI behavior"
+            },
+            "gate": "static",
+            "status": "FAIL",
+            "summary": "Lint/type/dependency/contract/security/API/permission fitness checks"
+          }
+        ],
+        "schema_version": 1,
+        "scope": "full",
+        "status": "FAIL",
+        "target": {
+          "base": "6235c33d460b48d1ff11a10624d1bcd5919ea4f0",
+          "head": "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+          "upstream_baseline": "c692d0dfeac4a0296599f7fe21a253a58b7ac12a"
+        }
+      },
+      "summary": [
+        "2026-11-23T16:13:40.3708962Z {\"exit_code\": 1, \"full_course_status\": {\"ai-log\": \"NOT_RUN\", \"regression\": \"NOT_RUN\", \"schema\": \"NOT_RUN\", \"semantic\": \"NOT_RUN\", \"static\": \"FAIL\", \"test-approval\": \"NOT_RUN\"}, \"remote_enforcement\": \"NOT_DEPLOYED_OR_VERIFIED\", \"results\": [{\"details\": {\"checks\": [{\"details\": {\"output_bytes\": 1263, \"returncode\": 1, \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stdout_sha256\": \"409a1e341be8fedccc9ace82ff031fd68d5879ec169d344ef94033624f2bc7ca\"}, \"gate\": \"lint\", \"status\": \"FAIL\", \"summary\": \"Command completed\"}, {\"details\": {\"output_bytes\": 44, \"returncode\": 0, \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stdout_sha256\": \"88fe827c636a04c691d60cb768a7ac3077b3f88379842e946f181a3ad3f821ea\"",
+        "2026-11-23T16:13:40.3929074Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    "semantic": {
+      "job": 137830063976,
+      "gate": {
+        "exit_code": 2,
+        "full_course_status": {
+          "ai-log": "NOT_RUN",
+          "regression": "NOT_RUN",
+          "schema": "NOT_RUN",
+          "semantic": "BLOCKED",
+          "static": "NOT_RUN",
+          "test-approval": "NOT_RUN"
+        },
+        "remote_enforcement": "NOT_DEPLOYED_OR_VERIFIED",
+        "results": [
+          {
+            "details": {
+              "changed_paths": [
+                "src/papertrace/answer/__init__.py",
+                "src/papertrace/answer/b_gateway_adapter.py",
+                "src/papertrace/answer/c_adapter.py",
+                "src/papertrace/answer/eligibility.py",
+                "src/papertrace/answer/errors.py",
+                "src/papertrace/answer/generation.py",
+                "src/papertrace/answer/model.py",
+                "src/papertrace/answer/release.py",
+                "src/papertrace/answer/service.py",
+                "src/papertrace/retrieval/__init__.py",
+                "src/papertrace/retrieval/gateway.py",
+                "src/papertrace/retrieval/service.py",
+                "src/papertrace/retrieval/view.py"
+              ],
+              "reason": "missing-unique-semantic-evaluation-run"
+            },
+            "gate": "semantic",
+            "status": "BLOCKED",
+            "summary": "Real evaluation/approval evidence unavailable"
+          }
+        ],
+        "schema_version": 1,
+        "scope": "full",
+        "status": "BLOCKED",
+        "target": {
+          "base": "6235c33d460b48d1ff11a10624d1bcd5919ea4f0",
+          "head": "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+          "upstream_baseline": "c692d0dfeac4a0296599f7fe21a253a58b7ac12a"
+        }
+      },
+      "summary": [
+        "2026-11-23T16:13:36.3592794Z {\"exit_code\": 2, \"full_course_status\": {\"ai-log\": \"NOT_RUN\", \"regression\": \"NOT_RUN\", \"schema\": \"NOT_RUN\", \"semantic\": \"BLOCKED\", \"static\": \"NOT_RUN\", \"test-approval\": \"NOT_RUN\"}, \"remote_enforcement\": \"NOT_DEPLOYED_OR_VERIFIED\", \"results\": [{\"details\": {\"changed_paths\": [\"src/papertrace/answer/__init__.py\", \"src/papertrace/answer/b_gateway_adapter.py\", \"src/papertrace/answer/c_adapter.py\", \"src/papertrace/answer/eligibility.py\", \"src/papertrace/answer/errors.py\", \"src/papertrace/answer/generation.py\", \"src/papertrace/answer/model.py\", \"src/papertrace/answer/release.py\", \"src/papertrace/answer/service.py\", \"src/papertrace/retrieval/__init__.py\", \"src/papertrace/retrieval/gateway.py\", \"src/papertrace/retrieval/service.py\", \"src/papertrace/retrieval/view.py\"], \"r",
+        "2026-11-23T16:13:36.3760823Z ##[error]Process completed with exit code 2."
+      ]
+    },
+    "regression": {
+      "job": 137830063530,
+      "unavailable": "gh: HTTP 404"
+    }
+  },
+  "final_readback": {
+    "checked_at": "2026-11-24T02:20:22.585556+08:00",
+    "pull": {
+      "headRefOid": "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+      "isDraft": true,
+      "mergeStateStatus": "UNSTABLE",
+      "number": 43,
+      "reviewDecision": "",
+      "state": "OPEN",
+      "url": "https://github.com/537Lab/PaperTrace/pull/43"
+    },
+    "reviews": [],
+    "run": {
+      "conclusion": "failure",
+      "headSha": "c36ad0bffb5b7e7d0465e0b7309e14d2098c400d",
+      "jobs": [
+        {
+          "completedAt": "2026-11-23T16:34:42Z",
+          "conclusion": "failure",
+          "databaseId": 137830063530,
+          "name": "regression",
+          "startedAt": "2026-11-23T16:18:14Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-23T16:18:16Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-23T16:18:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:18:23Z",
+              "conclusion": "success",
+              "name": "Checkout exact candidate target",
+              "number": 2,
+              "startedAt": "2026-11-23T16:18:16Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:18:23Z",
+              "conclusion": "success",
+              "name": "Select exact prior verifier SHA",
+              "number": 3,
+              "startedAt": "2026-11-23T16:18:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:18:31Z",
+              "conclusion": "success",
+              "name": "Checkout exact prior verifier and dependency lock",
+              "number": 4,
+              "startedAt": "2026-11-23T16:18:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:18:31Z",
+              "conclusion": "success",
+              "name": "Require adopted executable base verifier (never candidate self-certification)",
+              "number": 5,
+              "startedAt": "2026-11-23T16:18:31Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:19:08Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "number": 6,
+              "startedAt": "2026-11-23T16:18:31Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:19:26Z",
+              "conclusion": "success",
+              "name": "Install pinned verifier environment",
+              "number": 7,
+              "startedAt": "2026-11-23T16:19:08Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:19:35Z",
+              "conclusion": "success",
+              "name": "Install exact OpenCode v2 tool-loop prerequisite (no model credentials)",
+              "number": 8,
+              "startedAt": "2026-11-23T16:19:26Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:20:02Z",
+              "conclusion": "success",
+              "name": "Install real runtime and frozen upstream test environments (no provider calls)",
+              "number": 9,
+              "startedAt": "2026-11-23T16:19:35Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:34:34Z",
+              "conclusion": "failure",
+              "name": "Execute gate without provider credentials",
+              "number": 10,
+              "startedAt": "2026-11-23T16:20:02Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:34:34Z",
+              "conclusion": "skipped",
+              "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "number": 18,
+              "startedAt": "2026-11-23T16:34:34Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:34:35Z",
+              "conclusion": "success",
+              "name": "Post Checkout exact prior verifier and dependency lock",
+              "number": 19,
+              "startedAt": "2026-11-23T16:34:34Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:34:36Z",
+              "conclusion": "success",
+              "name": "Post Checkout exact candidate target",
+              "number": 20,
+              "startedAt": "2026-11-23T16:34:35Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:34:40Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 21,
+              "startedAt": "2026-11-23T16:34:36Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/537Lab/PaperTrace/actions/runs/45213994103/job/137830063530"
+        },
+        {
+          "completedAt": "2026-11-23T16:13:38Z",
+          "conclusion": "failure",
+          "databaseId": 137830063976,
+          "name": "semantic-evaluation",
+          "startedAt": "2026-11-23T16:13:12Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-23T16:13:13Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-23T16:13:13Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:16Z",
+              "conclusion": "success",
+              "name": "Checkout exact candidate target",
+              "number": 2,
+              "startedAt": "2026-11-23T16:13:13Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:16Z",
+              "conclusion": "success",
+              "name": "Select exact prior verifier SHA",
+              "number": 3,
+              "startedAt": "2026-11-23T16:13:16Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:17Z",
+              "conclusion": "success",
+              "name": "Checkout exact prior verifier and dependency lock",
+              "number": 4,
+              "startedAt": "2026-11-23T16:13:16Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:17Z",
+              "conclusion": "success",
+              "name": "Require adopted executable base verifier (never candidate self-certification)",
+              "number": 5,
+              "startedAt": "2026-11-23T16:13:17Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:23Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "number": 6,
+              "startedAt": "2026-11-23T16:13:17Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:33Z",
+              "conclusion": "success",
+              "name": "Install pinned verifier environment",
+              "number": 7,
+              "startedAt": "2026-11-23T16:13:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:36Z",
+              "conclusion": "failure",
+              "name": "Verify native PR approval or replay exact merged-PR evidence",
+              "number": 8,
+              "startedAt": "2026-11-23T16:13:33Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:36Z",
+              "conclusion": "skipped",
+              "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "number": 14,
+              "startedAt": "2026-11-23T16:13:36Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:36Z",
+              "conclusion": "success",
+              "name": "Post Checkout exact prior verifier and dependency lock",
+              "number": 15,
+              "startedAt": "2026-11-23T16:13:36Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:36Z",
+              "conclusion": "success",
+              "name": "Post Checkout exact candidate target",
+              "number": 16,
+              "startedAt": "2026-11-23T16:13:36Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:36Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 17,
+              "startedAt": "2026-11-23T16:13:36Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/537Lab/PaperTrace/actions/runs/45213994103/job/137830063976"
+        },
+        {
+          "completedAt": "2026-11-23T16:13:41Z",
+          "conclusion": "success",
+          "databaseId": 137830064100,
+          "name": "schema",
+          "startedAt": "2026-11-23T16:13:12Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-23T16:13:14Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-23T16:13:13Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:16Z",
+              "conclusion": "success",
+              "name": "Checkout exact candidate target",
+              "number": 2,
+              "startedAt": "2026-11-23T16:13:14Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:16Z",
+              "conclusion": "success",
+              "name": "Select exact prior verifier SHA",
+              "number": 3,
+              "startedAt": "2026-11-23T16:13:16Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:19Z",
+              "conclusion": "success",
+              "name": "Checkout exact prior verifier and dependency lock",
+              "number": 4,
+              "startedAt": "2026-11-23T16:13:16Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:19Z",
+              "conclusion": "success",
+              "name": "Require adopted executable base verifier (never candidate self-certification)",
+              "number": 5,
+              "startedAt": "2026-11-23T16:13:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:26Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "number": 6,
+              "startedAt": "2026-11-23T16:13:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:38Z",
+              "conclusion": "success",
+              "name": "Install pinned verifier environment",
+              "number": 7,
+              "startedAt": "2026-11-23T16:13:26Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:38Z",
+              "conclusion": "success",
+              "name": "Execute gate without provider credentials",
+              "number": 8,
+              "startedAt": "2026-11-23T16:13:38Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:38Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "number": 14,
+              "startedAt": "2026-11-23T16:13:38Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:39Z",
+              "conclusion": "success",
+              "name": "Post Checkout exact prior verifier and dependency lock",
+              "number": 15,
+              "startedAt": "2026-11-23T16:13:38Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:39Z",
+              "conclusion": "success",
+              "name": "Post Checkout exact candidate target",
+              "number": 16,
+              "startedAt": "2026-11-23T16:13:39Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:39Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 17,
+              "startedAt": "2026-11-23T16:13:39Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/537Lab/PaperTrace/actions/runs/45213994103/job/137830064100"
+        },
+        {
+          "completedAt": "2026-11-23T16:13:43Z",
+          "conclusion": "failure",
+          "databaseId": 137830064159,
+          "name": "static-analysis",
+          "startedAt": "2026-11-23T16:13:13Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-23T16:13:16Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-23T16:13:14Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:21Z",
+              "conclusion": "success",
+              "name": "Checkout exact candidate target",
+              "number": 2,
+              "startedAt": "2026-11-23T16:13:16Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:21Z",
+              "conclusion": "success",
+              "name": "Select exact prior verifier SHA",
+              "number": 3,
+              "startedAt": "2026-11-23T16:13:21Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:23Z",
+              "conclusion": "success",
+              "name": "Checkout exact prior verifier and dependency lock",
+              "number": 4,
+              "startedAt": "2026-11-23T16:13:21Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:23Z",
+              "conclusion": "success",
+              "name": "Require adopted executable base verifier (never candidate self-certification)",
+              "number": 5,
+              "startedAt": "2026-11-23T16:13:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:29Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "number": 6,
+              "startedAt": "2026-11-23T16:13:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:37Z",
+              "conclusion": "success",
+              "name": "Install pinned verifier environment",
+              "number": 7,
+              "startedAt": "2026-11-23T16:13:29Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:40Z",
+              "conclusion": "failure",
+              "name": "Execute gate without provider credentials",
+              "number": 8,
+              "startedAt": "2026-11-23T16:13:37Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:40Z",
+              "conclusion": "skipped",
+              "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "number": 14,
+              "startedAt": "2026-11-23T16:13:40Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:40Z",
+              "conclusion": "success",
+              "name": "Post Checkout exact prior verifier and dependency lock",
+              "number": 15,
+              "startedAt": "2026-11-23T16:13:40Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:40Z",
+              "conclusion": "success",
+              "name": "Post Checkout exact candidate target",
+              "number": 16,
+              "startedAt": "2026-11-23T16:13:40Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:40Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 17,
+              "startedAt": "2026-11-23T16:13:40Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/537Lab/PaperTrace/actions/runs/45213994103/job/137830064159"
+        },
+        {
+          "completedAt": "2026-11-23T16:13:33Z",
+          "conclusion": "success",
+          "databaseId": 137830064247,
+          "name": "ai-use-log",
+          "startedAt": "2026-11-23T16:13:12Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-23T16:13:13Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-23T16:13:13Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:15Z",
+              "conclusion": "success",
+              "name": "Checkout exact candidate target",
+              "number": 2,
+              "startedAt": "2026-11-23T16:13:13Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:15Z",
+              "conclusion": "success",
+              "name": "Select exact prior verifier SHA",
+              "number": 3,
+              "startedAt": "2026-11-23T16:13:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:17Z",
+              "conclusion": "success",
+              "name": "Checkout exact prior verifier and dependency lock",
+              "number": 4,
+              "startedAt": "2026-11-23T16:13:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:17Z",
+              "conclusion": "success",
+              "name": "Require adopted executable base verifier (never candidate self-certification)",
+              "number": 5,
+              "startedAt": "2026-11-23T16:13:17Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:23Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "number": 6,
+              "startedAt": "2026-11-23T16:13:17Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:30Z",
+              "conclusion": "success",
+              "name": "Install pinned verifier environment",
+              "number": 7,
+              "startedAt": "2026-11-23T16:13:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:30Z",
+              "conclusion": "success",
+              "name": "Execute gate without provider credentials",
+              "number": 8,
+              "startedAt": "2026-11-23T16:13:30Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:30Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "number": 14,
+              "startedAt": "2026-11-23T16:13:30Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:30Z",
+              "conclusion": "success",
+              "name": "Post Checkout exact prior verifier and dependency lock",
+              "number": 15,
+              "startedAt": "2026-11-23T16:13:30Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:30Z",
+              "conclusion": "success",
+              "name": "Post Checkout exact candidate target",
+              "number": 16,
+              "startedAt": "2026-11-23T16:13:30Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:30Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 17,
+              "startedAt": "2026-11-23T16:13:30Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/537Lab/PaperTrace/actions/runs/45213994103/job/137830064247"
+        },
+        {
+          "completedAt": "2026-11-23T16:13:38Z",
+          "conclusion": "failure",
+          "databaseId": 137830064261,
+          "name": "test-approval",
+          "startedAt": "2026-11-23T16:13:12Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-23T16:13:13Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-23T16:13:13Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:16Z",
+              "conclusion": "success",
+              "name": "Checkout exact candidate target",
+              "number": 2,
+              "startedAt": "2026-11-23T16:13:13Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:16Z",
+              "conclusion": "success",
+              "name": "Select exact prior verifier SHA",
+              "number": 3,
+              "startedAt": "2026-11-23T16:13:16Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:17Z",
+              "conclusion": "success",
+              "name": "Checkout exact prior verifier and dependency lock",
+              "number": 4,
+              "startedAt": "2026-11-23T16:13:16Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:18Z",
+              "conclusion": "success",
+              "name": "Require adopted executable base verifier (never candidate self-certification)",
+              "number": 5,
+              "startedAt": "2026-11-23T16:13:17Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:23Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "number": 6,
+              "startedAt": "2026-11-23T16:13:18Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:30Z",
+              "conclusion": "success",
+              "name": "Install pinned verifier environment",
+              "number": 7,
+              "startedAt": "2026-11-23T16:13:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:36Z",
+              "conclusion": "failure",
+              "name": "Verify native PR approval or replay exact merged-PR evidence",
+              "number": 8,
+              "startedAt": "2026-11-23T16:13:30Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:36Z",
+              "conclusion": "skipped",
+              "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "number": 14,
+              "startedAt": "2026-11-23T16:13:36Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:36Z",
+              "conclusion": "success",
+              "name": "Post Checkout exact prior verifier and dependency lock",
+              "number": 15,
+              "startedAt": "2026-11-23T16:13:36Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:36Z",
+              "conclusion": "success",
+              "name": "Post Checkout exact candidate target",
+              "number": 16,
+              "startedAt": "2026-11-23T16:13:36Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-23T16:13:36Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 17,
+              "startedAt": "2026-11-23T16:13:36Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/537Lab/PaperTrace/actions/runs/45213994103/job/137830064261"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/537Lab/PaperTrace/actions/runs/45213994103"
+    },
+    "artifacts": [],
+    "regression_log_limit": "Available job log contains gate invocation and environment metadata. No gate stdout, suite result or failing node is exposed. No artifacts returned."
+  }
+}

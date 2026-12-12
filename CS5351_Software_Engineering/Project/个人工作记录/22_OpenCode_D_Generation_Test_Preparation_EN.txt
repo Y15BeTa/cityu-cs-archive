@@ -1,0 +1,421 @@
+# Module D generation — two-file test-preparation handoff
+STATUS: READY FOR papertrace-build-D — STUDENT AUTHORIZED; SUPERVISOR SETUP VERIFIED.
+Updated: 2026-11-23 01:46 HKT.
+
+The student's "continue" on 2026-11-23 authorizes this precise two-file test
+preparation and the supervisor's isolated local setup. Do not request another
+Plan or another approval for routine work inside this scope. This is not an
+independent GitHub test approval and does not authorize source implementation.
+
+Open ONLY this prepared authoring checkout in a fresh Build-D session:
+  /Users/user/Documents/CS5351/Project/PaperTrace-D-generation-tests
+Branch: codex/d-generation-tests
+HEAD/D19 source: 3d536aa2382f3c4b803dd2b7caf0dd1fe95aed82
+B16 source donor: 7a66e600d6238bd4fb6c89188c9f870ba403cbbb
+
+Supervisor restored only these four exact approved B blobs as untracked,
+read-only LOCAL DEPENDENCIES, not student-authored changes or new commits:
+  src/papertrace/retrieval/__init__.py
+  src/papertrace/retrieval/gateway.py
+  src/papertrace/retrieval/service.py
+  src/papertrace/retrieval/view.py
+Shared contracts/root package/C service blobs agree between D19 and B16.
+All 343 other tracked files (except the two supervisor-local setup configs)
+match HEAD byte-for-byte. All 56 approved D cases pass. PR20's source-free
+publication tree remains separate and unchanged; its exact head
+f26e4fc2768de44da556b204295c2dfa2b94f10c now has a real independent Approve
+(Review 6013460068). That approval covers C integration tests, NOT this new
+generation test proposal. No generation source/module or C adapter was added.
+
+This is an UNCOMMITTED local source assembly, not an assembly commit. It is
+identified by HEAD + exact donor blobs + protected-file manifest. This binding
+setup supersedes reference Plan §10's request for an "assembly commit".
+Future tests-only publication must be packaged on a clean source-free base
+(current candidate PR20 head above), without donor src/ or either setup config.
+Do not create/switch/reset a worktree, restore dependencies, edit permissions,
+or commit/push/publish anything yourself. The supervisor handles that later.
+
+Existing approved interpreter (do not create/symlink/install another):
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python
+Measured: CPython 3.14.8, pytest 9.2.0, pydantic 2.14.3.
+No .venv is present in this authoring checkout; use the absolute executable.
+Do not browse the interpreter directory or other external directories.
+
+Supervisor preflight BEFORE your two files are written:
+- Static project preflight, exact role matcher and present-symlink checks PASS.
+  Only the two future test/design paths below are editable by Build-D.
+  Native OpenCode engine/tool E2E was NOT_RUN; lexical checks are not an OS sandbox.
+- All 56 existing D tests PASS. Full offline: 412 collected, 405 passed,
+  5 failed, 2 skipped. Four failures are the pre-existing configuration-contract
+  nodes that expect broad D source/test writes, now intentionally restricted by
+  this local setup. The fifth is test_full_regression.py::
+  test_timeout_stops_owned_test_descendants: sandbox denies ps. Two OpenCode
+  executable checks skip because it is unavailable to this verifier.
+  None of these is generation RED. Do not modify tests/permissions to hide them.
+- Target Ruff (D+B sources and the two old D tests) PASS; full configured Ruff
+  has ONLY scripts/paperqa_smoke.py:37 I001, unchanged. mypy PASS (14 files).
+  Local schema PASS, remote_enforcement=NOT_DEPLOYED_OR_VERIFIED.
+- Actual D/B module origins resolve to this checkout. Importing B gateway did
+  not import paperqa. Existing pytest config already has --disable-socket.
+- The two new target files do NOT exist yet. No new test result is measured.
+  New coordinator/adapter availability assertions will not prove behaviors ran.
+- Evidence (supervisor-private, supplied facts, not extra read permissions):
+  /private/tmp/d-generation-setup-manifest.json
+  /private/tmp/d-generation-verification-results.json
+  /private/tmp/d-generation-remote-preflight.json
+
+Precise approved offline/read-only commands, from the prepared checkout:
+  git status --short
+  git diff --check
+  git diff --stat
+  git diff --name-only
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini --collect-only -q test/offline/test_answer_generation.py
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_answer_generation.py
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_answer.py test/offline/test_answer_validated_tokens.py
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline --ignore=test/offline/test_answer_generation.py
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --config papertrace.ruff.toml test/offline/test_answer_generation.py
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --config papertrace.ruff.toml src/papertrace/answer src/papertrace/retrieval test/offline/test_answer.py test/offline/test_answer_validated_tokens.py
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m ruff check --config papertrace.ruff.toml src/papertrace test/offline scripts
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python -m mypy --config-file mypy.ini src/papertrace
+  /Users/user/Documents/CS5351/Project/PaperTrace/.venv/bin/python scripts/gates.py --gate schema
+
+Use these exact commands; no shell scripts/arbitrary Python or --fix. The old
+project-registered exact checks remain for config compatibility, but their
+relative .venv paths are unavailable here. Do not retry those paths or install.
+Run your new collection/tests, old 56 D tests, full and paired-ignore offline,
+new-file and configured Ruff, mypy/schema/diff checks. Record exit codes and
+actual reached assertions. If permissions/environment prevent a check, report
+NOT_RUN/BLOCKED and leave it to the supervisor; do not widen permissions.
+Git diff --check does not cover new untracked files: record that limit; supervisor
+will directly verify their bytes/whitespace and package later. Never claim the
+full upstream regression, real semantic evaluation, provider usage or native
+OpenCode E2E ran from these commands.
+
+Only future write paths:
+  test/offline/test_answer_generation.py
+  docs/team/designs/module-D/20261123-d-generation-collaborator-plan.md
+
+Read applicable project rules and only the approved-source/context paths in
+the supervisor setup. Preserve all existing source, approved tests/fixtures,
+contracts, architecture/ADR files, shared logs, CI/deps/permissions and Git state.
+No commit/push/PR/review/merge, installs, credentials, remote/product-model/live
+calls, subagents or attempts to bypass a denied tool/path.
+Use in-file helpers, existing synthetic fixtures and tmp_path; no third file.
+The supervisor handles later disclosure/publication after checking this output.
+
+BINDING CLARIFICATIONS (take precedence over the copied revised plan below)
+
+1. This is a draft-only, opt-in generation TEST proposal. Existing
+AnswerService.prepare and all 56 approved D tests retain their exact semantics.
+No source, stub implementation or new __init__ export may be written.
+The coordinator/adapter and their types do not exist yet: narrow runtime
+availability failures are prerequisites/availability RED, NOT behavior reached.
+No collection errors, skip/xfail, global fake production modules or fallback
+implementation. Propagate unexpected import errors. Collect on source-free
+and assembled approved-source snapshots later, with exact module origins.
+
+2. Freeze the proposed D public test target API to the shapes in the revised
+plan below, with these exact differences:
+- AnswerGenerationOutcome additionally stores copied question_id and
+  question_text as D-local diagnostics. GenerationCallRequest still has no
+  question_id; the adapter sends question_text as B GenerationRequest.question.
+- There is no new usage attribute in the target outcome. Unknown usage is
+  documented as unavailable; tests must not access a nonexistent usage field
+  or infer actual usage/zero requests from missing data.
+- Diagnostic status is not a ReleaseDecision. No release/save/E behavior is
+  added or inferred from a nonempty AnswerDraft.
+
+3. Policy is a frozen Pydantic model with strict integers/nonblank strings.
+Use input cap 1..12000, output cap 1..2000, compression trigger
+1..min(9000,max_input_tokens), max_sources=None or a strict integer >=1.
+Reject bool-as-int, duplicate selected IDs and coerced/non-string identifiers.
+Safety switches are exactly False/None, including rejecting integer 0 or string
+"false" as a boolean substitute. Exact defaults may be set to 12000/9000/2000.
+This is a D policy restriction; it does not change B's own validation.
+Compression/reinjection/model-window certification are deferred, so INV-07
+coverage remains partial. At/over final-input cap tests observe B's existing
+concrete bridge with injected count_tokens; no new tokenizer or dependency.
+
+4. Invalid typed policy/request construction raises pydantic.ValidationError
+BEFORE AnswerGenerationService.run; assert it and zero port invocations.
+Do not simultaneously expect a failed/INVALID_POLICY outcome from an object
+that could not be constructed. Do not use model_construct/object mutation to
+circumvent validation just to reach the coordinator.
+Runtime domain failures such as selection outside approved return the planned
+failed outcome. Scope/provenance/ledger/I/O errors from assessments propagate
+unchanged; no abstention fallback. These are distinct test categories.
+
+5. GN-D-05 has separate positive cases:
+- one accepted item, nonempty selection == approved;
+- multiple accepted items, nonempty selection is a proper subset.
+Use selected subset-or-equal approved in the general invariant; a nonempty
+proper subset of a singleton is impossible.
+Require sent subset selected subset approved and cited subset sent.
+Reject malformed reported sets without silently filtering them.
+
+6. B uses GenerationStatus enum instances. The public-B adapter converts only
+known enum members to D literal status values explicitly; do not compare an
+enum instance directly with a string or stringify unknown values into success.
+Citation alias KEYS must be unique; different keys may map to the same sent
+evidence. Deduplicate resulting cited evidence identities for AnswerDraft,
+without deleting unknown/ambiguous raw keys or diagnostics.
+Include a valid two-aliases-to-one-evidence control plus malformed/conflicting
+alias-key negatives. External raw tuple/string/status validation must be explicit.
+
+7. The current approved B concrete bridge recognizes parenthesized citation
+tokens and produces aliases such as b1. Use synthetic "(b1)" positive and
+"(b999)" unknown-key examples as a PROPOSED interoperability fixture convention.
+Document the exact parser grammar and paired controls, including ordinary prose
+parentheses, combined markers and malformed citation-like tokens. Do not claim
+this is a finalized B/D contract. B-owner confirmation is still required before
+publishing/freezing the test commit for independent approval; do not implement
+against an unconfirmed real-output grammar. Report conflicts rather than
+silently changing B or extending the shared contracts.
+
+8. L1/L2a/L2b must record actual reachable observations, not disconnected counters.
+L2a Gateway + arbitrary fake factory is not the concrete bridge's serializer/
+count_tokens test. L2b uses real approved B bridge with fake Docs/models.
+Include final payload inspection showing pending/excluded text absent,
+cap at/over controls and new-session behavior. Fake Docs is not an actual
+frozen-upstream/provider run. Preserve the network fence.
+Factory fixture construction is different from factory.create invocation.
+
+9. Requirement mapping correction:
+INV-05 belongs to E's append-only historical research records; this draft-only
+D slice does not claim to verify it. Review-token freshness maps to FR-D-02/
+INV-04. Mark FR-D-01/02/03 and INV-07 only to the extent each observed test
+actually covers; no complete release/four-layer-outbound/semantic certification.
+COST-01 means no product LLM calls in these offline checks, not no inference by
+the development assistant.
+
+10. The supervisor will record a source-free publication base and a separate
+approved-source assembly with D19 and B16 identities before behavioral runs.
+The proposed checkout may lack B or future generation modules. Do not assume
+a .venv exists locally, restore source yourself, grant reads, run arbitrary shell,
+or install dependencies. Use only existing interpreter/precise offline commands
+actually approved in that checkout. If they are unavailable, report NOT_RUN and
+leave remaining checks to the supervisor. Do not repeat denied commands.
+
+Expected output after authorized execution:
+- Exactly the two named files, with a GN mapping including these clarifications.
+- Actual commands, interpreter and results; distinguish collection errors,
+  missing-dependency prerequisites, missing-coordinator availability RED,
+  reached behavioral RED, paired baseline failures and NOT_RUN.
+- Preserve the 56 old D test blobs and PR20 unchanged; state raw/module identity
+  checks actually performed, not planned ones.
+- B-owner open checklist for citation grammar, provider/model binding,
+  timeout/exception policy, usage/call correlation/termination evidence.
+- Truthful assistant/session/tool disclosure; no fabricated session IDs,
+  approvals or zero-cost claims. No absolute host paths in the public design.
+- Stop after test preparation. Publication and exact new test approval are later;
+  no source implementation is authorized by this prompt.
+
+REFERENCE PLAN — supervisor reviewed with the binding clarifications above.
+The copied Plan is historical proposal text. Student approval and completed
+supervisor setup are recorded above; its final approval stop is now satisfied
+for two-file test preparation only. Binding clarifications supersede conflicts.
+
+
+# D generation / B→D test plan — revised once (READ-ONLY, chat only)
+
+No files written, no shell/network, no Git/PR, no model calls. **Not an approval.**
+**Disclosure retained:** reading `PaperTrace-D-token-fix` was refused to me (`external_directory`); the D source facts below are your supervisor-supplied excerpts, not my own read.
+
+## 0. Corrections applied to the previous plan
+
+| # | Previous | Revised |
+|---|---|---|
+| R1 | "validated assessment result" described vaguely; asserted `assessment.question_id` | `EligibilityAssessment` = `decision`, `revision`, `digest` **only**. No `question_id`/`snapshot_id`; `assess_eligibility(*, projection, request)` performs the scope/provenance checks internally. D's own binding record is separate. |
+| R2 | `GenerationPort.generate(object) -> object`, untyped record | Concrete typed request/result + explicit public-B conversion adapter (§1, §3) |
+| R3 | Excluded all budget work | Bounded pre-call policy validation; no tokenizer, no compression (§4) |
+| R4 | GN-D-04 made valid citations fail | Valid citations = positive control; only malformed/unknown/ambiguous fail (§6) |
+| R5 | "frozen object binds id↔text" | Id→text association is a **trusted-caller precondition**, not authenticated (§2) |
+| R6 | Implied snapshot freshness | Claim limited to **review-projection** freshness; library-pointer freshness deferred (§5) |
+| R7 | "echo new_session" | No such field; session construction is factory/bridge behaviour, observed by call counts (§7) |
+| R8 | Zero-call counters vague | Per-layer reachable spies; fixture-created object ≠ `factory.create` invocation (§7) |
+
+## 1. Typed port shapes (API only)
+
+Module `src/papertrace/answer/generation.py` — **no B import at module top**.
+
+```
+class GenerationPolicySpec(BaseModel):        # frozen, extra="forbid"
+    provider: str; model: str                  # non-blank
+    max_input_tokens: int                      # strict, ge=1
+    compress_at_tokens: int                    # strict, ge=1, <= max_input_tokens
+    max_output_tokens: int                     # strict, ge=1
+    max_sources: int | None                    # strict, ge=1 when set
+    get_evidence_if_no_contexts: bool = False  # must be False
+    pre_prompt: None = None                    # must be None
+    post_prompt: None = None                   # must be None
+    autonomous_agent: bool = False             # must be False
+    # validator: strict ints (reject bool), ordering, exact-False/exact-None switches
+
+class AnswerGenerationRequest(BaseModel):      # frozen, extra="forbid"
+    base: AnswerRequest                        # snapshot, question_id, answer_id,
+                                               # requested_at, evidence
+    question_text: str                         # NonBlank — the text B will receive
+    selected_evidence_ids: tuple[EvidenceId, ...]
+    policy: GenerationPolicySpec
+
+class GenerationCallRequest(BaseModel):        # frozen, extra="forbid"; D-neutral
+    snapshot: CorpusSnapshot
+    question_text: str
+    approved_evidence: tuple[EvidenceRecord, ...]
+    selected_evidence_ids: tuple[EvidenceId, ...]
+    review_revision: int                       # >= 0, not bool
+    review_digest: str                         # 64 lowercase hex
+    policy: GenerationPolicySpec
+    # deliberately no question_id: B's request has none (see §2)
+
+class GenerationCallResult(BaseModel):         # frozen, extra="forbid"; D-neutral
+    status: Literal["REFUSED", "SUCCESS", "AMBIGUOUS_CITATIONS"]
+    raw_output: str
+    sent_evidence_ids: tuple[str, ...]
+    citation_aliases: tuple[tuple[str, str], ...]   # (model key, evidence id), ordered
+    unknown_citation_keys: tuple[str, ...]
+    ambiguous_citation_keys: tuple[str, ...]
+    refusal_reason: str | None
+
+class GenerationPort(Protocol):
+    def call(self, request: GenerationCallRequest) -> GenerationCallResult: ...
+
+class AnswerGenerationOutcome(BaseModel):      # frozen; D-local diagnostic record
+    draft: AnswerDraft | None
+    reason: str | None
+    revision_before: int | None; revision_after: int | None
+    digest_before: str | None;   digest_after: str | None
+    sent_request: GenerationCallRequest | None   # copies, never projection refs
+    result: GenerationCallResult | None
+    raw_unknown_keys: tuple[str, ...]            # keys D extracted from raw text
+    truncation: Literal["unknown"] = "unknown"   # no evidence exists; never "ok"
+
+class AnswerGenerationService:
+    def __init__(self, *, projections: ReviewProjectionPort,
+                 generation: GenerationPort) -> None: ...
+    def run(self, request: AnswerGenerationRequest) -> AnswerGenerationOutcome: ...
+```
+
+`AnswerService.prepare`, `assess_eligibility`, `evaluate_eligibility`, `EligibilityDecision` are **not modified**. `prepare()` keeps its no-generation contract; the new entry point is a separate class.
+
+Adapter `src/papertrace/answer/b_gateway_adapter.py` (implementation stage): implements `GenerationPort`, imports `papertrace.retrieval.gateway` **inside `call`**, converts `GenerationPolicySpec` → B `GenerationPolicy` field-by-field (no `getattr` passthrough), `GenerationCallRequest` → B `GenerationRequest` (`question=request.question_text`), and parses B's `GenerationResult` into `GenerationCallResult`. Never re-exported from `papertrace/answer/__init__.py`.
+
+## 2. Question binding
+
+- D keeps `question_id` (its own context) and `question_text` (the payload). They are carried in one frozen request, and the call record stores both.
+- `GenerationCallRequest` intentionally has **no** `question_id`, matching B.
+- **Stated precondition:** the correspondence between id and text comes from the trusted caller; bundling two strings in a frozen model does not authenticate it. C does not store question text, so D cannot re-derive it. This is an orchestration-level open item, not something this slice claims.
+
+## 3. External result-shape validation
+
+Parsing B's object is **explicit**, not Pydantic auto-coercion:
+
+- `status` must be one of the three literals (unknown string → `RESULT_SHAPE_INVALID`, no draft).
+- `raw_output` must be `str`; `sent_evidence_ids`/key tuples must be sequences of `str`, not `bytes`, not containing duplicates.
+- `sent_evidence_ids` must satisfy `set(sent) ⊆ set(selected) ⊆ set(approved)`; the alias map's targets likewise. Violations are failures, **never** silently intersected or filtered.
+- `refusal_reason` non-blank iff `status == "REFUSED"`; present on `SUCCESS` → `RESULT_SHAPE_INVALID`.
+- Reconcile B's `unknown_citation_keys`/`ambiguous_citation_keys` with D's own extraction (§6, GN-D-05); disagreement → `RESULT_SHAPE_INVALID` rather than trusting either side.
+
+D's own raw check: `extract_citation_keys(raw_output)` uses one versioned, declared pattern; every extracted key must appear in `citation_aliases`; each resolved id must be in `sent`. The exact marker syntax must be confirmed with B before implementation — an explicit B checklist item, and until then tests use a documented synthetic pattern and the claim is bounded to D's parser.
+
+## 4. Bounded budget boundary
+
+Pre-call, **zero port calls** on failure: numeric strictness, `compress_at_tokens ≤ max_input_tokens`, `max_sources ≥ 1`, and the three safety switches exactly off/None. Invalid policy → `failed` / `INVALID_POLICY`.
+
+No tokenizer, no counting, no compression. B's `_validate_policy`/`_validate_session_policy` and its `count_tokens`-before-`Docs.aquery` bridge are observed only in **L2b** (real bridge + fake `Docs` + fake models/`count_tokens`), with at-cap and over-cap cases. Reachability is stated exactly: **Gateway + arbitrary fake factory does not exercise the bridge.** Full INV-07 is not claimed from policy equality; production window certification stays deferred.
+
+## 5. Freshness protocol and its claim
+
+1. Pre-call: **one** `assess_eligibility` → validated `(revision, digest)` = `T0`, approved set `A0`. Selection must be `⊆ A0` (`failed` / `SELECTION_OUTSIDE_APPROVED` otherwise; never intersected).
+2. Call B once.
+3. Post-call: a **new, distinct** `assess_eligibility` → `T1`. `T1 ≠ T0` → `failed` / `STALE_REVIEW_DURING_GENERATION`.
+4. Post-call assessment **raises** (scope/provenance/ledger) → the exception propagates unchanged; no draft; not converted to abstention.
+5. Ledger corruption / read errors never become empty-authority abstention.
+
+**Claim boundary:** this proves review-projection freshness around one call. It does **not** prove A's current-snapshot pointer is unchanged (no A port is injected here), and it is not publication/save atomicity. Release stays disabled; the release/commit milestone is explicitly deferred.
+
+## 6. Test matrix — `test/offline/test_answer_generation.py`
+
+Legend: L1 = D + observing fake port; L2a = real B `Gateway` + fake factory/session; L2b = real bridge + fake `Docs`/models.
+
+| ID | Case | Assertion | Level | IDs |
+|---|---|---|---|---|
+| GN-D-01 | No review / all pending / all excluded | port call count `0`; `abstained`; `NO_APPROVED_EVIDENCE`; no draft body | L1 | FR-D-01, INV-01, COST-01 |
+| GN-D-02 | Accepted, selection = ∅ | `0` calls; `abstained`; `EMPTY_SELECTION` | L1 | FR-D-01, INV-01 |
+| GN-D-03 | Accepted, selection ⊄ approved | `0` calls; `failed`; `SELECTION_OUTSIDE_APPROVED` | L1 | INV-03 |
+| GN-D-04 | Invalid policy (bool-as-int, reversed caps, `max_sources=0`, safety switch on) | `0` calls; `failed`; `INVALID_POLICY` | L1 | INV-07 (partial), COST-01 |
+| GN-D-05 | **Positive control:** one/multiple accepted, valid citations, clean SUCCESS | exactly `1` call; request carries exact snapshot, `question_text`, `T0` tokens, approved set, `selected ⊊ approved`; result `draft`; `sent` = actual sent; `cited ⊆ sent`; body = raw output | L1 | FR-D-01/02/03, INV-04 |
+| GN-D-06 | Malformed/unknown/ambiguous keys; cited-but-not-sent; approved-but-unselected in reported `sent`; foreign snapshot/version id | each `failed` with a distinct reason; `raw_unknown_keys` retained; **no** filtering into success | L1 | FR-D-02, INV-04 |
+| GN-D-07 | B `REFUSED`; empty/whitespace `SUCCESS`; `AMBIGUOUS_CITATIONS`; B raises | `failed` / `GENERATION_REFUSED` / `EMPTY_OUTPUT`; exception path propagates unchanged; **no** retry, no provider fallback; usage `unknown` | L1 | FR-D-03, COST-01 |
+| GN-D-08 | Post-call token change; post-call assessment raising | `failed` / `STALE_REVIEW_DURING_GENERATION`; raising case propagates with no draft; token-reuse regression still holds | L1 | INV-04, INV-05 |
+| GN-D-09 | `prepare()` preservation | legacy abstain/not-enabled unchanged; `0` generation calls for legacy callers | L1 | INV-01 |
+| GN-D-10 | L2a: request conversion + factory visibility | recorded B request fields equal D's; `factory.create` invocation count; `sent_evidence_ids` from B; aliases observable | L2a | FR-D-03 |
+| GN-D-11 | L2b: at-cap / over-cap via fake `count_tokens` | over-cap rejected before `aquery`; at-cap reaches it; labelled **fake upstream execution**, not wire behaviour | L2b | INV-07 (bridge slice only) |
+| GN-D-12 | Source-free collectability | on a base without D/B modules: ordinary assertion failures categorised as prerequisites; no collection error, no skip/xfail | — | — |
+
+All negative cases carry a paired positive control, so a failure is attributable to the targeted check.
+
+## 7. Integration levels and honest observability
+
+| Level | Proves | Does not prove |
+|---|---|---|
+| L1 | D's port call count; exact request; D's own validation and draft mapping | anything about B's internals, serialization, SDK, HTTP |
+| L2a | B's public conversion, `factory.create` invocation, B-reported sent/aliases | the bridge, token counting, wire traffic |
+| L2b | bridge's `count_tokens` gate and `aquery` boundary with fake `Docs` | real provider behaviour, real tokenizer accuracy |
+
+Spies are attached at reachable boundaries: `GenerationPort.call`, `Gateway.generate`, `factory.create`, the bridge's model `count_tokens`, and `Docs.aquery`. A fixture-created factory object is **not** evidence of a `factory.create` invocation. Socket fencing (`--disable-socket`) applies to later runs as a supplement only. **Zero D port calls is not measured SDK/HTTP accounting**, and absent usage/truncation data stays `unknown`, never zero.
+
+## 8. Frozen test-preparation scope (two files)
+
+- `test/offline/test_answer_generation.py`
+- `docs/team/designs/module-D/20261123-d-generation-collaborator-plan.md`
+
+Synthetic material only from existing `test/fixtures/answer/` or in-file/`tmp_path` helpers — no open-ended fixture scope. **Unchanged:** PR19 source behaviour, approved tests (56 cases), PR20, `contracts.py`, B/C/A/E, CI, deps, permissions, `__init__.py` exports.
+
+## 9. Requirements, ADR, owner decisions
+
+Covered: `FR-D-01` (zero-call, refusal), `FR-D-02` (raw citation, structure), `FR-D-03` (single controlled call), `INV-01`, `INV-03`, `INV-04`, `INV-05` (append-only review history, read-only), `INV-07` **partial** (policy validation + bridge cap observation), `COST-01`.
+
+`src/papertrace/answer/{generation,b_gateway_adapter}.py` fall in the security-path set → the implementation PR needs the single `Architecture decision: docs/architecture/adr/<file>.md` line plus an independent Approve on that exact head. ADR-001 is the candidate; **adequacy is an owner decision, still open**. No new ADR is required merely for adding metadata fields; any B accounting/result extension follows B's own owner/ADR path.
+
+## 10. Source-assembly prerequisite (verifiable, not assumed)
+
+PR19 and PR16 are unmerged; main lacks both modules. Before any behavioural run, the supervisor must establish an assembly commit with a recorded identity (base SHA, D source SHA, B source SHA, interpreter path) and a preflight stating which modules are present. Gate ancestry is `git rev-list <head> ^<test-anchor> ^<base>` — not an indiscriminate sweep of prior commits; assembled dependencies need that preflight, not invented history and not an approval attributed to this Plan.
+
+## 11. Verification (proposed; not run) and classification
+
+```sh
+.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline/test_answer_generation.py
+.venv/bin/python -m pytest -c papertrace.pytest.ini test/offline
+.venv/bin/python -m ruff check --config papertrace.ruff.toml src/papertrace test/offline scripts
+.venv/bin/python -m mypy --config-file mypy.ini src/papertrace
+.venv/bin/python scripts/gates.py --gate schema
+```
+
+Use the existing approved interpreter; never install one. Classification: **expected product RED** only the new GN cases before the coordinator exists; **prerequisite failures** = missing D/B module, recorded as ordinary assertion failures; **baseline failures** = shared lint/upstream judged by **paired measurement on the same base**, not by a general inheritance claim; **NOT_RUN** = semantic evaluation (no authorized provider/model/data/budget) and anything not executed.
+
+## 12. Stop conditions
+
+If B's port must return fields that do not exist to make a group assertable; if the citation-marker syntax cannot be confirmed; if token counting becomes required; if A-pointer freshness is demanded; if a shared contract or B/C/A/E edit appears necessary; if the assembly cannot be isolated.
+
+## 13. B-owner checklist
+
+| Item | Confirmed | Open / proposed |
+|---|---|---|
+| `Gateway.generate(request) -> GenerationResult`; import from `papertrace.retrieval.gateway` | ✓ | — |
+| `GenerationRequest` fields incl. `question`, `review_revision`, `review_digest`; no `question_id` | ✓ | — |
+| `GenerationPolicy` defaults and the three disable switches | ✓ | — |
+| Result exposes status/raw/sent/aliases/unknown/ambiguous/refusal | ✓ | — |
+| Upstream imports are dynamic inside execution (no top-level `paperqa`) | ✓ | — |
+| Usage, attempt counts, finish/truncation, request id | ✗ absent | B decision + B-owned ADR path |
+| Behaviour on provider exception/timeout (retry? fallback?) | ✗ | **B decision needed** |
+| Fresh session per call | behaviour, not a field | B to confirm the guarantee |
+| Citation-marker syntax D should parse | ✗ | **B to specify** |
+| `count_tokens` on final prompt before `aquery` | ✓ (concrete bridge) | reachability confirmed only at L2b |
+
+---
+
+**中文摘要（三行）**：改用实际的 `EligibilityAssessment(decision, revision, digest)` 与显式类型化的 D 中立请求/结果 + 公开 B 转换适配器；`question_id` 留在 D 上下文、`question` 只装正文，绑定属可信调用方前提。预算只保留"调用前策略数值与安全开关校验"这一小块，压缩与真实用量仍延后；新鲜度只声明审核投影，不含 A 的当前库指针与发布原子性。测试收敛为两个文件、12 组，正例作对照，B 侧缺 usage/截断/重试属 owner 决策，不阻断开销低的离线测试。
+
+**No files changed in this turn.** Stopping here; the two-file test-preparation phase begins only after your explicit approval of this revised plan.

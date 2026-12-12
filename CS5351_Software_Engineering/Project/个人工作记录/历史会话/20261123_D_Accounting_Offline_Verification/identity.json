@@ -1,0 +1,9 @@
+{
+  "D_test_base": "5709a962618907c3cd73a4490e137235cd3e1cd5",
+  "B_retrieval_snapshot": "a9440e6767e9ba90642dbe5cf2bb46a526125540",
+  "sha256": {
+    "test/offline/test_d_generation_accounting.py": "8f7bda1b11ccc984d8b4f9b2f246a3afe441ac31a6f61183fcae767e39ec2542",
+    "docs/team/designs/module-D/20261123-d-generation-accounting-tests.md": "128057ffaf025caebcdb90b7f5a3c8d1eb5a3d442ae3c80aad7d11df81ea6f5e"
+  },
+  "unchanged_preexisting_files": 357
+}

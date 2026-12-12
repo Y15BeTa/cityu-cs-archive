@@ -1,0 +1,42 @@
+1
+00:00:00,100 --> 00:00:05,543
+Module B puts retrieval and generation
+behind one boundary, and guards it twice.
+
+2
+00:00:05,493 --> 00:00:09,868
+Before the call, only the evidence D
+selected may be sent.
+
+3
+00:00:09,868 --> 00:00:14,926
+After the call, B compares what the model
+says it used against that set, and
+
+4
+00:00:14,926 --> 00:00:21,228
+any identifier outside it is rejected, with
+the invalid ids travelling upward with the
+refusal.
+
+5
+00:00:21,248 --> 00:00:25,940
+Evidence crossing the boundary must carry
+the document identifier,
+
+6
+00:00:25,940 --> 00:00:29,262
+the locator, and the exact text, not a
+summary.
+
+7
+00:00:29,282 --> 00:00:34,599
+And if the answer model cannot be reached, B
+reports the failure instead of quietly
+
+8
+00:00:34,599 --> 00:00:40,538
+switching to another model: a silent switch
+makes two runs look comparable when they are
+not.
+

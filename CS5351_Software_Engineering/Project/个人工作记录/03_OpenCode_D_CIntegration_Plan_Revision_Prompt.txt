@@ -1,0 +1,56 @@
+请继续使用 papertrace-plan，只修订上一份“Module D：切片 1 交付阻塞说明 + C→D 集成测试计划”。这不是计划批准，也不是测试准备或源码实现授权。本轮只在回复中输出修订计划，不写文件、不运行 shell、不联网、不执行 Git 操作。
+
+项目根目录：/Users/user/Documents/CS5351/Project/PaperTrace。
+按 AGENTS.md、Prompt.md 和适用规则工作；遇到 native 权限拒绝就记录限制，不改配置、不用其他工具绕过。无需读取仓库外的私有记录，下面提供本轮已核对的必要证据。
+
+一、已核对证据及时间范围
+
+1. 本地于 2026-11-20 晚间只读复核：分支 impl/D-slice1，HEAD c3817ae676eb7c7a0ee8790b42c04232c19212e6；唯一工作树改动是既有 tests/stub_data/.DS_Store 删除。不得恢复、暂存或提交该删除。
+2. 当前本地缺少 src/papertrace/review/；origin/main 尚未同步到已合并 C 的版本。不要自动 fetch、pull、checkout、merge 或 rebase。真实集成测试的基底必须先由维护者确认。
+3. GitHub 约 2026-11-20 20:00 HKT 的历史快照：测试 PR #3 的精确 head 29b2133829666c25b42688ae7e5b42ac6130cbd8 有真实 APPROVED（2026-11-19T04:03:57Z）；实现 PR #6 的精确 head c3817ae676eb7c7a0ee8790b42c04232c19212e6 也有真实 APPROVED（2026-11-19T04:04:30Z）。不得沿用旧设计文档的“找不到 review 对象”作为当前待办。
+4. 同一历史快照：#6 创建于 2026-11-18T10:15:18Z，旧实现提交也早于测试批准；run 44455775297 报 implementation-pr-first-server-observation-not-after-approval-and-merge，且 #6 存在合并冲突。保留真实历史；重新建 PR、重做提交或晚补 Approve 都不是已经证实有效的合规修复，交维护者决定处理路径。不要自行宣布某种重提方案能解除门禁。
+5. C 已合并版本的精确源码身份：1b03c491628d39b6b3f881356424afb1e18d3bd8。监督侧通过 GitHub contents API 只读核对了 src/papertrace/review/service.py；这些是固定版本源码事实，不是本地已集成或测试通过。
+
+二、C 的真实接口与行为：用于修正计划，不要求你突破读取权限
+
+- 实际类名是 ReviewLedger，不是 ReviewService。
+- 构造参数：ledger_root、snapshot、candidates、clock，均为 keyword-only。
+- 读取：projection(question_id)；新鲜度：verify_current(question_id, revision, digest)。后者仍属后续发布切片。
+- 合成审核可通过 prepare_decision(..., question_id, evidence_id, action, reviewer_ref, reason, expected_revision, command_id) → commit_decision(intent) 走真实 C 的决定路径。测试中的 synthetic reviewer 只代表合成运行数据，不是学生 GitHub 批准。
+- 账本为 <snapshot hex>-<question_id>.jsonl。
+- _read_events 的实际逻辑：若账本路径不存在，返回空 events；路径存在才执行 path.read_bytes() 并解析。
+- 非空内容缺少结尾换行会抛 ReviewLedgerCorrupted；其他无效记录也可能抛该错误。
+- D 当前入口是 ReviewProjectionPort.read_projection(question_id)，AnswerService.prepare 读取一次；当前服务传播读取异常。把 C/OSError 翻译为 D 的 ReviewStateUnavailableError 是拟议新增行为，不能写成已有行为或已获批准。
+
+三、必须修正的测试与说明
+
+1. CT-D-07 删除“removed file 必须触发 I/O 错误”的断言。调用前不存在的账本按 C 当前语义属于空账本路径；若要检测既有账本被删造成历史丢失，另列为待讨论的完整性策略，不能在 D 测试中偷偷改 C 的行为。
+2. 真正的读取失败测试：先有合法合成账本，再只对该 tmp_path 账本的实际 read_bytes 边界注入 PermissionError/OSError，保留正常读取对照；不以 chmod 或“不可读目录”依赖运行用户权限。明确验证错误类型、原始 __cause__ 与无 AnswerDraft，不把异常吞成 abstained。不得把整个 C projection 替换成 fake 后仍称真实 C 集成。
+3. 修正 §3.1：无决定、全 excluded、Q1 批准不适用于 Q2，应返回有效的 abstained AnswerDraft；跨快照作用域错误、损坏和真实读取失败才是相应异常、无返回草稿。区分“不生成回答正文”和“不返回草稿”。
+4. 删除模块顶层 pytest.fail 的方案，它会导致 collection error。缺 C 或缺合法集成基底应由前置检查报告 BLOCKED，不能冒充产品行为 RED，也不能 skip 后宣称通过。区分依赖未就绪、适配器未实现的预期 RED、既有回归失败和未运行检查。若 adapter 缺失会影响 collection，明确这种失败的真实阶段，不伪称已有行为断言运行。
+5. 删除 inspect.signature(AnswerService).parameters == {"projections"} 的精确签名测试；它锁死实现结构，不能证明零调用。避免重复已有 AST 检查。此切片只对实际观察到的草稿/异常、三集合、scope、真实 C token 与读取行为作结论；静态检查和禁网只是辅助，生成端口及 factory/SDK/HTTP attempt 的行为证明仍留到后续 fake-port 切片。不要在本轮扩做生成。
+6. 损坏 fixture 对应真实 JSONL 读取路径；在计划中说明把哪些 synthetic 字节放入哪一个 tmp_path 账本，以及如何触发真实解析。可用 .jsonl 命名。不要在 JSON 内容内插入 synthetic 注释导致测试理由不清。
+7. 保留 CT-D-01 至 07 的必要行为范围；不承诺 pytest 恰好 collection 8 个 item。最终计数应以将来实际收集结果为准，参数化会影响计数。
+
+四、权限与依赖：给出可执行的准备条件，不自动修改
+
+当前 opencode.jsonc 的 papertrace-build-D 只明确允许编辑：
+- src/papertrace/answer/*（测试准备阶段仍禁止写入）；
+- test/offline/test_answer.py；test/live/test_answer.py；
+- test/fixtures/answer/*；docs/team/designs/module-D/*。
+
+它没有允许编辑 test/offline/test_answer_c_integration.py，且默认 edit deny。papertrace-plan 自身 shell/edit deny。用户文字批准不能自动改变这些 native 配置事实。
+
+请列出未来真正需要人工维护的最小配置差异（只读/写入新测试的精确路径，以及实际必要的 C 只读路径），只提案不修改；不要用 shell 写文件、换其他模块角色、symlink、插件或子代理绕过。不要为了复用现有白名单把新测试塞进已批准且要求保持原样的 test_answer.py。
+
+真实 C 集成基底与旧 #6 的交付修复分开说明：前者需要可复现的 C+D 代码身份和经确认的集成方式，后者需要维护者处理审批历史及冲突。当前缺 C 时仍能修订计划，无需让学生重复运行已经提供结果的 status/log。
+
+五、适配器决策与输出要求
+
+- 以 D 内 src/papertrace/answer/c_adapter.py 为首选提案，说明仅连接现有 C projection 与 D read_projection，不写 C、不引入生成。
+- 按当前 integration-contract 与 module-D 判断哪些是既有投影消费的模块内连接，哪些才新增共享端口/异常语义。不要仅因为实现薄适配器就断言必须修改共享合同；确有变更则指出精确条款、变化和受影响 owner，另列依赖。
+- 显式讨论异常翻译与现有“原样传播”决定的关系；给出拟议语义及需要确认的部分，不将它写成既成决定。
+- 保留已批准测试、contracts、共享合同、CI、依赖、上游和其他模块不变；未来共享 AI-use log 的真实更新另由维护者整合，本轮只提议披露内容。
+- 只输出修订后的精简计划：关键纠错、行为测试表、精确路径、基底/权限前提、分阶段验证、尚未证明的事项、真正剩余的人工决定。不得替学生写“已批准”。
+- 未来顺序仍是：学生批准修订计划与必要范围 → 测试/fixtures/设计准备 → 另一位未参与测试实现的学生在 GitHub 批准精确测试 commit → 仅此后实现源码。不要把本次请求当作任一批准。
+- 输出后停止。本轮无文件变更。
