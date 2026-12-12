@@ -1,0 +1,100 @@
+{
+  "slides": [
+    {
+      "slide": 1,
+      "seconds": 36.2179375,
+      "sha256": "82b5c73d9f36c188914787141881ecf856ec82d9c7efa40fe65cf775b27bc0a4",
+      "shape_id": 7,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 2,
+      "seconds": 36.329625,
+      "sha256": "dcaf1568149b0f1f214ace0088e90079203c62b7d0275134a390fb2429f994c2",
+      "shape_id": 7,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 3,
+      "seconds": 36.977875,
+      "sha256": "24347ff1fad472a5067add88495d523daae0e71a739f9baa9dbf53ae185a002d",
+      "shape_id": 7,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 4,
+      "seconds": 48.7898125,
+      "sha256": "0b27b18c00164016b7a412c0d6239fb26ce36b02cd067fa6f4cb2061bfe82d6f",
+      "shape_id": 8,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 5,
+      "seconds": 44.394625,
+      "sha256": "7e525ee54087ab61cc6e0a2335bccb4070d03d4f694636b38212399f3d3ff831",
+      "shape_id": 7,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 6,
+      "seconds": 52.4488125,
+      "sha256": "11a232aaf289be91560c8b67e5c2e83566bee5cff973c9f6df3f794b5866eeb3",
+      "shape_id": 8,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 7,
+      "seconds": 48.4951875,
+      "sha256": "2b9103b74dc1e466b4416b26913feefc18e95896e538ca1bb81be54d420c24e9",
+      "shape_id": 8,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 8,
+      "seconds": 57.4969375,
+      "sha256": "3f96e28963ddac0bf13e6fb2c85810cdac73fab25c34c3cdcd539c733ad6bb92",
+      "shape_id": 9,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 9,
+      "seconds": 60.956,
+      "sha256": "16bc3e5080d5d1b29ee66efd87de4b602c82dd81a07f1054d275119c2c5195a2",
+      "shape_id": 9,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 10,
+      "seconds": 49.566,
+      "sha256": "9451a0c532d7a5cfedd2f7e897c4dfb0a9f04223891dfc2769493c208934c598",
+      "shape_id": 8,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 11,
+      "seconds": 47.6275625,
+      "sha256": "3bae46fa753279dea7a3965c9acc08a59c3e2cd21c189c75634c0eeac2978bbf",
+      "shape_id": 8,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 12,
+      "seconds": 57.464375,
+      "sha256": "e593248244123c5da55f8a6db6c2fba4cc8710896a0ada533198ec543e66fc73",
+      "shape_id": 8,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    }
+  ],
+  "total_seconds": 576.76475,
+  "source_sha256": "57d13fde54a4c6df857c123da6921709dfa0ef1b21b0779fbda181fa02b5fd9c",
+  "original_shapes_and_text_preserved": true,
+  "visible_play_control_added": true,
+  "notes_and_other_original_parts_preserved": true,
+  "native_playback_verification": {
+    "application": "Keynote",
+    "source": "user explicit feedback 2026-11-22 Asia/Hong_Kong",
+    "slide_1_autoplay": "passed",
+    "remaining_slides": "pending",
+    "slide_change_stop_and_switch": "pending"
+  }
+}

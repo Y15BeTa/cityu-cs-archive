@@ -1,0 +1,4 @@
+{
+  "old": "The figure's R@10 label denotes I_c@10, not overall multi-positive Recall@10.",
+  "next": "The chart is labelled I_c@10. The legacy R@10 wording in the recorded narration refers to this same conditional inclusion, not overall multi-positive Recall@10."
+}

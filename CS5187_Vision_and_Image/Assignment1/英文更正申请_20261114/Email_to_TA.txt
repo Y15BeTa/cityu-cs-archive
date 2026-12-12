@@ -1,0 +1,18 @@
+To: Renwei Yang <renweyang2-c@my.cityu.edu.hk>
+Subject: CS5187 A1 - Feedback and report language correction (XXXX)
+Attachment: CS5187_A1_Report_English_Translation_XXXX.pdf
+
+Dear Renwei,
+
+I received 60/100 for CS5187 Assignment 1 but could not find grading comments on Canvas. Could you please help me understand the main deductions and whether the report language affected my grade?
+
+I care deeply about this course and my grades, and want to learn the material thoroughly. I personally spent several hours running and monitoring experiments, repeatedly revising the methods and report, and submitted several days before the deadline. I later found that my ZIP contains the Chinese report. I was very tired and may have selected the wrong version when packaging it; I apologise for not checking carefully.
+
+I have attached the English translation I prepared earlier, with all technical content and results unchanged. I understand that English was expected, as mentioned in class, though I could not find an explicit requirement in the written assignment brief or accompanying tutorial slides. Given this, the timely original submission, and the fact that this correction only concerns the language, could the instructor kindly consider accepting it and reviewing the report component of my grade? I understand this is subject to course policy and the instructor's approval, and would appreciate guidance on any required procedure.
+
+Thank you for your time and consideration.
+
+Best regards,
+YU XXXX
+Student ID: XXXX
+CS5187 Vision and Image

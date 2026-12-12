@@ -1,0 +1,20 @@
+[
+  {
+    "slide": 4,
+    "old": "References [2]–[4], [8]–[9].",
+    "newText": "References [4]–[5], [8]–[9].",
+    "text": "Several methods inform this project. R-MAC pools regions from a shared feature map, while GeM learns a pooling rule. Patch-wise Retrieval independently encodes structured patches, which differs from my inexpensive shared-map approach. Meivar examines object-to-image ratio mismatch and reports both controlled synthetic and real retrieval results. My contribution is a smaller diagnostic study using an existing ResNet-eighteen system, controlled composites and manually checked real-gallery errors. I do not claim to introduce regional retrieval or the first real-image study of ratio mismatch.\n\nSources (not narration): Report Table I and References [4]–[5], [8]–[9]. R-MAC: https://arxiv.org/abs/1511.05879 . GeM: https://arxiv.org/abs/1711.02512 . Patch-wise Retrieval: https://arxiv.org/abs/2512.12610 and https://wons20k.github.io/PatchwiseRetrieval/ . Meivar: https://arxiv.org/abs/2610.11489 ."
+  },
+  {
+    "slide": 8,
+    "old": "Table II and Fig. 2.",
+    "newText": "Table II and Fig. 3.",
+    "text": "For each condition, I measure whether its designated composite appears in a query's top ten, then average this indicator over fifty queries. I call this conditional inclusion. The chart's older R-at-ten label refers to this quantity. With a gray background and native detail, inclusion rises from zero at a height ratio of point one to point nine six at point seven. At point seven, low resolution reduces it to point six six. Clutter can also change the top-ranked answer sharply: native top-one inclusion is point eight on gray but point zero six in clutter. These results describe this composite gallery and do not define thresholds for real photographs.\n\nSources (not narration): Project report, Table II and Fig. 3. The figure's R@10 label denotes I_c@10, not overall multi-positive Recall@10."
+  },
+  {
+    "slide": 11,
+    "old": "Error Taxonomy and Fig. 4.",
+    "newText": "Error Taxonomy and Fig. 5.",
+    "text": "I manually classified one hundred and four false positives in the twenty-three-query test subset. Seventy-one involve appearance, colour or texture confusion. Twenty-nine involve a visibly different instance within the same category. Two share a print, and two are ambiguous. Fifty errors occur only with global pooling, thirty-three only with regional pooling, and twenty-one with both. This describes the observed errors and suggests useful directions for future work. It does not establish whether representation, localization or another mechanism caused each failure.\n\nSources (not narration): Project report, Error Taxonomy and Fig. 5. Percentages: 68.3%, 27.9%, 1.9%, 1.9%. Taxonomy n=23 queries differs from the 22-query geometric calibration subset."
+  }
+]

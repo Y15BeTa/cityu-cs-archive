@@ -1,0 +1,1018 @@
+PAGE 1
+Part A: Filtering & Edge Detection
+Image Filtering ( ๭ཞੲѯ)
+1. Linear Filtering ( ཌྟੲѯ)
+• Correlation (޺ཌྷܱ) G = H ⊗F : G[i, j] = Pu,v H[u, v]F [i+u, j+v].
+• Convolution (जࠒ) G = H ∗ F : Same as correlation but kernel H is
+flipped (horizontally & vertically).
+• Properties: Commutative ( f ∗ g = g ∗ f ), Associative.
+• Gaussian Filter ( ۚථੲѯ):
+– Formula: Gσ(x, y) = 12πσ2 e− x2 +y22σ2 .
+– Role: Low-pass filter, removes high-freq noise, blurs image.
+– Weights: Sum of kernel elements ≈ 1 (Normalization).
+Coach’s Past Paper ॉࢳم༅
+ॉׄ/ཊፗ (Teacher’s Notes):
+• Kernel Size vs σ: ↑ σ ⇒ More blur ⇒ Detect large scale features.
+↓ σ ⇒ Less blur ⇒ Detect fine details.
+• Trap: Convolution requires flipping the kernel. If kernel is symmetric
+(like Gaussian), Convolution = Correlation.
+2. Non-linear Filtering ( ٤ཌྟੲѯ)
+• Median Filter ( ᇏᆴੲѯ):
+– Method: Sort neighbors, pick the median (50% rank).
+– CRITICAL: Best for removing Salt & Pepper Noise ( ࢈࿷ᄮല) while
+preserving edges ( Ќ਽шჸ).
+– Not linear: M edian(A + B) ̸= M edian(A) + M edian(B).
+Edge Detection ( шჸ࡟ҩ)
+1. Gradient & Derivatives
+• Goal: Identify visual changes (discontinuities).
+• Gradient Vector: ∇f = [ ∂f∂x , ∂f∂y ]T . Points to direction of max intensity
+increase.
+• Magnitude (ږᆴ): ||∇f || =
+q
+f 2x + f 2y (Edge Strength).
+• Direction (ٚཟ): θ = tan−1(fy/fx) (Edge Normal).
+• Finite Difference: fx ≈ F [x + 1] − F [x]. Kernel: [−1, 0, 1].
+• Sobel Operator: Combines smoothing + differentiation.
+2. Laplacian of Gaussian (LoG)
+• Uses 2nd derivative: ∇2f = ∂2f∂x2 + ∂2f∂y 2 .
+• Zero-crossing: Edges are found where LoG crosses zero (inflection
+point).
+• Shape: ”Mexican Hat” (Sombrero).
+• Formula: ∇2(G ∗ f ) = ( ∇2G) ∗ f . (Associative property saves com-
+putation).
+3. Canny Edge Detector (Canny ෘሰ)
+The optimal edge detector. Memorize the 4 steps!
+a. Gaussian Smoothing: Apply Gaussian filter to reduce noise.
+b. Gradient Calculation : Compute Magnitude ( M ) and Orientation ( θ)
+at each pixel.
+c. Non-Maximum Suppression (NMS) :
+• Goal: Thinning (༥߄) edges to 1-pixel width.
+• How: Check pixel P against neighbors along the gradient direc-
+tion. If P < neighbors, set P = 0 (suppress).
+d. Hysteresis Thresholding ( චᚐᆴ):
+• Define Thigh and Tlow.
+• Strong Edge: M > T high (Keep).
+• Weak Edge : Tlow < M < T high. Keep ONL Y IF connected to a
+strong edge.
+• Noise: M < T low (Discard).
+сॉ (Exam Focus)
+• Why Smooth? Derivative is high-pass, amplifies noise. Must
+smooth first!
+• NMS Details : Past paper Q1(a) asked about NMS application. It
+ensures good localization (single response).
+• Comparison: 1st Derivative → Look for Peaks/Maxima. 2nd
+Derivative (LoG) → Look for Zero-crossings.
+Part A Supplement: ނྏۀ୑նϢࢳࢃ߅( ॉӆࠤࣷႨ)
+Image Filtering ( ๭ཞੲѯ - ᄸહಞ๭э࣪ۄ)?
+• ଢѓ: ಀԢᄮׄ( Denoising)đࣼཞ۳๭ோoଈ௃p b
+• Linear Filtering ( ཌྟੲѯ):
+– ׮ቔ: ଦ۱ཬٚॿ (Kernel) ᄝ๭ഈ߁đෘࡆಃ௜नb
+– Convolution vs Correlation :
+∗ ື၂౵љ: जࠒ( Convolution) ေ༵Ϝٚॿ ഈ༯ቐႷيሇ (Flip) ᄜ
+ෘĠ޺ཌྷܱ҂يሇb
+∗ ॉׄ: ु֞”Convolution”đᅳ࡯ܱՍ ”flipped”b
+– Gaussian Filter: ቋӈႨ֥ oۚථଆ޴p đ Ⴈট௜߁๭ཞđ ൞Low-pass
+filter (֮๙)b
+• Non-linear Filtering ( ٤ཌྟੲѯ) - сॉ:
+– Median Filter ( ᇏᆴੲѯ):
+∗ ჰ৘: ཞ෍ஆؒđ࿊ᇏࡗପ۱b
+∗ с೪࠯: ህᇍ ”Salt & Pepper Noise” ( ࢈࿷ᄮല)đ ط౏҂ଆ޴шჸ
+(Preserving edges)b
+∗ ॉׄ: ีଢႵ”Salt & Pepper” đс࿊ Medianb
+Edge Detection ( шჸ࡟ҩ - ᄸહ૭ш?)
+• ଢѓ: ᅳ֞࿾೤खਛэֹ֥ٚ߄( ะ؇ն)b
+• Gradient (ะ؇): э߄ੱb
+– ၂֝ࢨ: ᅳѯڂ( Peak)b
+– ֝ࢨؽ( LoG): ᅳ ”Zero-crossing” (ݖਬׄ)b
+• Canny Edge Detector (Canny ෘሰ) - сМ 4 ҄:
+(a) Gaussian Smoothing: ༵ଈ௃ಀᄮ (ၹູ֝ඔஃᄮല)b
+(b) Gradient Calculation: ෘଧ৚э߄ն (ږᆴ) ٚބཟb
+(c) NMS (٤ࠞնᆴၝᇅ): Ϝՙшэ༥b࡯ܱՍ: Thinning (༥߄)b
+(d) Hysteresis (චᚐᆴ): Ⴈ֮ۚਆ۱૊ࡪ৵ཌđ҂؎҂੹b
+ॉӆളթᆷଲ (How to use Cheat Sheet)
+• ࿊ᄴี (Multiple Choice):
+– ”Salt & Pepper” → ᅳ Median Filterb
+– ”Thin edges?” → ᅳ NMSb
+– ”Zero-crossing” → ᅳ LoGb
+– ”Convolution vs Correlation” → ᅳ ”flipped”b
+• ࡥճี:
+– ໙ Canny ҄ᇧ? → Ӓഈ૫֥ 4 ҄b
+– ໙ ູ೯༵ Gaussian? → ճ”Derivative amplifies noise” ( ֝ඔ٢նᄮ
+ലđсྶ༵ࢆᄮ)b
+Part A ࠹ෘี۾੻ (Calculation Guide):
+• 1. Linear Filtering (Convolution) :
+– Case 1 (Symmetric Kernel) : Multiply corresponding pixels and
+sum up. (e.g., Gaussian, Mean, Laplacian).
+– Case 2 (Asymmetric Kernel) : Flip the kernel (rotate 180 ◦) first!
+Then multiply and sum.
+• 2. Median Filter :
+– List all pixels in the window (e.g., 3x3 → 9 pixels).
+– Sort them: v1 ≤ v2 ≤ ... ≤ v9.
+– Pick the middle one (v5). NO math calculation involved!
+• 3. Gradient :
+– Gx ≈ I(x + 1, y) − I(x − 1, y) (Right - Left)
+– Gy ≈ I(x, y + 1) − I(x, y − 1) (Bottom - Top)
+– Mag =
+q
+G2x + G2y, Dir = tan −1(Gy/Gx).
+Part B: Sampling & Aliasing
+Sampling Theory ( Ґဢ৘ં)
+1. Nyquist Theorem ( ଱উථหҐဢק৘)
+• To reconstruct perfectly, sampling rate fs must satisfy:
+fs > 2 · fmax
+where fmax is the highest frequency in the signal.
+2. Aliasing (ןࠁགྷའ)
+• Occurs when fs ≤ 2fmax (Under-sampling).
+• Frequency Domain: Sampling causes the spectrum to **replicate** at
+multiples of fs. Aliasing is when these replicas overlap.
+• Result: High-freq artifacts (Moire patterns, jagged edges).
+3. Anti-aliasing (ॆןࠁ)
+• Solution: Apply a Low-pass Filter (Prefilter) (e.g., Gaussian) BE-
+FORE sampling to remove frequencies > f s/2.
+PAGE 2
+• Ideal Filter : Sinc function (Box in frequency domain), but it’s infi-
+nite/unrealizable.
+Image Resizing ( ๭ཞ෪٢)
+1. Down-sampling (ࢆҐဢ)
+• Wrong: Decimation (keeping every kth pixel) → Aliasing.
+• Right: Blur (Gaussian) → Subsample.
+• Matlab: imresize automatically does anti-aliasing (unless using ’near-
+est’).
+2. Up-sampling (ശҐဢ)
+• Requires Interpolation to estimate unknown pixels.
+• Inverse Warping: Map dest (x′, y′) to source (x, y).
+Interpolation Methods ( Ҭᆴ)
+1. Nearest Neighbor ( ቋ࣍ਣ)
+• Method: f (x) = f (round(x)).
+• Kernel: Box / Rectangle function.
+• Freq Domain: Sinc function (bad low-pass filter).
+• Cons: Blocky artifacts ( ઔ೗क़), jagged edges.
+2. Bilinear Interpolation ( චཌྟ)
+• Method: Weighted avg of 4 nearest neighbors .
+• Kernel: Triangle / Tent function.
+• Freq Domain: Sinc 2 function.
+• Cons: Blurs fine details.
+3. Bicubic (ච೘Ց)
+• Method: Uses 16 neighbors.
+• Better approximation of Sinc. Sharper than Bilinear.
+Coach’s Past Paper ॉࢳم༅
+ᇗׄ( Revision Focus):
+• Pre-filtering: Teacher emphasized ”MUST pre-filter before
+downsampling”.
+• Spectrum: Sampling = Spectrum Replication. Aliasing = Spec-
+trum Overlap.
+• Calculation: Inverse Warping usually gives float coordinates
+(e.g. 1.5). Nearest takes pixel at 2; Bilinear averages pixels at
+1 and 2.
+Part B Supplement: Ґဢაނןࠁྏࢳࢃ
+Sampling Theory ( Ґဢ৘ં - ᄸહэཬ?)
+• Nyquist Theorem ( ଱উථห - сМ):
+– ܿᄵ: Ґဢ௔ੱсྶ > 2× ྐݼቋۚ௔ੱb
+– ܄ൔ: fs > 2 · fmaxb
+– ીቓ߶֞ᄸဢ? → Aliasing (ןࠁ)( ೂଉغ໕aӚ੽֚ሇ)b
+• Anti-aliasing (ॆןࠁ- сॉੀӱ):
+– ູਔٝᆸןࠁđсྶᄝ෪ཬభ༵ଆ޴b
+– Step 1: Pre-filter (Low-pass/Gaussian Blur) ಀۚו௔b
+– Step 2: Subsample (ࢆҐဢ)b
+Interpolation (Ҭᆴ - ᄸહэն?)
+• ӆࣟ:٢ ն๭ோൈđแҀໃᆩ֥ཞ෍ᆴb
+• Nearest Neighbor ( ቋ࣍ਣ):
+– مٚ: ᅳቋ֥࣍ 1 ۱ਣंb
+– หׄ: Ⴕ ऑԂ (Jagged) / ઔ೗क़ (Blocky)b
+• Bilinear (චཌྟ):
+– مٚ: ᅳᇛຶ 4 ۱ਣंࡆಃ௜नb
+– หׄ: ௜߁֌ ଆ޴( Blur)b
+• Bicubic (ච೘Ց):
+– مٚ: ᅳᇛຶ 16 ۱ਣंb
+– หׄ: ིݔቋݺđቋતb
+ॉӆളթᆷଲ (How to use)
+• ࿊ᄴี:
+– ”Condition to avoid aliasing?” → ᅳ Nyquist (> 2fmax)b
+– ”Steps to resize?” → ᅳ Pre-filter then Sample b
+– ”Blocky artifacts?” → ᅳ Nearest Neighbor b
+• ࠹ෘี (Inverse Warping):
+– ೂݔෘԛჰ๭ቕѓ൞ཬඔ (ೂ 1.5)đсྶႨ Interpolationb
+– ҂ေᆰࢤඹച໴ೆ (Ԣ٤ีଢಞ୆Ⴈ Nearest Neighbor)b
+࠹ෘีс഻۾੻ (Calculation Guide):
+• Scenario: Upsample image by S = 2. Find value at dest (3, 5).
+• Step 1: Inverse Warping ( ᅳჰቕѓ)
+u = x′/S = 3/2 = 1 .5, v = y′/S = 5/2 = 2 .5
+• Step 2: Interpolation ( ෘඔᆴ)
+– Nearest Neighbor : Round (1.5, 2.5) → (2, 3). T ake I(2, 3).
+– Bilinear: Let a = 0.5, b = 0.5.
+V al = (1 − a)(1 − b)I(1, 2) + a(1 − b)I(2, 2) + ...
+For midpoint (0.5), it is just Average of 4 neighbors :
+I(1, 2) + I(2, 2) + I(1, 3) + I(2, 3)
+4
+Part C: Color Spaces( ࿾೤ॢࡗ)
+Color Spaces ( ࿾೤ॢࡗ)
+1. RGB Color Space
+• Components: Red, Green, Blue.
+• Application: Monitors, Cameras, Displays.
+• Normalized: r = R/(R + G + B), removing intensity to some extent.
+2. HSI / HSV Color Space
+• Components:
+– Hue (೤ט): Dominant color (Angle 0 − 2π).
+– Saturation (Ў؇ބ): Purity of color (Radius).
+– Intensity/Value (ਊ؇): Brightness (Height).
+• Pros: Decouples intensity from color info. More intuitive to human per-
+ception.
+• Application: Image Segmentation ( ๭ཞ۩ٳ) based on color.
+3. YIQ Color Space
+• Components:
+– Y (Luminance): Brightness/Intensity (Gray-scale).
+– I & Q (Chrominance) : Color information.
+• Application: NTSC TV standard (backward compatibility with B&W
+TV).
+• Relation: Y is a weighted sum of R, G, B.
+Coach’s Past Paper ॉࢳم༅
+ॉׄ/ཊፗ (Teacher’s Notes):
+• Why HSI?: RGB is not good for segmentation because color and
+intensity are mixed. HSI separates them, making it robust to light-
+ing changes (using only H & S).
+• Color Histogram : Invariant to translation and rotation (2D), but
+sensitive to scale (if not normalized) and lighting.
+Texture Analysis (໕৘ٳ༅)
+1. Statistical Approaches ( ๤مٚ࠹)
+• Edge Density: Number of edge pixels per unit area.
+• Co-occurrence Matrix ( ܋ളइᆔ):
+– Counts how often pairs of pixels with specific value and spatial rela-
+tionship d = (dr, dc) occur.
+– Trap: Expensive to compute for many d.
+2. Local Binary Pattern (LBP)
+• Method: Compare center pixel with neighbors.
+• If neighbor ≥ center, output 1; else 0. Concatenate bits to form a binary
+number.
+• Pros: Rotation invariant (if using uniform patterns), robust to monotonic
+gray-scale changes.
+• Application: Texture classification, Face recognition.
+3. Filter Banks ( ੲѯఖቆ)
+• Use a bank of filters (e.g., Gabor, Gaussian derivatives) at different
+scales and orientations.
+• Response Vector: Collect responses from all filters at each pixel.
+Part C: Ҁԉབྷࢳ
+Color Spaces ( ࿾೤ॢࡗ)
+1. RGB (Red, Green, Blue)
+• ჰ৘: োරཁൕఖཞ෍ׄđႮޣੳড೘ᅖطކࠁ֧Ӯb
+PAGE 3
+• ಌׄ: ࿾೤ (Chrominance) ބਊ؇( Intensity) ࠁᄝ၂ఏb
+• ई২: ޣ௚ݔᄝၼ႕༯ R, G, B ᆴ߶׻նږэཬđ࠹ෘࠏॖି҂ᄜಪ
+ູ෱൞oޣ೤p č҂ൡކ๭ཞ۩ٳĎ b
+• ॉׄ: ӈႨႿ Display (ཁൕ) ބ Capture (அജ)b
+2. HSI / HSV (Hue, Saturation, Intensity)
+• ഡ࠹Ԛᇓ: ކژದငᆰतb
+• ቆӮ:
+– Hue (೤ט): ࿾೤֥ᇕোč؇࢘ 0 − 360◦Ď b
+– Saturation (Ў؇ބ): ࿾೤֥Ղ؇/༷ဇӱ؇b
+– Intensity (ਊ؇):֥ܻ ఼೐b
+• Ⴊׄ( сॉ): ࢳᯒਔਊ؇ა࿾೤ (Decouple)b ҂ܵਊ؇(I) ᄸહэđ ޣ
+೤֥ Hue ᆴࠎЧ҂эb
+• ႋႨ: Image Segmentation ( ๭ཞ۩ٳ)đหљ൞ᄝگᄖܻᅶ่ࡱ༯b
+3. YIQ
+• ቆӮ:
+– Y (Luminance): ਊ؇ྐ༏čޑϢྐݼĎ b
+– I & Q (Chrominance) : ೤؇ྐ༏b
+• Ⴊׄ: ದငؓਊ؇( Y) ૹۋđ ؓ࿾೤(I, Q) ҂ૹۋđ Ԯൻൈॖ࿢෪I/Q
+ջॺb౏࡙ಸޑϢ׈൪b
+• ॉׄ: ႨႿ TV Broadcasting ( ׈൪ܼѬ) (NTSC ѓሙ)b
+Texture (໕৘)
+1. LBP (Local Binary Pattern) - अ҆ؽᆴଆൔ
+• ჰ৘:
+A. ౼ 3 × 3 Գ१đၛᇏྏཞ෍ູᚐᆴb
+B. ਣं ≥ ᇏྏ࠺ 1đਣं < ᇏྏ࠺ 0b
+C. ඨൈᆌஆਙࣉؽ֤֞ᇅඔb
+• ॉׄ:ܻؓ ᅶэ߄ਗ਼Ͽ (Robust to illumination) bೂݔᆜุэਊ
+čཞ෍ᆴ +10Ď đཌྷؓնཬ҂эđLBP ઒҂эb
+2. Co-occurrence Matrix ( ܋ളइᆔ)
+• ჰ৘: ๤࠹oए৖ູ daٚཟູ θ ֥ਆ۱ཞ෍đٳ؇ߧљູ i ބ jp
+ԛགྷ֥Ցඔb
+• ಌׄ:࠹ ෘਈնb
+Calculations (࠹ෘีॉم)
+Coach’s Past Paper ॉࢳم༅
+ॉم 1: LBP ࠹ෘ
+• ีଢ: ۳ק 3 × 3 इᆔđ౰ᇏྏཞ෍ LBP ᆴb
+• इᆔ: 2
+64
+5 9 1
+4 6 8
+7 2 3
+3
+75
+• مࢳ: ᇏྏ൞ 6b
+5 < 6(0) 9 ≥ 6(1) 1 < 6(0)
+4 < 6(0) Center 8 ≥ 6(1)
+7 ≥ 6(1) 2 < 6(0) 3 < 6(0)
+• ݔࢲ: ඨൈᆌ؀ඔ (ೂՖቐഈ࢘ఏ) → 010100102 → ሇ൅ࣉᇅb
+ॉم 2: ܋ളइᆔ (Co-occurrence Matrix) แॢ
+• ีଢ: ۳קཬ๭ཞđแ d = (1, 0) (Ⴗшਣं) ֥इᆔb
+• مࢳ: ඔඔbбೂइᆔ໊ᇂ (0, 0) แࠫĤ
+• Ҡቔ: ಀჰ๭৚ඔđႵ؟ഒؓཌྷਣཞ෍൞”0 0” ( ቐш൞ 0đႷш
+္൞ 0)b
+Part D: Deep Learning ( ധ؇࿐༝)
+Neural Networks ( പࣜຩ઎ࠎԤ)
+1. Activation Functions ( ݦࠃࠗඔ)
+• Sigmoid: σ(z) = 11+e−z .
+• ReLU (Rectified Linear Unit) : f (x) = max(0, x).
+• Comparison: ReLU is preferred to avoid Vanishing Gradient ( ะ؇ཨ
+ാ) problem (because Sigmoid derivative ≤ 0.25).
+2. Training (࿞਀)
+• Loss Function: Cross-entropy (for classification).
+• Backpropagation (ّཟԮѬ): Uses Chain Rule to compute gradients
+∂L
+∂w for weight updates.
+CNN (जࠒപࣜຩ઎)
+1. Convolutional Layer (जࠒҪ)
+• Uses learnable Filters/Kernels to extract local features.
+• Feature Map : The output of convolution. Preserves spatial arrange-
+ment.
+2. Pooling Layer ( ӽ߄Ҫ)
+• Types: Max Pooling (take max), Average Pooling (take mean).
+• Advantages (Key Exam Point) :
+(a) Reduces dimensionality & computation ( ࢆົ/ࡨҕ).
+(b) Provides Invariance (to translation/shift) ( ௜၍҂эྟ).
+3. Regularization (ᆞᄵ߄)
+• Dropout: Randomly dropping units during training to prevent Overfit-
+ting.
+• Batch Normalization : Normalizes layer inputs to mean 0, var 1. Ac-
+celerates training.
+Coach’s Past Paper ॉࢳم༅
+сॉ (Exam Focus - Past Paper Q1/Q2):
+• Pooling Advantages: Must mention 1. Computation reduction;
+2. Invariance (Translation).
+• Receptive Field ( ۋ൳့): The region in the input image that a
+pixel in the output feature map ”sees”.
+• Feature Map to Vector : How to put a 13 × 13 × 256 tensor into
+a classifier? Ans: Flattening or Global Average Pooling.
+• Trap: CNN is NOT scale invariant by default (requires Multi-scale
+training or pyramids).
+Part E: Segmentation & Object Detection ( ۩ٳა࡟ҩ)
+Image Segmentation ( ๭ཞ۩ٳ)
+1. Semantic Segmentation ( ეၬ۩ٳ)
+• Goal: Label each pixel with a class (e.g., sky, road, car).
+• Key: Does NOT distinguish instances (all ”cars” are the same label).
+• Model: FCN (Fully Convolutional Network) .
+– Replaces Fully Connected layers with Convolutional layers.
+– Uses Upsampling / Deconvolution to recover resolution.
+2. Instance Segmentation ( ൌ২۩ٳ)
+• Goal: Detect and segment each individual object instance.
+• Key: Distinguishes ”Cat A” from ”Cat B”.
+• Model: Mask R-CNN (Faster R-CNN + Mask branch).
+Object Detection ( ଢѓ࡟ҩ)
+1. R-CNN Family (Two-stage Detectors)
+• R-CNN:
+– 1. Generate Region Proposals (e.g., Selective Search).
+– 2. Run CNN on each region (Very Slow!).
+– 3. Classify (SVM) & Regress Bbox.
+• Fast R-CNN:
+– Improvement: Run CNN on the whole image once.
+– Uses RoI Pooling to extract features for each proposal from the fea-
+ture map.
+– Much faster than R-CNN.
+• Faster R-CNN (State-of-the-art):
+– Improvement: Replaces slow Selective Search with RPN (Region
+Proposal Network).
+– RPN shares features with the detection network.
+– Key Concept: Anchors (reference boxes of various scales/ratios).
+2. YOLO (One-stage Detector)
+• YOLO (You Only Look Once) :
+PAGE 4
+• Treats detection as a single regression problem .
+• Divides image into S × S grid. Each cell predicts Bbox coordinates
+(x, y, w, h) and class probabilities directly.
+• Pros: Extremely fast (Real-time).
+• Cons: Struggles with small objects or crowded scenes (compared to
+Faster R-CNN).
+Coach’s Past Paper ॉࢳم༅
+сॉ (Exam Focus - Past Paper Q6/Q7):
+• Faster R-CNN vs R-CNN: Faster R-CNN uses RPN (learned pro-
+posals) instead of external algorithms, making it much faster.
+• YOLO vs Faster R-CNN: YOLO is faster (one-stage) but less ac-
+curate for small objects. Faster R-CNN is more accurate (two-
+stage) but slower.
+• Scenario Question: ”Count food items” (Instance Segmentation)
+→ Use Mask R-CNN. ”Classify image pixels” → FCN.
+• FCN Upsampling : Uses deconvolution/transposed convolution
+to get high-res output from low-res feature maps.
+Part F: Feature Detection (หᆘ࡟ҩ) - CORE EXAM TOPIC
+Harris Corner Detector (Harris ࡟ׄ࢘ҩ)
+1. Basic Idea ( ނྏනམ): A corner is a point where intensity changes sig-
+nificantly in all directions (ཟ಩ٚޅཟ၍׮Գ१đ ཞ෍ᆴ׻खਛэ߄.) In-
+tuition:
+• Flat (௜ฌ): No change in any direction.
+• Edge (шჸ): Change in one direction only.
+• Corner (ׄ࢘): Significant change in all directions.
+2. Harris Matrix M ( ࡯ܱइᆔ): Describes gradient distribution in a window.
+M =
+X
+(x,y)∈W
+w(x, y)
+"
+I 2x IxIy
+IxIy I 2y
+#
+3. Eigenvalue Analysis ( หᆘᆴٳ༅ - сМ஑ऌ): Let λ1, λ2 be eigenval-
+ues of M .
+• Corner: Both λ1 and λ2 are large. ( ਆ۱׻ն → ׄ࢘)
+• Edge: One is large, one is small ( λ1 ≫ λ2 or vice versa). ( ၂۱ն၂۱
+ཬ → шჸ)
+• Flat: Both are small. ( ਆ۱׻ཬ → ௜ฌ)
+4. Response Function R ( ཙႋݦඔ - х૧ෘหᆘᆴ):
+R = det(M ) − k(trace(M ))2 = λ1λ2 − k(λ1 + λ2)2
+(k is constant, usually 0.04 − 0.06)
+• R > threshold (Large Positive): Corner.
+• R < 0 (Large Negative): Edge.
+• |R| ≈ 0 (Small): Flat.
+5. Invariance Properties ( ࿊ᄴีཊፗ):
+• Rotation Invariant: YES (࿈ሇުหᆘᆴնཬ҂э).
+• Translation Invariant: YES.
+• Scale Invariant: NO! (٢նުđ ࡕೌ֥ׄ࢘ॖିэӮ௜֥߁шჸđHarris
+ാིbᆃ္൞ູ൉હླေ SIFT).
+Coach’s Past Paper ॉࢳم༅
+࠹ෘีࣷଁଆϱ (Harris Response Calculation):
+ีଢğGiven Harris matrix M =
+"
+4 0
+0 1
+#
+(diagonal matrix), k = 0 .05.
+Is it a corner?
+مࢳ: 1. Identify λ: For diagonal matrix, λ1 = 4 , λ2 = 1 . ( ٤࢘ؓइᆔ
+ླෘ Det ބ Trace)
+2. Calculate Det: det (M ) = 4 × 1 = 4 .
+3. Calculate Trace: trace (M ) = 4 + 1 = 5 .
+4. Calculate R: R = det −k(trace)2 = 4 − 0.05 × (52) = 4 − 1.25 =
+2.75.
+5. Conclusion: R = 2.75 (Positive & Large) → It is a Corner .
+SIFT (Scale Invariant Feature Transform)
+Goal: Extract features invariant to Scale, Rotation, and Illumination ( ࢳथ
+Harris ҂ॆ෪٢֥໙ี).
+1. Step 1: Scale-space Extrema Detection ( ᅳϪׄ):
+• Method: Use Gaussian Pyramid to find blobs across scales.
+• Peak Finding: Compare pixel with 26 neighbors (8 current, 9 above,
+9 below).
+• Exam Point (DoG vs LoG) : LoG (Laplacian of Gaussian) is theoret-
+ically best but slow. DoG (Difference of Gaussian) is used as a fast
+approximation of LoG.
+DoG ≈ (k − 1)σ2∇2G
+2. Step 2: Keypoint Localization ( ק໊ࣚ): Refine location to sub-pixel ac-
+curacy. Discard low contrast points (noise) and edge points.
+3. Step 3: Orientation Assignment ( ٚקཟ):
+• Method: Build a 36-bin histogram of gradient directions ( 360◦/10◦ =
+36).
+• Purpose: Assign a dominant direction to achieve Rotation Invariance
+(ॆ࿈ሇ).
+4. Step 4: Keypoint Descriptor ( ളӮദٺᆣ):
+• Method: T ake 16 × 16 window → divide into 4 × 4 sub-regions.
+• Compute 8-bin orientation histogram for each sub-region.
+• Dimension (сॉඔሳ):
+4 × 4 (cells) × 8 (bins) = 128-D vector
+• Normalization: Normalize vector for Illumination Invariance (ॆܻᅶ).
+Feature Matching ( หᆘ௄஥ - ঺ഽ఼ט)
+1. Naive Approach: Euclidean Distance ∥f1 − f2∥. Problem: Cannot dis-
+tinguish ambiguous matches (e.g., fence posts).
+2. Lowe’s Ratio Test ( сॉҦ੻):
+• Method: Find the Best Match (nearest) and 2nd Best Match .
+• Formula:
+Ratio = Distance(Best)Distance(2nd Best) < Threshold (e.g., 0.8)
+• Logic: If Ratio ≈ 1, it means the best match is not unique (ambiguous)
+→ Discard. Only keep distinctive matches (Ratio small).
+Coach’s Past Paper ॉࢳم༅
+Matching Example ( ีଢቓم:)
+Q: Best match distance = 10, 2nd best = 11. Threshold = 0.8. Keep it?
+A: Ratio = 10/11 ≈ 0.9. Since 0.9 > 0.8, the match is ambiguous.
+Reject/Discard.
+Other Concepts
+1. Blob Detection: Uses LoG or DoG to find blob-like structures. (DoG is
+faster).
+2. Bag of Words (BoW) :
+• Represents an image as a histogram of visual words (ignores position).
+• Process: SIFT → K-means (Codebook) → Quantize → Histogram.
+• Spatial Pyramid Matching : Adds spatial info back by dividing image
+into grids.
+Part G: Transformations ( ๭ ཞ э ߐ-) CALCULATION
+HEAVY
+Homogeneous Coordinates ( ఊՑቕѓ - сॉࠎԤ)
+• Why? ( ູ൉હေႨ): ௴๙֥ 2D ቕѓ (x, y) ીمႨइᆔӰمটіൕ Trans-
+lation (௜၍)bູਔ๤၂۬ൔđ఼ྛࡆ၂۱ົ؇b
+• Conversion (ሇܿߐᄵ):
+– 2D Point → Homogeneous: (x, y) → [x, y, 1]T (ᆰࢤᄝேުܢ૫۱ࡆ
+1).
+– Homogeneous → 2D Point: [x′, y′, w′]T → (x′/w′, y′/w′).
+Coach’s Past Paper ॉࢳم༅
+THE ULTIMATE TRAP (݂၂߄ཊፗ - ঺ഽ఼ט:)
+इᆔӰمෘԛটݔࢲ֥๙ӈ൞ [u, v, w]T (бೂ [300, 600, 3]T )b
+తຣљᆰࢤճ (300, 600)Ć၂קေԢၛቋު၂۱ඔ wĆ
+ᆞಒճσ൞ (300/3, 600/3) = (100 , 200)bೂݔ҂Ԣđᆰࢤ 0 ٳb
+2D Transformations Hierarchy (2D эߐҪࠩ)
+1. Translation (௜၍): 2 DOF (ሱႮ؇: tx, ty). ྙሑٚཟ׻҂эđᆺ୳໊ᇂb
+2. Rigid / Euclidean ( ېุэߐ): 3 DOF (1 Rotation + 2 Translation). In-
+variant: Lengths ( Ӊ؇҂э), Angles ( ؇࢘҂э). ࣼཞϜ໾ุଦఏটሇ۱
+ಁ٢༯ಀđת༆ીэb
+3. Similarity (ཌྷරэߐ): 4 DOF (Scale + Rigid). Invariant: Angles ( ؇࢘҂
+э). նཬэਔđ֌ྙሑીэb
+PAGE 5
+4. Aﬀine (ٟഝэߐ- сॉᇗׄ): 6 DOF. (इᆔ৚Ⴕ 6 ۱ໃᆩඔ a, b, c, d, e, f).
+2
+64
+x′
+y′
+1
+3
+75 =
+2
+64
+a b c
+d e f
+0 0 1
+3
+75
+2
+64
+x
+y
+1
+3
+75
+Invariant: Parallelism ( ௜ྛཌྟ). ( ჰট֥௜ྛཌđэປߎ൞௜ྛ֥) b
+Calculation: ླေ 3 pairs of points (3 ׄؓ) ট౰ࢳb
+5. Projective / Homography ( ๩൪/ֆႋྟ - ቋ଴): 8 DOF . ( इᆔ৚Ⴕ 9 ۱
+ඔđ֌ቋ݂ު၂߄ഒ 1 ۱ሱႮ؇đ෮ၛ൞ 8). Feature: Parallel lines con-
+verge (௜ྛཌ߶ཌྷࢌđ бೂํ݅.) Calculation: ླေ 4 pairs of points (4
+ׄؓ) ট౰ࢳb
+Coach’s Past Paper ॉࢳم༅
+࠹ෘีଆϱ: Solve for Aﬀine Matrix ( ౰ٟഝइᆔ)
+ีଢ: Given 3 matches: (x1, y1) → (x′1, y′1), etc. Find matrix parameters.
+مࢳ: ҂ေಀࢳइᆔӰمđᆰࢤҷӮਆ۱ٚӱቆࢳĆ
+• ٚӱቆ 1 ( ౰ֻ၂ྛ a, b, c): x′ = ax + by + c (Ϝ 3 ۱֥ׄඔᆴսࣉಀ
+ࢳ.)
+•ٚ ӱቆ 2 (౰ؽֻྛ d, e, f): y′ = dx + ey + f (๝৘).
+Past Paper 2019 Q3(b) : ”Projective transform of a line” → answer is
+H −T l (ᆰࢤМࢲં: ׄэߐႨ H, ཌэߐႨ H ֥୉ሇᇂ).
+Image Warping ( ๭ཞ୥౷ - ᄸહϬᄎཞ෍)
+1. Forward Warping ( భཟ႘ഝ - مٚߊ):
+• ቓم: Ϝჷ๭ཞ෍ (x, y) ෘ֞ྍ໊ᇂ (x′, y′)đϜ࿾೤แࣉಀb
+• Problem: Holes/Gaps (߶Ⴕ׳)bၹູ٢ն๭ோൈđཞ෍ࣼཞФঘष֥
+ຩđᇏࡗႵॢ༣b
+2. Inverse Warping (୉ཟ႘ഝ - ঺ഽ౒مٚݺק):
+• ቓم: ђ৥ଢѓ๭֥ૄ۱ཞ෍ (x′, y′)đّཟෘԛ෱ᄝჰ๭֥ቕѓ
+(u, v) = H −1(x′, y′)b
+• Problem: ෘԛট֥( u, v) ๙ӈ൞ཬඔ (২ೂ 3.6, 4.2)đ ჰ๭ીႵቕѓ൞
+ཬඔ֥ཞ෍b
+• Solution (сॉแॢ): Must use Interpolation (Ҭᆴ)! ( бೂ Bilinear ච
+ཌྟҬᆴđႨᇛຶ 4 ۱۬ሰෘ).
+Image Alignment (RANSAC - ᄸહัԢׄߊ)
+֒௄஥ׄ৚Ⴕ؟ޓ Outliers (༂௄஥/ׄߊ) ൈğ
+• Least Squares ( ቋཬؽӰم): Bad. ෱൫๭ᅶܤ෮Ⴕׄđ၂۱৖௶ׄߊ֥
+ࣼିϜᆜ۱ଆ྘ঘொ (Sensitive to outliers) b
+• RANSAC ( ෛࠏҐဢ၂ᇁྟ - Good): Robust. ህ૊Ⴈটڱؓ Outliersb
+Steps ( Мළੀӱ): 1. Randomly sample minimal points (e.g. Aﬀine ౼
+3 ۱đHomography ౼ 4 ۱). 2. Fit model ( ෘԛइᆔ). 3. Count inliers (ඔ
+ඔႵ؟ഒ۱ׄᆦӻᆃ۱ଆ྘). 4. Repeat & pick the model with most inliers.
+Coach’s Past Paper ॉࢳم༅
+сॉ࠹ෘี: RANSAC Iterations ( םսՑඔ)
+ีଢ: Outlier ratio ϵ = 40 % (0.4), sample size s = 3 . Want 99% confi-
+dence (p = 0.99). How many iterations N ?
+܄ൔ (сМ):
+N = log(1 − p)log(1 − (1 − ϵ)s)
+҄ᇧ: 1. ෘٳଛଽ҆: (1 − ϵ)s = (1 − 0.4)3 = 0 .63 = 0 .216 (ᆃ൞ಆԎ֞
+ۀ֥ׄݺੱ). 2. ෘٳଛ: log (1 − 0.216) = log(0.784) ≈ − 0.105. 3. ෘٳ
+ሰ: log (1 − 0.99) = log(0.01) ≈ −2. 4. Ԣم: N = −2/ − 0.105 ≈ 19.04.
+5. ࢲં: Round up to 20 iterations. ( сྶཟഈ౼ᆜ!).
+Part H: Camera Models (ཌྷࠏଆ྘) - CALCULATION CORE
+Pinhole Camera Model ( ᆌ।ཌྷࠏଆ྘)
+1. Coordinate Systems ( ቕѓ༢)
+• World Coordinate (Xw, Yw, Zw): Arbitrary origin.
+• Camera Coordinate (Xc, Yc, Zc): Origin at camera center (pinhole),
+Z-axis along optical axis.
+• Image Coordinate (x, y): Physical 2D plane (e.g., film sensor).
+• Pixel Coordinate (u, v): Digital image indices.
+2. Projection Steps ( ๧႕҄ᇧ)
+(a) World to Camera (Extrinsics) :
+Pc = [R|T ]Pw
+R is 3 × 3 rotation, T is 3 × 1 translation.
+(b) Camera to Image (Perspective) : Using similar triangles: x =
+f XcZc , y = f YcZc . In homogeneous form:
+λ
+2
+64
+x
+y
+1
+3
+75 =
+2
+64
+f 0 0 0
+0 f 0 0
+0 0 1 0
+3
+75
+2
+66664
+Xc
+Yc
+Zc
+1
+3
+77775
+(c) Image to Pixel (Intrinsics) : Convert physical units (mm) to pixels.
+u = αx + cx, v = βy + cy
+where α, β are scaling factors (pixels/mm), (cx, cy) is the principal
+point (center).
+3. Full Projection Matrix ( ປᆜ๧႕इᆔ)
+λ
+2
+64
+u
+v
+1
+3
+75 = K[R|T ]
+2
+66664
+Xw
+Yw
+Zw
+1
+3
+77775 = M Pw
+where K is the Intrinsic Matrix:
+K =
+2
+64
+α s c x
+0 β c y
+0 0 1
+3
+75
+(s is skew, usually 0).
+Exam Calculation Guide ( ࠹ෘᆷଲ)
+1. Calculation Steps ( сМ)
+• Step 1: Write down Pw = [X, Y, Z, 1]T .
+• Step 2: Multiply by Extrinsic Matrix [R|T ] to get Camera Coords.
+• Step 3: Multiply by Intrinsic Matrix K.
+• Step 4: Result is a vector P ′ = [u′, v′, w′]T .
+Coach’s Past Paper ॉࢳم༅
+сॉཊፗ (The Normalization Trap):
+• The result from matrix multiplication is Homogeneous:
+[u′, v′, w′]T .
+• CRITICAL: The pixel coordinate is NOT (u′, v′).
+• You MUST divide by the last element w′ (depth/scaling factor):
+u = u′/w′, v = v′/w′
+• Example: If result is [300, 450, 3]T , the pixel is (100, 150).
+T eacher: ”If you forget this, you lose points!”
+2. Parameters Counting
+• Extrinsics: 6 DOF (3 Rotation, 3 Translation).
+• Intrinsics: 5 DOF ( fx, fy, cx, cy, s).
+• Projection Matrix M : 3 × 4 matrix, 11 DOF (defined up to scale).
+Part H Supplement: ނྏࢳีᆷଲ (Survival Guide)
+Coordinate Transformation Pipeline ( ቕѓэߐੀඣཌ)
+མའ၂۱ׄՖགྷൌൗࢸ஝֞୆֥ᅶோഈđေݖ೘ܱğ
+(a) World → Camera (ൗ֞ࢸཌྷࠏ):
+• ौ Extrinsic Matrix ( ຓҕ) [R|t]b
+• ቔႨğϜൗࢸቕѓ༢࿈ሇ௜၍đؓఊ֞ཌྷࠏቕѓ༢b
+• DOF: 6 (3 ۱ሇ؇࢘׮+ 3 ۱໊၍ए৖).
+(b) Camera → Image Plane ( ཌྷ֞ࠏ໾৘Ӯཞ૫):
+• ौ Perspective Projection ( ๩൪๧႕)b
+• ܄ൔğx = f XZ , y = f YZ b
+• ჰ৘ğSimilar Triangles ( ཌྷර೘࢘ྙ)b৖֤ᄀჹ (Z ᄀն)đཞᄀ
+ཬb
+(c) Image Plane → Pixel (໾৘૫֞ཞ෍):
+• ौ Intrinsic Matrix ( ଽҕ) Kb
+• ቔႨğ Ϝݸ૜(mm) ֆ໊ሇߐӮཞ෍ (pixel) ֆ໊đ ѩࡆഈჰׄொ၍b
+• DOF: 5 ( fx, fy ࢊए, cx, cy ᇏྏׄ, s ౠོ).
+PAGE 6
+Coach’s Past Paper ॉࢳم༅
+࠹ෘีсМଆϱ (Projection Calculation):
+ีଢ: Given World Point Pw, Extrinsics [R|t], Intrinsics K. Find pixel
+(u, v).
+Step 1: Matrix Multiplication ( इᆔཌྷӰ)
+2
+64
+u′
+v′
+w′
+3
+75 = K · [R|t] ·
+2
+66664
+Xw
+Yw
+Zw
+1
+3
+77775
+(ᇿၩğෘԛট֥൞၂۱ 3 ົཟਈđቋު၂໊ w′ ๙ӈ҂ູ 1).
+Step 2: Normalization ( ݂၂߄- сቓ!)
+Divide by the last element w′!
+u = u′/w′, v = v′/w′
+Example: Result is [3000, 4500, 10]T .
+Pixel coordinate = (3000/10, 4500/10) = ( 300, 450).
+(If you forget to divide, you get 0 points!)
+Important Concepts ( сॉۀ୑)
+• Pinhole Model : Ideal camera. All rays pass through a single point
+(Center of Projection). No lens distortion assumed.
+• Principal Point (cx, cy): The intersection of the Optical Axis and the
+Image Plane. Usually the image center.
+• Focal Length f : Distance between Pinhole and Image Plane.
+Part H: Camera Models ( ཌྷࠏଆ྘) - Сॉა൐Ⴈᆷଲ
+1. ނྏۀ୑ࢳࢃ( Coach’s Breakdown)
+ᆃ҆ٳଽಸ൞ᆜ૊ज़ᇏ ࠹ෘਈቋնaઆࠠቋඵϰ֥҆ٳbᆺေ୆ᅧ໤ਔoቕ
+ѓэߐੀඣཌpބoఊՑቕѓ݂၂߄p đᆃ৚ࣼ൞ෂٳีb
+ނྏઆࠠğՖൗ֞ࢸཞ෍֥੪ӱ
+མའ၂۱ׄ P Ֆགྷൌൗࢸ஝ࣉ୆֥ᅶோ৚đ෱сྶݖࣜ೘ܱ֡वğ
+1. ֻ၂ܱğWorld → Camera (ൗࢸቕѓ༢ → ཌྷࠏቕѓ༢)
+• ۽ऎğຓҕइᆔ (Extrinsic Matrix) [R|t]b
+• ቔႨğ Ϝൗࢸቕѓ༢࿈ሇ(R) ѩ௜၍ (t)đ ಞཌྷܻ֥ࠏྏӮູჰׄđ ܻᇠ
+ᆷཟ Z ᇠᆞٚཟb
+• ॉׄğຓҕႵ 6 ۱ሱႮ؇( 3 ۱࿈ሇ࢘+ 3 ۱໊၍ٳਈ)b
+2. ܱؽֻğCamera → Image Plane ( ཌྷࠏቕѓ༢ → ໾৘Ӯཞ௜૫)
+• ۽ऎğ๩൪๧႕ (Perspective Projection)b
+• ܄ൔğx = f XZ , y = f YZ b
+• ᆰतğ࣍նჹཬb৖ཌྷࠏᄀჹ (Z ᄀն)đӮཞᄀཬbᆃ൞Ⴎཌྷර೘࢘ྙ
+ჰ৘थ֥קb
+3. ֻ೘ܱğImage Plane → Pixel (໾৘Ӯཞ௜૫ → ཞ෍ቕѓ༢)
+• ۽ऎğଽҕइᆔ (Intrinsic Matrix) Kb
+• ቔႨğ
+(a) ֆ໊ሇߐğϜ໾৘ֆ໊ (mm) ሇߐӮཞ෍ֆ໊ (pixel)bླေӰၛ෪
+٢ၹሰ α, βb
+(b) ჰׄ௜၍ğ໾৘Ӯཞ௜૫֥ჰׄᄝᇏྏđཞ෍ቕѓ༢֥ჰׄᄝቐഈ
+࢘bླေࡆഈொ၍ਈ cx, cyb
+• ॉׄğଽҕႵ 5 ۱ሱႮ؇( fx, fy, cx, cy, s)b
+ఊՑቕѓ (Homogeneous Coordinates)
+ູਔϜمࡆč௜၍ĎཿࣉइᆔӰم৚đ໡ૌླေ۳ቕѓࡆ၂۱ົ؇č๙ӈࡆ
+1Ď b
+• ୸൦ቕѓ (x, y) → ఊՑቕѓ [x, y, 1]T b
+• ׄ࡯ܱğఊՑቕѓऎႵ෪٢҂эྟđ[x, y, 1]T ބ [kx, ky, k]T սі๝၂۱
+ׄbᆃࣼ൞ູ൉હቋު၂҄ေቓo݂၂߄p b
+2. сॉี྘ა Cheat Sheet ൐Ⴈمٚ
+ี྘၂ğ๧႕࠹ෘնี (The Big Calculation)
+ॉمğีଢ۳୆၂۱ൗࢸቕѓׄ Pw = (X, Y, Z )đ۳୆ଽҕ K ބຓҕ R, T đ
+ಞ୆౰๭ோഈ֥ཞ෍ቕѓ (u, v)bᆃ൞ෂٳնีđ๙ӈᅝ 10-15 ٳb
+ೂޅ൐Ⴈ Cheat Sheetğ
+1. ᆰקࢤ໊֞ Section 2: Exam Calculation Guide b
+2. Step 1ğϜีଢ۳֥ൗࢸቕѓཿӮ 4 ົఊՑྙൔğPw = [X, Y, Z, 1]T b
+3. Step 2ğਙԛइᆔ৵Ӱ܄ൔğP ′ = K[R|t]Pwb
+4. Step 3 ( ཊፗ)ğෘԛݔࢲ൞၂۱ 3 ົཟਈ [u′, v′, w′]T bՎൈతຣ҂ေᆰ
+ࢤཿճσĆ
+5. Step 4 ( сቓ)ğ݂၂߄( Normalization)bϜభਆ۱ඔԢၛֻ೘۱ඔ w′b
+u = u′/w′, v = v′/w′
+6. ࡟Ұğೂݔ w′ ൞ധ؇ Zđ෱๙ӈ൞၂۱бࢠն֥ඔbೂݔ҂Ԣၛ෱đෘ
+ԛট֥ཞ෍ቕѓ٤߶ӈնč২ೂࠫతࠫຣĎ đᆃཁಖ҂ؓb
+ี྘ؽğҕඔሱႮ؇( DOF Counting)
+ॉمğ࿊ᄴีࠇแॢีđ໙୆ຓҕaଽҕࠇ๧႕इᆔႵ؟ഒ۱ሱႮ؇b
+ೂޅ൐Ⴈ Cheat Sheetğ
+• ᆰࢤु Section 2 Item 2: Parameters Counting b
+• Extrinsics: 6 (3 Rotation + 3 Translation).
+• Intrinsics: 5 ( fx, fy, cx, cy, s).
+• Projection Matrix M : 11 ( ෙಖ൞ 3 × 4 इᆔႵ 12 ۱ჭ෍đ֌ၹູఊՑቕ
+ѓ֥෪٢҂эྟđഒ၂۱ሱႮ؇)b
+ี྘೘ğ୉ཟ๷֝( Reverse Engineering)
+ॉمğ(ҕॉ 2020 Q11) ۳୆๧႕इᆔ M đ໙ཌྷࠏᄝଧ৚Ĥࠇᆀ۳୆๭ཞׄđ
+ಞ୆౰ൗׄࢸč๙ӈླေ؟൪࢘Ď b
+ࢳีනਫ਼ğ
+• ཌྷࠏᇏྏ C ᄝൗࢸቕѓ༢ᇏડቀ M C = 0b
+• ࡥֆ֥௜၍ܱ༢ğt = −RC (ࠧ C = −RT t)b
+3. ॉభቋעުᇵ
+• ඵ࠺႗Мइᆔඨ྽ğPpixel = K × [R|t] × Pworld bඨ྽҂ିّĆ༵ଽҕđ
+ᄜຓҕđቋުൗࢸቕѓb
+• ֆ໊ߐෘğೂݔีଢ۳ࢊ֥ए൞ݸ૜ (mm)đ֤࠺ुुႵીႵ۳෪٢ၹሰ
+(pixels/mm)bೂݔႵđေ༵Ӱఏট֤֞ཞ෍ֆ໊ࢊ֥ए (fx, fy)b
+• ݂၂߄൞ଦ࡯ܱٳğᄜՑ఼טđෘԛइᆔӰުࠒđ၂קေԢၛֻ೘۱ჭ෍b
+ᆃ൞঺ഽ఼֥טo౵ٳႪྮ࿐ളp֥༥ࢫb
+Part I: Stereo Vision ( ৫ุ൪त)
+Depth from Stereo ( චଢҩए)
+1. Basic Setup (Standard Case)
+• T wo identical cameras with parallel optical axes.
+• Separated by baseline B (horizontal).
+• Focal length f .
+2. Disparity Formula ( сॉ܄ൔ)
+• Let xl be x-coord in Left Image, xr in Right Image.
+• Disparity (൪ҵ): d = xl − xr.
+• Depth Calculation:
+Z = f · Bd
+• Key Relation: Depth Z is inversely proportional to Disparity d.
+• Near objects → Large disparity.
+• Far objects → Small disparity.
+Epipolar Geometry ( ࠞཌޅࠫ)
+1. Key Concepts
+• Epipole (ׄࠞ) e: Intersection of baseline with image plane. Projection
+of other camera center.
+• Epipolar Line (ࠞཌ) l: Intersection of epipolar plane with image plane.
+All epipolar lines intersect at the epipole.
+• Epipolar Constraint: Given point p in Left Image, its match p′ in Right
+Image MUST lie on the corresponding epipolar line l′. (Reduces search
+from 2D to 1D).
+2. Image Rectification ( ๭ཞ཮ᆞ)
+• Goal: Warp images so that epipolar lines became horizontal and par-
+allel (scanlines).
+• Result: Epipoles move to infinity. Disparity only in x-direction ( yl = yr).
+• Makes matching eﬀicient (scanline search).
+Coach’s Past Paper ॉࢳم༅
+сॉ (Exam Focus - Past Paper Q4):
+• Rectification Why?: To simplify matching (1D search along hor-
+izontal lines).
+• Epipole at Infinity : After rectification, epipoles are at infinity
+[1, 0, 0]T .
+• Fundamental Matrix: For rectified images, F has a special form
+(skew-symmetric).
+PAGE 7
+Stereo Correspondence ( ৫ุ௄஥)
+1. Matching Methods
+• Window-based: Compare small windows around pixels.
+• Metrics:
+– SSD (Sum of Squared Differences).
+– SAD (Sum of Absolute Differences).
+– NCC (Normalized Cross Correlation) - Robust to lighting changes.
+2. Challenges
+• Textureless regions: Aperture problem, ambiguous matches.
+• Repetitive patterns: Multiple good matches.
+• Occlusion: Points visible in only one camera.
+Part J: Structure from Motion ( ᄎܒࢲگ߫׮)
+Concepts (ࠎЧۀ୑)
+1. Problem Statement
+• Given: M images of a static scene.
+• Goal: Recover:
+(a) Structure: 3D coordinates of scene points ( Xj ).
+(b) Motion: Camera pose for each image ( Ri, Ti).
+• Ambiguity: Solution is up to a global scale factor (cannot determine
+absolute size).
+2. Point Cloud ( ׄᄉ)
+• A collection of un-ordered points.
+• Attributes: Geometry (x, y, z), Color (r, g, b).
+• Difference from Mesh: No connectivity/topology info.
+Bundle Adjustment ( ܻඏم௜ҵ)
+1. Objective Function ( сॉ)
+• Minimize the sum of squared Reprojection Errors:
+E =
+MX
+i=1
+NX
+j=1
+wij ||P (Xj , Ri, Ti) − xij ||2
+• P (...): Predicted pixel coordinate (using camera model).
+• xij : Observed pixel coordinate (from feature matching).
+• wij : Visibility indicator (1 if point j visible in image i, else 0).
+2. Optimization
+• Problem is Non-linear Least Squares .
+• Algorithm: Levenberg-Marquardt (LM).
+• Needs good initialization to avoid local minima.
+Coach’s Past Paper ॉࢳم༅
+сॉ (Exam Focus - Past Paper Q8):
+• Chicken-and-Egg Problem : Need 3D points to get Camera
+Pose; Need Camera Pose to get 3D points. SfM solves both si-
+multaneously.
+• Counting Unknowns : M images, N points. Unknowns: 6M
+(Cameras) + 3N (Points). Constraints: 2M N (2 eqs per ob-
+served point). Condition: 2M N ≥ 6M + 3N − 7 (minus 7 for
+global gauge freedom).
+Part K: Motion & Optical Flow ( ܻੀم-) MAJOR
+Optical Flow Equation ( ܻੀٚӱ - ࠎԤ৘ં)
+1. Three Key Assumptions ( сॉ೘նࡌഡ):
+• 1. Brightness Constancy ( ਊקޚ؇):
+I(x, y, t) = I(x + u, y + v, t + 1)
+(Object moves, but intensity stays same. ཞ෍ᆴෛ໾ุ၍׮Ќӻ҂эb
+)
+• 2. Small Motion ( ັཬᄎ׮): Points move very little, allowing T aylor
+Expansion. ( ෼ীᅚष֥భิ)
+• 3. Spatial Coherence ( ॢࡗ၂ᇁྟ): Neighbors move together. (Used
+to solve Aperture Problem).
+2. Derivation (ٚӱ๷֝- ࡥճี):
+• T aylor Expansion: I(x + u, y + v, t + 1) ≈ I(x, y, t) + Ixu + Iyv + It
+• Apply Constancy ( I(t + 1) − I(t) = 0 ):
+Ixu + Iyv + It = 0 ⇒ ∇ I · [u, v]T = −It
+• Meaning: Spatial Gradient × Velocity + Temporal Change = 0.
+Lucas-Kanade Algorithm (LK ෘم- ౰ࢳ௜၍)
+1. Aperture Problem ( ।ࣥ໙ี):
+• Issue: 1 pixel gives 1 eq ( Ixu + Iyv = −It) but 2 unknowns ( u, v).
+Solution is not unique .
+• Visual: Seeing through a small hole, cannot determine motion along
+the edge. ( ခшჸᄎ׮໭ܴمҩ)
+• Fix: Assume a window (e.g., 5 × 5) has constant motion (u, v).
+2. Least Squares Solution ( ቋཬؽӰࢳ- ࠹ෘނྏ): Stack equations for
+window size N (e.g., 25):
+2
+6664 Ix1 Iy1... ...
+IxN IyN
+3
+7775
+| {z }
+A(N ×2)
+"
+u
+v
+#
+= −
+2
+6664 It1...
+ItN
+3
+7775
+| {z }
+b(N ×1)
+⇒ Ad = b
+Solution: d = (AT A)−1AT b. (Requires AT A invertible).
+3. Eigenvalues & Reliability ( หᆘᆴ໾৘ၩၬ ): Analyze eigenvalues
+λ1, λ2 of matrix H = AT A:
+• Corner: Large λ1, λ2. (Good for tracking, invertible). BEST Feature.
+• Flat: Small λ1, λ2. (No texture, matrix empty/noise).
+• Edge: λ1 ≫ λ2. (Aperture problem, singular matrix).
+Advanced Topics (ٳۚсॉնี)
+Aﬀine Optical Flow ( ٟഝܻੀ - Past Paper Q14)
+Scenario: Motion is NOT pure translation, but Aﬀine (rotation, scale, shear):
+u(x, y) = ax + by + c, v (x, y) = dx + ey + f
+Goal: Solve for 6 unknowns (a, b, c, d, e, f).
+Coach’s Past Paper ॉࢳم༅
+Step-by-Step Derivation ( ડٳ҄ᇧ):
+1. Plug into Optical Flow Eq : Ixu + Iyv = −It
+2. Substitute u, v: Ix(ax + by + c) + Iy(dx + ey + f ) = −It
+3. Regroup variables:
+(Ixx)a + (Ixy)b + (Ix)c + (Iyx)d + (Iyy)e + (Iy)f = −It
+4. Matrix Form (1 pixel) :
+[Ixx, I xy, I x, I yx, I yy, I y] · [a, b, c, d, e, f]T = −It
+5. Constraint: Need at least 3 pixels (6 eqs) to solve 6 unknowns. Usu-
+ally use window.
+Large Motion Problem ( ն໊၍໙ี)
+• Problem: LK fails if motion > 1 pixel (violates T aylor expansion/Small Mo-
+tion).
+• Solution: Image Pyramids (Coarse-to-fine) .
+• Process: 1. Downsample (Make image small → motion becomes small).
+2. Solve LK at coarse level. 3. Upsample flow and Warp image. 4. Refine
+at fine level (Iterative).
+Coach’s Past Paper ॉࢳم༅
+Teacher’s Trap / Critical Detail: When performing Image Warping (shift-
+ing image by flow u, v), the new coordinates (x′, y′) are float numbers
+(non-integers). You MUST use Interpolation (e.g., Bilinear/Bicubic) to
+compute pixel values. Answer ”Interpolation” if asked ”What is crucial for
+warping?”.
+Part K: Motion & Optical Flow ( ܻੀم-) Сॉა൐Ⴈᆷଲ
+1. ނྏۀ୑ࢳࢃ( Coach’s Breakdown)
+ᆃ҆ٳଽಸᄝॉ൫ᇏඋႿ Major Topic (ᇗׄ)đ ๙ӈ߶ടࠣ๷֝ี čնีĎ ބ
+ۀ୑я༅ีčࡥճีĎ b
+ނྏઆࠠğBrightness Constancy ( ਊקޚ؇)
+ᆃ൞ܻੀ֥مਲ߿b
+PAGE 8
+• ᆰतğ၂۱໾ุᄝᄎ׮đ֌෱ദഈ֥o࿾೤/ਊ؇p൞҂߶э֥bбೂ໡֥
+ޣ၉ڛđሼ֞ଧ৚׻൞֥ޣb
+• ܄ൔğI(x, y, t) = I(x + u, y + v, t + 1)
+• ๷ݔࢲ֝ğIxu + Iyv + It = 0bᆃ۱ٚӱۡු୆ğॢࡗะ؇( Ix, Iy) ބൈ
+ࡗэ߄( It) ൞ೂޅ๙ݖ෎؇( u, v) ৳༢ఏট֥b
+LK ෘم( Lucas-Kanade) ა।ࣥ໙ี (Aperture Problem)
+• ।ࣥ໙ีğ མའ୆๩ݖ၂۴་ܵ čཬ।Ď ुൗࢸb ೂݔ၂۴Ϣ఺ഈޑ֥ཌᄝ
+၍׮đ୆ᆺିु֞ཌᄝo׮p đ֌୆҂ᆩ֡෱൞ඨሢཌ߁đߎ൞Լᆰ၍׮b
+• ඔ࿐Чᇉğ ၂۱ཞ෍ᆺିิ܂၂۱ٚӱđ ֌Ⴕਆ۱ໃᆩඔ(u, v)đ ࢳ҂ԛটb
+• LK مࢳ֥ğ oᇙԔp b ࡌഡ໡ᇛຶ5×5 ֥ਣं۵׻໡ቓ၂ဢ֥ᄎ׮b ᆃဢ໡ࣼ
+Ⴕ 25 ۱ٚӱটࢳ 2 ۱ໃᆩඔđ ᆃࣼэӮਔቋཬؽӰ໙ี (Least Squares)b
+इᆔ AT A აหᆘᆴ (Eigenvalues)
+໡ૌᄝ Part F (Harris Corner) ৚࿐ݖᆃ۱इᆔb
+• Corner ( ׄ࢘)ğਆ۱หᆘᆴ׻նbࣼཞ௓๭֥ᆰ࢘шđສଧظ၍׻ିुԛ
+টđ෮ၛቋൡކሔሶb
+• Flat (௜ฌ౵თ)ğหᆘᆴ࣍ࢤ׻ 0bࣼཞ၂ᅦϢᆼđᄸહ၍׻ु҂ԛটđሔ
+ሶാϧb
+• Edge (шჸ)ğ ၂۱ն၂۱ཬb ᆃࣼ൞।ࣥ໙ีđ ᆺିಒק၂۱ٚཟ֥ᄎ׮b
+ն໊၍໙ี (Large Motion)
+• ູ൉હ LK ߶ാϧĤၹູ෼ীᅚषᆺᄝ ∆x ޓཬൈҌሙbೂݔ໾ุoට၍p
+ਔޓჹđ෼ীᅚषࣼാིਔb
+• مࢳğࣁሳෳ (Pyramids)b ༵Ϝ๭෪ޓ֤ཬ č༯ҐဢĎ đ ପહჰЧ֥ն໊၍
+ᄝཬ๭ഈࣼэӮਔཬ໊၍bᄝཬ๭ഈෘݺնٚۀཟđᄜ֞߭ն๭ഈࣚྩb
+2. сॉี྘ა Cheat Sheet ൐Ⴈمٚ
+ี྘၂ğ๷֝ี (Derivation)
+ॉمğีଢ۳߶ԛ၂۱٤ѓሙ֥ᄎ׮ଆ྘đбೂ Aﬀine Motion ( ٟഝᄎ׮)đ
+ಞ୆ཿԛ౰֥ࢳཌྟٚӱቆb
+ೂޅ൐Ⴈ Cheat Sheetğ
+1. ᆰקࢤ໊֞ 3.1 Aﬀine Optical Flow ֥ coachboxb
+2. ᅶӒ҄ᇧğ
+• ཿԛѓሙܻੀٚӱğIxu + Iyv = −It
+• Ϝีଢ۳֥ u, v ܄ൔč২ೂ u = ax + by + cĎսࣉಀb
+• Ϝໃᆩඔča, b, c...Ďᆜ৘֞၂шđၘᆩਈčIx, Iy, ItĎᆜ৘֞ਸ਼၂шb
+• ཿӮइᆔྙൔ Ax = bb
+3. ׄٳ֤ğቋު၂קေཿԛइᆔ֥ऎุྙൔđѩඪૼླေ؟ഒ۱ཞ෍čٚӱ
+ඔ ≥ ໃᆩඔĎҌିࢳb
+ี྘ؽğۀ୑ࡥճ (Short Questions)
+ॉمğ
+• ”What are the assumptions of optical flow?”
+• ”Why do we need image pyramids?”
+• ”Why is corner better than edge for tracking?”
+ೂޅ൐Ⴈ Cheat Sheetğ
+• ࡌഡğᆰࢤӒ Section 1 ֥”Three Key Assumptions” b
+• ࣁሳෳğᆰࢤӒ Section 3.2 ֥”Large Motion Problem” b
+• หᆘߊݺğᆰࢤӒ Section 2.3 ֥”Eigenvalues & Reliability” b
+ี྘೘ğཊፗี (Details)
+ॉمğ”When implementing iterative LK with pyramids, what implies regard-
+ing image resampling?” ( ᄝ൐Ⴈࣁሳෳ LK ൈđ๭ཞᇗҐဢႵ൉હေ౰Ĥ)
+ೂޅ൐Ⴈ Cheat Sheetğ
+• ुቋޣ֥ު೤ coachboxb
+• ѓሙճσğInterpolation (Ҭᆴ) is required. ၹູ Warp ᆭ֥ު໊ᇂ (x′, y′)
+๙ӈ൞ཬඔđ ඔሳ๭ཞીႵཬඔቕѓđ сྶႨචཌྟҬᆴ(Bilinear Interpo-
+lation) ෘԛཞ෍ᆴb
+3. ॉభቋעުᇵ
+• ٳౢ u, v ބ x, yğ
+– x, y ൞ཞ෍໊֥ᇂቕѓčၘᆩ֥Ď b
+– u, v ൞໡ૌေ֥ࢳ෎؇čໃᆩ֥Ď b
+– ᄝ๷֝इᆔൈđေϜ u, v ิԛটቔູໃᆩඔཟਈb
+• RANSAC ֥৳༢ğ
+– ೂݔᄝ࠹ෘܻੀࠇᆀ๭ཞэߐൈႵ Outliers (ၳӈᆴ/հ༂௄஥)đ֤࠺ิ
+RANSACbᆃ൞ຣି֥oਗ਼Ͽྟpճσb
+• ࠹ෘఖğ
+– ෙಖ൞๷ູ֝ᇶđ ֌ೂݔॉ֞2 × 2 इᆔ౰୉ࠇᆀหᆘᆴđ ֤࠺ջ࠹ݺෘ
+ఖb

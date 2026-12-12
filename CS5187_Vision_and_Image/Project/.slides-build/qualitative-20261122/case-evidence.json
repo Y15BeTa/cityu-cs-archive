@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "query": "Q46",
+      "global_hits": 3,
+      "regional_hits": 6,
+      "selected_pool_indices": [
+        5,
+        11
+      ],
+      "selected_gallery_ids": [
+        22208,
+        18100
+      ],
+      "selected_filenames": [
+        "22208.jpg",
+        "18100.jpg"
+      ],
+      "selected_relevance": [
+        false,
+        true
+      ],
+      "selected_ranks": [
+        5,
+        2
+      ],
+      "pool_matches_recomputed": true
+    },
+    {
+      "query": "Q36",
+      "global_hits": 9,
+      "regional_hits": 6,
+      "selected_pool_indices": [
+        2,
+        11
+      ],
+      "selected_gallery_ids": [
+        26425,
+        22977
+      ],
+      "selected_filenames": [
+        "26425.jpg",
+        "22977.jpg"
+      ],
+      "selected_relevance": [
+        true,
+        false
+      ],
+      "selected_ranks": [
+        2,
+        2
+      ],
+      "pool_matches_recomputed": true
+    }
+  ],
+  "labels_changed": false,
+  "selection": "Illustrative opposite-direction cases; not representative sampling."
+}

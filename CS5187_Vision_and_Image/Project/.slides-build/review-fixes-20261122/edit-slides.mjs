@@ -1,0 +1,30 @@
+import fs from 'node:fs/promises';
+import {FileBlob,PresentationFile} from '/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs';
+const root='/Users/user/Documents/CS5187/Project';const build=root+'/.slides-build/review-fixes-20261122';
+const p=await PresentationFile.importPptx(await FileBlob.load(build+'/CS5187_Project_YuXXXX_Playback_v2.pptx'));
+const s8=p.slides.items[7],s9=p.slides.items[8];
+const cap8=s8.shapes.items.find(s=>s.name==='Conditional metric definition');
+if(!cap8)throw Error('Missing slide8 caption');
+cap8.text='Conditional inclusion I_c@10 (legacy label in narration: R@10)';
+const img8=s8.images.items[0];const frame8=img8.frame;
+img8.replace({blob:await fs.readFile(root+'/report/figs/F2_scale_benchmark.png'),contentType:'image/png',alt:'Condition-specific inclusion I_c@10 by pasted object height fraction'});img8.frame=frame8;
+const cap9=s9.shapes.items.find(s=>s.name==='Gallery fusion chart caption');
+cap9.text='Secondary metric: post-rerank rate8\n“fused” = gallery RRF';
+cap9.position={left:700,top:303,width:450,height:43};
+cap9.text.style={fontSize:17,typeface:'Calibri',color:'#666666',insets:0,wrap:'none',autoFit:'none'};
+s9.images.items[0].frame={left:700,top:352,width:419.58,height:319.68};
+function label(name,text,left,top,width,height,size,bold,color){
+ return s9.shapes.add({name,geometry:'textbox',position:{left,top,width,height},fill:{color:'#FFFFFF',transparency:100},line:{fill:'none'},text:{text,style:{fontSize:size,typeface:'Calibri',bold,color,insets:0,wrap:'none',autoFit:'none'}}});
+}
+label('Human result label','HUMAN-VERIFIED P@10',85,355,510,28,19,true,'#1F3A5F');
+label('Human result values','0.737 → 0.791',85,391,510,63,44,true,'#1F3A5F');
+label('Human result gain','+5.43 percentage points',85,464,510,37,28,true,'#1F3A5F');
+label('Human result interval','Paired 95% CI: +0.22 to +10.87 pp',85,513,555,30,21,false,'#444444');
+label('Human result scope','46 queries; exploratory comparison',85,552,555,29,20,false,'#666666');
+const old="The figure's R@10 label denotes I_c@10, not overall multi-positive Recall@10.";
+const next='The chart is labelled I_c@10. The legacy R@10 wording in the recorded narration refers to this same conditional inclusion, not overall multi-positive Recall@10.';
+if(!s8.speakerNotes.text.includes(old))throw Error('Missing legacy note');
+s8.speakerNotes.text=s8.speakerNotes.text.replace(old,next);
+await fs.writeFile(build+'/notes-change.json',JSON.stringify({old,next},null,2));
+await(await PresentationFile.exportPptx(p)).save(build+'/artifact-edits.pptx');
+console.log('Authored slide8 metric update and slide9 native text emphasis.');

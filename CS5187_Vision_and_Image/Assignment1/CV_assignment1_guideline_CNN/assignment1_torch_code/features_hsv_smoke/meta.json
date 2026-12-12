@@ -1,0 +1,7 @@
+{
+  "backbone": "hsv_lbp",
+  "dim": 1388,
+  "n_gallery": 200,
+  "n_query": 50,
+  "n_boxes": 60
+}

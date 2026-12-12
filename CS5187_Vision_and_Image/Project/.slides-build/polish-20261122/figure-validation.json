@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "B": {
+      "global only": 34,
+      "regions only": 23,
+      "both": 14
+    },
+    "A": {
+      "both": 6,
+      "global only": 15,
+      "regions only": 8
+    },
+    "C": {
+      "regions only": 1,
+      "both": 1
+    },
+    "D": {
+      "global only": 1,
+      "regions only": 1
+    }
+  },
+  "all_total_labels_inside_axes": true,
+  "x_limit": [
+    0,
+    82
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "pdf_pages": 7,
+  "ppt_slides": 12,
+  "labels_changed": false,
+  "images_audio_timing_unchanged": true,
+  "submitted": false,
+  "sha256": {
+    "report/main.tex": "0dd2b304140274625f1ac1c48c4baa6449d979ff4137838bba2fae5ea05bc7bd",
+    "report/main.pdf": "a3b44564569fa4ac3531313b7ba1374ca7e3a7e744745ea57ac324019b0c62ad",
+    "report/main.log": "0451463aef8c99130e7be2b279f2fcc1bb7992111be654832a1a13a97cbcce30",
+    "slides/CS5187_Project_YuXXXX_Playback_v2.pptx": "07746b722919a379da584cddf9a063f5c3e3c046653830e0d85a6d503e89c18c",
+    "report/figs/F7_qualitative.png": "26a3accf191c626856f54d46fb9f0ba75c411a3d9039ef8cdf7773806f031968",
+    "code/make_qualitative.py": "796bd7d05a9243ad72fc15d905c80836ad5ff9f95afece8b644521e0039f0b64"
+  }
+}

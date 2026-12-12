@@ -1,0 +1,293 @@
+{
+  "source_pptx_sha256": "07746b722919a379da584cddf9a063f5c3e3c046653830e0d85a6d503e89c18c",
+  "output_sha256": "cb5fbead27b6deea802917345e86d00acec18d503d2131b890c5c8421c94187c",
+  "segments": [
+    {
+      "slide": 1,
+      "audio_seconds": 36.217959,
+      "video_seconds": 36.5,
+      "audio_sha256": "82b5c73d9f36c188914787141881ecf856ec82d9c7efa40fe65cf775b27bc0a4",
+      "image_sha256": "8cd59b202e0c06d01cd16a720e911bc566c520870a240b2f15ee93698427b2d2"
+    },
+    {
+      "slide": 2,
+      "audio_seconds": 36.329637,
+      "video_seconds": 36.6,
+      "audio_sha256": "dcaf1568149b0f1f214ace0088e90079203c62b7d0275134a390fb2429f994c2",
+      "image_sha256": "9462e9f04219c70194f13862574c5b7fb52461750072a73bcc2880d3f1e5ae9b"
+    },
+    {
+      "slide": 3,
+      "audio_seconds": 36.977891,
+      "video_seconds": 37.3,
+      "audio_sha256": "24347ff1fad472a5067add88495d523daae0e71a739f9baa9dbf53ae185a002d",
+      "image_sha256": "165db755a17c12f432b55f85288c841b1fae3857702379f0d794a401cdf8c2c1"
+    },
+    {
+      "slide": 4,
+      "audio_seconds": 48.789819,
+      "video_seconds": 49.1,
+      "audio_sha256": "0b27b18c00164016b7a412c0d6239fb26ce36b02cd067fa6f4cb2061bfe82d6f",
+      "image_sha256": "8bac7ab8a5387dcd031af3547c45eceda5607eac313eb85522f25a90cd4b5b47"
+    },
+    {
+      "slide": 5,
+      "audio_seconds": 44.394626,
+      "video_seconds": 44.7,
+      "audio_sha256": "7e525ee54087ab61cc6e0a2335bccb4070d03d4f694636b38212399f3d3ff831",
+      "image_sha256": "78312231a9a9e03ca2d854a36842f1d0d51d7c1bcc8fa3b8233429b64177ccd4"
+    },
+    {
+      "slide": 6,
+      "audio_seconds": 52.448821,
+      "video_seconds": 52.7,
+      "audio_sha256": "11a232aaf289be91560c8b67e5c2e83566bee5cff973c9f6df3f794b5866eeb3",
+      "image_sha256": "9cb3e1d4c4a6c33c959b352e2e3f126e09b613e8c585ab1cc64bff6a4c866408"
+    },
+    {
+      "slide": 7,
+      "audio_seconds": 48.495193,
+      "video_seconds": 48.8,
+      "audio_sha256": "2b9103b74dc1e466b4416b26913feefc18e95896e538ca1bb81be54d420c24e9",
+      "image_sha256": "fa82580617295e9c96e253baba633e9cdd4fc53bd0bff773cb8cd241044e0337"
+    },
+    {
+      "slide": 8,
+      "audio_seconds": 57.496939,
+      "video_seconds": 57.8,
+      "audio_sha256": "3f96e28963ddac0bf13e6fb2c85810cdac73fab25c34c3cdcd539c733ad6bb92",
+      "image_sha256": "ee4a8bf563717805d13e7eddced6d7f277f4a0cb3f9b2d816f28560927ac3407"
+    },
+    {
+      "slide": 9,
+      "audio_seconds": 60.956009,
+      "video_seconds": 61.3,
+      "audio_sha256": "16bc3e5080d5d1b29ee66efd87de4b602c82dd81a07f1054d275119c2c5195a2",
+      "image_sha256": "d779721c574ae0f56cbd25df1850e83bd715cf5eee638bc5f5dd465ae8d1749c"
+    },
+    {
+      "slide": 10,
+      "audio_seconds": 49.566009,
+      "video_seconds": 49.9,
+      "audio_sha256": "9451a0c532d7a5cfedd2f7e897c4dfb0a9f04223891dfc2769493c208934c598",
+      "image_sha256": "8b86e1151331d82518ec6cb377921ebf22dba007ca67e99ce3ef03d487713217"
+    },
+    {
+      "slide": 11,
+      "audio_seconds": 47.627574,
+      "video_seconds": 47.9,
+      "audio_sha256": "3bae46fa753279dea7a3965c9acc08a59c3e2cd21c189c75634c0eeac2978bbf",
+      "image_sha256": "0965eeb9e48fc063714b4d3259d07be61eef78a107cef32896c0fad41e25f541"
+    },
+    {
+      "slide": 12,
+      "audio_seconds": 57.464376,
+      "video_seconds": 57.8,
+      "audio_sha256": "e593248244123c5da55f8a6db6c2fba4cc8710896a0ada533198ec543e66fc73",
+      "image_sha256": "be0bff40919271d7165e2cad7d4f7cba0c3cf492843e9661f7964f4e3e0b7e7e"
+    }
+  ],
+  "probe": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "mime_codec_string": "avc1.640028",
+        "width": 1920,
+        "height": 1080,
+        "coded_width": 1920,
+        "coded_height": 1080,
+        "has_b_frames": 2,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "16:9",
+        "pix_fmt": "yuv420p",
+        "level": 40,
+        "color_range": "tv",
+        "color_transfer": "iec61966-2-1",
+        "color_primaries": "bt709",
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "10/1",
+        "avg_frame_rate": "10/1",
+        "time_base": "1/10240",
+        "start_pts": 218,
+        "start_time": "0.021289",
+        "duration_ts": 5943296,
+        "duration": "580.400000",
+        "bit_rate": "36363",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "5804",
+        "extradata_size": 51,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "encoder": "Lavc63.1.102 libx264"
+        }
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "profile": "LC",
+        "codec_type": "audio",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "mime_codec_string": "mp4a.40.2",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 1,
+        "channel_layout": "mono",
+        "bits_per_sample": 0,
+        "initial_padding": 0,
+        "id": "0x2",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 27860224,
+        "duration": "580.421333",
+        "bit_rate": "144397",
+        "nb_frames": "27225",
+        "extradata_size": 5,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler"
+        }
+      }
+    ],
+    "format": {
+      "filename": "/Users/user/Documents/CS5187/Project/\u6b63\u5f0f\u63d0\u4ea4\u7269/CS5187_Project_Presentation_YuXXXX_XXXX.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "580.421333",
+      "size": "13384784",
+      "bit_rate": "184483",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf63.1.102"
+      }
+    }
+  },
+  "full_decode": "passed",
+  "role": "Optional playback backup; PDF and narrated PPTX remain required deliverables.",
+  "decoded_frame_checks": [
+    {
+      "slide": 1,
+      "midpoint_seconds": 18.25,
+      "mean_pixel_error": 0.15
+    },
+    {
+      "slide": 2,
+      "midpoint_seconds": 54.8,
+      "mean_pixel_error": 0.116
+    },
+    {
+      "slide": 3,
+      "midpoint_seconds": 91.75,
+      "mean_pixel_error": 0.129
+    },
+    {
+      "slide": 4,
+      "midpoint_seconds": 134.95,
+      "mean_pixel_error": 0.201
+    },
+    {
+      "slide": 5,
+      "midpoint_seconds": 181.85,
+      "mean_pixel_error": 0.123
+    },
+    {
+      "slide": 6,
+      "midpoint_seconds": 230.55,
+      "mean_pixel_error": 0.279
+    },
+    {
+      "slide": 7,
+      "midpoint_seconds": 281.3,
+      "mean_pixel_error": 0.44
+    },
+    {
+      "slide": 8,
+      "midpoint_seconds": 334.6,
+      "mean_pixel_error": 0.187
+    },
+    {
+      "slide": 9,
+      "midpoint_seconds": 394.15,
+      "mean_pixel_error": 0.2
+    },
+    {
+      "slide": 10,
+      "midpoint_seconds": 449.75,
+      "mean_pixel_error": 0.18
+    },
+    {
+      "slide": 11,
+      "midpoint_seconds": 498.65,
+      "mean_pixel_error": 0.223
+    },
+    {
+      "slide": 12,
+      "midpoint_seconds": 551.5,
+      "mean_pixel_error": 0.18
+    }
+  ]
+}

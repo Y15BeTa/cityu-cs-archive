@@ -1,0 +1,138 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@page { size: A4 landscape; margin: 7mm 6mm; }
+* { box-sizing: border-box; }
+body { font-family: "Songti SC","Times New Roman",serif; font-size: 8.4pt; line-height: 1.26; color:#000; margin:0; }
+.cols { column-count: 3; column-gap: 5.5mm; column-rule: 0.4pt solid #888; }
+h1 { font-family:"Heiti SC"; font-size: 11.5pt; margin:0 0 .8mm; }
+.meta { font-family:"Heiti SC"; font-size:7.4pt; margin-bottom:1.2mm; }
+h2 { font-family:"Heiti SC"; font-size:9.4pt; margin:2.4mm 0 .9mm; padding-bottom:.4mm; border-bottom:.7pt solid #000; break-after:avoid; }
+h3 { font-family:"Heiti SC"; font-size:8.7pt; margin:1.6mm 0 .5mm; break-after:avoid; }
+p { margin:0 0 .85mm; }
+.item { break-inside: avoid; }
+.en { font-family:"Times New Roman",serif; }
+.q b, .a b { font-family:"Heiti SC"; font-weight:600; font-size:7.6pt; }
+.q { margin:0 0 .8mm; }
+.q em { font-style:normal; font-family:"Heiti SC"; font-size:7.4pt; }
+.t { break-inside:avoid; margin:0 0 .55mm; }</style></head><body>
+<div class="cols">
+<h1>CS5187 英文答题手册 · 考场速查</h1>
+<p class="meta">题干句式 → 答题骨架 → 按知识点高频句 → 术语 ｜ 黑白打印 ｜ 2026-12-10</p>
+<h2>1 题干句式（先看问法）</h2>
+<p class="t"><span class="en">Which of the following statements is / are true?</span> 下列哪些说法正确</p>
+<p class="t"><span class="en">Select all that apply.</span> 选出所有正确项（可能多选）</p>
+<p class="t"><span class="en">Which of the following is NOT true / incorrect / false?</span> 哪一项不正确（注意否定词）</p>
+<p class="t"><span class="en">All of the following are true EXCEPT …</span> 除…之外都正确</p>
+<p class="t"><span class="en">Explain why … / Justify your answer.</span> 解释原因 / 说明理由</p>
+<p class="t"><span class="en">Show your work.</span> 写出计算过程</p>
+<p class="t"><span class="en">Derive / Show that …</span> 推导 / 证明</p>
+<p class="t"><span class="en">Compute / Calculate / Estimate …</span> 计算 / 估算</p>
+<p class="t"><span class="en">Compare A with B.</span> 比较 A 与 B（同一维度）</p>
+<p class="t"><span class="en">Describe how … works.</span> 描述…的工作机制</p>
+<p class="t"><span class="en">State the assumption(s).</span> 说明假设条件</p>
+<p class="t"><span class="en">Give one example / application.</span> 举一个例子或应用</p>
+<p class="t"><span class="en">Sketch / Draw a diagram of …</span> 画出…示意图</p>
+<p class="t"><span class="en">True or false? Correct the false statement.</span> 判断对错并改正</p>
+<p class="t"><span class="en">What is the minimum number of …?</span> 最少需要多少个…</p>
+<p class="t"><span class="en">How many degrees of freedom …?</span> 有多少自由度</p>
+<h2>2 答题骨架（直接套）</h2>
+<p class="t"><span class="en">By definition, …</span> 按定义，…</p>
+<p class="t"><span class="en">Let X denote …, and let … be …</span> 设 X 表示…，…为…</p>
+<p class="t"><span class="en">Assume a pinhole camera model with focal length f.</span> 假设焦距为 f 的针孔模型</p>
+<p class="t"><span class="en">Under the brightness-constancy assumption, …</span> 在亮度恒定假设下，…</p>
+<p class="t"><span class="en">First …; then …; finally …</span> 首先…；然后…；最后…</p>
+<p class="t"><span class="en">Substituting (1) into (2) yields …</span> 把(1)代入(2)得…</p>
+<p class="t"><span class="en">Taking the derivative with respect to x gives …</span> 对 x 求导得…</p>
+<p class="t"><span class="en">Setting the gradient to zero, we obtain …</span> 令梯度为零，得…</p>
+<p class="t"><span class="en">Solving this linear system gives …</span> 解这个线性方程组得…</p>
+<p class="t"><span class="en">In matrix form, …</span> 写成矩阵形式，…</p>
+<p class="t"><span class="en">Therefore / Hence / It follows that …</span> 因此…</p>
+<p class="t"><span class="en">This is consistent with …</span> 这与…一致</p>
+<p class="t"><span class="en">As a sanity check, …</span> 作为检查，…</p>
+<p class="t"><span class="en">This holds only if … / provided that …</span> 仅当…成立 / 前提是…</p>
+<p class="t"><span class="en">assuming no noise and no outliers</span> 假设无噪声、无外点</p>
+<p class="t"><span class="en">A limitation is that …</span> 一个局限是…</p>
+<p class="t"><span class="en">Compared with A, B is more robust to …</span> 与 A 相比，B 对…更稳健</p>
+<p class="t"><span class="en">The key difference is …</span> 关键区别在于…</p>
+<p class="t"><span class="en">We choose … because …</span> 我们选择…，因为…</p>
+<p class="t"><span class="en">Its main failure mode is …</span> 它的主要失效情形是…</p>
+<h2>3 按知识点的高频句</h2>
+<h3>3.1 滤波 / 边缘 / 采样</h3>
+<p class="t"><span class="en">Apply the 3×3 kernel to the image and write the output.</span> 用 3×3 核对图像做卷积并写出结果</p>
+<p class="t"><span class="en">Why does an edge appear at this location?</span> 为什么这个位置出现边缘</p>
+<p class="t"><span class="en">Convolution flips the kernel; cross-correlation does not.</span> 卷积翻转核；互相关不翻转</p>
+<p class="t"><span class="en">A Gaussian is a low-pass filter; after truncation the weights must be renormalized to sum to one.</span> 高斯是低通滤波；截断后要重新归一化使权重和为 1</p>
+<p class="t"><span class="en">The gradient magnitude is √(Ix²+Iy²); its direction is atan2(Iy, Ix).</span> 梯度幅值是…；方向是…</p>
+<p class="t"><span class="en">Edges are local maxima of the gradient magnitude along the gradient direction.</span> 边缘是梯度方向上幅值的局部极大</p>
+<p class="t"><span class="en">Canny has four steps: Gaussian smoothing, gradient, non-maximum suppression, double thresholding with hysteresis.</span> Canny 四步：高斯平滑、求梯度、非极大抑制、双阈值滞后连接</p>
+<p class="t"><span class="en">Downsampling without low-pass filtering causes aliasing.</span> 下采样前不做低通会产生混叠</p>
+<h3>3.2 颜色 / 纹理</h3>
+<p class="t"><span class="en">Compute the LBP code of the center pixel.</span> 计算中心像素的 LBP 编码</p>
+<p class="t"><span class="en">LBP compares each of the eight neighbours with the center and encodes 1 if brighter, 0 otherwise, giving an 8-bit code.</span> LBP 把 8 个邻域与中心比较，亮记 1、暗记 0，得 8 位编码</p>
+<p class="t"><span class="en">The histogram is normalized so that all bins sum to one.</span> 直方图归一化，使各 bin 之和为 1</p>
+<p class="t"><span class="en">The co-occurrence matrix counts how often a pair of intensities occurs at a fixed offset.</span> 共生矩阵统计固定偏移下强度对出现的次数</p>
+<h3>3.3 神经网络</h3>
+<p class="t"><span class="en">What is the output size and the number of parameters?</span> 输出尺寸和参数量是多少</p>
+<p class="t"><span class="en">Output size = (W − F + 2P)/S + 1.</span> 输出尺寸公式</p>
+<p class="t"><span class="en">Parameter count = (F×F×Cin + 1) × Cout for one convolution layer.</span> 一层卷积的参数量</p>
+<p class="t"><span class="en">Pooling reduces the spatial size and adds some translation invariance.</span> 池化降低空间尺寸，增加一定平移不变性</p>
+<p class="t"><span class="en">Max pooling keeps the strongest response; average pooling keeps the mean context.</span> 最大池化保留最强响应；平均池化保留平均上下文</p>
+<p class="t"><span class="en">ReLU is max(0, x); it adds non-linearity and has a simple gradient.</span> ReLU 为 max(0,x)，引入非线性且梯度简单</p>
+<h3>3.4 Harris / SIFT</h3>
+<p class="t"><span class="en">A corner has two large eigenvalues of the second-moment matrix; an edge has one large and one small.</span> 角点两个特征值都大；边缘一大一小</p>
+<p class="t"><span class="en">R = det(M) − k·trace(M)² is large and positive at a corner.</span> R 在角点处大且为正</p>
+<p class="t"><span class="en">Harris is rotation-invariant but not scale-invariant.</span> Harris 旋转不变、尺度不不变</p>
+<p class="t"><span class="en">SIFT detects scale-space extrema of the DoG, assigns a dominant orientation, and builds a 128-D descriptor.</span> SIFT 找 DoG 尺度空间极值、定主方向、生成 128 维描述子</p>
+<p class="t"><span class="en">The descriptor is normalized to be robust to illumination change.</span> 描述子归一化以抗光照变化</p>
+<p class="t"><span class="en">Non-maximum suppression keeps only the local maximum along the gradient direction.</span> 非极大抑制只保留梯度方向上的局部极大</p>
+<h3>3.5 变换 / 配准 / RANSAC</h3>
+<p class="t"><span class="en">Find the transformation from the given correspondences.</span> 由给定对应点求变换</p>
+<p class="t"><span class="en">An affine transform has 6 DOF and needs 3 correspondences; a homography has 8 DOF and needs 4.</span> 仿射 6 自由度需 3 对点；单应 8 自由度需 4 对点</p>
+<p class="t"><span class="en">The warped coordinates are generally non-integer, so interpolation (e.g., bilinear) is required.</span> 变换后坐标一般非整数，必须插值</p>
+<p class="t"><span class="en">For pure translation the least-squares solution is the average of the displacements.</span> 纯平移的最小二乘解就是位移平均</p>
+<p class="t"><span class="en">RANSAC repeats: sample a minimal set, fit, count inliers, keep the best; N = log(1−p)/log(1−wˢ).</span> RANSAC 重复：取最小样本、拟合、数内点、留最好；迭代次数公式</p>
+<p class="t"><span class="en">A homography maps lines to lines and preserves the cross-ratio.</span> 单应把直线映为直线并保持交比</p>
+<h3>3.6 相机</h3>
+<p class="t"><span class="en">Write the projection matrix and identify the intrinsics and extrinsics.</span> 写出投影矩阵并指出内外参</p>
+<p class="t"><span class="en">x = K[R|t]X, where K contains f, k, l, cx, cy.</span> 投影公式；K 含五项内参</p>
+<p class="t"><span class="en">R and t are extrinsics; K is intrinsic.</span> R、t 是外参；K 是内参</p>
+<p class="t"><span class="en">The camera center C satisfies P·[C; 1] = 0.</span> 光心满足该式</p>
+<p class="t"><span class="en">Parallel 3D lines meet at a vanishing point in the image.</span> 空间平行线在图像中交于消失点</p>
+<p class="t"><span class="en">Under pure rotation the homography depends only on K and R.</span> 纯旋转时单应只与 K、R 有关</p>
+<h3>3.7 立体 / SfM</h3>
+<p class="t"><span class="en">Given the disparity, compute the depth.</span> 由视差算深度</p>
+<p class="t"><span class="en">Disparity is inversely proportional to depth: Z = fB/d.</span> 视差与深度成反比</p>
+<p class="t"><span class="en">The epipolar constraint is x′ᵀFx = 0.</span> 对极约束</p>
+<p class="t"><span class="en">F has rank 2 and 7 DOF; E = K′ᵀFK.</span> F 秩 2、7 自由度；E 与 F 的关系</p>
+<p class="t"><span class="en">SfM reconstructs the scene up to a global scale.</span> SfM 重建只差一个全局尺度</p>
+<h3>3.8 光流 / LK</h3>
+<p class="t"><span class="en">State the brightness-constancy assumption and derive the optical-flow equation.</span> 写出亮度恒定并推导光流方程</p>
+<p class="t"><span class="en">I(x,y,t) = I(x+u, y+v, t+1).</span> 亮度恒定式</p>
+<p class="t"><span class="en">Linearizing gives Ix·u + Iy·v + It = 0: one equation, two unknowns.</span> 线性化得一方程两未知量</p>
+<p class="t"><span class="en">LK solves the windowed least squares AᵀA·d = −Aᵀb; it is solvable when AᵀA is invertible, i.e., the window has gradients in two directions.</span> LK 解窗口最小二乘；AᵀA 可逆（两个方向都有梯度）才可解</p>
+<p class="t"><span class="en">A coarse-to-fine pyramid handles large motion.</span> 由粗到细金字塔处理大位移</p>
+<p class="t"><span class="en">Warping and interpolation are needed because the sampled positions are off the grid.</span> 需要 warp 与插值，因为采样点不在格点上</p>
+<h2>4 术语速查</h2>
+<p class="t"><span class="en">convolution / correlation</span> 卷积 / 互相关</p>
+<p class="t"><span class="en">kernel / mask</span> 核 / 掩模</p>
+<p class="t"><span class="en">Gaussian filter</span> 高斯滤波</p>
+<p class="t"><span class="en">gradient / magnitude</span> 梯度 / 幅值</p>
+<p class="t"><span class="en">non-maximum suppression</span> 非极大抑制</p>
+<p class="t"><span class="en">hysteresis thresholding</span> 滞后阈值</p>
+<p class="t"><span class="en">aliasing / Nyquist</span> 混叠 / 奈奎斯特</p>
+<p class="t"><span class="en">histogram / bin</span> 直方图 / 区间</p>
+<p class="t"><span class="en">co-occurrence matrix</span> 共生矩阵</p>
+<p class="t"><span class="en">corner / edge / flat</span> 角点 / 边缘 / 平坦</p>
+<p class="t"><span class="en">eigenvalue</span> 特征值</p>
+<p class="t"><span class="en">scale space / DoG</span> 尺度空间 / 高斯差分</p>
+<p class="t"><span class="en">descriptor / matching</span> 描述子 / 匹配</p>
+<p class="t"><span class="en">affine / homography</span> 仿射 / 单应</p>
+<p class="t"><span class="en">interpolation (bilinear)</span> 插值（双线性）</p>
+<p class="t"><span class="en">inlier / outlier</span> 内点 / 外点</p>
+<p class="t"><span class="en">intrinsic / extrinsic</span> 内参 / 外参</p>
+<p class="t"><span class="en">vanishing point</span> 消失点</p>
+<p class="t"><span class="en">disparity / depth</span> 视差 / 深度</p>
+<p class="t"><span class="en">epipolar line / constraint</span> 对极线 / 对极约束</p>
+<p class="t"><span class="en">triangulation</span> 三角化</p>
+<p class="t"><span class="en">optical flow</span> 光流</p>
+<p class="t"><span class="en">brightness constancy</span> 亮度恒定</p>
+<p class="t"><span class="en">aperture problem</span> 孔径问题</p>
+</div></body></html>

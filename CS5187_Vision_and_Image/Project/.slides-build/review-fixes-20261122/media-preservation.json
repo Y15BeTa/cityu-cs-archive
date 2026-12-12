@@ -1,0 +1,11 @@
+{
+  "changed_parts": [
+    "ppt/slides/slide8.xml",
+    "ppt/media/image3.png",
+    "ppt/notesSlides/notesSlide8.xml",
+    "ppt/slides/slide9.xml"
+  ],
+  "audio_unchanged": 12,
+  "timing_unchanged": 12,
+  "sha256": "db084affd556299685a97b95ff87f20d0247344f2834b9c17b31ea67317701ce"
+}

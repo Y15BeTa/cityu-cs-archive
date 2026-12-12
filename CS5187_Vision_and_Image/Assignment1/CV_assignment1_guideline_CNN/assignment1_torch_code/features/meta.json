@@ -1,0 +1,6 @@
+{
+  "backbone": "resnet18",
+  "dim": 512,
+  "n_gallery": 1000,
+  "n_query": 1
+}

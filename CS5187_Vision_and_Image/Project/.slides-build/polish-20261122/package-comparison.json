@@ -1,0 +1,12 @@
+{
+  "changed_entries": [
+    "ppt/notesSlides/notesSlide4.xml",
+    "ppt/notesSlides/notesSlide8.xml",
+    "ppt/media/image6.png",
+    "ppt/notesSlides/notesSlide11.xml",
+    "ppt/slides/slide12.xml"
+  ],
+  "audio_files_unchanged": 12,
+  "all_12_timing_blocks_identical": true,
+  "sha256": "09ebb60c954181fd3eee0215a4ff5d13a096c1c5e72dbefabbdb8d632fb5ebe5"
+}

@@ -1,0 +1,8 @@
+{
+  "backbone": "bow",
+  "dim": 128,
+  "n_gallery": 200,
+  "n_query": 50,
+  "n_boxes": 60,
+  "vocab_size": 128
+}

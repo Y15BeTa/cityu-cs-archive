@@ -1,0 +1,265 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{Diagnosing Cross-Scale Failure in Instance Retrieval: A Controlled Study and a Modest Training-Free Fix}
+
+\author{\IEEEauthorblockN{[Your Name]}
+\IEEEauthorblockA{Department of Computer Science\\
+City University of Hong Kong\\
+[student id]}}
+
+\maketitle
+
+\begin{abstract}
+Instance retrieval must recognize the same physical object under uncontrolled changes in scale, background, and viewpoint. In an earlier assignment we observed that failures concentrate on small objects in cluttered scenes, but that observation was correlational and offered no control over \emph{why} scale matters. This project separates three candidate causes --- object-to-image area ratio, image resolution, and background clutter --- in a synthetic benchmark with exact ground truth (1,000 composites), and then tests whether training-free interventions can recover the loss on real cluttered photographs. We find a strong ratio effect ($R@10$ rises from 0.00 to 0.96 as object height grows from 10\% to 70\% of the image), a compounding resolution effect, and that background clutter mainly degrades $R@1$. On real data, query-side reframing (tighter vs.\ context crop) and rank-level fusion produce no significant gain, while gallery-side $2\times2$ regional pooling improves a conservative RANSAC-based judge by +3.0 points and a human-verified $P@10$ by +5.4 points (95\% CI [+0.002, +0.109], $n{=}46$). The gain is significant on average but driven by a subset of queries. A taxonomy of 104 false positives shows that 68.3\% are appearance and colour-texture confusions rather than scale failures. We conclude that scale explains part of why instance search fails, but fixing it is worth only a few points; the remaining errors are instance-level semantic confusion, not resolution.
+\end{abstract}
+
+\begin{IEEEkeywords}
+instance retrieval, cross-scale recognition, regional pooling, controlled benchmark, RANSAC verification
+\end{IEEEkeywords}
+
+\section{Introduction}
+Instance retrieval asks: given a photograph of an object, find photographs of the \emph{same physical instance} in a large gallery. Unlike category-level recognition, the answer must distinguish two visually similar objects of the same type. The task is hard because the same instance can appear at very different scales, against different backgrounds, and under partial occlusion, while different instances of the same product can be nearly indistinguishable.
+
+In a prior course assignment (A1) we built a retrieval baseline using ResNet-18 features with SIFT+RANSAC re-ranking and achieved 86\% top-1 accuracy and 89.8\% $P@10$ on a 28,493-image gallery with 50 queries. Examining the failures revealed a pattern: small objects embedded in cluttered backgrounds were the most likely to be missed. However, that was an observation from a single uncontrolled dataset. Object area ratio, image resolution, and background clutter co-vary in natural photographs, so the A1 data could not tell us which factor actually causes the failure, nor whether a simple fix would help.
+
+This project asks three questions. \textbf{Q1:} Is object-to-image area ratio a genuine causal factor in cross-scale retrieval failure, once resolution is controlled? \textbf{Q2:} Is changing the query-side framing sufficient to recover the loss? \textbf{Q3:} How much can a gallery-side intervention recover, and where does the residual error come from?
+
+Our contributions are threefold. First, we construct a controlled synthetic benchmark that factorially varies scale, resolution, and background with exact ground truth, providing causal evidence that natural photographs cannot. Second, we report a \emph{negative} result honestly: query-side reframing and rank fusion do not improve retrieval, which localises the bottleneck. Third, we combine a human-verified relevance judgement ($n{=}46$) with a failure taxonomy to show that most residual errors are semantic, and provide a decision table that practitioners can apply.
+
+\section{Related Work}
+We group prior work into four lines and state the pros and cons of each.
+
+\textbf{Hand-crafted local features and aggregation.} Bag-of-visual-words with local features \cite{sivic2003} is simple and scalable but lacks spatial verification and suffers quantisation loss; adding spatial verification \cite{philbin2007} improves accuracy and interpretability at the cost of speed. VLAD \cite{jegou2010} gives a more compact aggregate than BoW but remains hand-crafted and semantically weak. These methods form the CPU-only baseline and the SIFT+RANSAC re-ranker of our pipeline.
+
+\textbf{Regional and pooled descriptors.} R-MAC \cite{tolias2016} uses multi-scale regional max-pooling and is robust to scale and translation, but multi-scale proposals are expensive; GeM \cite{radenovic2018} is a strong learned global descriptor, yet training is required and global pooling still averages away small objects. Our $2\times2$ regions are a deliberately minimal, single-forward-pass variant of this regional idea.
+
+\textbf{Strong self-supervised representations and segmentation.} DINOv2 \cite{oquab2024} offers strong transfer without fine-tuning but is heavier and still produces a global descriptor; Segment Anything \cite{kirillov2023} can isolate the object but is compute-heavy and needs prompts. We use DINOv2 only as a backbone sensitivity check and leave mask pooling to future work.
+
+\textbf{Diagnosing the scale failure.} The closest work to ours is \cite{meivar2026}, which diagnoses object-to-image ratio mismatch with a causal decomposition and training-free fixes, but validates mainly on synthetic Objaverse renders and emphasises the query side. Patchify \cite{choi2026} provides spatially grounded, training-free patch-wise retrieval with a localisation score, at the cost of a larger index. \textbf{Our difference:} we measure the ratio effect on \emph{real cluttered photographs} with human-verified relevance judgements, and compare query-side against gallery-side interventions under one protocol.
+
+Table~\ref{tab:related} summarises these works. The synthesis is that the first line pushes geometric verification to its limit but remains hand-crafted; the second line improves robustness but global pooling still loses small objects, which is why regional methods exist; and the most recent line asks \emph{where} the failure comes from, but with mainly synthetic evidence. We position this project at that gap.
+
+\begin{table*}[t]
+\centering
+\caption{Representative works and their trade-offs. \emph{Relation} states how each work is used or extended here.}
+\label{tab:related}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.9cm}p{2.4cm}p{3.6cm}p{3.6cm}p{4.2cm}@{}}
+\toprule
+Ref. & Work & Strength & Limitation & Relation to this work \\
+\midrule
+\cite{sivic2003} & Video Google (ICCV'03) & Simple, scalable & No spatial verification; quantisation loss & CPU-only baseline in A1 \\
+\cite{philbin2007} & BoW + spatial verification (CVPR'07) & Accurate, interpretable & Slow; hand-crafted & Our SIFT+RANSAC re-ranker \\
+\cite{jegou2010} & VLAD (CVPR'10) & Compact, stronger than BoW & Hand-crafted; no semantics & Aggregation-layer alternative \\
+\cite{tolias2016} & R-MAC (ICLR'16) & Robust to scale and translation & Expensive multi-scale proposals & Direct ancestor of our $2\times2$ regions \\
+\cite{radenovic2018} & GeM + whitening (TPAMI'18) & Strong global descriptor & Requires training; global pooling & Shows pooling is a mature lever \\
+\cite{oquab2024} & DINOv2 (TMLR'24) & Strong transfer, no fine-tuning & Heavier; still global & Backbone sensitivity check only \\
+\cite{kirillov2023} & Segment Anything (ICCV'23) & Can isolate the object & Compute-heavy; needs prompts & Future work: mask pooling \\
+\cite{choi2026} & Patchify (WACV'26) & Spatially grounded, training-free & Larger index; patch selection & Our regions are a minimal version \\
+\cite{meivar2026} & O2I mismatch (arXiv'26) & Causal decomposition; training-free fixes & Synthetic renders; query-side focus & Closest work; real photos + human GT \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Description}
+\subsection{Pipeline}
+Figure~\ref{fig:pipeline} shows the retrieval pipeline. Two branches feed a shared embedding space. The \emph{query branch} takes a query image with its annotated bounding box, crops the object region, resizes it to $224\times224$, and encodes it with an ImageNet-pretrained ResNet-18 (final fully-connected layer removed) into a 512-dimensional descriptor, L2-normalised. The \emph{gallery branch} encodes each of the 28,493 gallery images into the same 512-d space, either as a single global descriptor or as four overlapping $2\times2$ region descriptors. The two branches meet at a cosine-similarity step that retrieves the top-40 candidates; for queries with two boxes, the maximum similarity over boxes is taken. The 40 candidates are then re-ranked by SIFT feature matching with RANSAC geometric verification, and the top-10 are returned.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/F0_pipeline.png}
+\caption{Retrieval pipeline. The query branch and the gallery index share one 512-d ResNet-18 space; the gallery index can hold either one global descriptor or four $2\times2$ region descriptors per image. Re-ranking with SIFT+RANSAC is the last stage and the dominant cost.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Configurations under study}
+We define four retrieval configurations by crossing two factors. On the query side, \textbf{tight} uses the bounding-box crop; \textbf{context} expands the box by a factor of two. On the gallery side, \textbf{global} uses one descriptor per image; \textbf{regions} uses $2\times2$ average pooling on the $7\times7$ ResNet-18 feature map and takes the maximum similarity over the four region descriptors. We additionally test \textbf{RRF fusion}, a rank-level combination of two rankings with no learned parameters.
+
+\subsection{Evaluation judge}
+For real data, where no exact ground truth exists, we use geometric verification as a \emph{judge}: a retrieved candidate is counted as a match if its top-1 RANSAC inlier count is at least 8. This threshold was calibrated in A1, where the median inlier count was 13 for true matches and 4 for false ones. On a calibration set of 334 pooled candidates (230 true positives, drawn from 22 audited queries), the judge at $t{=}8$ has precision 0.907 and recall 0.635 (F1 0.747); the F1-optimal threshold is $t{=}6$ (F1 0.788), but we keep $t{=}8$ to favour precision, so a pass is almost certainly a true instance. Consequently the resulting rate8 metric is a \emph{conservative lower bound}, and we report human-verified $P@10$ alongside it. The judge is used \textbf{only for evaluation} and never inside the retrieval pipeline.
+
+\subsection{Synthetic benchmark construction}
+To separate scale from resolution and clutter, we build a controlled benchmark from 50 annotated query objects (bounding boxes). Each object is composited at five object-to-image height ratios (0.10, 0.20, 0.35, 0.50, 0.70), on two backgrounds (uniform grey and real clutter), and at two resolutions (native and a low-resolution condition where the object is downsampled to roughly 15\% of its native height before being pasted back), giving 1,000 composites (Fig.~\ref{fig:grid}). The positive for each composite is the same object at the same scale and background; the index contains \emph{only} the composites, because the real gallery holds the same objects and would act as unlabelled positives. All composites use fixed JPEG quality and a fixed resize kernel, so measured differences reflect the intended factors rather than compression artefacts.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/F5_benchmark_grid.png}
+\caption{Controlled benchmark. One object is composited at five height ratios (columns) on a uniform grey background and on a real cluttered background (rows); a separate low-resolution condition (not shown) downsamples the object to 15\% of its height before pasting. The index contains only composites, so every positive is exact.}
+\label{fig:grid}
+\end{figure*}
+
+\section{Evaluation}
+\subsection{Setup}
+The real experiments use the A1 data: 28,493 gallery images, 50 queries, and 60 bounding boxes (ten queries have two instances). The 50 queries are sorted by object-to-image ratio $r_q$ and split odd/even into 25 development and 25 test queries; the synthetic benchmark is used only for the controlled comparison, and the test half is never used for tuning. We report $R@1$, $R@10$ and $mAP@10$ on the synthetic set with exact ground truth, and rate8 plus human-verified $P@10$ on the real set. All means carry a 95\% bootstrap confidence interval from 1,000 resamples, and paired comparisons use the per-query difference $\Delta$ with its own interval. Hardware is an Apple M5 with 16 GB and MPS; latency is measured on the same machine.
+
+\subsection{Reproducing the baseline}
+Re-running stage-1 ranking with the cached A1 features reproduces the A1 top-10 ranking for all 50 queries (50/50), confirming that the pipeline has not drifted. This establishes the baseline against which later comparisons are meaningful.
+
+\subsection{Scale effect on the synthetic benchmark}
+The synthetic benchmark shows a strong, monotonic scale effect. As object height grows from 0.10 to 0.70 of the image, native-resolution $R@10$ on the grey background rises from 0.00 to 0.96 (Table~\ref{tab:synth}, Fig.~\ref{fig:scale}). Resolution compounds this: at ratio 0.70, low-resolution $R@10$ falls to 0.66, and at small ratios the two factors stack --- at ratio 0.35, native grey $R@10$ is 0.64 while low-resolution grey is 0.02. Background clutter primarily hurts $R@1$ (at ratio 0.70, grey $R@1$ 0.80 versus clutter 0.06) and has a smaller effect on $R@10$. Overall performance is modest ($mAP$ 0.392, $R@1$ 0.044, $R@10$ 0.314), reflecting that most composites place the object well below half the image height.
+
+\begin{table}[t]
+\centering
+\caption{Synthetic benchmark, $R@10$ (ResNet-18). Native vs.\ low-resolution, grey vs.\ clutter.}
+\label{tab:synth}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Ratio & grey & grey-low & clutter & clutter-low \\
+\midrule
+0.10 & 0.00 & 0.00 & 0.00 & 0.00 \\
+0.20 & 0.02 & 0.00 & 0.00 & 0.00 \\
+0.35 & 0.64 & 0.02 & 0.24 & 0.02 \\
+0.50 & 0.86 & 0.30 & 0.66 & 0.34 \\
+0.70 & 0.96 & 0.66 & 0.92 & 0.64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/F2_scale_benchmark.png}
+\caption{$R@10$ against object-to-image ratio. Native features degrade sharply below a ratio of 0.35; low-resolution inputs add a second, roughly parallel loss.}
+\label{fig:scale}
+\end{figure}
+
+On the real data, the same direction appears but weaker: $r_q$ correlates with top-1 inlier count at $\rho{=}0.40$ ($p{=}0.004$), while the tertile means of rate8 are 0.54 / 0.69 / 0.83 from low to high ratio. However, $r_q$ vs.\ rate8 is not significant ($\rho{=}0.19$, $p{=}0.19$), and $r_q$ is itself confounded with image area ($\rho{=}-0.46$, $p{<}0.001$). Texture density ($\rho{=}0.14$, $p{=}0.32$) and background clutter ($\rho{=}-0.03$, $p{=}0.82$) show no significant relation to rate8. This motivates the controlled experiment: natural photographs cannot isolate the factor.
+
+\subsection{Query-side framing does not help}
+Changing the query crop alone yields no significant improvement (Table~\ref{tab:real}, upper rows). The context crop raises rate8 from 0.710 to 0.716, a $\Delta$ of +0.006 with CI $[-0.062, +0.076]$ crossing zero, although it does raise the top-1 inlier mean from 54.2 to 71.8 --- more context makes the top match more geometrically stable without converting into top-10 pass rate. RRF fusion of tight and context rankings is slightly worse (0.666, $\Delta$ $-0.044$ $[-0.098, +0.016]$). We therefore reject the hypothesis that query-side reframing alone is sufficient.
+
+\subsection{Gallery-side regional pooling gives a small, real gain}
+Gallery-side $2\times2$ regional pooling improves the conservative judge from 0.710 to 0.740 (+3.0 points, CI [+0.002, +0.062]), while RRF fusion of global and regional rankings is significantly worse (0.662, $\Delta$ $-0.048$ $[-0.076, -0.022]$) --- rank fusion dilutes a strong signal rather than helping it (Table~\ref{tab:real}, lower rows).
+
+\begin{table}[t]
+\centering
+\caption{Real data (50 queries). rate8 uses the fixed RANSAC judge; $\Delta$ is paired against the stated baseline.}
+\label{tab:real}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Configuration & rate8 [95\% CI] & $\Delta$ & top-1 inl. \\
+\midrule
+global & 0.710 [0.604, 0.804] & --- & 54.2 \\
+context query & 0.716 [0.602, 0.816] & +0.006 [-0.062, +0.076]$^\dagger$ & 71.8 \\
+$2\times2$ regions & 0.740 [0.634, 0.834] & +0.030 [+0.002, +0.062]$^\ddagger$ & 57.8 \\
+RRF fusion & 0.662 [0.552, 0.760] & $-0.048$ [-0.076, $-0.022$]$^\ddagger$ & 55.5 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\footnotesize $^\dagger$ vs.\ tight; $^\ddagger$ vs.\ global.
+\end{table}
+
+On the human-verified ground truth ($n{=}46$, four ambiguous queries excluded), regional pooling raises $P@10$ from 0.737 [0.646, 0.826] to 0.791 [0.707, 0.874], a paired $\Delta$ of +0.054 [+0.002, +0.109] (Table~\ref{tab:gt}). The added items contributed by regions have precision 0.744, versus 0.656 for the items added by global, confirming the gain is not a relabelling artefact. The improvement is nevertheless concentrated: 16 queries improve, 11 worsen, and 19 are unchanged, with a sign test of $p{=}0.44$ and only eight queries gaining three or more hits. We therefore describe the effect as \emph{significant on average but driven by a subset of queries}, and show the per-query $\Delta$ scatter (Fig.~\ref{fig:delta}) rather than hiding it.
+
+\begin{table}[t]
+\centering
+\caption{Human-verified ground truth ($n{=}46$).}
+\label{tab:gt}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Method & $P@10$ [95\% CI] & $mAP@10$ \\
+\midrule
+global & 0.737 [0.646, 0.826] & 0.723 \\
+$2\times2$ regions & 0.791 [0.707, 0.874] & 0.785 \\
+paired $\Delta$ & +0.054 [+0.002, +0.109] & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/F6_delta_per_query.png}
+\caption{Per-query change in top-10 hits when moving from global to $2\times2$ regions. The mean gain is significant, but 11 queries lose hits and 19 are unchanged.}
+\label{fig:delta}
+\end{figure}
+
+\subsection{Where the residual errors come from}
+To understand the remaining errors, we labelled all 104 false positives in the pooled top-10 of the 22 audited test queries (Fig.~\ref{fig:tax}). The largest class (71 cases, 68.3\%) is \emph{appearance and colour-texture confusion}: objects of different categories pulled together by similar colour or texture (a blue transit card matched to a FedEx box; a gold dragon card to a van Gogh sunflower). Same-category different-instance errors account for 29 cases (27.9\%), and the remaining four are printed-copy or ambiguous cases. Regions introduce fewer new errors than global (33 versus 50 exclusive false positives), consistent with its higher $P@10$. This taxonomy explains why changing framing or adding regions recovers only a few points: the dominant failure occurs at the level of whether the descriptor recognises \emph{identity}, not localisation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/F4_fp_taxonomy.png}
+\caption{False-positive taxonomy over 104 labelled errors, split by which configuration introduced them. Appearance and colour-texture confusion dominates; scale-related errors are a minority.}
+\label{fig:tax}
+\end{figure}
+
+\subsection{Cost}
+Table~\ref{tab:cost} reports latency and memory on the same M5 machine. Computing the $50\times28{,}493\times512$ similarity matrix takes 10.4 ms and top-40 selection 130 ms, but SIFT+RANSAC re-ranking costs 7.9 s per query and is the absolute bottleneck; the judge adds 1.8 s per query but is evaluation-only. Indexing takes 84 s / 58 MB for global features, 241 s / 233 MB for $2\times2$ regions, and about 540 s / 84 MB for DINOv2-S.
+
+\begin{table}[t]
+\centering
+\caption{Cost on the M5 test machine (50 queries, 28,493 gallery images).}
+\label{tab:cost}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Stage & Time & Note \\
+\midrule
+similarity matrix & 10.4 ms & $50\times28{,}493\times512$ \\
+top-40 selection & 130 ms & argsort \\
+SIFT+RANSAC re-rank & 7.9 s/query & 40 candidates \\
+judge & 1.8 s/query & evaluation only \\
+index, global & 84 s / 58 MB & ResNet-18 \\
+index, $2\times2$ regions & 241 s / 233 MB & single pass \\
+index, DINOv2-S & $\sim$540 s / 84 MB & measured \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As a backbone sensitivity check only, replacing ResNet-18 with DINOv2-S/14 on the synthetic benchmark raises overall $R@10$ from 0.314 to 0.380, with large gains on small objects and low-resolution conditions but slight losses on cluttered large objects. We do not claim this as a real-data improvement: the full-gallery DINOv2 embedding was not completed because MPS throughput collapsed late in the run.
+
+\section{Summary and Conclusions}
+\subsection{Summary}
+We asked whether cross-scale failure in instance retrieval is caused by object-to-image ratio, resolution, or clutter, and whether training-free interventions can recover it. A controlled synthetic benchmark with exact ground truth shows that ratio is a real factor ($R@10$ $0.00\to0.96$) and that low resolution compounds it, while clutter primarily harms $R@1$. On real photographs, query-side reframing and rank fusion do not help; gallery-side $2\times2$ regional pooling gives a small but significant gain (+5.4 points $P@10$, $n{=}46$). The residual errors are dominated by appearance-based semantic confusion, so the bottleneck is representation, not localisation. The practical lesson is that scale is worth fixing but worth only a few points.
+
+\subsection{Decision guidance}
+Table~\ref{tab:decision} turns the evidence into practical rules.
+
+\begin{table}[t]
+\centering
+\caption{When to apply which intervention.}
+\label{tab:decision}
+\footnotesize
+\begin{tabular}{@{}p{2.6cm}p{2.2cm}p{3.4cm}@{}}
+\toprule
+Situation & Evidence & Recommendation \\
+\midrule
+$r_q<0.10$ & synthetic $R@10=0$ & do not trust top-10; add regions or manual check \\
+0.10--0.30 & largest regional gain & apply $2\times2$ regional pooling \\
+$\ge0.30$, clean & $R@10$ 0.96--1.00 & global features suffice \\
+$\ge0.30$, cluttered & regions 0.92$\to$0.80 & prefer SIFT verification or a stronger backbone \\
+textureless/printed & judge recall 0.635 & do not rely on geometric verification \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limitations}
+This study has four limitations. First, it uses a single dataset with 50 queries, so external validity is limited. Second, all interventions are training-free and use a coarse $2\times2$ partition on a $7\times7$ feature map; finer adaptive granularity was not evaluated. Third, the human relevance judgements were produced by a single annotator, so they carry individual bias. Fourth, the real-data gain, though significant on average, is driven by a subset of queries and a sign test does not reach significance. These limitations are honest boundaries of the current evidence, not reasons to discard the result.
+
+\begin{thebibliography}{00}
+\bibitem{sivic2003} J.~Sivic and A.~Zisserman, \textquotedblleft Video Google: a text retrieval approach to object matching in videos,\textquotedblright{} in \emph{Proc. ICCV}, 2003.
+\bibitem{philbin2007} J.~Philbin, O.~Chum, M.~Isard, J.~Sivic, and A.~Zisserman, \textquotedblleft Object retrieval with large vocabularies and fast spatial matching,\textquotedblright{} in \emph{Proc. CVPR}, 2007.
+\bibitem{jegou2010} H.~J{\'e}gou, M.~Douze, C.~Schmid, and P.~P{\'e}rez, \textquotedblleft Aggregating local descriptors into a compact image representation,\textquotedblright{} in \emph{Proc. CVPR}, 2010.
+\bibitem{tolias2016} G.~Tolias, R.~Sicre, and H.~J{\'e}gou, \textquotedblleft Particular object retrieval with integral max-pooling of CNN activations,\textquotedblright{} in \emph{Proc. ICLR}, 2016.
+\bibitem{radenovic2018} F.~Radenovi{\'c}, G.~Tolias, and O.~Chum, \textquotedblleft Fine-tuning CNN image retrieval with no human annotation,\textquotedblright{} \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~41, no.~7, pp.~1655--1668, 2019.
+\bibitem{oquab2024} M.~Oquab \emph{et al.}, \textquotedblleft DINOv2: learning robust visual features without supervision,\textquotedblright{} \emph{Trans. Mach. Learn. Res.}, 2024.
+\bibitem{kirillov2023} A.~Kirillov \emph{et al.}, \textquotedblleft Segment anything,\textquotedblright{} in \emph{Proc. ICCV}, 2023.
+\bibitem{choi2026} W.~Choi \emph{et al.}, \textquotedblleft Patch-wise retrieval: a bag of practical techniques for instance-level matching,\textquotedblright{} in \emph{Proc. WACV}, 2026.
+\bibitem{meivar2026} B.~Meivar, O.~Kedem, A.~Edenzon, G.~Chechik, and S.~Avidan, \textquotedblleft Beyond resolution: object-to-image ratio mismatch in instance retrieval,\textquotedblright{} arXiv:2610.11489, 2026.
+\end{thebibliography}
+\end{document}

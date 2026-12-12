@@ -1,0 +1,67 @@
+\documentclass[a4paper,landscape,10pt]{article}
+\usepackage[margin=10mm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,xcolor,hyperref}
+\setmainfont{Arial}
+\setCJKmainfont{Hiragino Sans GB W3}[BoldFont={Hiragino Sans GB W6}]
+\newCJKfontfamily\songbody{Songti SC}[BoldFont={Hiragino Sans GB W6}]
+\newCJKfontfamily\heibody{Hiragino Sans GB W3}[BoldFont={Hiragino Sans GB W6}]
+\definecolor{navy}{HTML}{1B4F8A}\definecolor{danger}{HTML}{B03A2E}\definecolor{ink}{HTML}{1A2430}
+\hypersetup{colorlinks=true,urlcolor=navy,pdftitle={CS5187 字体同内容对照}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\pagestyle{empty}
+\newlength{\cw}\setlength{\cw}{\dimexpr(\textwidth-11mm)/3\relax}
+\newcommand{\h}[1]{\par\vspace{5pt}{\heibody\color{navy}\bfseries\fontsize{11}{13}\selectfont #1}\par}
+\newcommand{\sample}{%
+\h{反向传播：从输出把误差传回来}
+前向传播逐层计算激活，并保存中间值。反向传播先求损失对末层输入的导数，再借助权重矩阵把误差传到前一层。每层只复用已经算好的梯度，因此避免对每个参数重复展开整条链。
+
+\textbf{条件：} 下式采用列向量，激活函数逐元素作用；$\odot$ 表示逐元素乘。网络有分支时，同一节点收到的梯度需要相加。
+\[
+\delta^{(l)}=\big((W^{(l+1)})^T\delta^{(l+1)}\big)\odot\phi_l'(z^{(l)}).
+\]
+\[
+\frac{\partial L}{\partial W^{(l)}}=\delta^{(l)}(a^{(l-1)})^T.
+\]
+\textbf{自检：} 梯度形状必须与参数形状相同。先算完所有梯度，再更新权重；若中途更新，会混用不同前向网络的参数。
+
+\h{单张图像能不能测出实际高度？}
+已知相机内参和朝向，可以把像素变成世界中的射线方向。但沿射线的距离仍未知：把海报和距离同时放大，照片中的投影可以保持不变。因此还需参考长度、拍摄距离，或地面与相机高度等额外尺度条件。
+
+\textbf{特例：} 海报平面与像面平行，上下端同深度，且已知光轴深度 $Z$，像素焦距为 $f_y$：
+\[
+h=Z\frac{|v_t-v_b|}{f_y}.
+\]
+\textbf{算例：} $Z=4$ m、$f_y=1000$ px、像素高度 500 px，得到海报高度 2 m。
+
+{\color{danger}\textbf{易错：}} 像素长度比只有在满足对应几何条件时，才可当作真实长度比。不要只看见一个公式就跳过条件。
+}
+\begin{document}\color{ink}
+{\heibody\fontsize{15}{18}\selectfont\textbf{CS5187 · 同内容字体对照}}\quad{\fontsize{9}{11}\selectfont 2026-12-01 · A4 实际尺寸查看或打印}
+\par\vspace{5pt}
+\begin{minipage}[t]{\cw}\fontsize{10}{13.3}\selectfont\heibody
+{\color{navy}\bfseries A · 冬青黑体正文＋黑体标题}\par\sample
+\end{minipage}\hspace{5.5mm}%
+\begin{minipage}[t]{\cw}\fontsize{10}{13.3}\selectfont\songbody
+{\heibody\color{navy}\bfseries B · 宋体正文＋黑体标题}\par\sample
+\end{minipage}\hspace{5.5mm}%
+\begin{minipage}[t]{\cw}\fontsize{10}{13.3}\selectfont\heibody
+{\color{navy}\bfseries C · 现成案例与选择建议}
+\h{有真实案例可以参考}
+上海交通大学研究生院《博士、硕士学位论文撰写指南》（2025-11-24）采用宋体中文正文、粗黑体分级标题。这是正式长文的排版实例，不是字体可读性的对照实验。
+
+W3C《中文排版需求》§3.1.1 介绍宋体用于内文、黑体用于标题及强调；Figure 6 与 Figure 8 提供两类字体字样。
+
+\h{本页怎样比较}
+A、B 的文字、公式、字号、行距与栏宽完全相同：正文 10pt、行距 13.3pt，栏宽约 88.7mm。标题与强调仍用黑体；B 仅替换普通中文正文为 Songti SC。
+
+宋体笔画粗细变化明显；细横在打印缩放后可能显得更轻。黑体笔画较均匀。是否更轻松需要看你的实际阅读和打印效果。
+
+\h{我的建议}
+长解释段可考虑 B；关键词、步骤、条件标签仍用黑体定位。继续保留三栏、短段、蓝色标题与克制的红色提醒，避免为了密度再缩小字号。
+
+本轮主稿继续使用已选的冬青黑体；此页供确认长期排版偏好。
+
+\vspace{5pt}{\fontsize{8}{10}\selectfont
+\href{https://gs.sjtu.edu.cn/post/detail/Z3MzNDA0}{案例 1：上海交通大学撰写指南}\par
+\href{https://www.w3.org/TR/clreq/}{案例 2：W3C 中文排版需求}}
+\end{minipage}
+\end{document}

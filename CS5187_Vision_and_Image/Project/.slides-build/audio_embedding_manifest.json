@@ -1,0 +1,92 @@
+{
+  "slides": [
+    {
+      "slide": 1,
+      "seconds": 36.2179375,
+      "sha256": "6fe807df8ad92081a7b4588349ddc97ab3baee1ebe46a2884cbe13036e494064",
+      "shape_id": 7,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 2,
+      "seconds": 36.329625,
+      "sha256": "957cc0cd96c658a45f1f1e3b21cb47e6ff708810ae3ade4dbf93652c10a97d7b",
+      "shape_id": 7,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 3,
+      "seconds": 36.977875,
+      "sha256": "0a532e76a09641404c9a02d0bb8f0397c18fe5a7c8cc054f58d1e08ff3c012f8",
+      "shape_id": 7,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 4,
+      "seconds": 48.7898125,
+      "sha256": "eaa3e52db591d1c5a052939650cba741a09113e16ed82097ea4df92bd40ec4ca",
+      "shape_id": 8,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 5,
+      "seconds": 44.394625,
+      "sha256": "811fca6b4a18435a7ec27f944a36e2269b2fd04d33fd60349bccd8b6365c9923",
+      "shape_id": 7,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 6,
+      "seconds": 52.4488125,
+      "sha256": "9891fb176d0ed45842648d3f5d1f55fea40384ce57565d54bf3b690e45575335",
+      "shape_id": 8,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 7,
+      "seconds": 48.4951875,
+      "sha256": "2744490234327886e16f8a6ca4ffd7c8b7368e3f49fe59976b72db7b0a7cea8e",
+      "shape_id": 8,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 8,
+      "seconds": 57.4969375,
+      "sha256": "1aaaea24b7f69a7295e36454b4d9a50783e14bfe0290d26f13288f70a7aaa43a",
+      "shape_id": 9,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 9,
+      "seconds": 60.956,
+      "sha256": "684c84fdcb8f1d4a01132df65a94176f1b8a0e7714d9ae8107ec8fa12fe87ec4",
+      "shape_id": 9,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 10,
+      "seconds": 49.566,
+      "sha256": "310d9a3cc01a442bce9cd62175f648e014563013694d0d0f01405e75fe17bd37",
+      "shape_id": 8,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 11,
+      "seconds": 47.6275625,
+      "sha256": "f1f5b2c2461d395e9a77addbf4597dd78a5dbc4249ee8c56f248000e9ac96ca2",
+      "shape_id": 8,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    },
+    {
+      "slide": 12,
+      "seconds": 57.464375,
+      "sha256": "6f144e5e8cdca7d6aa5ae4716c9e285a8f3f93809b5b96ae3e05301317d80727",
+      "shape_id": 8,
+      "playback": "slide-entry timing; numSld=1; native playback pending"
+    }
+  ],
+  "total_seconds": 576.76475,
+  "source_sha256": "57d13fde54a4c6df857c123da6921709dfa0ef1b21b0779fbda181fa02b5fd9c",
+  "visible_slide_xml_preserved": true,
+  "notes_and_other_original_parts_preserved": true
+}

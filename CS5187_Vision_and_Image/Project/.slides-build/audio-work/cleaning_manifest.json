@@ -1,0 +1,452 @@
+[
+  {
+    "slide": 1,
+    "path": "/Users/user/Documents/CS5187/Project/slides/audio_clean/Slide01.wav",
+    "duration": 36.2179375,
+    "parts": [
+      {
+        "hex_id": 573,
+        "part": 1,
+        "original_seconds": 18.380125,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -39.37189281454809,
+        "processed_seconds": 17.750125,
+        "peak": 24756
+      },
+      {
+        "hex_id": 574,
+        "part": 2,
+        "original_seconds": 18.5478125,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -37.63881720975504,
+        "processed_seconds": 17.9178125,
+        "peak": 25931
+      }
+    ],
+    "filters": "80 Hz highpass, FFT denoise max 6 dB, 8/12 ms fades; no speech synthesis or word replacement",
+    "audition_status": "representative_slide_1_approved_by_user; full_deck_audition_pending",
+    "processing_status": "complete"
+  },
+  {
+    "slide": 2,
+    "path": "/Users/user/Documents/CS5187/Project/slides/audio_clean/Slide02.wav",
+    "duration": 36.329625,
+    "parts": [
+      {
+        "hex_id": 579,
+        "part": 1,
+        "original_seconds": 18.6675625,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -38.31165706639342,
+        "processed_seconds": 18.0375625,
+        "peak": 32767
+      },
+      {
+        "hex_id": 581,
+        "part": 2,
+        "original_seconds": 18.3720625,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -31.433442592428268,
+        "processed_seconds": 17.7420625,
+        "peak": 32767
+      }
+    ],
+    "filters": "80 Hz highpass, FFT denoise max 6 dB, 8/12 ms fades; no speech synthesis or word replacement",
+    "audition_status": "representative_slide_1_approved_by_user; full_deck_audition_pending",
+    "processing_status": "complete"
+  },
+  {
+    "slide": 3,
+    "path": "/Users/user/Documents/CS5187/Project/slides/audio_clean/Slide03.wav",
+    "duration": 36.977875,
+    "parts": [
+      {
+        "hex_id": 584,
+        "part": 1,
+        "original_seconds": 14.11575,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -37.47814586137978,
+        "processed_seconds": 13.48575,
+        "peak": 32768
+      },
+      {
+        "hex_id": 588,
+        "part": 2,
+        "original_seconds": 23.572125,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -35.289786265639336,
+        "processed_seconds": 22.942125,
+        "peak": 32767
+      }
+    ],
+    "filters": "80 Hz highpass, FFT denoise max 6 dB, 8/12 ms fades; no speech synthesis or word replacement",
+    "audition_status": "representative_slide_1_approved_by_user; full_deck_audition_pending",
+    "processing_status": "complete"
+  },
+  {
+    "slide": 4,
+    "path": "/Users/user/Documents/CS5187/Project/slides/audio_clean/Slide04.wav",
+    "duration": 48.7898125,
+    "parts": [
+      {
+        "hex_id": 590,
+        "part": 1,
+        "original_seconds": 10.4501875,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -37.27137738495704,
+        "processed_seconds": 9.8201875,
+        "peak": 32768
+      },
+      {
+        "hex_id": 593,
+        "part": 2,
+        "original_seconds": 19.29175,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -38.263042747578375,
+        "processed_seconds": 18.66175,
+        "peak": 32768
+      },
+      {
+        "hex_id": 596,
+        "part": 3,
+        "original_seconds": 20.087875,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -36.5389808956512,
+        "processed_seconds": 19.457875,
+        "peak": 32767
+      }
+    ],
+    "filters": "80 Hz highpass, FFT denoise max 6 dB, 8/12 ms fades; no speech synthesis or word replacement",
+    "audition_status": "representative_slide_1_approved_by_user; full_deck_audition_pending",
+    "processing_status": "complete"
+  },
+  {
+    "slide": 5,
+    "path": "/Users/user/Documents/CS5187/Project/slides/audio_clean/Slide05.wav",
+    "duration": 44.394625,
+    "parts": [
+      {
+        "hex_id": 597,
+        "part": 1,
+        "original_seconds": 12.2365625,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -34.12588882857634,
+        "processed_seconds": 11.6065625,
+        "peak": 32768
+      },
+      {
+        "hex_id": 599,
+        "part": 2,
+        "original_seconds": 14.139,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -37.65919823100819,
+        "processed_seconds": 13.509,
+        "peak": 32767
+      },
+      {
+        "hex_id": 602,
+        "part": 3,
+        "original_seconds": 19.0590625,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -39.08569504232502,
+        "processed_seconds": 18.4290625,
+        "peak": 32767
+      }
+    ],
+    "filters": "80 Hz highpass, FFT denoise max 6 dB, 8/12 ms fades; no speech synthesis or word replacement",
+    "audition_status": "representative_slide_1_approved_by_user; full_deck_audition_pending",
+    "processing_status": "complete"
+  },
+  {
+    "slide": 6,
+    "path": "/Users/user/Documents/CS5187/Project/slides/audio_clean/Slide06.wav",
+    "duration": 52.4488125,
+    "parts": [
+      {
+        "hex_id": 603,
+        "part": 1,
+        "original_seconds": 16.072375,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -32.39741740207483,
+        "processed_seconds": 15.442375,
+        "peak": 32092
+      },
+      {
+        "hex_id": 604,
+        "part": 2,
+        "original_seconds": 17.3081875,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -32.330380584510394,
+        "processed_seconds": 16.6781875,
+        "peak": 32768
+      },
+      {
+        "hex_id": 605,
+        "part": 3,
+        "original_seconds": 20.10825,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -34.442211426246445,
+        "processed_seconds": 19.47825,
+        "peak": 22166
+      }
+    ],
+    "filters": "80 Hz highpass, FFT denoise max 6 dB, 8/12 ms fades; no speech synthesis or word replacement",
+    "audition_status": "representative_slide_1_approved_by_user; full_deck_audition_pending",
+    "processing_status": "complete"
+  },
+  {
+    "slide": 7,
+    "path": "/Users/user/Documents/CS5187/Project/slides/audio_clean/Slide07.wav",
+    "duration": 48.4951875,
+    "parts": [
+      {
+        "hex_id": 612,
+        "part": 1,
+        "original_seconds": 11.8053125,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -32.19529002616158,
+        "processed_seconds": 11.1753125,
+        "peak": 23104
+      },
+      {
+        "hex_id": 615,
+        "part": 2,
+        "original_seconds": 15.8690625,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -33.56387504661655,
+        "processed_seconds": 15.2390625,
+        "peak": 28442
+      },
+      {
+        "hex_id": 618,
+        "part": 3,
+        "original_seconds": 21.8608125,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -34.31885857075069,
+        "processed_seconds": 21.2308125,
+        "peak": 32767
+      }
+    ],
+    "filters": "80 Hz highpass, FFT denoise max 6 dB, 8/12 ms fades; no speech synthesis or word replacement",
+    "audition_status": "representative_slide_1_approved_by_user; full_deck_audition_pending",
+    "processing_status": "complete"
+  },
+  {
+    "slide": 8,
+    "path": "/Users/user/Documents/CS5187/Project/slides/audio_clean/Slide08.wav",
+    "duration": 57.4969375,
+    "parts": [
+      {
+        "hex_id": 620,
+        "part": 1,
+        "original_seconds": 16.233625,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -35.06896307145816,
+        "processed_seconds": 15.603625,
+        "peak": 32767
+      },
+      {
+        "hex_id": 621,
+        "part": 2,
+        "original_seconds": 17.3110625,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -32.3973969427588,
+        "processed_seconds": 16.6810625,
+        "peak": 31683
+      },
+      {
+        "hex_id": 622,
+        "part": 3,
+        "original_seconds": 24.99225,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -35.01034046579828,
+        "processed_seconds": 24.36225,
+        "peak": 26008
+      }
+    ],
+    "filters": "80 Hz highpass, FFT denoise max 6 dB, 8/12 ms fades; no speech synthesis or word replacement",
+    "audition_status": "representative_slide_1_approved_by_user; full_deck_audition_pending",
+    "processing_status": "complete"
+  },
+  {
+    "slide": 9,
+    "path": "/Users/user/Documents/CS5187/Project/slides/audio_clean/Slide09.wav",
+    "duration": 60.956,
+    "parts": [
+      {
+        "hex_id": 623,
+        "part": 1,
+        "original_seconds": 18.5590625,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -34.56790996925309,
+        "processed_seconds": 17.9290625,
+        "peak": 28502
+      },
+      {
+        "hex_id": 625,
+        "part": 2,
+        "original_seconds": 19.3683125,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -33.37676005024737,
+        "processed_seconds": 18.7383125,
+        "peak": 32648
+      },
+      {
+        "hex_id": 632,
+        "part": 3,
+        "original_seconds": 24.068625,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -33.71330735148016,
+        "processed_seconds": 23.438625,
+        "peak": 32767
+      }
+    ],
+    "filters": "80 Hz highpass, FFT denoise max 6 dB, 8/12 ms fades; no speech synthesis or word replacement",
+    "audition_status": "representative_slide_1_approved_by_user; full_deck_audition_pending",
+    "processing_status": "complete"
+  },
+  {
+    "slide": 10,
+    "path": "/Users/user/Documents/CS5187/Project/slides/audio_clean/Slide10.wav",
+    "duration": 49.566,
+    "parts": [
+      {
+        "hex_id": 634,
+        "part": 1,
+        "original_seconds": 17.5111875,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -34.00932797074924,
+        "processed_seconds": 16.8811875,
+        "peak": 32768
+      },
+      {
+        "hex_id": 636,
+        "part": 2,
+        "original_seconds": 14.8524375,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -33.33803125772869,
+        "processed_seconds": 14.2224375,
+        "peak": 32767
+      },
+      {
+        "hex_id": 639,
+        "part": 3,
+        "original_seconds": 18.242375,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -33.9223202320065,
+        "processed_seconds": 17.612375,
+        "peak": 30218
+      }
+    ],
+    "filters": "80 Hz highpass, FFT denoise max 6 dB, 8/12 ms fades; no speech synthesis or word replacement",
+    "audition_status": "representative_slide_1_approved_by_user; full_deck_audition_pending",
+    "processing_status": "complete"
+  },
+  {
+    "slide": 11,
+    "path": "/Users/user/Documents/CS5187/Project/slides/audio_clean/Slide11.wav",
+    "duration": 47.6275625,
+    "parts": [
+      {
+        "hex_id": 642,
+        "part": 1,
+        "original_seconds": 14.0609375,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -33.43646375283808,
+        "processed_seconds": 13.4309375,
+        "peak": 29457
+      },
+      {
+        "hex_id": 646,
+        "part": 2,
+        "original_seconds": 19.231625,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -34.903568030274236,
+        "processed_seconds": 18.601625,
+        "peak": 27786
+      },
+      {
+        "hex_id": 649,
+        "part": 3,
+        "original_seconds": 15.375,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -33.01243232042201,
+        "processed_seconds": 14.745,
+        "peak": 27047
+      }
+    ],
+    "filters": "80 Hz highpass, FFT denoise max 6 dB, 8/12 ms fades; no speech synthesis or word replacement",
+    "audition_status": "representative_slide_1_approved_by_user; full_deck_audition_pending",
+    "processing_status": "complete"
+  },
+  {
+    "slide": 12,
+    "path": "/Users/user/Documents/CS5187/Project/slides/audio_clean/Slide12.wav",
+    "duration": 57.464375,
+    "parts": [
+      {
+        "hex_id": 651,
+        "part": 1,
+        "original_seconds": 21.0995,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -34.14056689383368,
+        "processed_seconds": 20.4695,
+        "peak": 32767
+      },
+      {
+        "hex_id": 653,
+        "part": 2,
+        "original_seconds": 18.091,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -34.02682999687944,
+        "processed_seconds": 17.461,
+        "peak": 32768
+      },
+      {
+        "hex_id": 659,
+        "part": 3,
+        "original_seconds": 19.313875,
+        "trim_start_seconds": 0.43,
+        "trim_end_seconds": 0.2,
+        "raw_tail_rms_dbfs": -33.796777354396205,
+        "processed_seconds": 18.683875,
+        "peak": 27104
+      }
+    ],
+    "filters": "80 Hz highpass, FFT denoise max 6 dB, 8/12 ms fades; no speech synthesis or word replacement",
+    "audition_status": "representative_slide_1_approved_by_user; full_deck_audition_pending",
+    "processing_status": "complete"
+  }
+]

@@ -1,0 +1,295 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{Diagnosing Cross-Scale Failure in Instance Retrieval: A Controlled Study and a Modest Training-Free Fix}
+
+\author{\IEEEauthorblockN{YU XXXX}
+\IEEEauthorblockA{Department of Computer Science\\
+City University of Hong Kong\\
+{XXXX}}}
+
+\maketitle
+
+\begin{abstract}
+Small objects in cluttered photographs are difficult to retrieve, but natural-image observations confound apparent scale, resolution, and background. We study these factors using 1,000 controlled composites and compare training-free interventions on a gallery of 28,493 real images. On the native-resolution grey background, condition-specific top-10 inclusion rises from 0.00 to 0.96 as pasted object height grows from 10\% to 70\% of the canvas. Resolution degradation further reduces inclusion, while clutter particularly reduces top-1 inclusion. On real photographs, we detect no reliable geometric-consistency gain from the tested context crop or query-ranking fusion. Gallery-side regional pooling improves post-reranking rate8 by 3.0 percentage points and pre-reranking author-verified $P@10$ from 0.737 to 0.791 (paired 95\% bootstrap interval for the difference: [0.002, 0.109]). The relevance analysis combines 46 development and test queries and is exploratory: 16 queries improve, 11 worsen, and 19 are unchanged. In an audited test-query pool, 68.3\% of 104 false positives are labelled as appearance and colour-texture confusions. These labels describe errors without establishing their causes. The results support a modest average benefit from the tested regional method, while leaving other scale interventions and stronger representations open for further evaluation.
+\end{abstract}
+
+\begin{IEEEkeywords}
+instance retrieval, cross-scale recognition, regional pooling, controlled benchmark, RANSAC verification
+\end{IEEEkeywords}
+
+\section{Introduction}
+Instance retrieval asks: given a photograph of an object, find photographs of the \emph{same physical instance} in a large gallery. Unlike category-level recognition, the answer must distinguish two visually similar objects of the same type. The task is hard because the same instance can appear at very different scales, against different backgrounds, and under partial occlusion, while different instances of the same product can be nearly indistinguishable.
+
+Our real-image evaluation assesses relevance from visible evidence in the photographs. These judgements do not independently establish physical identity when different copies would be visually indistinguishable.
+
+In a prior course assignment (A1) we built a retrieval baseline using ResNet-18 features with SIFT+RANSAC re-ranking on a 28,493-image gallery with 50 queries. We reuse its cached embeddings here and evaluate the present comparisons under the protocols defined below. Examining the failures revealed a pattern: small objects embedded in cluttered backgrounds were the most likely to be missed. However, that was an observation from a single uncontrolled dataset. Object area ratio, image resolution, and background clutter co-vary in natural photographs, so the A1 data could not tell us which factor actually causes the failure, nor whether a simple fix would help.
+
+This project asks three questions. \textbf{Q1:} How does object-to-image height ratio affect retrieval under the tested resolution and background conditions? \textbf{Q2:} Does the tested context crop improve geometric consistency on real photographs? \textbf{Q3:} Does regional gallery pooling improve visually assessed retrieval precision, and which error types remain?
+
+Our contributions are threefold. First, we construct a controlled synthetic benchmark that varies pasted height fraction, resolution degradation, and background with known source-object labels. Second, we compare specific training-free query and gallery interventions: the tested context crop yields no reliable rate8 gain, whereas regional pooling improves the average score. Third, we report author-verified relevance judgements for 46 queries, examine query-level variation, and categorise the residual errors. The real-data analysis is exploratory; it complements the synthetic study without establishing a causal explanation for each natural-image failure.
+
+\section{Related Work}
+\textbf{Hand-crafted local features and aggregation.} Bag-of-visual-words with local features \cite{sivic2003} is simple and scalable but lacks spatial verification and suffers quantisation loss; adding spatial verification \cite{philbin2007} improves accuracy and interpretability at the cost of speed. VLAD \cite{jegou2010} gives a more compact aggregate than BoW but remains hand-crafted and semantically weak. Local-feature matching and geometric verification motivate the SIFT+RANSAC re-ranker used here; BoW and VLAD are contextual alternatives rather than additional baselines evaluated in this project.
+
+\textbf{Regional and pooled descriptors.} R-MAC \cite{tolias2016} aggregates multiple regions from a shared convolutional feature map, avoiding a separate network pass for each region. It adds regional aggregation and localisation machinery beyond a single global descriptor. GeM \cite{radenovic2018} learns retrieval-oriented pooling and whitening through fine-tuning; its training and data-mining requirements exceed our frozen-backbone setting. A single global descriptor can also mix target and background information. Our $2\times2$ regions are a deliberately minimal, single-forward-pass variant of this regional idea.
+
+\textbf{Strong self-supervised representations and segmentation.} DINOv2 \cite{oquab2024} offers strong transfer without fine-tuning but its larger backbone increases computational cost; we use a single global descriptor in our experiment. Segment Anything \cite{kirillov2023} can isolate the object but is compute-heavy and needs prompts. We use DINOv2 only as a backbone sensitivity check and leave mask pooling to future work.
+
+\textbf{Patch retrieval and scale diagnosis.} Patchify \cite{choi2026} compares global query descriptors with independently encoded structured gallery patches and introduces LocScore to evaluate localisation. Its richer patch index adds extraction and storage choices; our experiment instead pools four regions from one existing feature map. Meivar et al.~\cite{meivar2026} separate ratio mismatch from resolution loss using Objaverse renders and also evaluate interventions on the real ILIAS 100M benchmark. Their methods include query-side scale augmentation, an object-detector crop reranker, and fine-tuning, beyond the single context expansion tested here.
+
+Table~\ref{tab:related} summarises these approaches. Our contribution is a small course-data diagnostic study: we compare specific crop and region interventions with a frozen ResNet-18, separate synthetic source-label evaluation from real-image relevance assessment, and inspect per-query gains and errors. This scope differs from reproducing the larger systems above.
+
+\begin{table*}[t]
+\centering
+\caption{Representative works and their trade-offs. \emph{Relation} states how each work is used or extended here.}
+\label{tab:related}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{0.9cm}L{2.4cm}L{3.6cm}L{3.6cm}L{4.2cm}@{}}
+\toprule
+Ref. & Work & Strength & Limitation & Relation to this work \\
+\midrule
+\cite{sivic2003} & Video Google (ICCV'03) & Simple, scalable & No spatial verification; quantisation loss & Local-feature retrieval context \\
+\cite{philbin2007} & BoW + spatial verification (CVPR'07) & Accurate, interpretable & Slow; hand-crafted & Motivates our geometric re-ranker \\
+\cite{jegou2010} & VLAD (CVPR'10) & Compact, stronger than BoW & Hand-crafted; no semantics & Aggregation-layer alternative \\
+\cite{tolias2016} & R-MAC (ICLR'16) & Robust to scale and translation & Added aggregation/localisation steps & Shared-map regional pooling precedent \\
+\cite{radenovic2018} & GeM + whitening (TPAMI'19) & Strong global descriptor & Fine-tuning and data mining & Learned-pooling alternative \\
+\cite{oquab2024} & DINOv2 (TMLR'24) & Strong transfer, no fine-tuning & Higher backbone cost & Global-descriptor sensitivity check \\
+\cite{kirillov2023} & Segment Anything (ICCV'23) & Can isolate the object & Compute-heavy; needs prompts & Future work: mask pooling \\
+\cite{choi2026} & Patchify (WACV'26) & Spatially grounded, training-free & Patch encoding/index choices & We pool one shared feature map \\
+\cite{meivar2026} & O2I mismatch (arXiv'26) & Causal decomposition; training-free fixes & Larger models and additional interventions & We test a lightweight course-data setting \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Description}
+\subsection{Pipeline}
+Figure~\ref{fig:pipeline} shows the retrieval pipeline. Two branches feed a shared embedding space. The \emph{query branch} takes a query image with its annotated bounding box, crops the object region, resizes its shorter side to 256 pixels, applies a $224\times224$ centre crop and ImageNet normalisation, and encodes it with an ImageNet-pretrained ResNet-18 (final fully-connected layer removed) into a 512-dimensional descriptor, L2-normalised. The \emph{gallery branch} encodes each of the 28,493 gallery images into the same 512-d space, either as a single global descriptor or as four overlapping region descriptors in a $2\times2$ arrangement. The two branches meet at a cosine-similarity step that retrieves the top-40 candidates; for queries with two boxes, the maximum similarity over boxes is taken. For the geometric-consistency experiments, each of the top-40 candidates receives a SIFT+RANSAC bonus of $0.2\min(i/20,1)$, where $i$ is the maximum inlier count over query boxes. The updated scores determine the final top ten. The human-labelled embedding-retrieval evaluation instead uses the top ten before this reranking step.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/F0_pipeline.png}
+\caption{Retrieval pipeline. The query branch and the gallery index share one 512-d ResNet-18 space; the gallery index can hold either one global descriptor or four region descriptors in a $2\times2$ arrangement per image. Re-ranking with SIFT+RANSAC is the last stage and the dominant cost. Human-labelled $P@10$ evaluates the cosine ranking before this stage; rate8 evaluates the reranked top ten.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Configurations under study}
+We evaluate three base configurations: tight/global, context/global, and tight/regions. The \textbf{tight} query uses the annotated bounding box; \textbf{context} doubles its width and height around the same centre, clipped at image boundaries. The \textbf{global} gallery representation uses one descriptor per image. The \textbf{regions} representation pools four overlapping $4\times4$ slices at the corners of the $7\times7$ ResNet-18 feature map, L2-normalises each descriptor, and takes the maximum query-to-region cosine similarity. All four descriptors come from one forward pass; this is a $2\times2$ arrangement of regions, not pooling over $2\times2$ cells.
+
+We also test two \textbf{RRF} variants, combining the reranked tight/global and context/global rankings, or tight/global and tight/regions rankings. For one-based rank $r$, reciprocal-rank fusion sums $1/(60+r)$ across the two lists. We did not evaluate context/regions, so this is not a full crossed factorial experiment on the real data.
+
+\subsection{Evaluation judge}
+We use rate8 as a geometric-consistency proxy. After reranking, we compute the RANSAC inlier count for each of the ten returned candidates and report the fraction with at least eight inliers. Geometric verification also contributes to reranking, so this metric is not an independent assessment of relevance. On 334 labelled candidates from 22 audited queries (230 relevant candidates), the threshold $t{=}8$ has precision 0.907 and recall 0.635 (F1 0.747), with 15 false positives. Among the evaluated thresholds, $t{=}6$ has the highest F1 (0.788); we retain $t{=}8$ as the more precision-oriented operating point. Because false positives remain, rate8 is not a guaranteed lower bound on relevance precision. We assess relevance separately using human-labelled stage-1 retrieval results, as described in the evaluation setup.
+
+\subsection{Synthetic benchmark construction}
+We distinguish the two scale measures used in this study. In real photographs, the query area fraction is
+\begin{equation}
+r_A=\frac{w_bh_b}{W_qH_q},
+\end{equation}
+where $w_b,h_b$ are the dimensions of the largest annotated query box and $W_q,H_q$ are the original query-image dimensions. In the synthetic benchmark, the controlled variable is instead the pasted crop's height fraction,
+\begin{equation}
+r_H=\frac{h_{\mathrm{paste}}}{448}.
+\end{equation}
+These dimensionless measures are not interchangeable: synthetic height thresholds do not define real-image area thresholds.
+
+For each of 50 queries, we select the largest annotated rectangular crop, without segmentation, and paste it centrally on a $448\times448$ canvas. We vary $r_H$ over 0.10, 0.20, 0.35, 0.50, and 0.70, with integer-rounded dimensions, two backgrounds (uniform grey and a real cluttered image), and two resolution conditions. In the low-resolution condition, the crop is first resized to 15\% of its target pasted dimensions, subject to a minimum height of six pixels, and then upsampled to the target size. This yields 20 composites per source object and 1,000 in total (Fig.~\ref{fig:grid}). Resizing uses bicubic interpolation and JPEG quality is fixed at 95.
+
+The query descriptor comes from the original annotated crop. The gallery contains only the 1,000 composites; all 20 composites sharing the query's source object are relevant, across all scales, backgrounds, and resolution conditions. The real gallery is excluded to avoid unlabelled positives. These source-object labels provide exact provenance for the synthetic positives.
+
+For a condition $c$, we report top-$K$ inclusion $I_c@K$: the fraction of the 50 queries for which that condition's single designated composite ranks in the top $K$ of the full 1,000-image gallery. Overall Recall@$K$ instead divides the number of retrieved relevant composites by all 20 relevant composites per query, then averages over queries. Thus overall Recall@1 cannot exceed 0.05 and Recall@10 cannot exceed 0.50. Synthetic mAP averages AP over the full gallery ranking, not AP truncated at ten.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/F5_benchmark_grid.png}
+\caption{Controlled benchmark. Columns vary the pasted crop height fraction $r_H$; rows show grey and cluttered backgrounds. A separate low-resolution condition (not shown) reduces the crop to 15\% of its target pasted size (minimum height six pixels), then upsamples it. All 20 versions of a source object are relevant to its query.}
+\label{fig:grid}
+\end{figure*}
+
+\section{Evaluation}
+\subsection{Setup}
+The real experiments use the A1 data: 28,493 gallery images, 50 queries, and 60 bounding boxes (ten queries have two instances). The queries were split into 25 development and 25 test queries by alternating their order after sorting by bounding-box area fraction $r_A$. Our pooled relevance analysis combines both subsets; after excluding four ambiguous queries, it contains 23 development and 23 test queries. We report this combined analysis as exploratory rather than as a held-out test estimate.
+
+We distinguish two real-image evaluation protocols. For stage-1 embedding retrieval, we take the top ten by cosine similarity before geometric reranking and pool the results of the global and regional configurations for relevance assessment. AI-generated preliminary relevance labels were individually checked by the author using visible object characteristics and query-specific criteria. For the Winnie-the-Pooh clock (Q46), matching character, clock face, and body shape were accepted across backgrounds; similar colour alone was insufficient. The excluded queries are Q22, Q33, Q34, and Q45. The images alone cannot reliably distinguish a single physical object from visually indistinguishable copies; we therefore report visually assessed relevance rather than independently verified physical provenance. For the geometric-consistency analysis, we evaluate rate8 after reranking on all 50 queries. Thus, the human-labelled $P@10$ comparison and the rate8 comparison refer to different retrieval stages and query subsets.
+
+For the human-labelled analysis, $P@10$ is the primary metric. We also report pool-normalised mAP@10: AP sums precision at each relevant rank within the top ten and divides by the smaller of ten and the number of known positives in the two-method top-ten union. This is not full-gallery mAP because relevant images outside that pool are unlabelled.
+
+Confidence intervals for human-labelled $P@10$ use 2,000 query-level bootstrap resamples; those for rate8 use 1,000. Both use seed 0, and paired comparisons resample per-query differences. Synthetic experiments use source-object labels and are reported separately. Hardware is an Apple M5 with 16 GB and MPS; latency is measured on the same machine.
+
+\subsection{Reproducing the baseline}
+Re-running stage-1 ranking with the cached A1 features reproduces all 50 A1 top-ten rankings (50/50). This verifies the cached embedding rankings, not the complete reranked system.
+
+\subsection{Scale effect on the synthetic benchmark}
+Across the tested conditions, larger pasted height fractions give higher top-10 inclusion. On the native-resolution grey background, $I_c@10$ rises from 0.00 at $r_H=0.10$ to 0.96 at $r_H=0.70$ (Table~\ref{tab:synth}, Fig.~\ref{fig:scale}). Resolution degradation compounds this effect: at $r_H=0.70$, grey low-resolution inclusion is 0.66; at $r_H=0.35$, grey native and low-resolution inclusion are 0.64 and 0.02. Clutter particularly affects top-1 inclusion: at $r_H=0.70$, native $I_c@1$ is 0.80 on grey and 0.06 on clutter, compared with $I_c@10$ of 0.96 and 0.92.
+
+Across all conditions, full-ranking mAP is 0.392, overall Recall@1 is 0.044, and overall Recall@10 is 0.314. With 20 positives per query, Recall@1 of 0.044 corresponds to top-1 success for 44 of 50 queries (88\%). Overall Recall@10 and condition-specific inclusion have different denominators and should not be compared directly.
+
+\begin{table}[t]
+\centering
+\caption{Synthetic condition-specific top-10 inclusion $I_c@10$ (ResNet-18), averaged over 50 queries per condition.}
+\label{tab:synth}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$r_H$ & grey & grey-low & clutter & clutter-low \\
+\midrule
+0.10 & 0.00 & 0.00 & 0.00 & 0.00 \\
+0.20 & 0.02 & 0.00 & 0.00 & 0.00 \\
+0.35 & 0.64 & 0.02 & 0.24 & 0.02 \\
+0.50 & 0.86 & 0.30 & 0.66 & 0.34 \\
+0.70 & 0.96 & 0.66 & 0.92 & 0.64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/F2_scale_benchmark.png}
+\caption{Condition-specific top-10 inclusion $I_c@10$ against pasted height fraction $r_H$. Small crops and resolution degradation reduce inclusion in the tested conditions.}
+\label{fig:scale}
+\end{figure}
+
+In a separate real-data analysis using query area fraction rather than synthetic pasted height fraction, $r_A$ correlates with top-1 inlier count at $\rho{=}0.40$ ($p{=}0.004$), while the tertile means of rate8 are 0.54 / 0.69 / 0.83 from low to high ratio. However, $r_A$ vs.\ rate8 is not significant ($\rho{=}0.19$, $p{=}0.19$), and $r_A$ is itself confounded with image area ($\rho{=}-0.46$, $p{<}0.001$). Texture density ($\rho{=}0.14$, $p{=}0.32$) and background clutter ($\rho{=}-0.03$, $p{=}0.82$) show no significant relation to rate8. This motivates the controlled experiment: natural photographs cannot isolate the factor.
+
+\subsection{No reliable rate8 gain from the tested context crop}
+Changing the query crop alone yields no significant improvement (Table~\ref{tab:real}, upper rows). The context crop raises rate8 from 0.710 to 0.716 ($\Delta{=}+0.006$, CI $[-0.062,+0.076]$), while the top-1 inlier mean rises from 54.2 to 71.8. The rate8 interval includes zero. RRF fusion of tight and context rankings is slightly worse (0.666, $\Delta$ $-0.044$ $[-0.098, +0.016]$). We do not detect a reliable rate8 improvement for these specific query-side interventions. This does not establish that other query-framing methods are ineffective.
+
+\subsection{Regional pooling improves mean retrieval scores}
+In this exploratory comparison, gallery-side $2\times2$ regional pooling raises the geometric-consistency proxy from 0.710 to 0.740 (+3.0 percentage points, paired 95\% CI [+0.002, +0.062]). RRF fusion of global and regional rankings lowers rate8 to 0.662 ($\Delta{=}-0.048$, paired 95\% CI $[-0.076, -0.022]$; Table~\ref{tab:real}, lower rows).
+
+\begin{table}[t]
+\centering
+\caption{Real data (50 queries). rate8 uses the fixed RANSAC judge; $\Delta$ is paired against the stated baseline.}
+\label{tab:real}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Configuration & rate8 [95\% CI] & $\Delta$ & top-1 inl. \\
+\midrule
+global & 0.710 [0.604, 0.804] & --- & 54.2 \\
+context query & 0.716 [0.602, 0.816] & +0.006 [-0.062, +0.076]$^\dagger$ & 71.8 \\
+query RRF & 0.666 [0.550, 0.766] & $-0.044$ [-0.098, +0.016]$^\dagger$ & 63.2 \\
+$2\times2$ regions & 0.740 [0.634, 0.834] & +0.030 [+0.002, +0.062]$^\ddagger$ & 57.8 \\
+gallery RRF & 0.662 [0.552, 0.760] & $-0.048$ [-0.076, $-0.022$]$^\ddagger$ & 55.5 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\footnotesize $^\dagger$ vs.\ tight; $^\ddagger$ vs.\ global.
+\end{table}
+
+For human-verified stage-1 retrieval ($n{=}46$, combining development and test queries after four ambiguous queries are excluded), regional pooling raises $P@10$ from 0.737 [0.646, 0.826] to 0.791 [0.707, 0.874], a paired $\Delta$ of +0.054 [+0.002, +0.109] (Table~\ref{tab:gt}). The query-averaged precision of items unique to each ranking is 0.744 for regions and 0.656 for global. These are macro averages across queries with differing rankings, rather than pooled candidate-level precision. The improvement is nevertheless concentrated: 16 queries improve, 11 worsen, and 19 are unchanged, with a sign test of $p{=}0.44$ and only eight queries gaining three or more hits. The exploratory bootstrap interval for the mean excludes zero, but the sign test does not show a reliable majority of queries improving. We therefore report both the average gain and its uneven distribution (Fig.~\ref{fig:delta}). The development and test subsets each contain 23 valid queries: their descriptive $P@10$ scores are 0.783$\to$0.817 and 0.691$\to$0.765, respectively.
+
+\begin{table}[t]
+\centering
+\caption{Human-verified stage-1 retrieval before geometric reranking ($n{=}46$, development and test queries combined).}
+\label{tab:gt}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Method & $P@10$ [95\% CI] & Pool-mAP@10 \\
+\midrule
+global & 0.737 [0.646, 0.826] & 0.723 \\
+$2\times2$ regions & 0.791 [0.707, 0.874] & 0.785 \\
+paired $\Delta$ & +0.054 [+0.002, +0.109] & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/F6_delta_per_query.png}
+\caption{Per-query change in top-10 hits when moving from global to $2\times2$ regions. The paired bootstrap interval for the mean gain excludes zero in this exploratory comparison; 11 queries lose hits and 19 are unchanged.}
+\label{fig:delta}
+\end{figure}
+
+\subsection{Observed types of residual error}
+To understand the remaining errors, we labelled all 104 false positives in the pooled top-10 of the 23 valid test queries (Fig.~\ref{fig:tax}). The largest class (71 cases, 68.3\%) is \emph{appearance and colour-texture confusion}: objects of different categories pulled together by similar colour or texture (a blue transit card matched to a FedEx box; a gold dragon card to a van Gogh sunflower). The same-category/different-instance label accounts for 29 cases (27.9\%), and the remaining four are printed-copy or ambiguous cases. These categories describe visible evidence. Calibration uses 22 of these queries; the additional query (Q25) contributes no false positives. Regions introduce fewer new errors than global (33 versus 50 exclusive false positives), consistent with its higher $P@10$. Appearance similarity is a frequent characteristic of this audited error pool. The taxonomy does not isolate scale, resolution, or localisation as causes, and those factors may interact with appearance. 
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/F4_fp_taxonomy.png}
+\caption{False-positive taxonomy over 104 labelled errors, split by which configuration introduced them. Appearance and colour-texture confusion is the largest descriptive class; scale is not a separate category in this taxonomy.}
+\label{fig:tax}
+\end{figure}
+
+\subsection{Cost}
+Table~\ref{tab:cost} reports recorded timings and descriptor-storage sizes on the same M5 machine. Regional timing includes descriptor extraction and similarity scoring, so it is a run-level cost rather than a pure extraction-only benchmark. Computing the $50\times28{,}493\times512$ similarity matrix takes 10.4 ms and top-40 selection 130 ms, but SIFT+RANSAC re-ranking costs 7.9 s per query and is the absolute bottleneck; the judge adds 1.8 s per query but is evaluation-only. The global run takes 84 s and stores 58 MB of descriptors; the regional scoring run takes 241 s, and storing four descriptors per image would require 233 MB at float32 precision. No comparable full-gallery indexing measurement is available for DINOv2-S.
+
+\begin{table}[t]
+\centering
+\caption{Cost on the M5 test machine (50 queries, 28,493 gallery images).}
+\label{tab:cost}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Stage & Time & Note \\
+\midrule
+similarity matrix & 10.4 ms & $50\times28{,}493\times512$ \\
+top-40 selection & 130 ms & argsort \\
+SIFT+RANSAC re-rank & 7.9 s/query & 40 candidates \\
+judge & 1.8 s/query & evaluation only \\
+index, global & 84 s / 58 MB & ResNet-18 \\
+regions & 241 s / 233 MB & time / index budget \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As a backbone sensitivity check only, replacing ResNet-18 with DINOv2-S/14 on the synthetic benchmark raises overall Recall@10 from 0.314 to 0.380, with large gains on small objects and low-resolution conditions but slight losses on cluttered large objects. We do not claim this as a real-data improvement: the full-gallery DINOv2 embedding was not completed because MPS throughput collapsed late in the run.
+
+\section{Summary and Conclusions}
+\subsection{Summary}
+The controlled composites show that increasing pasted height fraction improves condition-specific inclusion under the tested backgrounds and resolution conditions. Resolution degradation further reduces inclusion, and clutter particularly harms top-1 inclusion. These findings concern this synthetic construction and do not supply real-image area thresholds.
+
+On real photographs, we did not detect a reliable rate8 gain from the tested context crop or query-ranking fusion. Gallery-side regional pooling raises rate8 by 3.0 points after reranking and author-verified $P@10$ by 5.4 points before reranking. The latter is an exploratory pooled analysis of 46 queries, with 16 improving, 11 worsening, and 19 unchanged. These two gains describe different protocols and are not independent estimates of final-system accuracy.
+
+Appearance and colour-texture confusion is the largest descriptive class in the audited test-query error pool. It motivates investigating stronger representations, but does not establish a causal alternative to scale or localisation. The practical result is a modest average benefit from this specific coarse regional method; finer regions, object-aware pooling, and stronger backbones remain open experiments.
+
+\subsection{Decision guidance}
+Table~\ref{tab:decision} summarises the scope of the practical evidence. We do not derive real-image area thresholds from synthetic height fractions, and the backbone comparison is separate from the regional-pooling experiment.
+
+\begin{table}[t]
+\centering
+\caption{Practical guidance and the limits of the supporting evidence.}
+\label{tab:decision}
+\footnotesize
+\begin{tabular}{@{}L{2.0cm}L{2.6cm}L{3.0cm}@{}}
+\toprule
+Setting & Evidence & Implication \\
+\midrule
+Small synthetic crops & Native grey $I_c@10$: 0.00 at $r_H=.10$, 0.96 at $.70$ & Test scale sensitivity; no real-area cutoff follows \\
+Real-image retrieval & Regions: pooled stage-1 $P@10$ gain +5.4 points & Consider regions; inspect query-level losses too \\
+Backbone choice & Synthetic overall Recall@10: .314 to .380 with DINOv2 & Promising sensitivity check; real-gallery benefit untested \\
+Geometric relevance proxy & Calibration precision .907, recall .635 & Supplement rate8 with relevance labels \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limitations}
+This study has five limitations. First, it uses a single dataset with 50 queries, so external validity is limited. Second, all interventions are training-free and use a coarse $2\times2$ arrangement of overlapping regions on a $7\times7$ feature map; finer adaptive granularity was not evaluated. Third, the relevance labels were checked by a single annotator and depend on visible evidence and query-specific criteria. The labels may therefore carry annotator bias and identity ambiguity. Fourth, the pooled real-data analysis is exploratory, and the sign test does not reach significance despite a bootstrap interval for the mean gain excluding zero. Fifth, synthetic positives are rectangular crops pasted centrally on canvases; they do not reproduce natural viewpoint, occlusion, or illumination changes. Interpolation, crop context, and the fixed centre-crop preprocessing may affect their descriptors, so this benchmark is not a complete causal model of real-image failures.
+
+\begin{thebibliography}{00}
+\bibitem{sivic2003} J.~Sivic and A.~Zisserman, \textquotedblleft Video Google: a text retrieval approach to object matching in videos,\textquotedblright{} in \emph{Proc. ICCV}, 2003.
+\bibitem{philbin2007} J.~Philbin, O.~Chum, M.~Isard, J.~Sivic, and A.~Zisserman, \textquotedblleft Object retrieval with large vocabularies and fast spatial matching,\textquotedblright{} in \emph{Proc. CVPR}, 2007.
+\bibitem{jegou2010} H.~J{\'e}gou, M.~Douze, C.~Schmid, and P.~P{\'e}rez, \textquotedblleft Aggregating local descriptors into a compact image representation,\textquotedblright{} in \emph{Proc. CVPR}, 2010.
+\bibitem{tolias2016} G.~Tolias, R.~Sicre, and H.~J{\'e}gou, \textquotedblleft Particular object retrieval with integral max-pooling of CNN activations,\textquotedblright{} in \emph{Proc. ICLR}, 2016.
+\bibitem{radenovic2018} F.~Radenovi{\'c}, G.~Tolias, and O.~Chum, \textquotedblleft Fine-tuning CNN image retrieval with no human annotation,\textquotedblright{} \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~41, no.~7, pp.~1655--1668, 2019.
+\bibitem{oquab2024} M.~Oquab \emph{et al.}, \textquotedblleft DINOv2: learning robust visual features without supervision,\textquotedblright{} \emph{Trans. Mach. Learn. Res.}, 2024.
+\bibitem{kirillov2023} A.~Kirillov \emph{et al.}, \textquotedblleft Segment anything,\textquotedblright{} in \emph{Proc. ICCV}, 2023.
+\bibitem{choi2026} W.~Choi \emph{et al.}, \textquotedblleft Patch-wise retrieval: a bag of practical techniques for instance-level matching,\textquotedblright{} in \emph{Proc. WACV}, 2026.
+\bibitem{meivar2026} B.~Meivar, O.~Kedem, A.~Edenzon, G.~Chechik, and S.~Avidan, \textquotedblleft Beyond resolution: object-to-image ratio mismatch in instance retrieval,\textquotedblright{} arXiv:2610.11489, 2026.
+\end{thebibliography}
+\end{document}

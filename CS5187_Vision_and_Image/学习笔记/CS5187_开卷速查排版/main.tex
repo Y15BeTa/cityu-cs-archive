@@ -1,0 +1,1049 @@
+\documentclass[a4paper,landscape,10pt]{article}
+\usepackage[top=12mm,bottom=11mm,left=10mm,right=10mm,headheight=20pt,headsep=4mm,footskip=6mm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,multicol,xcolor,enumitem,needspace,booktabs,array,fancyhdr,lastpage,hyperref,graphicx,colortbl}
+\setmainfont{Times New Roman}
+\setCJKmainfont{Songti SC}[BoldFont={Heiti SC Medium}]
+\setsansfont{Heiti SC}
+\setCJKsansfont{Heiti SC Light}[BoldFont={Heiti SC Medium}]
+% Single style definitions shared by every section, table and navigation element.
+\newcommand{\bodyfont}{\rmfamily\fontsize{10}{13.0}\selectfont}
+\newcommand{\tablefont}{\sffamily\fontsize{8.6}{10.6}\selectfont}
+\newcommand{\sourcefont}{\sffamily\fontsize{8.3}{10.2}\selectfont}
+\newcommand{\runningfont}{\sffamily\fontsize{8.5}{10}\selectfont}
+\definecolor{navy}{HTML}{1B4F8A}
+\definecolor{titlefill}{HTML}{DCE9F7}
+\definecolor{danger}{HTML}{B03A2E}
+\definecolor{ink}{HTML}{1A2430}
+\definecolor{rulegray}{HTML}{5D6B79}
+\definecolor{tagfill}{HTML}{F2F7FC}
+\definecolor{tableline}{HTML}{C9D7E5}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,pdftitle={CS5187 开卷速查 V5 宋黑统一稿},pdfauthor={Personal study reference}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\runningfont\color{navy}\textbf{CS5187}\quad 开卷速查}
+\fancyhead[R]{\runningfont V5 宋黑统一稿 · 2026-12-03}
+\fancyfoot[L]{\runningfont\color{rulegray}关键词定位 → 核对条件 → 代入与自检}
+\fancyfoot[C]{\runningfont\thepage\,/\,\pageref*{LastPage}}
+\renewcommand{\footrulewidth}{0.45pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{tableline}\leaders\hrule height \footrulewidth\hfill}}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tableline}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2.8pt}
+\setlength{\columnsep}{5.5mm}\setlength{\columnseprule}{0.2pt}
+\def\columnseprulecolor{\color{tableline}}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1.2pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=1.2pt,topsep=2pt,parsep=0pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\cardtitle}[1]{\par\needspace{8\baselineskip}\vspace{4pt}\noindent\colorbox{titlefill}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{2pt}\color{navy}\sffamily\fontsize{11}{13}\selectfont\textbf{#1}\vspace{2pt}}}\par\vspace{2pt}}
+\newcommand{\subhead}[2]{\par\needspace{3\baselineskip}\vspace{3pt}{\color{#1}\sffamily\bfseries\fontsize{10.4}{13}\selectfont #2}\par\vspace{1pt}}
+\newcommand{\quicklabel}[1]{{\setlength{\fboxsep}{1.6pt}\colorbox{tagfill}{\color{navy}\sffamily\bfseries\fontsize{8.4}{10}\selectfont #1}}\nobreak\hspace{0.35em}}
+\begin{document}\color{ink}\bodyfont
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\begin{multicols*}{3}\raggedcolumns\raggedright
+\clubpenalty=8000\widowpenalty=8000\displaywidowpenalty=2000
+
+\cardtitle{使用导航与覆盖边界}
+\phantomsection\label{card0}
+\pdfbookmark[0]{使用导航与覆盖边界}{bookmark0}
+\subhead{navy}{先找到题型，再查条件}
+\textbf{概念多选：} 找英文关键词，核对定义、成立条件和“易错”条目。遇到 always / only / must / invariant，先找反例和题设限制。\par
+\textbf{计算与推导：} 先写坐标、单位、核方向与未知量，再按步骤代入。公式中的正负号随本文约定；题设采用其他约定时须统一改写。\par
+\begingroup\tablefont\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.08}
+\arrayrulecolor{tableline}\setlength{\arrayrulewidth}{0.3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{40mm}|>{\raggedright\arraybackslash}p{34mm}|>{\raggedright\arraybackslash}p{6mm}}
+\rowcolor{tagfill}\textbf{English / 关键词} & \textbf{查什么} & \textbf{页} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+Harris / eigenvalue / rank & 角点、判据、特征值 & \hyperref[card1]{\pageref*{card1}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+convolution / LoG / Canny / aliasing & 滤波、边缘、采样 & \hyperref[card2]{\pageref*{card2}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+LBP / histogram / co-occurrence & 颜色与纹理 & \hyperref[card3]{\pageref*{card3}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+CNN / pooling / receptive field & 尺寸、参数、感受野 & \hyperref[card4]{\pageref*{card4}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+SIFT / scale / BoW / ratio & 局部特征与检索 & \hyperref[card5]{\pageref*{card5}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+homography / RANSAC / warping & 变换、插值、鲁棒拟合 & \hyperref[card6]{\pageref*{card6}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+camera / K / R / t / vanishing & 相机投影与消失点 & \hyperref[card7]{\pageref*{card7}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+stereo / E / F / SfM & 对极、校正、重建 & \hyperref[card8]{\pageref*{card8}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+LK / affine motion / illumination & 光流与两种仿射模型 & \hyperref[card9]{\pageref*{card9}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+median / Nyquist / color match & 滤波与颜色补充 & \hyperref[card10]{\pageref*{card10}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+BatchNorm / dropout / DLT & 训练、矩阵与单应模板 & \hyperref[card11]{\pageref*{card11}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+eight-point / triangulation / NCC & 双目估计与匹配模板 & \hyperref[card12]{\pageref*{card12}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+backprop / LSTM / attention & 反传、网络结构比较 & \hyperref[card13]{\pageref*{card13}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+poster / single-view / proof & 单目测高、几何证明 & \hyperref[card14]{\pageref*{card14}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+FCN / R-CNN / integral / cascade & 范围待核与历史附录 & \hyperref[card15]{\pageref*{card15}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+CLIP / contrastive / zero-shot & Week13 待核图文专题 & \hyperref[card16]{\pageref*{card16}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+DDPM / diffusion / flow / video & Week13 待核生成专题 & \hyperref[card17]{\pageref*{card17}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+Coverage / 范围核对 & 主题覆盖与未收入内容 & \hyperref[card18]{\pageref*{card18}} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+\end{tabular}\endgroup
+\subhead{navy}{本版包含什么}
+\begin{itemize}
+\item \textbf{查概念：} 9 张主卡＋5 张补卡；另有历史附录、CLIP/Diffusion 待核专题与覆盖核对。
+\item \textbf{看结构：} 宋体正文、黑体标题与重点；蓝色定位主题，红色只提示关键条件与易错。
+\item \textbf{读条目：} “判据 / 条件 / 算例 / 自检”短标签；公式用 LaTeX 单独排版。
+\end{itemize}
+\quicklabel{覆盖结论}主要主题已有查阅基础，\textbf{尚不能保证包含全部可能考点}。\par
+\begin{itemize}
+\item Revision 的 13 段均有入口；新增反向传播、网络比较、单目测高与几何证明；Segmentation/Region Proposal 单列待核附录。
+\item 全部推导、原图及 Tutorial/作业/Quiz 逐题解析，尚未完整收入。
+\end{itemize}
+\subhead{navy}{依据与范围待核}
+\begin{itemize}
+\item \textbf{主线：} 当期 Week12/Revision.pptx，共 120 页。
+\item \textbf{补充：} Week3、9、10、11、13 讲义；2018/19、2019/20 两套真题。
+\item \textbf{旧稿：} 两页 CS cheatsheet、八页 VI 小抄、两页 Week9 小抄；两张 JPG 与 CS cheatsheet 重复。已去重整合并纠错。
+\end{itemize}
+\textbf{待核 1：} Revision p45–52 仍含分割与检测，11-20 晚间纪要称分割/Region Proposal 不考；本版留低优先级附录。\par
+\textbf{待核 2：} 本地已存在 Week13 的 CLIP、Video Generation with Diffusion 课件；是否纳入本次考试尚未确认。本版已收入两张待核专题卡；有内容不代表已确认考查。\par
+{\color{danger}\textbf{后续补充独立推进：}} 先完成本材料的范围核对与缺项，再用做题结果修订条件和查找方式；不要求先学完整课。\par
+\cardtitle{卡 1 · Harris / Corner / Eigenvalue}
+\phantomsection\label{card1}
+\pdfbookmark[0]{卡 1 · Harris / Corner / Eigenvalue}{bookmark1}
+{\sourcefont\color{rulegray} 来源：Revision p53–64；2018/19 Q1(c)、2019/20 Q3。关键词：structure tensor、rank、determinant、corner response。\par}
+\subhead{navy}{直觉与矩阵}
+小窗口向任意方向轻移都产生明显亮度差，通常是角点；仅一个方向变化明显是边缘；都小是平坦。权重 $w_i\ge0$ 时：\par
+\[
+M=\sum_i w_i\begin{bmatrix}I_{x,i}^2&I_{x,i}I_{y,i}\\I_{x,i}I_{y,i}&I_{y,i}^2\end{bmatrix}
+=\begin{bmatrix}a&b\\b&d\end{bmatrix}.
+\]
+\[
+E(u,v)\approx\begin{bmatrix}u&v\end{bmatrix}M\begin{bmatrix}u\\v\end{bmatrix}\ge0.
+\]
+$M$ 对称半正定，故两个特征值为实数且非负。有限精度计算可能出现极小数值误差。\par
+\subhead{navy}{手算顺序}
+\begin{enumerate}[start=1]
+\item 按题设差分核求 $I_x,I_y$，再算 $a=\sum wI_x^2$、$b=\sum wI_xI_y$、$d=\sum wI_y^2$。
+\item 算迹 $T=a+d$、行列式 $D=ad-b^2$。
+\item 解特征方程，比较响应强度和方向差异。
+\end{enumerate}
+\[
+\lambda_{1,2}=\frac{T\pm\sqrt{T^2-4D}}{2},\quad \lambda_1\ge\lambda_2.
+\]
+\[
+\lambda_1+\lambda_2=T,\quad \lambda_1\lambda_2=D,
+\]
+\[
+T^2-4D=(a-d)^2+4b^2\ge0.
+\]
+\subhead{navy}{三种判据}
+\[
+R=D-kT^2,\quad k\approx0.04\text{--}0.06;
+\]
+\[
+F=\frac{D}{T}=\frac{\lambda_1\lambda_2}{\lambda_1+\lambda_2}\quad(T>0);
+\]
+\[
+\min(\lambda_1,\lambda_2)>\tau.
+\]
+Harris：大正 $R$ 通常为角点，负 $R$ 常见于强边缘，接近零为弱响应。准确分类用题设阈值；$F$ 在零矩阵处需单独处理。\par
+\subhead{navy}{数字例子}
+\quicklabel{算例}$M=\left[\begin{smallmatrix}6&2\\2&3\end{smallmatrix}\right]$：$T=9,D=14$，特征方程 $\lambda^2-9\lambda+14=0$，得 $7,2$。\par
+\quicklabel{判读}以最小特征值判据，$\tau=1$ 时通过，$\tau=3$ 时不通过，不能只凭“7 比 2 大”断言边缘。\par
+\quicklabel{竖边}三行相同的 $[10,10,50,50]$ 理想竖边：横差分 $[0,40,0]$，纵差分零，则 $M=\operatorname{diag}(4800,0)$，rank 为 1。\par
+\subhead{danger}{易错 · 两把尺子}
+\begin{itemize}
+\item \textbf{方向差异}看特征值相对大小，\textbf{强度}看阈值和量级；两者都要检查。$\lambda_2=0$ 时不要直接算比值。
+\item $D=0$ 包括 rank 0 和 1；仅当 \textbf{$M\ne0$} 时，$D=0\Leftrightarrow\operatorname{rank}M=1$。
+\item $D>0$ 只保证两个特征值严格正，不保证足够大；只看 $\lambda_1$ 会把边缘当角点。
+\item 正确矩阵的 $D<0$ 不应出现；检查填数、权重或数值误差。行列式是 $ad-b^2$，不是 $ab-bd$。
+\item 亮度乘 $c$，梯度乘 $c$，$M$ 和特征值乘 $c^2$；8-bit 与归一化数据不能直接比较阈值。
+\item 小窗口可能缺方向信息；大窗口可能跨区域。固定尺度 Harris 不具有尺度不变性。
+\end{itemize}
+\cardtitle{卡 2 · Filtering / Edge / Sampling}
+\phantomsection\label{card2}
+\pdfbookmark[0]{卡 2 · Filtering / Edge / Sampling}{bookmark2}
+{\sourcefont\color{rulegray} 来源：Revision p2–27；2018/19 Q2(a)、2019/20 Q1。关键词：correlation、convolution、Gaussian derivative、Sobel、Canny、aliasing。\par}
+\subhead{navy}{图像与线性滤波}
+灰度图可表示为二维强度阵列，RGB 通常为 $H\times W\times3$。$0$–$255$ 是常见 8-bit 表示，非所有图像的固有取值范围。\par
+互相关与卷积（离散二维）：\par
+\[
+G[i,j]=\sum_{u,v}H[u,v]I[i+u,j+v],
+\]
+\[
+G[i,j]=\sum_{u,v}H[u,v]I[i-u,j-v].
+\]
+\textbf{手算：} 卷积先旋转核 $180^\circ$，对齐、逐项相乘求和。对称核两者相同；一般核翻转不只改变符号。\par
+例：patch $[1,2,4]$、核 $[1,2,3]$：互相关 $17$，卷积 $11$；核 $[-1,0,1]$ 则为 $3$ 与 $-3$。\par
+\subhead{navy}{平滑、锐化、边界}
+$3\times3$ 均值核每格 $1/9$。stride 1、valid 时高宽各减 2，padding 1 时不变。常数正区域用零 padding，边缘均值会下降；replicate 可保持常数。\par
+\[
+G_\sigma(x,y)=\frac{1}{2\pi\sigma^2}e^{-(x^2+y^2)/(2\sigma^2)}.
+\]
+\quicklabel{归一}离散有限核按取样权重除以权重总和，得到和为 1 的核。\par
+\quicklabel{边界}相对权重不变；常数保持还依赖边界策略。\par
+\[
+I_{\rm sharp}=I+\alpha(I-G_\sigma*I).
+\]
+锐化可能放大噪声并超出原灰度范围。\par
+\subhead{navy}{导数与 Sobel}
+差分可用 $[-1,1]$ 或 $[-1,0,1]/2$，坐标、中心和边界按题设。以下 Sobel 以互相关、$x$ 向右、$y$ 向下为约定：\par
+\[
+S_x=\frac18\begin{bmatrix}-1&0&1\\-2&0&2\\-1&0&1\end{bmatrix},\quad S_y=S_x^T.
+\]
+\[
+|\nabla I|=\sqrt{I_x^2+I_y^2},\quad\theta=\operatorname{atan2}(I_y,I_x).
+\]
+\quicklabel{幅值用途}梯度幅值衡量亮度变化强弱，非负；如分量为 3、4，幅值为 5。Canny 在平滑图像上求幅值/方向，用于 NMS 比较及双阈值筛选；幅值大不保证是真实边界。\par
+梯度方向指向强度增长最快方向，通常垂直于边缘切线。省略 $1/8$ 会缩放梯度，固定阈值应相应调整。\par
+\subhead{navy}{高斯导数与 LoG}
+\quicklabel{符号}$L=G_\sigma*I$ 为平滑图像；$*$ 为卷积，$\partial_x$ 为横向求导。$L_{xx}$ 为沿横向连续求导两次，\textbf{不是 $L_x$ 的平方}；$y$ 同理。\par
+\[
+\partial_x(G_\sigma*I)=(\partial_xG_\sigma)*I.
+\]
+\quicklabel{式1}先平滑图像再求横向导数，等于用高斯导数核卷积原图；两步可合并。\par
+\[
+\partial_xG_\sigma=-\frac{x}{\sigma^2}G_\sigma.
+\]
+\quicklabel{式2}高斯导数核的具体权重；$x$ 是核内相对中心的横坐标，$\sigma$ 是平滑尺度；中心为零，两侧异号以比较亮度变化。\par
+\[
+\nabla^2(G_\sigma*I)=(\nabla^2G_\sigma)*I.
+\]
+\quicklabel{式3}先平滑图像再算拉普拉斯，等于用 LoG 核卷积原图。\par
+\[
+R_{\rm LoG}=\nabla^2L=L_{xx}+L_{yy}.
+\]
+\quicklabel{展开}拉普拉斯为横、纵二阶导数之和；LoG 看二阶变化，可正、负或零。梯度幅值 $\sqrt{L_x^2+L_y^2}$ 看一阶变化强弱，不是 LoG 响应。\par
+\quicklabel{计算}导数核可预计算；节省比例依赖实现，不能把“约 50\%”当普适定律。\par
+\quicklabel{辨析}此处 derivative of Gaussian 是高斯导数；卡 5 的 difference of Gaussians 是两个尺度相减。\par
+一阶边缘看梯度幅值局部峰；LoG 看邻域符号变化的零交叉，\textbf{单个零值不足以判边缘}。\par
+\subhead{navy}{Canny 与采样}
+\begin{enumerate}[start=1]
+\item 高斯平滑/导数滤波，求幅值与方向。
+\item 沿梯度方向 NMS，细化峰值。
+\item 高低双阈值；强边缘保留。
+\item 弱边缘须连到强边缘才保留；低于低阈值丢弃。
+\end{enumerate}
+三目标：good detection、good localization、single response。NMS 也用于角点/检测框，不只一种用途。\par
+\textbf{降采样先低通：} 降低超过新 Nyquist 频率的成分，减少 aliasing。先缩小再平滑通常不能恢复已混叠信息。上采样靠插值，不能凭空恢复丢失细节。金字塔尺度参数及双线性公式见卡 5、6。\par
+\cardtitle{卡 3 · Color / Texture / LBP}
+\phantomsection\label{card3}
+\pdfbookmark[0]{卡 3 · Color / Texture / LBP}{bookmark3}
+{\sourcefont\color{rulegray} 来源：Revision p28–35；2019/20 Q2。关键词：histogram、edgeness、co-occurrence、GLCM。\par}
+\subhead{navy}{颜色空间与直方图}
+RGB 表示三色通道；HSV/HSI 将色调、饱和度与亮度相关分量分开，但不因此对任意光照变化严格不变。\par
+\[
+H_b=\#\{p:I(p)\in\operatorname{bin}_b\},\quad P_b=\frac{H_b}{\sum_jH_j}.
+\]
+普通直方图不保留像素空间位置；重排像素可能保持相同直方图。归一化后便于比较不同大小区域，但仍依赖相同 bin 定义。\par
+\subhead{navy}{纹理与边缘}
+\[
+\text{edgeness}=\frac{\#\{p:|\nabla I(p)|>\tau\}}{\#\{p\}}.
+\]
+也可统计梯度方向/幅值直方图。阈值、核尺度和区域面积要一致；纹理并不只是平均颜色。\par
+\subhead{navy}{LBP 四步}
+\begin{enumerate}[start=1]
+\item 抄中心 $g_c$ 和八邻域值 $g_p$。
+\item 按题设阈值比较：Revision p32 用 $g_p>g_c$ 记 1，否则 0；有些资料用 $\ge$。
+\item 按题设编号方向与位权，写八位码。
+\item 需要十进制时求加权和；区域描述通常再统计编码直方图。
+\end{enumerate}
+\[
+\operatorname{LBP}=\sum_{p=0}^{7}s(g_p-g_c)2^p.
+\]
+这里 $s$ 的严格/非严格比较服从题设。LBP 基本码保留局部强度次序，通常不直接记录差值大小；基本编码不自动旋转不变。\par
+\subhead{navy}{共生矩阵四步}
+\begin{enumerate}[start=1]
+\item 固定位移 $d=(\Delta r,\Delta c)$，从源点 $p$ 找 $p+d$；越界不计。
+\item 源值 $i$、目标值 $j$，将 $C_{ij}$ 加 1。
+\item 若要求对称/无向计数才补反向。
+\item 需要概率或跨区域比较时归一化。
+\end{enumerate}
+\[
+C_{ij}=\#\{p:I(p)=i,\ I(p+d)=j\},
+\]
+\[
+P_{ij}=\frac{C_{ij}}{\sum_{a,b}C_{ab}},\qquad\sum_{i,j}P_{ij}=1.
+\]
+例：一行 $[0,0,1]$，$d=(0,1)$，有效对 $(0,0)$、$(0,1)$，所以 $C_{00}=C_{01}=1$，概率各 $1/2$。\par
+\subhead{danger}{易错 · 先写约定}
+\begin{itemize}
+\item 反转 $d$ 通常转置有序计数矩阵；不能直接沿用同一矩阵。
+\item 总计数应等于有效像素对数。零计数时不能直接除以总和。
+\item 原始计数矩阵本身合法；只有要求概率时才必须和为 1。
+\item LBP 的相等值、顺/逆时针、起始邻居和高低位都会影响结果。
+\item “颜色空间分开亮度”不等于“对光照严格不变”。
+\end{itemize}
+\subhead{navy}{大题落笔模板}
+先画输入矩阵和位移箭头，标源/目标顺序；列出所有有效像素对，再填矩阵和归一化。最后核对计数总和，而非凭视觉猜纹理相似度。\par
+\cardtitle{卡 4 · CNN / Pooling / Receptive Field}
+\phantomsection\label{card4}
+\pdfbookmark[0]{卡 4 · CNN / Pooling / Receptive Field}{bookmark4}
+{\sourcefont\color{rulegray} 来源：Revision p36–44；Week3 补训练基础；2018/19 Q1(b)、Q2(c)，2019/20 Q10。关键词：shape、parameters、backprop、3D CNN。\par}
+\subhead{navy}{网络与训练}
+\quicklabel{卷积}卷积层局部连接、权重共享，不同输出通道对应不同核；学习到的响应不限于特定朝向。\par
+\quicklabel{激活}ReLU 是整体非线性函数；纯线性层堆叠仍是线性，含 bias 时复合为仿射。\par
+\[
+\operatorname{ReLU}(z)=\max(0,z).
+\]
+\quicklabel{泛化}训练损失低不自动意味着泛化好。\par
+\quicklabel{分工}训练、验证、测试分工不同；不应以测试集反复调参。\par
+\textbf{MoCA：} Model（模型）、Criterion（准则/目标）、Algorithm（算法），按 Week3 p7 的三个要素组织学习问题。\par
+\subhead{navy}{尺寸与参数}
+对每个空间维度分别计算：\par
+\[
+n_{\rm out}=\left\lfloor\frac{n+2p-d(k-1)-1}{s}\right\rfloor+1.
+\]
+$k$ 核大小，$s$ stride，$p$ padding，$d$ dilation；普通卷积 $d=1$。\par
+标准 $k\times k$ 卷积、输入通道 $C_{\rm in}$、输出通道 $C_{\rm out}$、每输出通道一个 bias：\par
+\[
+\#\theta=(k^2C_{\rm in}+1)C_{\rm out}.
+\]
+例：$3\times3$、$3\to16$，参数 $(27+1)16=448$。共享权重不等于不同输出通道共享同一套核。\par
+\subhead{navy}{池化与感受野}
+max 保留局部最大响应，average 保留局部平均；优劣取决于任务。下采样减少空间分辨率与后续计算，局部平移鲁棒性不等于任意平移严格不变。\par
+初始感受野 $r_0=1$、相邻特征点间隔 $j_0=1$：\par
+\[
+r_l=r_{l-1}+(k_l-1)d_lj_{l-1},\qquad
+j_l=j_{l-1}s_l.
+\]
+\quicklabel{递推}算 $r_l$ 时用\textbf{旧 $j$}。\par
+\quicklabel{算例}$5\times5$ stride 1 后接 $2\times2$ stride 2 pooling：$r=5+1=6,j=2$，不是 $5\times2=10$。\par
+\quicklabel{接法}feature map 可 flatten，再接分类器；也可全局池化。\par
+\quicklabel{维度}flatten 本身只是重排，$13\times13\times256$ 会得到 43,264 维，并没有自动降维。\par
+\subhead{navy}{视频与训练公式}
+3D CNN 在时间和空间维度卷积；时间感受野同样按核和 stride 递推，不是仅处理单帧。\par
+softmax 与单样本交叉熵（类别 $y$）：\par
+\[
+p_c=\frac{e^{z_c}}{\sum_ke^{z_k}},\qquad L=-\log p_y.
+\]
+梯度下降与链式法则：\par
+\[
+\theta\leftarrow\theta-\eta\nabla_\theta L,\qquad
+\frac{\partial L}{\partial\theta}=\frac{\partial L}{\partial z}\frac{\partial z}{\partial\theta}.
+\]
+实际计算 softmax 可减去最大 logit 防溢出。BatchNorm 训练/推理见补卡 B；多层反向传播、梯度算例与架构比较见补卡 D。\par
+\subhead{danger}{大题模板与易错}
+\begin{enumerate}[start=1]
+\item 列输入 $H,W,C$ 和逐层 $k,s,p,d$。
+\item 分别算输出尺寸、参数和 $r,j$。
+\item 解释池化/激活的作用，不混淆表示维度与信息量。
+\end{enumerate}
+{\color{danger}\textbf{易错：}} max 不总优于 average；卷积核个数对应输出通道；池化通常没有可训练核参数；“3D”须明确是时空体还是几何体素任务。\par
+\cardtitle{卡 5 · Scale Space / SIFT / BoW}
+\phantomsection\label{card5}
+\pdfbookmark[0]{卡 5 · Scale Space / SIFT / BoW}{bookmark5}
+{\sourcefont\color{rulegray} 来源：Revision p53–82；2018/19 Q2(b)，2019/20 Q1。关键词：blob、DoG、octave、descriptor、ratio、inverted file。\par}
+\subhead{navy}{高斯金字塔与 blob}
+\[
+L(x,y,\sigma)=G_\sigma*I,\quad k=2^{1/S}.
+\]
+\quicklabel{尺度}$S$ 为每 octave 的尺度间隔数；可按 $\sigma_{o,s}=\sigma_0 2^o k^s$ 记相对原图的尺度。\par
+\quicklabel{层数}实际存储常多留若干层用于 DoG/极值，不能把“间隔数”与“总存储图像数”混淆。\par
+从已有模糊 $\sigma_a$ 增到 $\sigma_b$，理想高斯叠加时新增：\par
+\[
+\sigma_{\rm add}=\sqrt{\sigma_b^2-\sigma_a^2}.
+\]
+\quicklabel{采样}octave 尺寸减半时须先平滑。\par
+\quicklabel{参数}参数包括初始模糊、$S$、尺度倍率 $k$、octave 数；不同实现的像素尺度约定应先写清。\par
+\quicklabel{LoG}尺度归一化 LoG：$\sigma^2\nabla^2L$。\par
+\quicklabel{Blob}blob 用空间与尺度上的响应极值选位置和尺度，区别于 Harris 的局部方向变化判据。\par
+\subhead{navy}{SIFT 五阶段}
+\begin{enumerate}[start=1]
+\item 高斯尺度空间。
+\item 相邻尺度差分：
+\end{enumerate}
+\[
+D(x,y,\sigma)=L(x,y,k\sigma)-L(x,y,\sigma)
+\]
+\[
+\approx(k-1)\sigma^2\nabla^2L.
+\]
+\begin{enumerate}[start=3]
+\item 在相邻三层的 $3\times3\times3$ 邻域比较 26 个邻居，定位极值；进一步定位/剔除低对比或边缘响应。
+\item 邻域梯度方向加权直方图，峰值确定主方向；Revision p70 为 36 bins。
+\item 按主方向对齐，$4\times4$ cells、每格 8 bins，得 128 维描述子，再做归一化等处理。
+\end{enumerate}
+\subhead{navy}{不变性与匹配}
+尺度选择支持尺度鲁棒性；主方向对齐支持平面内旋转；梯度与归一化减轻部分亮度变化。任意三维视角、遮挡与非线性光照变化不在严格保证内。\par
+特征\textbf{位置}随图像几何变化而协变（covariant），描述子才追求不变（invariant）；固定尺度 Harris 不尺度不变。\par
+\[
+\text{ratio}=d_1/d_2,\qquad d_1\le d_2.
+\]
+最近 10、次近 11：约 $0.91$；最近 10、次近 25：$0.4$。小 ratio 意味着最佳匹配相对突出；接受阈值按题设。$d_2=0$ 等退化要另处理。\par
+\subhead{navy}{BoW 检索}
+描述子 → K-means 视觉词典 → 每图词频直方图 → 加权/归一化 → 相似度检索。\par
+K-means：分给最近中心 → 更新为簇内均值 → 重复。基础 BoW 丢失精确空间布局，词典中心不是手工类别标签。\par
+\[
+\operatorname{tfidf}_{w,d}=\operatorname{tf}_{w,d}\log\frac{N}{\operatorname{df}_w}.
+\]
+$N$ 为图像数，$\operatorname{df}_w$ 为含该词图像数；全库常见词 IDF 小，稀有词大。平滑/TF 定义按题设。\par
+\textbf{inverted file：} 视觉词 → 含该词的图像及权重列表，利用稀疏性查找。它是索引结构，不是新的图像描述子。\par
+\subhead{danger}{易错 · 两个 DoG}
+\quicklabel{两种DoG}高斯\textbf{导数}用于梯度；SIFT 的 Difference of Gaussians 是两尺度相减，近似尺度归一化 LoG，不能混为一阶空间导数。\par
+\quicklabel{数字}36 是主方向直方图 bins；128 是描述子维度。\par
+\cardtitle{卡 6 · Transformation / Warping / RANSAC}
+\phantomsection\label{card6}
+\pdfbookmark[0]{卡 6 · Transformation / Warping / RANSAC}{bookmark6}
+{\sourcefont\color{rulegray} 来源：Revision p83–92；2018/19 Q3，2019/20 Q4、Q13。关键词：DOF、homography、infinity、line、bilinear。\par}
+\subhead{navy}{模型与最少对应点}
+\begin{itemize}
+\item translation：2 DOF，1 对点可定平移。
+\item rigid：3 DOF，平面旋转和平移；需非重合点提供方向信息。
+\item similarity：4 DOF，再加统一缩放。
+\item affine：6 DOF，至少 3 对非共线点。
+\item projective homography：8 DOF，至少 4 对非退化点；点分布也须避免共线等退化。
+\end{itemize}
+\[
+\begin{bmatrix}x'\\y'\end{bmatrix}=\begin{bmatrix}a&b\\d&e\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}+\begin{bmatrix}c\\f\end{bmatrix},\quad q\sim Hp.
+\]
+\quicklabel{齐次点}齐次向量相差非零尺度表示同一点；乘 $H$ 后除最后一维。\par
+\quicklabel{DOF}$H$ 的 9 元素去整体尺度为 8 自由度。\par
+\quicklabel{性质}affine 保平行；一般单应保直线，不普遍保平行、长度、角度。\par
+\quicklabel{适用}平面场景或相机纯旋转可用单应解释对应，不代表任意 3D 场景都能如此。\par
+\subhead{navy}{最小二乘与 warping}
+\[
+\hat t=\frac1N\sum_i(q_i-p_i).
+\]
+\quicklabel{条件}这是二维点对应的纯平移最小二乘，不是梯度 LK 的位移均值公式。\par
+\quicklabel{算例}affine 例：$(0,0)\to(1,2)$、$(1,0)\to(3,2)$、$(0,1)\to(1,5)$，解为 $x'=2x+1,y'=3y+2$；最后代回三点核对。\par
+\quicklabel{映射}forward 把源像素送往目标，可能有洞/碰撞；inverse 遍历目标，反求源采样位置。\par
+\quicklabel{插值}非整数源坐标需\textbf{插值}；整数坐标可直接取样，域外另设边界规则。\par
+双线性：$a,b\in[0,1]$ 为横纵小数偏移：\par
+\[
+\begin{aligned}
+I={}&(1-a)(1-b)I_{00}+a(1-b)I_{10}\\
+&+(1-a)bI_{01}+abI_{11}.
+\end{aligned}
+\]
+一维例：$I(0)=10,I(1)=30$，$I(0.25)=15$。\par
+\subhead{navy}{RANSAC 四步与次数}
+随机取最小非退化样本 → 拟合 → 按残差阈值数内点 → 重复，保留最大共识集并通常用内点重拟合。\par
+\[
+N\ge\frac{\log(1-P)}{\log(1-w^s)}.
+\]
+$w$ 内点率，$s$ 每次样本数，$P$ 目标成功概率，$0<w<1$；独立随机取样近似下成立，{\color{danger}\textbf{向上取整}}。\par
+\quicklabel{算例}$w=.6,s=3,P=.99$，$N=19$。\par
+\quicklabel{趋势}$w$ 越大通常次数越少；同 $w$ 下 $s$ 越大，全抽中内点越难。\par
+\quicklabel{计算}计算中别过早舍入。\par
+\subhead{navy}{大题 · 无穷远点与直线}
+$p=(d_x,d_y,0)^T$，变换后最后一维：\par
+\[
+(Hp)_3=h_{31}d_x+h_{32}d_y.
+\]
+非零则归一化后为有限点；为零仍在无穷远。affine 最后一行 $(0,0,1)$，因此保无穷远线。\par
+直线 $l^Tx=0$、$x'=Hx$，将 $x=H^{-1}x'$ 代回：\par
+\[
+l^TH^{-1}x'=0\ \Rightarrow\ l'=H^{-T}l.
+\]
+{\color{danger}\textbf{易错：}} 点用 $H$，线用 $H^{-T}$；前提 $H$ 可逆。最少点数只保证约束数量，几何退化仍可能无唯一解。\par
+\cardtitle{卡 7 · Camera / Projection / Vanishing Point}
+\phantomsection\label{card7}
+\pdfbookmark[0]{卡 7 · Camera / Projection / Vanishing Point}{bookmark7}
+{\sourcefont\color{rulegray} 来源：Revision p93–103、Week9；2019/20 Q5、Q6、Q11。关键词：intrinsic、extrinsic、camera center、perspective division。\par}
+\subhead{navy}{世界到像素三步}
+采用 $X_c=RX_w+t$、虚像平面正号约定。题设坐标/成像面约定不同，按题设统一符号。\par
+\[
+X_c=RX_w+t,\qquad q=KX_c,
+\]
+\[
+u=q_1/q_3,\quad v=q_2/q_3.
+\]
+合并为齐次投影：\par
+\[
+q\sim P\widetilde X_w,\quad P=K[R\mid t]\in\mathbb R^{3\times4}.
+\]
+$R$ 是 $3\times3$ 旋转，$t$ 是 $3\times1$。必须先外参变相机坐标，再内参变像素，最后透视除法。\par
+\subhead{navy}{内参与自由度}
+\[
+K=\begin{bmatrix}f_x&s&c_x\\0&f_y&c_y\\0&0&1\end{bmatrix}.
+\]
+\quicklabel{标准K}一般形式有 $f_x,f_y,s,c_x,c_y$ 五个独立内参；设零 skew 则四个。\par
+\quicklabel{讲义写法}讲义也用物理焦距 $f$ 和像素比例 $k,l$ 记 $f_x=kf,f_y=lf$；列出五个符号不自动表示五个独立可辨识参数，按题设口径回答。\par
+零 skew、忽略畸变：\par
+\[
+u=f_xX_c/Z_c+c_x,\quad v=f_yY_c/Z_c+c_y.
+\]
+\quicklabel{单位}$f_x,f_y$ 用 pixel 时，像点为 pixel；$X_c,Y_c,Z_c$ 必须同长度单位。\par
+\quicklabel{模型}针孔模型不自动包含镜头畸变。\par
+\subhead{navy}{相机中心推导}
+光心 $C$ 在相机坐标为零：\par
+\[
+RC+t=0\ \Rightarrow\ C=-R^{-1}t=-R^Tt.
+\]
+\quicklabel{光心}所以 $t$ 一般不是世界坐标里的相机中心。\par
+\quicklabel{DOF}旋转有 3 DOF，平移有 3；矩阵有 9 个元素不等于旋转有 9 DOF。\par
+\subhead{navy}{投影数字例}
+\[
+R=I,\ t=0,\quad K=\begin{bmatrix}100&0&50\\0&100&40\\0&0&1\end{bmatrix}.
+\]
+\quicklabel{算例}$X_w=(2,1,4)^T$：$q=(400,260,4)^T$，除以 4 得 $(100,65)$。\par
+\quicklabel{自检}主点已在 $K$ 中加过，不重复相加。\par
+\textbf{手算自检：} 矩阵形状是否相容？深度是否为零/负？齐次最后一维是否已除？物理焦距与 pixel 焦距是否混用？\par
+\subhead{navy}{消失点与纯旋转}
+空间平行线方向 $d$ 的无穷远点 $\widetilde X=(d^T,0)^T$：\par
+\[
+v_\infty\sim K[R\mid t]\begin{bmatrix}d\\0\end{bmatrix}=KRd.
+\]
+\quicklabel{依赖}消失点依赖方向、相机旋转和内参，不依赖平移。\par
+\quicklabel{无穷远}若最后一维为零，像面消失点也在无穷远；不能说所有平行线都在有限像点相交。\par
+纯相机旋转、内参已知时：\par
+\[
+x'\sim K'RK^{-1}x.
+\]
+没有平移基线，无法靠普通三角测量恢复一般场景深度；旋转产生图像位移不等于提供深度视差。\par
+\subhead{danger}{易错 · 模型条件}
+\quicklabel{线性}透视乘法在齐次表示下线性，但还原到普通二维坐标包含除法。\par
+\quicklabel{内外参}内参描述成像与像素关系，外参描述相机相对世界的位姿；相机移动通常改外参，变焦通常改内参。\par
+\cardtitle{卡 8 · Stereo / Epipolar / SfM}
+\phantomsection\label{card8}
+\pdfbookmark[0]{卡 8 · Stereo / Epipolar / SfM}{bookmark8}
+{\sourcefont\color{rulegray} 来源：Revision p104–112、Week9 p19–38、Week10；2018/19 Q4，2019/20 Q8、Q11–12。关键词：essential、fundamental、rectification、disparity。\par}
+\subhead{navy}{深度与匹配}
+在已校正的平行双目模型、相同焦距及一致主点约定下：\par
+\[
+d=x_l-x_r,\quad Z=\frac{fB}{d}.
+\]
+\quicklabel{单位}$d,f$ 同为 pixel，$B,Z$ 同长度单位。\par
+\quicklabel{位置}主点为原点时 $X=x_lZ/f,Y=y_lZ/f$；原始像素应先减主点。\par
+\quicklabel{距离}相同 $f,B$ 下，视差越大越近；$d=0$ 不对应有限深度。\par
+例：$f=100$ px、$B=0.2$ m、$d=10$ px，则 $Z=2$ m；$d=5$ px 时 $Z=4$ m。\par
+SAD/SSD 越小通常越相似；NCC 越大通常越相似，若代价用负 NCC 则相反。无纹理、重复纹理、遮挡、跨深度边界的大窗口均可能失效。\par
+\subhead{navy}{几何名词与 E/F}
+baseline 连两光心；三维点和两光心决定极平面；极平面与像面交线为极线；另一光心在本图投影为极点。匹配搜索由二维缩到一维极线。\par
+相对位姿约定 $X'=RX+t$，归一化像点 $\hat x=K^{-1}x$、$\hat x'=K'^{-1}x'$：\par
+\[
+\hat x'^TE\hat x=0,\quad E=[t]_\times R,
+\]
+\[
+F=K'^{-T}EK^{-1},\qquad x'^TFx=0.
+\]
+\[
+[t]_\times=\begin{bmatrix}0&-t_z&t_y\\t_z&0&-t_x\\-t_y&t_x&0\end{bmatrix}.
+\]
+\quicklabel{秩与DOF}普通非退化情形，$E,F$ rank 2；$E$ 为 5 DOF，$F$ 为 7 DOF，均只确定到尺度。\par
+\quicklabel{八点法}8-point 是线性估计方法名称，不表示 $E$ 有 8 DOF。\par
+\quicklabel{退化}纯旋转等退化情形须另处理。\par
+\subhead{navy}{约束推导与极点}
+$\hat x'$、$R\hat x$、$t$ 共面，所以标量三重积为零：$\hat x'^T(t\times R\hat x)=0$，得到 $E$。\par
+\[
+l'=Fx,\quad l=F^Tx',\qquad Fe=0,\quad F^Te'=0.
+\]
+\quicklabel{坐标}$E$ 用归一化相机坐标，$F$ 用像素坐标。\par
+\quicklabel{极点}极点分别是 $F$ 的右零向量和 $F^T$ 的右零向量。\par
+\subhead{navy}{大题 · 校正关系与 SfM}
+若 $x_r=Hx$、$x'_r=H'x'$，把 $x=H^{-1}x_r$、$x'=H'^{-1}x'_r$ 代入约束：\par
+\[
+\begin{gathered}
+x_r'^TF_rx_r=0,\quad F_r=H'^{-T}FH^{-1},\\
+F_r\sim\begin{bmatrix}0&0&0\\0&0&-1\\0&1&0\end{bmatrix}.
+\end{gathered}
+\]
+\quicklabel{校正}后式给出 $y_r=y'_r$；标准水平校正的两极点在 $(1,0,0)^T$。\par
+\quicklabel{坐标}校正重映射图像以便搜索，不改变实际三维场景；不同坐标约定的 $F_r$ 可相差整体非零尺度。\par
+\quicklabel{目标}SfM 联合估计相机位姿与三维点。\par
+\quicklabel{变量}内参已知、$M$ 个相机和 $N$ 个点，原始变量计数 $6M+3N$；若每点在每帧可见，观测标量 $2MN$。\par
+\quicklabel{可辨识}一般欧氏重建有全局相似变换 gauge（7 DOF），计数只是必要信息分析，不能保证可恢复。\par
+\[
+\begin{gathered}
+\min_{\{R_i,t_i,X_j\}}\ \sum_{(i,j)\in\mathcal V}\|x_{ij}-\hat x_{ij}\|^2,\\
+\hat x_{ij}=\pi(K_i(R_iX_j+t_i)).
+\end{gathered}
+\]
+\quicklabel{目标}这是 bundle adjustment 的重投影误差目标。\par
+\quicklabel{符号}$\mathcal V$ 是可见观测集合，$\pi$ 含透视除法；单目一般缺绝对尺度。\par
+\cardtitle{卡 9 · Optical Flow / Lucas–Kanade}
+\phantomsection\label{card9}
+\pdfbookmark[0]{卡 9 · Optical Flow / Lucas–Kanade}{bookmark9}
+{\sourcefont\color{rulegray} 来源：Revision p113–120、Week11；2018/19 Q5，2019/20 Q14。关键词：brightness constancy、aperture、least squares、affine illumination。\par}
+\subhead{navy}{三假设与线性化}
+\quicklabel{假设}同一点亮度近似恒定；小运动使局部 Taylor 有效；窗口内近似共享运动。\par
+\quicklabel{失效}亮度恒定对遮挡、强光照变化等可能不成立；没有普适“必须小于 1 pixel”界限。\par
+\[
+I(x+u,y+v,t+1)\approx I(x,y,t)
+\]
+\[
+\Rightarrow I_xu+I_yv+I_t=0.
+\]
+\quicklabel{符号}帧差定义改变会改变 $I_t$ 符号，须和空间梯度、warp 约定一致。\par
+\quicklabel{孔径}每像素只有一条亮度约束，两个运动未知量；单像素通常只能确定法向分量（aperture problem）。\par
+\subhead{navy}{LK 四步}
+\begin{enumerate}[start=1]
+\item 每像素一行 $A_i=[I_{x,i},I_{y,i}]$，$b_i=-I_{t,i}$。
+\item 叠窗口得到 $Ad=b$，$d=[u,v]^T$。
+\item 最小二乘正规方程：
+\end{enumerate}
+\[
+A^TAd=A^Tb.
+\]
+\begin{enumerate}[start=4]
+\item $A$ 满列秩时唯一；$M=A^TA$ 两个特征值均足够大且条件良好时较可靠。实际数值求解可用 QR/SVD，手算解二元方程即可。
+\end{enumerate}
+\quicklabel{可解性}至少需要 2 条{\color{danger}\textbf{独立}}像素约束；只是“2 像素”不保证可解，梯度还须不共线。\par
+\quicklabel{退化}直边缘 rank 1，平坦区 rank 0/弱响应。\par
+\quicklabel{算例}例：$A=\left[\begin{smallmatrix}1&0\\0&1\\1&1\end{smallmatrix}\right]$、$b=(2,3,5)^T$，得 $(u,v)=(2,3)$。\par
+\quicklabel{辨析}LK 是梯度加权最小二乘，不是直接对像素位移取算术平均。\par
+\subhead{navy}{迭代与金字塔}
+\quicklabel{迭代}求残余位移 → warp → 非整数源采样插值 → 重新线性化 → 重复。\par
+\quicklabel{粗到细}大运动先在粗尺度估计，再逐层细化；空间尺寸翻倍时，pixel 单位流值通常也乘 2，再加残差。\par
+\quicklabel{窗口}窗口小可能约束/方向不足，窗口大可能跨不同运动区域。\par
+\quicklabel{边界}细层 refinement 不自动修复粗层全部错误。\par
+\subhead{navy}{大题 A · 仿射运动：6 个未知量}
+假设局部运动随位置变化：$u=ax+by+c$，$v=dx+ey+f$。代入标准光流约束，每像素仍只给一条方程：\par
+\[
+\begin{gathered}
+\phi_i^T=\begin{bmatrix}I_x\,x&I_x\,y&I_x&I_y\,x&I_y\,y&I_y\end{bmatrix},\\
+\theta=\begin{bmatrix}a&b&c&d&e&f\end{bmatrix}^T,\quad \phi_i^T\theta=-I_{t,i}.
+\end{gathered}
+\]
+\quicklabel{符号}矩阵中的 $I_x x$ 表示 $I_x\cdot x$，不是二阶导 $I_{xx}$。\par
+\quicklabel{约束}至少 6 条独立约束且设计矩阵满列秩；不同于有二维点对应的 affine alignment（每对点提供两条坐标方程，卡 6）。\par
+\quicklabel{窗口}若要求正方形窗口，至少 $3\times3$ 才容得下 6 个像素，仍须检查秩。\par
+\subhead{navy}{大题 B · 仿射光照：4 个未知量}
+2019/20 Q14 模型为 $I_2(x+u,y+v)=aI_1(x,y)+b$。在局部窗口中 $u,v,a,b$ 共享，对左侧围绕未移位的 $I_2$ 一阶展开：\par
+\[
+\begin{gathered}
+I_2+I_{2x}u+I_{2y}v=aI_1+b,\\
+\begin{bmatrix}I_{2x}&I_{2y}&-I_1&-1\end{bmatrix}
+\begin{bmatrix}u&v&a&b\end{bmatrix}^T=-I_2.
+\end{gathered}
+\]
+\quicklabel{求解}叠成 $B\theta=c$ 后求最小二乘；至少 4 条独立像素约束，正方形窗口至少 $2\times2$，且需满列秩。\par
+\quicklabel{增量}若改用增量 $a=1+\delta a$，右侧和未知向量会相应变化，不能混用。\par
+\quicklabel{辨析}A 改的是运动场，B 改的是亮度对应关系。\par
+\quicklabel{落笔}先写原始模型，再数未知量和每像素方程；“像素够多”不等于矩阵一定满秩。\par
+\cardtitle{补卡 A · Filter / Color / Texture 扩充}
+\phantomsection\label{card10}
+\pdfbookmark[0]{补卡 A · Filter / Color / Texture 扩充}{bookmark10}
+{\sourcefont\color{rulegray} 整合来源：两页 CS5187 cheatsheet p1；VI 小抄 p1–3。供主卡 2、3 配套查阅；旧材料的绝对化结论已加条件。\par}
+\subhead{navy}{线性性质与中值滤波}
+线性滤波满足 $T(\alpha I+\beta J)=\alpha T(I)+\beta T(J)$。在兼容的信号域/边界约定下，卷积可交换、结合：\par
+\[
+f*g=g*f,\qquad f*(g*h)=(f*g)*h.
+\]
+\quicklabel{边界}有限图像的裁剪、padding 与截断会影响实际实现，不能直接忽略边界。\par
+\quicklabel{分离}二维高斯可分离为横纵一维高斯，常用于加速。\par
+\[
+G_{\sigma_1}*G_{\sigma_2}=G_{\sqrt{\sigma_1^2+\sigma_2^2}}.
+\]
+\quicklabel{条件}理想连续高斯成立，离散截断时为近似。\par
+\quicklabel{尺度}增大 $\sigma$ 通常更平滑，保留更粗尺度结构。\par
+\quicklabel{中值}窗口排序取中位数；$3\times3$ 取第 5 小。\par
+\quicklabel{用途}对椒盐脉冲噪声常有用，比均值更少被极端值拉动，但不保证所有边缘/细节都保持，也不是任意噪声下最优。\par
+\quicklabel{性质}中值滤波非线性，不能按固定卷积核表示。\par
+例：$[1,2,3,4,5,6,7,8,255]$，median 为 5，mean 为 $291/9\approx32.33$。\par
+\subhead{navy}{Nyquist 与插值选择}
+\quicklabel{定理条件}理想带限信号、理想重建等前提下，采样率通常取 $f_s>2f_{\max}$ 以留边界余量。\par
+\quicklabel{混叠}采样使频谱周期复制，副本重叠产生 aliasing；等号处还涉及端点/相位条件，不宜一概判定。\par
+\begin{itemize}
+\item nearest：取最近样本，可能块状/锯齿；半像素取整规则按题设。
+\item bilinear：四邻点可分离线性加权，平滑但可能模糊。
+\item bicubic：常用 $4\times4$ 邻域，更高阶但可能过冲；不普遍“最佳”。
+\end{itemize}
+理想低通的空间核为 sinc、频域为矩形；实际需有限近似。不要把旧小抄某软件的默认行为当作采样定理。\par
+\subhead{navy}{颜色与匹配补充}
+\[
+r=\frac{R}{R+G+B},\quad g=\frac{G}{R+G+B},\quad b=1-r-g.
+\]
+\quicklabel{分母}分母须非零。\par
+\quicklabel{不变性}对三个通道同乘正因子的理想变化不变；阴影、偏色、饱和和噪声未必满足条件。\par
+\quicklabel{YIQ}YIQ：$Y$ 为 luminance，$I,Q$ 为 chrominance，用于历史 NTSC 表示。\par
+\quicklabel{HSI/HSV}HSI 的 intensity 与 HSV 的 value 定义不同，不能混为同一数值。\par
+\quicklabel{对手色}对手色编码可写 $w_b=R+G+B$、$r_g=R-G$、$b_y=2B-R-G$。\par
+\quicklabel{联合分布}三维联合直方图保留通道间关系；分别三个边缘直方图会丢失这些关系。\par
+\quicklabel{维度}$8\times16\times16$ bins 得 2048 维。\par
+归一化直方图交集（或按题设用原始计数归一）：\par
+\[
+\operatorname{Match}(h_I,h_M)=\frac{\sum_j\min(h_I[j],h_M[j])}{\sum_jh_M[j]}.
+\]
+\quicklabel{判读}分母非零；同 bin 定义时，大值表示较强交集。\par
+\quicklabel{空间信息}空间网格内各算直方图再拼接，可保留粗空间布局。\par
+\subhead{navy}{Filter bank 与描述子边界}
+\quicklabel{构成}多尺度 Gaussian、LoG、多方向一/二阶高斯导数组成 filter bank；以各滤波响应/局部统计描述纹理。\par
+\quicklabel{设计}尺度、方向、统计方式是设计选择，旧小抄中的某组数量不是唯一标准。\par
+\quicklabel{空间金字塔}基础 BoW 也可按多层空间网格分别统计并加权拼接（spatial pyramid）；它补粗布局，不恢复逐像素精确位置。\par
+\cardtitle{补卡 B · Training / Transform 模板扩充}
+\phantomsection\label{card11}
+\pdfbookmark[0]{补卡 B · Training / Transform 模板扩充}{bookmark11}
+{\sourcefont\color{rulegray} 整合来源：VI 小抄 p3–6；两页 CS5187 cheatsheet p1–2。配套主卡 4、6、7。\par}
+\subhead{navy}{激活、梯度与正则化}
+\[
+\sigma(z)=\frac1{1+e^{-z}},\quad \sigma'(z)=\sigma(z)(1-\sigma(z))\le\tfrac14.
+\]
+\quicklabel{Sigmoid}Sigmoid 在饱和区梯度小；深链相乘可能梯度消失。\par
+\quicklabel{ReLU}ReLU 在正半轴导数为 1，可缓解部分问题，负半轴仍可能出现 dead units。\par
+\quicklabel{层数}神经网络/MLP 没有“最多只能 4 层”的数学限制。\par
+\quicklabel{Dropout}Dropout 训练时随机屏蔽部分激活；常见 inverted dropout 保留概率 $q$ 时将保留激活除以 $q$，推理时不再随机屏蔽。\par
+\quicklabel{边界}可缓解过拟合，不保证每种模型都获益。\par
+BatchNorm：训练时从约定的 batch/通道轴统计，推理通常用运行统计：\par
+\[
+\hat z=\frac{z-\mu_B}{\sqrt{\sigma_B^2+\epsilon}},\qquad y=\gamma\hat z+\beta.
+\]
+$\gamma,\beta$ 可学习，所以最终输出不强制均值 0、方差 1；统计轴、运行平均细节以网络定义为准。\par
+\subhead{navy}{矩阵速查}
+采用列向量、$x$ 向右、$y$ 向上时，正角度为逆时针；屏幕坐标 $y$ 向下时视觉方向改变。\par
+\[
+R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix},
+\quad S=\begin{bmatrix}s_x&0\\0&s_y\end{bmatrix}.
+\]
+\[
+M_y=\begin{bmatrix}-1&0\\0&1\end{bmatrix},\qquad
+M_{y=x}=\begin{bmatrix}0&1\\1&0\end{bmatrix}.
+\]
+齐次平移与剪切：\par
+\[
+T=\begin{bmatrix}1&0&t_x\\0&1&t_y\\0&0&1\end{bmatrix},\quad
+H_s=\begin{bmatrix}1&s_x&0\\s_y&1&0\\0&0&1\end{bmatrix}.
+\]
+列向量连续变换 $H_2H_1p$ 先做 $H_1$。刚体保长度/角度；相似保角度与长度比例；仿射保平行和同一直线上的长度比；单应一般保共线性与交比，不保普通长度比。\par
+\subhead{navy}{单应求解与相机补充}
+设 $h_{33}=1$ 仅适用于该元素非零的参数化；齐次 DLT 不需固定它。每对 $(x,y)\to(x',y')$ 给两条独立坐标方程，至少 4 对非退化点。\par
+一般投影矩阵 $P$ 有 12 元素、去整体尺度为 11 DOF；固定已知内参时只剩位姿 6 DOF。仅凭一个像素且无深度，通常只能确定穿过相机中心的一条三维射线。\par
+由投影矩阵求光心：$P\widetilde C=0$，求右零空间再齐次归一；已知 $R,t$ 时用卡 7 的 $C=-R^Tt$。主点通常接近图像中心，但不必恰好位于中心。\par
+\subhead{navy}{大题 · 单应的两行 DLT 模板}
+取 $h=(h_{11},h_{12},h_{13},h_{21},h_{22},h_{23},h_{31},h_{32},h_{33})^T$，每对点叠：\par
+\[
+\begin{bmatrix}
+x&y&1&0&0&0&-x'x&-x'y&-x'\\
+0&0&0&x&y&1&-y'x&-y'y&-y'
+\end{bmatrix}h=0.
+\]
+\quicklabel{求解}多点叠成 $Ah=0$，在 $\|h\|=1$ 下取最小右奇异向量，恢复 $H$。\par
+\quicklabel{稳健性}有噪声可再优化重投影误差；有外点可先 RANSAC。\par
+\quicklabel{有效解}不能把齐次全零解当作有效单应。\par
+\cardtitle{补卡 C · Eight-point / Triangulation / Matching}
+\phantomsection\label{card12}
+\pdfbookmark[0]{补卡 C · Eight-point / Triangulation / Matching}{bookmark12}
+{\sourcefont\color{rulegray} 整合来源：Week9 双目小抄两页、VI 小抄 p6–7；与 Week9 讲义口径核对。配套主卡 8。\par}
+\subhead{navy}{归一化八点法}
+\begin{enumerate}[start=1]
+\item 左右像点分别平移至质心，缩放使平均到原点距离为 $\sqrt2$：$\bar x=Tx$、$\bar x'=T'x'$。
+\item 每对点由 $\bar x'^T\bar F\bar x=0$ 写一行设计矩阵，至少 8 对非退化匹配。
+\item 求单位范数下 $Af=0$ 最小残差解（最小右奇异向量），重排成 $\bar F$。
+\item SVD 后将最小奇异值设 0，施加 rank 2；再去归一化 $F=T'^T\bar FT$。
+\end{enumerate}
+\quicklabel{线性求解}把九个元素只去整体尺度，先线性求解，需要八条独立线性约束；rank 2 约束之后施加。\par
+\quicklabel{几何DOF}$F$ 的几何 DOF 为 7，7-point 方法还要解非线性行列式条件，不能说“7 DOF 所以 8 对只是多一条余量”。\par
+\subhead{navy}{F 与 E 的修正}
+\[
+F=U\operatorname{diag}(s_1,s_2,s_3)V^T
+\]
+\[
+\Rightarrow F_2=U\operatorname{diag}(s_1,s_2,0)V^T.
+\]
+本质矩阵还要求两个非零奇异值相等：\par
+\[
+E_{\rm valid}=U\operatorname{diag}(s,s,0)V^T,\quad s=(s_1+s_2)/2.
+\]
+已知内参可由 $E=K'^TFK$ 转换；内参归一化 $K^{-1}$ 与八点法数值归一化 $T$ 是不同操作。\par
+\subhead{navy}{位姿、三角化与尺度}
+\quicklabel{四解}由合法 $E$ 分解得到两种旋转和两个平移方向符号，形成四个候选；理想非退化数据中用三角化后两相机均正深度（cheirality）筛选。\par
+\quicklabel{带噪筛选}有噪声时检查更多点的正深度支持。\par
+归一化相机矩阵 $P=[I\mid0]$、$P'=[R\mid t]$，由对应射线求交/最小误差三角化；透视射线有噪声一般不精确相交。\par
+\quicklabel{已标定}已知内参但平移长度未知，一般恢复到相似变换/尺度；基线长度已知可得到度量尺度。\par
+\quicklabel{未标定}未标定的任意双目若无额外约束，一般只到 projective reconstruction，不只是缺一个尺度。\par
+\quicklabel{旧稿纠错}不能沿用旧稿“缺内参就只差尺度”的表述。\par
+\subhead{navy}{匹配代价公式}
+将两个候选窗口展开成 $L_i,R_i$：\par
+\[
+\operatorname{SAD}=\sum_i|L_i-R_i|,\quad
+\operatorname{SSD}=\sum_i(L_i-R_i)^2.
+\]
+零均值归一化相关（本页 NCC 指此式）：\par
+\[
+\operatorname{ZNCC}=\frac{\sum_i(L_i-\bar L)(R_i-\bar R)}{\sqrt{\sum_i(L_i-\bar L)^2\sum_i(R_i-\bar R)^2}}.
+\]
+\quicklabel{亮度}分母非零时，理想正的仿射亮度变化 $R=aL+b,a>0$ 得 1；常数窗分母为零，强遮挡/非线性光照未必鲁棒。\par
+\quicklabel{核对定义}不同题目的 NCC 定义需先核对是否减均值。\par
+例：$L=[10,20,30,40,50]$、$R=[12,18,35,38,55]$，SAD $=16$、SSD $=62$。\par
+\subhead{navy}{大题 · 八点法每对点的一行}
+令对应齐次像点为 $(u,v,1)^T$、$(u',v',1)^T$，按行展开矩阵元素为 $f$：\par
+\[
+\begin{bmatrix}u'u&u'v&u'&v'u&v'v&v'&u&v&1\end{bmatrix}f=0.
+\]
+\quicklabel{坐标}上式应在步骤 1 的数值归一化坐标中使用。\par
+\quicklabel{SVD}取最小右奇异向量时，恰好 $8\times9$ 的矩阵要包含完整右零空间；不要误丢最末零空间向量。\par
+\quicklabel{三角化}记投影矩阵三行为 $p_1^T,p_2^T,p_3^T$，三角化可堆每视图的 $(up_3^T-p_1^T)\widetilde X=0$、$(vp_3^T-p_2^T)\widetilde X=0$，两视图求齐次最小二乘并归一化。\par
+\quicklabel{点云/网格}点云 point cloud 保存无序三维点及可选颜色/法向；mesh 另有面和连接拓扑。\par
+\quicklabel{BA}Bundle adjustment 是非线性最小二乘，常用 LM 等迭代方法，需初始化，不能保证全局最优。\par
+\cardtitle{补卡 D · Backprop / Network / Attention}
+\phantomsection\label{card13}
+\pdfbookmark[0]{补卡 D · Backprop / Network / Attention}{bookmark13}
+{\sourcefont\color{rulegray} 来源：Week3 p5–14、16–30、32–54；向量统一用列表示。CNN 家族为 p34 所列名称的结构辨析；卷积/池化反传小节是链式法则的计算扩展。\par}
+\subhead{navy}{多层反向传播 · 可直接套用}
+\quicklabel{前向}$a^{(0)}=x$，第 $l$ 层宽 $n_l$；权重 $W^{(l)}\in\mathbb R^{n_l\times n_{l-1}}$，偏置 $b^{(l)}\in\mathbb R^{n_l}$。\par
+\[
+z^{(l)}=W^{(l)}a^{(l-1)}+b^{(l)},\quad a^{(l)}=\phi_l(z^{(l)}).
+\]
+\quicklabel{反向量}定义 $\delta^{(l)}=\partial L/\partial z^{(l)}$。先算末层，再从 $L-1$ 递推到 1；$\odot$ 为逐元素乘。\par
+\[
+\delta^{(l)}=\big((W^{(l+1)})^T\delta^{(l+1)}\big)\odot\phi_l'(z^{(l)}).
+\]
+\[
+\frac{\partial L}{\partial W^{(l)}}=\delta^{(l)}(a^{(l-1)})^T,\quad
+\frac{\partial L}{\partial b^{(l)}}=\delta^{(l)}.
+\]
+\quicklabel{形状自检}梯度与参数形状相同；外积是 $n_l\times n_{l-1}$。分支汇合处，所有路径贡献相加。前向缓存各层 $z,a$；算完梯度后统一更新参数，不能半途混入已更新权重。\par
+\subhead{navy}{末层导数 · 先认损失与激活}
+\quicklabel{Softmax＋CE}目标分布 $y$ 满足 $\sum y_c=1$，$p=\operatorname{softmax}(z)$，$L=-\sum_c y_c\log p_c$：\par
+\[
+\frac{\partial p_i}{\partial z_j}=p_i(\mathbf1_{i=j}-p_j),\qquad \delta^{(L)}=p-y.
+\]
+\quicklabel{Sigmoid＋BCE}$p=\sigma(z)$，$L=-y\log p-(1-y)\log(1-p)$，对 logit 的导数仍为 $p-y$；不是再乘一次 $p(1-p)$。\par
+\quicklabel{回归}若 $L=\tfrac12\|a^{(L)}-y\|^2$，则 $\delta^{(L)}=(a^{(L)}-y)\odot\phi_L'(z^{(L)})$。线性输出时 $\phi_L'=1$；去掉 $1/2$ 后多出因子 2。\par
+\quicklabel{Batch}若目标是 $B$ 个样本损失的均值，参数梯度也取均值；若是求和就不除 $B$。ReLU 导数：正处 1、负处 0；零点按题设/实现取次梯度。\par
+\subhead{navy}{一次手算 · 两层标量网络}
+\quicklabel{设定}$x=2,w_1=1,b_1=0$，隐层 ReLU；$w_2=3,b_2=0$，输出线性；$y=5,L=\tfrac12(\hat y-y)^2$。\par
+\quicklabel{前向}$z_1=a_1=2$，$\hat y=6$，$L=0.5$。\par
+\quicklabel{反向}$\delta_2=1$，$\partial L/\partial w_2=2$，$\partial L/\partial b_2=1$；$\delta_1=3$，$\partial L/\partial w_1=6$，$\partial L/\partial b_1=3$。\par
+\quicklabel{一步更新}$\eta=0.01$ 时 $(w_1,b_1,w_2,b_2)=(0.94,-0.03,2.98,-0.01)$，新预测 $5.503$，新损失约 $0.1265$。\par
+\subhead{navy}{卷积、池化与 BN 的反向入口}
+\quicklabel{共享核}以 valid 互相关 $z_{ij}=\sum_{a,b}w_{ab}x_{i+a,j+b}+c$ 为例，上游梯度 $g_{ij}=\partial L/\partial z_{ij}$：\par
+\[
+\frac{\partial L}{\partial w_{ab}}=\sum_{i,j}g_{ij}x_{i+a,j+b},\quad
+\frac{\partial L}{\partial c}=\sum_{i,j}g_{ij}.
+\]
+\quicklabel{输入梯度}每个 $g_{ij}w_{ab}$ 加回对应输入 $(i+a,j+b)$；重叠处累加，多通道时对所有连接求和。stride/padding 改变对应索引。\par
+\quicklabel{池化}max 的梯度传给前向最大值位置；并列最大按规则分配。average 对窗口 $m$ 个参与值各传 $g/m$；重叠窗口贡献仍相加。\par
+\quicklabel{BN}归一化组内有 $m$ 个元素，$s=\sqrt{\sigma_B^2+\epsilon}$，上游 $g_i=\partial L/\partial y_i$：\par
+\[
+\frac{\partial L}{\partial\beta}=\sum_i g_i,\qquad
+\frac{\partial L}{\partial\gamma}=\sum_i g_i\hat z_i,
+\]
+\[
+\frac{\partial L}{\partial z_i}=\frac{\gamma}{ms}
+\left(mg_i-\sum_jg_j-\hat z_i\sum_jg_j\hat z_j\right).
+\]
+\quicklabel{条件}上式为训练态、组内均值与总体方差（除 $m$）的导数；推理态固定统计时为 $g_i\gamma/s$。不能在训练态把均值/方差当常数。\par
+\subhead{navy}{网络家族 · 先比较连接方式}
+\begin{itemize}
+\item \textbf{MLP：} 全连接；没有内置局部空间连接与卷积式共享。
+\item \textbf{CNN：} 局部感受野＋共享核，适合网格空间结构；3D CNN 再覆盖时间/体素轴。
+\item \textbf{RNN：} $h_t=\phi(W_xx_t+W_hh_{t-1}+b)$；跨时刻共享参数，用隐藏状态传历史，反传通过时间展开，可能梯度消失/爆炸。
+\item \textbf{LSTM：} 细胞状态与门控制记忆；缓解长依赖问题，不保证任意长序列无梯度问题。
+\item \textbf{Transformer：} 用 attention 汇聚 token；标准结构还含 FFN、残差、LayerNorm；位置信息另行注入。
+\end{itemize}
+\subhead{navy}{LSTM 与 attention 的公式入口}
+\quicklabel{门}标准无 peephole LSTM：$i_t,f_t,o_t=\sigma(W_{i,f,o}[h_{t-1};x_t]+b_{i,f,o})$，$\tilde c_t=\tanh(W_c[h_{t-1};x_t]+b_c)$。\par
+\[
+c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t,\quad
+h_t=o_t\odot\tanh(c_t).
+\]
+\quicklabel{含义}forget 决定旧记忆保留，input 决定新内容写入，output 决定读出。加性状态通路有利于传递梯度。\par
+\quicklabel{QKV}每行一个 token：$Q=XW_Q,K=XW_K,V=XW_V$；$Q,K\in\mathbb R^{n\times d_k}$，$V\in\mathbb R^{n\times d_v}$。\par
+\[
+A=\operatorname{softmax}_{\rm row}\!\left(\frac{QK^T}{\sqrt{d_k}}+M\right),\quad O=AV.
+\]
+\quicklabel{Mask}$M$ 在允许位置为 0、屏蔽位置为 $-\infty$；无 mask 可省略。$A$ 为 $n\times n$，输出 $n\times d_v$，softmax 每行归一。\par
+\quicklabel{多头}$\operatorname{Concat}(O_1,\ldots,O_h)W_O$。self-attention 的 QKV 来自同一序列；cross-attention 的 Q 来自目标，KV 来自条件/源序列。\par
+\quicklabel{比较}RNN 按时间递推；Transformer 训练可并行处理序列位置，但自回归推理仍逐 token 生成。标准全 attention 的注意力矩阵规模随 $n^2$ 增长。\par
+\subhead{navy}{CNN 名称与表示学习}
+\begin{itemize}
+\item \textbf{AlexNet：} 早期深层 CNN 图像分类代表，ReLU／池化／Dropout 是其常见组件。
+\item \textbf{VGG：} 多层小卷积核（典型 $3\times3$）堆叠；两层 stride-1 $3\times3$ 的感受野为 $5\times5$，中间多一次非线性。
+\item \textbf{Inception：} 多分支尺度处理，再沿通道拼接；$1\times1$ 卷积常用于通道变换/压缩。
+\item \textbf{ResNet：} $y=F(x)+x$ 为残差相加；形状不同需投影匹配。\textbf{DenseNet} 把前层特征沿通道拼接，不是相加。
+\item \textbf{AE：} encoder 压成表示、decoder 重建输入，常见目标 $\|x-D(E(x))\|^2$；denoising AE 用受扰输入重建干净目标。
+\item \textbf{RBM／DBN：} Week3 的历史预训练路线；DBN 逐层用 RBM 预训练后再微调。AE 与 RBM 的训练目标不同，不能混称同一结构。
+\end{itemize}
+\quicklabel{任务边界}seq2seq 是序列到序列的 encoder–decoder 框架，可由 RNN 或 Transformer 实现；E2E 指整体目标的联合训练。分类、检测、分割是输出任务，不是同一层级的网络家族。\par
+\cardtitle{补卡 E · 单目测高 / Geometry Proof}
+\phantomsection\label{card14}
+\pdfbookmark[0]{补卡 E · 单目测高 / Geometry Proof}{bookmark14}
+{\sourcefont\color{rulegray} 来源：2018/19 Q3(a–d)、Q4；2019/20 Q13；配套卡 6–8。下图为教学重画，原题没有给定数值距离。\par}
+\subhead{navy}{单张照片 · 内参＋朝向够不够}
+\quicklabel{原题}手机一个相机拍竖直海报，已知内参 $K$ 与朝向 $R$，讨论能否量实际高度。\textbf{还缺米制尺度}：不能把像素长度直接换算成米。\par
+\quicklabel{射线}设 $R$ 为 world→camera，光心为 $C$，顶部/底部齐次像点为 $x_t,x_b$：\par
+\[
+q_i=R^TK^{-1}x_i,\quad X_i=C+\lambda_iq_i,
+\]
+\[
+\lambda_tq_t-\lambda_bq_b=h e_z,\quad e_z=(0,0,1)^T.
+\]
+\quicklabel{尺度证明}若 $(\lambda_t,\lambda_b,h)$ 满足方程，同乘任意 $s>0$ 仍满足；所以已知朝向能约束方向，不能单独确定 $h$ 的米数。\par
+\par\noindent\includegraphics[width=\linewidth]{figures/single_view.pdf}\par
+\quicklabel{加一个尺度}若海报平面与像面平行、上下端同深度，且已知相机到该平面的光轴深度 $Z$，像素高度 $\Delta v$、像素焦距 $f_y$：\par
+\[
+h=Z\frac{|v_t-v_b|}{f_y}.
+\]
+\quicklabel{算例}$Z=4$ m、$f_y=1000$ px、$\Delta v=500$ px，得 $h=2$ m。若 $Z$ 也翻倍而 $h$ 翻倍，照片中高度仍为 500 px。\par
+\quicklabel{其他尺度}可用海报同平面已知参考长度，经单应校正后比较；或已知相机高度、底端在地面等几何条件。参考点和未知物不共面时，不能直接做像素长度比。\par
+\quicklabel{已知地面}相机坐标在世界中为 $C$、底端在 $z=0$，则 $\lambda_b=-C_z/q_{b,z}$（分母非零）。求 $X_b$ 后，用顶部射线与穿过 $X_b$ 的竖直线相交求 $h$；带噪可最小二乘。先明确这些额外条件，再列方程。\par
+\subhead{navy}{平面海报 · 2019/20 Q13 模板}
+\quicklabel{推导}海报平面取 $Z=0$，$R=[r_1\ r_2\ r_3]$，投影简化为平面单应：\par
+\[
+s\begin{bmatrix}u\\v\\1\end{bmatrix}
+=K[r_1\ r_2\ t]\begin{bmatrix}X\\Y\\1\end{bmatrix}
+=H\begin{bmatrix}X\\Y\\1\end{bmatrix}.
+\]
+\quicklabel{五问落笔}$H$ 为 $3\times3$、去尺度 8 DOF；每点两方程，最少 4 对一般位置对应（避免三点共线等退化）。多于 4 对时用最小二乘/SVD；噪声下通常不再精确通过每个点，有外点须鲁棒估计。\par
+\quicklabel{不变量}保共线性、交比与点线关联；一般不保角度、长度、平行性。若四角坐标只有矩形形状而没实际尺寸，仍没有米制尺度。\par
+\subhead{navy}{几何证明 · 三个短模板}
+\quicklabel{无穷远点}$p_\infty=(d_x,d_y,0)^T$，$q=Hp_\infty$ 的末坐标为 $h_{31}d_x+h_{32}d_y$。非零则变有限；为零则仍在无穷远。原题“变后不在无穷远”须理解为一般情况，\textbf{不是所有方向都如此}。\par
+\quicklabel{反例}仿射 $H$ 末行为 $(0,0,1)$，所有无穷远点仍在无穷远；一般单应也存在满足末坐标零的特殊方向。\par
+\quicklabel{线变换}原线 $l^Tx=0$，$x'=Hx$；代入得 $l^TH^{-1}x'=0$，所以 $l'=H^{-T}l$（齐次尺度等价）。\par
+\quicklabel{校正}$x'^TFx=0$ 中代入 $x=H^{-1}x_r,x'=H'^{-1}x'_r$，整理得 $F_r=H'^{-T}FH^{-1}$，标准水平校正后约束为 $v_r=v'_r$。\par
+\par\noindent\includegraphics[width=\linewidth]{figures/epipolar.pdf}\par
+\quicklabel{对极证明}两相机中心和三维点形成一个极平面；两图对应点都在该平面与像面的交线上。其代数形式为 $\hat x'^T[t]_\times R\hat x=0$；$F$ 只给极线约束，不能单独确定线上唯一对应点。\par
+\subhead{navy}{RANSAC · 原题样本数别套错}
+\quicklabel{2018/19 Q3(c)}100 对匹配、40\% 外点、成功率 99\%；估计一般单应需每次抽 $s=4$ 对，对应常用独立抽样近似：\par
+\[
+N\ge\frac{\log(1-0.99)}{\log(1-0.6^4)}\ \Rightarrow\ N=34.
+\]
+\quicklabel{区分}卡 6 的 $s=3$ 示例为 19 次；此题估计单应，不能沿用 19。退化样本、噪声阈值与内点率估计影响实际成功率。\par
+\cardtitle{附录 · 范围待核与历史题入口}
+\phantomsection\label{card15}
+\pdfbookmark[0]{附录 · 范围待核与历史题入口}{bookmark15}
+{\sourcefont\color{rulegray} 来源：Revision p45–52；Week3；2018/19 Q6；本地 Week13 课件。此页保留最低查阅入口，优先级不代表已确认考试排除。\par}
+\subhead{navy}{分割与检测简表}
+\begin{itemize}
+\item \textbf{classification：} 整图类别。
+\item \textbf{detection：} 类别与框。
+\item \textbf{semantic segmentation：} 每像素语义类别。
+\item \textbf{instance segmentation：} 还区分同类不同实例。
+\item FCN 用全卷积结构产生空间预测，再用上采样、skip 融合等恢复细节；单靠 pooling 不会恢复分辨率。
+\item \textbf{R-CNN：} 对 region proposals 分别运行特征网络。
+\item \textbf{Fast R-CNN：} 共享整图卷积特征，候选区取 RoI 特征。
+\item \textbf{Faster R-CNN：} 再用共享特征的 RPN 产生候选。
+\item YOLO 属单阶段检测；Mask R-CNN 在两阶段检测框架上加 mask 分支。不能把“小目标一定更好”等判断当作无条件架构定律。
+\end{itemize}
+\textbf{范围待核：} Revision 保留这些主题，但 11-20 晚间纪要称分割/Region Proposal 不考。本页不是完整检测/分割讲义。\par
+\subhead{navy}{积分图 · 四角查表}
+采用行列索引，从 1 开始，零行/零列前缀置 0：\par
+\[
+S(r,c)=\sum_{i\le r,j\le c}I(i,j).
+\]
+\[
+\begin{aligned}
+S(r,c)={}&I(r,c)+S(r-1,c)\\
+&+S(r,c-1)-S(r-1,c-1).
+\end{aligned}
+\]
+闭区间矩形 $[r_1,r_2]\times[c_1,c_2]$ 的和：\par
+\[
+\begin{aligned}
+Q={}&S(r_2,c_2)-S(r_1-1,c_2)\\
+&-S(r_2,c_1-1)+S(r_1-1,c_1-1).
+\end{aligned}
+\]
+\quicklabel{算例}例：$I=\left[\begin{smallmatrix}1&2\\3&4\end{smallmatrix}\right]$，$S=\left[\begin{smallmatrix}1&3\\4&10\end{smallmatrix}\right]$，第二列和为 $10-4=6$。\par
+\subhead{navy}{Cascade · 历史题最低入口}
+\quicklabel{级联}早期阶段用便宜特征快速排除大量负样本，并尽量保留正样本；越后越精细。\par
+\quicklabel{概率}若各阶段条件检测率为 $d_i$、假阳性率为 $f_i$，整个级联为条件概率连乘：\par
+\[
+D=\prod_i d_i,\qquad F=\prod_i f_i.
+\]
+\quicklabel{召回}阶段不可过早丢正样本；一旦被拒，后面阶段无法补回。\par
+\quicklabel{未收入}训练、特征设计及具体阈值未完整收入。\par
+\subhead{navy}{本轮补齐与余项}
+\quicklabel{已补}完整多层 MLP 反传、BN 导数、卷积/池化梯度入口；MLP/CNN/RNN/LSTM/Transformer 和 CNN 家族辨析；两套历史海报题、单目尺度条件与三个几何证明；Week13 两张专题卡见后。\par
+\quicklabel{未穷尽}全讲义逐页原图与全部证明、Tutorial/Assignment/Quiz 逐题答案、检测系统训练细节。考场主要查阅用本稿，遇到未覆盖的特殊构型仍需原资料。\par
+\quicklabel{维护}先有基础材料，再按练习局部更新；不等待用户学完整课。练习可从待答多选 Q1 继续，材料存在不等于已掌握。\par
+源稿在学习笔记，由 build.py 生成；旧原件在开卷材料/往届材料，历次 ZIP 备份在排版目录。\par
+\cardtitle{待核专题 F · CLIP / Image–Text}
+\phantomsection\label{card16}
+\pdfbookmark[0]{待核专题 F · CLIP / Image–Text}{bookmark16}
+{\sourcefont\color{rulegray} 来源：Week13/CLIP p8–16、24–34；Radford et al. (ICML 2021) §2、Fig.1/3 核对损失及编码器。\textbf{考试范围待确认}。\par}
+\subhead{navy}{双编码器与对比学习}
+\quicklabel{流程}图像 → image encoder → 投影/归一化向量 $v_i$；文本 → text encoder → 投影/归一化向量 $t_j$。两个模态映射到同一维度 $d$。\par
+\quicklabel{矩阵}batch 有 $N$ 对图文，单位范数特征组成 $V,T\in\mathbb R^{N\times d}$；两两相似度是 $N\times N$ 矩阵：\par
+\[
+S_{ij}=v_i^Tt_j/\tau,\qquad S=VT^T/\tau,\quad \tau>0.
+\]
+\quicklabel{目标}对角线是配对正例；每行其余 $N-1$ 个文本为图像的 batch 内负例，每列同理。相似度矩阵本身不须等于单位矩阵。\par
+\[
+\begin{aligned}
+L_{I\to T}&=-\frac1N\sum_i\log\frac{e^{S_{ii}}}{\sum_j e^{S_{ij}}},\\
+L_{T\to I}&=-\frac1N\sum_i\log\frac{e^{S_{ii}}}{\sum_j e^{S_{ji}}},\\
+L&=(L_{I\to T}+L_{T\to I})/2.
+\end{aligned}
+\]
+\quicklabel{纠错}CLIP p14 配图写出二分类 BCE 的一般式；原始 CLIP 对每行/列做 softmax 多分类交叉熵，应用上式，不能把每格独立当成二分类。\par
+\subhead{navy}{Zero-shot · 考场说明顺序}
+\begin{enumerate}[start=1]
+\item 为候选类别 $c$ 写提示词，如 “a photo of a \{class\}”。
+\item 编码各类别文本得到单位向量 $t_c$；图像编码为 $v$。
+\item 算 $v^Tt_c/\tau$，取最大者；需分布时对候选类别做 softmax。
+\end{enumerate}
+\quicklabel{算例}设归一化图像向量 $v=(0.8,0.6)$，两个文本向量为 $(1,0)$、$(0,1)$，相似度为 0.8、0.6；选择第一个类别。\par
+\quicklabel{Zero-shot 含义}目标任务上不用带标签样本训练分类器，不等于预训练从未见过相关概念。提示词与候选类别改变结果；softmax 数值不是无条件校准的可信概率。\par
+\subhead{navy}{Encoder · 避免被示意图误导}
+\quicklabel{原始 CLIP}图像编码器研究了改进 ResNet 与 ViT；文本编码器是使用因果 mask 的 Transformer，取 EOS 表示并线性投影。课件引用 BERT 图解释 Transformer，不等于原始 CLIP 文本端直接用 BERT/MLM。\par
+\quicklabel{ViT 入口}图像切 $P\times P$ patches，经线性投影加位置编码，送 Transformer。整除时 patch 数 $HW/P^2$；额外 CLS token 是否存在依架构。分辨率提高会增加 token 和 attention 开销。\par
+\quicklabel{应用与边界}可做图文检索、开放词表分类；检索是比较嵌入，不是自动生成像素或完整文本描述。CLIP 本身不是 Diffusion 去噪器。\par
+\cardtitle{待核专题 G · Diffusion / Flow / Video}
+\phantomsection\label{card17}
+\pdfbookmark[0]{待核专题 G · Diffusion / Flow / Video}{bookmark17}
+{\sourcefont\color{rulegray} 来源：Week13/Video Generation with Diffusion p5–8、11–20、23–38、41–54；DDPM 原论文 Eq.2/4/11/14 核对。\textbf{考试范围待确认}。DDPM 的 $x_0$ 是数据；后半的 Flow $X_0$ 是噪声，两套时间约定不同。\par}
+\subhead{navy}{DDPM · 前向加噪}
+\quicklabel{记号}固定噪声日程 $0<\beta_t<1$，$\alpha_t=1-\beta_t$，$\bar\alpha_t=\prod_{s=1}^t\alpha_s$。\par
+\[
+q(x_t|x_{t-1})=\mathcal N(\sqrt{\alpha_t}x_{t-1},\beta_tI),
+\]
+\[
+x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\,\epsilon,\quad\epsilon\sim\mathcal N(0,I).
+\]
+\quicklabel{直觉}前向逐步降低信号、增加噪声；可直接抽任意 $t$ 的 $x_t$，训练不必真的依次走完前 $t$ 步。固定日程的前向无需训练；$\bar\alpha_T$ 接近 0 时，末端近似标准高斯。\par
+\quicklabel{合并推导}独立高斯噪声线性组合仍高斯，方差递推为 $v_t=\alpha_tv_{t-1}+\beta_t$，$v_0=0$，所以 $v_t=1-\bar\alpha_t$。\par
+\quicklabel{勘误}p12 最后一行有把标准差写入协方差的混淆；本稿 $\mathcal N(\mu,\Sigma)$ 第二项始终是协方差，故为 $(1-\bar\alpha_t)I$。\par
+\subhead{navy}{DDPM · 训练与反向采样}
+\quicklabel{训练}抽 $x_0,t,\epsilon$ → 生成 $x_t$ → 网络预测噪声 → MSE 更新：\par
+\[
+L_{\rm simple}=\mathbb E_{x_0,t,\epsilon}\|\epsilon-\epsilon_\theta(x_t,t)\|^2.
+\]
+\quicklabel{反向均值}常用噪声预测参数化：\par
+\[
+\mu_\theta(x_t,t)=\frac1{\sqrt{\alpha_t}}
+\left(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon_\theta(x_t,t)\right).
+\]
+\[
+x_{t-1}=\mu_\theta(x_t,t)+\sigma_t z,\quad z\sim\mathcal N(0,I).
+\]
+\quicklabel{推理}从 $x_T\sim\mathcal N(0,I)$ 开始按 $t=T,\ldots,1$ 迭代；最后一步通常不再加随机噪声。$\sigma_t$ 的选择依参数化；训练抽一个随机时刻不等于推理只去噪一次。\par
+\quicklabel{数据估计}由预测噪声可换算干净样本估计：\par
+\[
+\hat x_0=\frac{x_t-\sqrt{1-\bar\alpha_t}\,\epsilon_\theta(x_t,t)}{\sqrt{\bar\alpha_t}}.
+\]
+\subhead{navy}{已知干净图时的高斯后验}
+\quicklabel{区别}$q(x_{t-1}|x_t,x_0)$ 可算；生成时未知 $x_0$，才要学 $p_\theta(x_{t-1}|x_t)$。Bayes：$q(x_{t-1}|x_t,x_0)\propto q(x_t|x_{t-1})q(x_{t-1}|x_0)$。\par
+\[
+\tilde\beta_t=\frac{1-\bar\alpha_{t-1}}{1-\bar\alpha_t}\beta_t,
+\]
+\[
+\begin{aligned}
+\tilde\mu_t={}&\frac{\sqrt{\bar\alpha_{t-1}}\beta_t}{1-\bar\alpha_t}x_0\\
+&+\frac{\sqrt{\alpha_t}(1-\bar\alpha_{t-1})}{1-\bar\alpha_t}x_t.
+\end{aligned}
+\]
+\quicklabel{推导入口}展开两高斯指数中的 $\|x_t-\sqrt{\alpha_t}x_{t-1}\|^2/\beta_t$ 与 $\|x_{t-1}-\sqrt{\bar\alpha_{t-1}}x_0\|^2/(1-\bar\alpha_{t-1})$，合并二次/一次项配方。\par
+\quicklabel{系数自检}精度 $A=\alpha_t/\beta_t+1/(1-\bar\alpha_{t-1})$；$\tilde\beta_t=1/A$，均值为精度倒数乘两个一次项系数之和。$t=1$ 的后验退化到已知 $x_0$。\par
+\subhead{navy}{Movie Gen · Flow Matching 不是同一目标}
+\quicklabel{时间}按课件，$X_0$ 是噪声、$X_1$ 是数据；保留微小终端噪声 $\sigma_{\min}$ 的条件路径：\par
+\[
+X_t=tX_1+[1-(1-\sigma_{\min})t]X_0,
+\]
+\[
+V_t=\frac{dX_t}{dt}=X_1-(1-\sigma_{\min})X_0.
+\]
+\quicklabel{目标}文本条件为 $P$，网络 $u_\theta$ 学速度：\par
+\[
+L_{\rm FM}=\mathbb E\|u_\theta(X_t,P,t)-V_t\|^2,\quad
+\frac{dX_t}{dt}=u_\theta(X_t,P,t).
+\]
+\quicklabel{生成}从噪声用 ODE 求解器沿学习的速度场走向数据；$\sigma_{\min}>0$ 时条件路径终点实际为 $X_1+\sigma_{\min}X_0$，近似数据。DDPM 噪声目标与 FM 速度目标不要混写。\par
+\subhead{navy}{视频系统 · 对比与流程}
+\quicklabel{更难的原因}逐帧清楚还不够，还需身份、背景、物体与相机运动的时间一致性；独立生成每帧容易闪烁，长视频与高分辨率增加 token、显存和成本。\par
+\quicklabel{两路线}图像模型加 temporal modules：复用图像预训练；时空 latent patches＋Transformer：联合建模空间时间，但长序列成本高。\par
+\quicklabel{主流程}文本编码作条件；视频经 TAE 压缩为空间时间 latent；patch/token → 条件 Transformer 学去噪/速度场；生成 latent 再由 TAE 解码为视频。TAE 负责压缩，不等于 CLIP 的对比编码器。\par
+\quicklabel{TAE 补充}p31 对异常 latent 增加惩罚以减轻解码斑点；p32 temporal tiling 分块编解码以降低峰值显存。二者分别处理数值/重建质量与内存问题。\par
+\quicklabel{训练路线}p33–35：先图像预训练，再图像/视频联合训练，之后提高质量/分辨率并微调。训练数据质量、时序建模与目标设计共同影响结果；不把课件的单次速度数字当通用性能。\par
+\quicklabel{四类任务}文本到视频：按描述生成；个性化：参考图保身份；指令编辑：输入视频＋编辑指令；video-to-audio：按画面与文字生成音效/音乐，并处理分块音频衔接。\par
+\quicklabel{个性化三阶段}identity injection → long-video consistency → 用同人不同视频的 cross-paired data 改善自然度与 copy-paste。参考图编码与文本条件拼接，冻结/可训模块按结构区分。\par
+\quicklabel{编辑三阶段}单帧图像编辑训练 → 多帧合成训练 → backtranslation。后者从编辑后视频构造“还原”指令，以原视频作监督目标；不是只做字面语言翻译。\par
+\quicklabel{评估}分别看文本对齐、运动、真实感/美感、总体质量与时间一致性；音频另看听感及音画/文本对齐。单张画面好看不能证明整段物理与时序合理。\par
+\cardtitle{覆盖核对 · 如何判断“全不全”}
+\phantomsection\label{card18}
+\pdfbookmark[0]{覆盖核对 · 如何判断“全不全”}{bookmark18}
+\quicklabel{边界}13 段均有查阅入口，不代表穷尽全部细节；71 行对应与余项见学习笔记中的覆盖核对稿。\par
+\begingroup\tablefont\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.08}
+\arrayrulecolor{tableline}\setlength{\arrayrulewidth}{0.3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{29mm}|>{\raggedright\arraybackslash}p{18mm}|>{\raggedright\arraybackslash}p{33mm}}
+\rowcolor{tagfill}\textbf{Revision 段} & \textbf{本版入口} & \textbf{覆盖程度} \\ \noalign{\color{tableline}\hrule height 0.45pt}
+Filtering p2–14 & 卡 2、补卡 A & 基础公式、性质、中值与边界 \\ \noalign{\color{tableline}\hrule height 0.45pt}
+Edges p15–24 & 卡 2 & Sobel、导数、LoG、Canny \\ \noalign{\color{tableline}\hrule height 0.45pt}
+Sampling p25–27 & 卡 2、5、补卡 A & Nyquist、金字塔、插值 \\ \noalign{\color{tableline}\hrule height 0.45pt}
+Color/Texture p28–35 & 卡 3、补卡 A & LBP、共生、直方图、filter bank \\ \noalign{\color{tableline}\hrule height 0.45pt}
+CNN p36–44 & 卡 4、补卡 B/D & 尺寸/参数/RF；反传见补卡D \\ \noalign{\color{tableline}\hrule height 0.45pt}
+Segmentation p45–52 & 附录 & 简表；范围冲突待核 \\ \noalign{\color{tableline}\hrule height 0.45pt}
+Corners/Blobs p53–64 & 卡 1、5 & Harris 与多尺度极值 \\ \noalign{\color{tableline}\hrule height 0.45pt}
+SIFT p65–73 & 卡 5 & 流程、描述子、不变性条件 \\ \noalign{\color{tableline}\hrule height 0.45pt}
+BoW p74–82 & 卡 5、补卡 A & TF-IDF、倒排、空间金字塔 \\ \noalign{\color{tableline}\hrule height 0.45pt}
+Transform p83–92 & 卡 6、补卡 B & DOF、DLT、线/无穷远点 \\ \noalign{\color{tableline}\hrule height 0.45pt}
+Camera p93–103 & 卡 7、补卡 B & 投影、内外参、中心/消失点 \\ \noalign{\color{tableline}\hrule height 0.45pt}
+Stereo/SfM p104–112 & 卡 8、补卡 C & E/F、校正、八点法、BA \\ \noalign{\color{tableline}\hrule height 0.45pt}
+Flow p113–120 & 卡 9 & LK、迭代、仿射运动/光照 \\ \noalign{\color{tableline}\hrule height 0.45pt}
+\end{tabular}\endgroup
+\end{multicols*}\end{document}

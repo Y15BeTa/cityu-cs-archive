@@ -1,0 +1,18 @@
+{
+  "changed_ppt_entries": [
+    "ppt/notesSlides/notesSlide4.xml",
+    "ppt/notesSlides/notesSlide8.xml",
+    "ppt/media/image6.png",
+    "ppt/notesSlides/notesSlide11.xml",
+    "ppt/slides/slide12.xml"
+  ],
+  "audio_unchanged": 12,
+  "all_timing_unchanged": true,
+  "report_pages": 6,
+  "user_native_playback": "confirmed all slides and page switching before cosmetic polish",
+  "files": {
+    "report/main.tex": "a3782f1d1c8bc31ccf57d0c32ac79d59f0930cb86419041134e2c9437374ddd0",
+    "report/main.pdf": "0c2c08a29f19a6dc851e2c16efb1bf6793f0ef9804e2a290334b653847e5025d",
+    "slides/CS5187_Project_YuXXXX_Playback_v2.pptx": "09ebb60c954181fd3eee0215a4ff5d13a096c1c5e72dbefabbdb8d632fb5ebe5"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "checked_queries": 46,
+  "global_hits": 339,
+  "regional_hits": 364,
+  "false_positives": 104,
+  "Q36_labels_already_correct": true,
+  "labels_changed": false,
+  "Q3_query_boxes": 2,
+  "ppt_changed_parts": [
+    "ppt/notesSlides/notesSlide11.xml"
+  ],
+  "all_slide_xml_and_media_unchanged": true
+}

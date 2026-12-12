@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-22",
+  "files": {
+    "report/main.tex": "2b5f860c2b9b6fef200fd3e54b3f3674f90d516471065970513b474746ebb3f0",
+    "report/main.pdf": "4a61375e56369db9b390348652c93b80fb41410b24ea1556b4c3af1c91493c55",
+    "report/main.log": "72749e3694fffa7c6269c22791ea2045e67e6e77258530296c68c52e8f11dad2",
+    "slides/CS5187_Project_YuXXXX_Playback_v2.pptx": "db084affd556299685a97b95ff87f20d0247344f2834b9c17b31ea67317701ce"
+  },
+  "pdf_pages": 6,
+  "slides": 12,
+  "audio_unchanged": 12,
+  "timing_unchanged": 12,
+  "submitted": false
+}

@@ -1,0 +1,525 @@
+PAGE 1
+CS 5187: Vision and Image Cheat Sheet December 12, 2025
+Lecture 1.1: Introduction
+Typical CV Problems.➀Segmentation Boundary detection,Clustering(vector
+quantization, Lloyd alg., GPCA)➁Recognition➂Object / feature tracking➃3D
+reconstruction➄Structure from Motion.
+Why CV difficult?Viewpoint variation, Illumination (light change), Scale,
+Intra-class variation, Motion, Background clutter, Occlusion (Covered by ...)
+Lecture 1.2: Image Filtering
+Grayscale image.➀func.f:R 2 7→R, gives intensity at(x,y)➁Digital image:
+grid of intensity values (0=black), discrete (sampled, quantized) version off.
+Filters.➀Filtering:form a new image whose pixel values are a function of the
+pixel values in input image➁Why:get useful information + enhance image➂
+Problem:restoration (denoising, deblurring), compression, locating structural
+features, computing field properties.
+Linear filtering.➀Cross-correlation:replace each pixel by a linear combination
+of its neighbors (using kernel / mask / filterH):
+G[i,j] =
+k
+∑
+u=−k
+k
+∑
+v=−k
+H[u,v]F[i+u,j+v]⇔G=H⊗F(1)
+➁Convolution:
+G[i,j] =
+k
+∑
+u=−k
+k
+∑
+v=−k
+H[u,v]F[i−u,j−v]⇔G=H∗F(2)
+commutative:−F∗G=G∗F, associative:−F∗(G∗I) = (F∗G)∗I.
+➂Examples:identical:
+
+
+0 0 0
+0 1 0
+0 0 0
+
+, left shifted:
+
+
+0 0 0
+1 0 0
+0 0 0
+
+, blur / mean filter
+(suppresses high-frequency signal): 19
+
+
+1 1 1
+1 1 1
+1 1 1
+
+, sharpening:
+
+
+0 0 0
+0 2 0
+0 0 0
+
+ −
+1
+9
+
+
+1 1 1
+1 1 1
+1 1 1
+
+ ➃Gaussian kernel: G(x,y) = 12πσ2 e− x2+y22σ2 ,σ↑ →blur↑, low-pass
+filter, removes high-frequency components,G1 ∗G 2 =G 3.➄Sharpening:detail
+= origin - blurred / smoothed, sharpened = origin +α×detail.
+Lecture 1.3: Edge Detection Part 1
+Edge detection.➀Goal:identify visual changes (discontinuities) in an image.
+➁Intuitively, semantic information is encoded in edges.➂Characterizing:edge
+is a place of big change in the image intensity function.
+Edge detection = differentiate a digital imageF[x,y].➀reconstructa continu-
+ous image.➁finite difference / discrete derivative: ∂f∂x [x,y]≈F[x+1,y]−F[x,y]
+∂f
+∂x :H x =
+
+
+0 0 0
+1−1 0
+0 0 0
+
+ ∂f
+∂y :H y =
+
+
+0 0 0
+0−1 0
+0 1 0
+
+ (3)
+Edge strength:∥∇f∥=
+q
+( ∂f∂x )2 + (∂f∂y )2,∇f= h ∂f∂x , ∂f∂y i ,∇ 2 f= ∂2 f∂x2 + ∂2 f∂y2 ,
+gradient direction: tan−1
+ ∂f
+∂y / ∂f∂x .
+Lecture 1.3: Edge Detection Part 2
+Noisy image.➀Problem:gradient will be noisy➁Smooth: f→f∗h→ ddx (f∗
+h) =f∗ ddx h, wherehis a gaussian kernel→the edge is thepeakof ddx (f∗h).
+1D Gaussian:G σ(x) = 1√2πσ e− x22σ2 ,G ′σ(x) = ddx Gσ(x) =− 1σ  xσ  Gσ(x)
+2D Gaussian:h σ(u,v) = 12πσ2 e− u2+v22σ2
+Sobel operator.approximation of derivative of Gaussian
+Sx = 18
+
+
+−1 0 1
+−2 0 2
+−1 0 1
+
+ Sy = 18
+
+
+1 2 1
+0 0 0
+−1−2−1
+
+ (1)
+where 18 is to get right gradient magnitude, make no impact on edge detection.
+Laplacian of Gaussian (LoG).➀ ∂2∂x2 (h∗f) = ( ∂2∂x2 h)∗f→edge is thezero-
+crossingsof( ∂2∂x2 h)∗f➁LoG using:positive "+" on one side, negative "-" onthe other side, zero just at the edge.
+Good edge detector.➀good detection:find all real edges, ignoring noise or other
+artifacts➁good localization:detected edges must be as close as possible to the
+true edges + return one point only for each true edge point.
+Canny edge detector.➀Filtering:use derivative of Gaussian➁Find:magni-
+tude and orientation of gradient➂Non-maximum suppression:check if pixel is
+local maximum along gradient direction for thinning➃Hysteresis thresholding
+and Linking:define low (α) and high (β) thresholds to start edge curves and the
+low threshold to continue them (noise<α<weak edge<β<strong edge)
+→Linking:continue weak edges only when they are between strong edges.
+Canny Characteristics.➀largeσfo Gaussian→detects large scale edges,
+smallσ→detects fine features➁the most widely used edge operator➂gives
+single-pixel-wide images with good continuation between adjacent pixels➃
+very sensitive to parameters, need to be adjusted for different applications.
+Lecture 2.1: Image Sampling and Resizing
+No exam about this subsection.
+Lecture 2.2: Color and T exture Part 1
+Color spaces.➀RGB:standard for cameras, 0∼255, normalizedr= RR+G+B
+➁HSI / HSV:hue (0∼2π), saturation (0∼1), intensity / value (0∼1)➂YIQ:
+color TVs, Y is intensity· · ·
+Color histogram.➀gray histogram H: H[i]gives the count of pixels with gray
+tonei➁normalized histogram P: P[i]is the percentage of pixels with gray tone
+i➂property:1. fast and easy to compute 2. invariant to 2D rotation (✕3D/dis-
+tance) 3. size can easily normalize→compare different image histograms 4.
+match color histograms for database query & classification 5. no spatial info
+Make color histogram.➀Options:1. single histogram for 3D color vectors
+2. 3 scalar histograms (✕)➁opponent encoding: wb=R+G+B(lightness
+/ white-black),rg=R−G(red-green),by=2B−R−G(blue-yellow)
+➂histograms:8×16×16=2048➃match score:normalized intersection
+Match(h I,h M) = ∑ min(h I [j],h M[j])∑ hM[j] ➄Multi-scale spatial color representation:di-
+vide image intoN×Ngrids→compute color histogram for each grid→
+concatenate all the histograms across grids as a feature vector.
+Lecture 2.2: Color and T exture Part 2
+Texture.➀def:description of the spatial arrangement of color/intensities in
+(selected region of) image➁structural approach:a set of texels in some regular
+or repeated pattern
+Statistical texture.➀case:1. segmenting out texels is difficult or impossible
+in natural images 2. numeric quantities or statistics that describe a texture
+can be computed from the gray tones (or colors) alone 3. less intuitive but
+computationally efficient 4. can be used for classification and segmentation
+Statistical texture measures.➀Edge-based:1. edgeness per unit area (mea-
+sure of texture richness)F=|{p|gradient magnitude(p)⩾threshold}|/N
+2. edge magnitude and direction histograms (measure of texture uniqueness)
+F= (H magnitude,H direction)➁local binary pattern (LBP):for each pixelp, create
+an 8-bit numberb 1, . . . ,b8 whereb i =0 if neighbori⩽pand 1 otherwise,
+LBP(N c) =∑P−1p=0 s(N p −N c)·2 p, whereN c,N p are center and neighbor pixel,
+rradius,s(·)is Sign function.
+Co-occurrence Matrix Features.➀co-occurrence matrix:2D arrayCwhere each
+position represents a possible image value,C d(i,j)indicates times of valuei
+co-occurring withjin a particular spatial relationship / distanced= (∆ x,∆ y)
+➁normalized co-. . .N d:each value is divided by the sum of all the values ofC d
+Filter banks.➀4 Gaussian filters withσ={1,
+√
+2, 2, 2
+√
+2}➁8LOGwith
+σ={1,
+√
+2, 2, 2
+√
+2, 4, 3
+√
+2, 6, 6
+√
+2, 12}➂18x-directionalfirstderivation of
+Gaussian filters withσ x =σ,σ y =3σwithσ={1,
+√
+2, 2}and 6 rotation
+orientationsθ={0, π6 , π3 , π2 , 2π3 , 5π6 }➃18x-directionalsecondderivation of . . .
+Lecture 3: Deep Learning
+Linear methods.PCA, LDA, LR,y=Wx,y=f(Wx).
+Neural networks / MLP .limitation: anNN / MLPcan only have at most 4 layers
+Kernel methods.➀enjoy low computation complexity of linear methods and
+nonlinear representation capability➁limitation:can’t cope with large dataset
+Deep learning.· · ·
+Lecture 4:Image Segmentation + Object Detection + Object Recognition
+Why context is important?➀can be treated as prior probability➁to “guess”
+small / blurry objects based on a prior➂narrows down the search space.
+Semantic segmentation.➀goal:label each pixel in the image with a category
+label➁general method:design network as a bunch of convolutional layers, with
+downsampling (pooling, strided convolution) and upsampling insideCNN.
+Object detection as regression.➀problem:each image needs a different num-
+ber of outputs➁sliding window:apply aCNNto many different crops of image
+then classify each crop as object or background→problem:huge number of
+locations and scales, very computationally expensive➂region proposals:find
+image regions that are likely to contain objects
+R-CNN.1. extract region proposals (∼2k) / crop 2. scale to fixed size 3. for-
+ward propagate / extract features by differentCNNs4. object proposal refine-
+ment by linear reg onCNNfeatures.Fast R-CNN.1. forward image through
+oneCNN2. extract region of interest (Rols) from proposal method (Rol Polling
+layer) 3. classify.Faster R-CNN.➀idea: CNNdo proposals➁method:insert
+Region Proposal Network (RPN) to predict proposals from features
+YOLO (You Only Look Once).➀idea:treat detection as regression problem,
+rather than classification➁steps:1. divide image into a grid of sizeS×S
+2. each grid predictsBbounding boxes and their confidence scores, while
+also predicting class probabilities 3. non-maximum suppression to remove
+duplicate boxes.
+PAGE 2
+Lecture 5.1: Harris Corner Detection
+Motivation.➀panorama stitching:combine images, 1. detect points of interest
+2. extract features 3. match features 4. align images➁image matching➂
+feature matching➃motion tracking➄3D reconstruction➅robot navigation.
+Invariant local features.features that are invariant to transformations➀ge-
+ometric invariance:translation, rotation, scale➁photometric invariance:bright-
+ness, exposure➂Advantage:1.locality:robust to occlusion and clutter 2.quan-
+tity:hundreds or thousands in a single image 3.distinctiveness:can differen-
+tiate a large database of objects 4.efficiency:real-time performance achievable
+➃main components:1.detection:identify points of interest 2.description:: ex-
+tract vector feature descriptor surrounding each point of interest 3.matching:
+determine correspondence between descriptors in two views.
+Local measures of uniqueness.➀motivation:good feature is "unique"➁flat
+region:no change in all directions➂edge:no change along the edge direction
+➃corner:significant change in all directions.
+Harris corner detection.➀Sum of the squared differences (SSD)(with widowW):
+E(u,v) = ∑
+(x,y)∈W
+[I(x+u,y+v)−I(x,y)] 2. (4)
+➁small motion assumption:Taylor expansion:I(x+u,y+v)≈I(x,y) + ∂I∂x u+
+∂I
+∂y v≈I(x,y) +
+
+Ix Iy
+ u
+v
+
+⇒➂SSD error: E(u,v)≈ ∑(x,y)∈W
+
+Ixu+I yv
+2 =
+
+u v
+
+H
+
+u
+v
+
+=Au 2 +2Buv+Cv 2,A= ∑(x,y)∈W I2x,B= ∑(x,y)∈W Ix Iy,C=
+∑(x,y)∈W I2y,H=
+
+A B
+B C
+
+isHarris operator➃E(u,v)is locally approximated
+as a quadratic function of displacement(u,v)➄example:1. horizontal edge
+Ix =0,H=
+
+0 0
+0C
+
+2. vertical edgeI y =0,H=
+
+A0
+0 0
+
+➅practice: H=
+∑(x,y)∈W wx,y
+ I2x Ix Iy
+Ix Iy I2y
+
+wherewbased on its distance from center pixel.
+Eigenvalues ofH.➀edge:λ 1 ≫λ 2 /λ 1 ≪λ 2 ⇔R=λ 1λ2 −k(λ 1 +λ 2)2
+is large➁corner:λ 1 ∼λ 2, are large⇔Ris negative with large magnitude
+(R≪0)➂flat:λ 1 ∼λ 2, but small⇔Ris small (R≈0)➃Harris response
+calculation:isRandk∈[0.04, 0.06].
+Harris operator variant.λ min ≈f= λ1λ2(λ1+λ2) = det(H)tr(H) .
+Corner detection summary.➀compute gradient at each point;➁createH
+(with Gaussian filter)➂compute eigenvalues➃findλ min >threshold➄
+choose points whereλ min is a local maximum as features.
+Parameters of Harris Corner Detection.threshold (✓) window size (✓)σfor
+Gaussian filter (✓) value of(u,v)(✕).
+Lecture 5.2: Harris Corner Detection
+Harris Invariance property.➀translation:because derivatives are shift-
+invariant➁rotation➂affine intensity change: I←aI+b, because derivatives
+are invariant toI+band maximum is invariant toaI.➃scaling:not invariant
+to scaling.
+Scale invariant detection.➀idea:find scale that gives local maximum offin
+both position and scale➁definition of f :1. Harris 2.Laplacian of Gaussian (LoG)
+∇2g= ∂2g∂x2 + ∂2g∂y2 ➂implementation:variable window + fixed figure→fixed
+windowW+ Gaussian pyramid (variant figure).
+Blob detector.➀find maxima and minima ofLoGoperator in space and scale
+➁find local maxima in position-scale space with Gaussian Blurringg(x,y) =
+1
+2πσ2 e− x2+y22σ2 with different scaleσand position list(x,y,σ).
+How to match good points?answer:come up with a descriptor for each point,
+find similar descriptors between the two images using likeSIFTand matching
+square windows around the point.
+Lecture 6.1: Scale Invariant Feature T ransform (SIFT)
+DoG.Difference of Gaussiansto approxLoG,σ∆ 2G= ∂G∂σ = G(x,y,kσ)−G(x,y,σ)kσ−σ ⇒
+G(x,y,kσ)−G(x,y,σ)≈(k−1)σ 2∆2G, typicallyσ=1.6,k= √2.
+SIFT.➀building scale space:Gaussian blurs of differentk→DoG➁peak detec-
+tion:find a peak in the scale space to localize a key point, i.e. compare pixel
+xin current (8 pixels) and adjacent (2×9=18) scales, selectxifx⩾/⩽
+all 26 pixels➂orientation assignment:1. compute the gradient magnitude and
+direction of each pixel at the scale of the keypoint
+m(x,y) =
+p
+(L(x+1,y)−L(x−1,y)) 2 + (L(x,y+1)−L(x,y−1)) 2
+θ(x,y) =tan −1((L(x,y+1)−L(x,y−1))/(L(x+1,y)−L(x−1,y))),
+whereL(x,y,σ) =G(x,y,σ)∗I(x,y). 2. construct anorientation histogram
+to assign an orientation to the key point➃SIFT / key point descriptor:1. divide
+16×16 window into 4×4 grid of cells, each cell contains 4×4=16 pixels
+2. compute an orientation histogram (8 bins) for each cell (weighted by the
+gradient magnitude) 3. get 16(cells)×8(bins) =128 dimensional descriptor.
+Feature matching for featuresI 1,I 2.➀idea:1. define distance function that
+compares two descriptors 2. test all the features inI2, find the one with min dis-
+tance➁distance:1.L 2 /SSD:∥f 1 −f 2∥2, but can give good scores to ambigu-
+ous (incorrect) matches; 2. ratio distance ∥f 1−f 2∥2∥f 1−f ′2∥2 wheref 2 is bestSSDmatch
+tof 1 inI 2 andf ′2 is 2nd best, can give small values to ambiguous matches.
+Lecture 6.2: Bag-of-Words Feature
+➀Motivation:brute force approach is computational consuming (using geo-
+metric transformation and lighting adjustment for the whole image)➁Idea:
+use global similarity measure instead of pixel-level or feature-point matching
+Bag of Words (BoW).➀extract features:like patches/blobs, basic patterns from
+a set of images➁learn visual vocabulary:useK-means(Lloyd) to learnKclusters,
+centers are Visual Words➂quantization:map each blob to a visual word in
+the visual vocabulary according to distance➃frequency histogram:represent
+images by frequencies of visual words.
+Weighting.➀Idea:some visual words are more discriminative than others
+(but "and, or, is" are not)➁TF (Term Frequency):just histogram values (✕)
+➂IDF (Inverse Document Frequency): IDF j =log #document#documents includej ➃TF-IDF:
+Histogram bin value = TF×IDF.
+Inverted file.➀motivation:dictionary is very large thus histogram of a single
+image is sparse➁idea:instead of storing "images→word list", store "words
+→image list".
+Spatial pyramid.➀problem of BoW:disregards the spatial layout of visual
+words➁solution:compute a histogram in each spatial region
+Lecture 7.1: Geometric T ransformations Part 1
+Image warping.➀image filtering:change the brightness of an imageg(x) =
+h(f(x))➁image warping:change position of each point in an imageg(x) =
+f(h(x))➂forward warping:calculate new position(x ′,y ′) =T(x,y)for every
+(x,y)→fill colorg(x ′,y ′) =f(x,y)➃problem of forward:can result in holes➄
+inverse warping:calculate source position(x,y) =T −1(x′,y ′)for every(x ′,y ′)
+→fill colorg(x ′,y ′) =f(x,y)➅interpolation:use interpolation to generate a
+continuous image from a discrete image when(x,y)is not on a grid.
+Parametric (global) warping.➀transformation: Tis a coordinate-changing ma-
+chinep ′ =T(p)➁global:same for any pointp+ described by a few parameters
+Lecture 7.1: Geometric T ransformations Part 2
+Linear transformation.➀p ′ =Tp,
+
+x′
+y′
+
+=
+
+a b
+c d
+ 
+x
+y
+
+➁rotationθ: T=
+
+cosθ−sinθ
+sinθcosθ
+
+➂mirror:about y-axis (x ′ =−x):
+
+−1 0
+0 1
+
+, abouty=x:
+
+0 1
+1 0
+
+➃scale:
+
+sx 0
+0s y
+
+➄translation x ′ =x+t:✕because it is addition but
+not linear multiplication.
+Homogeneous coordinates.➀idea:add one more coordinate to unified han-
+dling of translation and linear transformation(x,y)⇔(x,y, 1)➁converting:
+(x,y,w)⇔(x/w,y/w)➂translation:
+
+
+x′
+y′
+1
+
+ =
+
+
+1 0t x
+0 1t y
+0 0 1
+
+
+
+
+x
+y
+1
+
+ =
+
+
+x+t x
+y+t y
+1
+
+.
+Affine transformation.➀def:any transformation with last row[0, 0, 1]➁trans-
+late:
+
+
+1 0t x
+0 1t y
+0 0 1
+
+
+
+
+x
+y
+1
+
+ ➂scale:
+
+
+sx 0 0
+0s y 0
+0 0 1
+
+
+
+
+x
+y
+1
+
+ ➃shear:
+
+
+1sh x 0
+shy 1 0
+0 0 1
+
+
+
+
+x
+y
+1
+
+
+➄2D in-plane rotation:
+
+
+cosθ−sinθ0
+sinθcosθ0
+0 0 1
+
+
+
+
+x
+y
+1
+
+.
+Projective Transformation / Homography.➀homography: H=
+
+
+a b c
+d e f
+g h1
+
+.
+Lecture 7.2: Image Alignment: Regression
+Image alignment problem.given a set of matches between images A and B,
+find transformTthat best "agrees" with the matches.
+Translation (simple case).➀mean displacement:(x t,y t) = ( 1n ∑ni=1(x′i −
+xi), 1n ∑ni=1(y′i −y i))➁overdetermined:2nequations fornpoints, 2 unknown.
+Least squares.➀residual: r xi (xt) = (xi +x t)−x ′i,r yi (yt) = (yi +y t)−y ′i ➁
+goal:minimize sum of squared residualsC(x t,y t) = ∑ni=1  rxi (xt)2 +r yi (yt)2
+⇔mean displacement➂matrix form:min||At−b|| 2 ⇒A TAt=A Tb⇒t= 
+ATA−1 ATb.
+Image alignment algorithm.➀compute image features for image A and B➁
+match features between A and B➂compute homography between A and B
+using least squares on set of matches.
+RANSAC.➀motivation:outlier problem➁alg:1. randomly choosessamples,
+typicallys= minimum sample size that lets you fit a model; 2. fit a model (e.g.,
+line) to those samples; 3. count number of inliers that approximately fit the
+model; 4. RepeatNtimes; 5. choose model that has the largest set of inliers.
+Lecture 8: Camera Model and Image Formation
+Pinhole camera model.➀idea:allow only a small amount of light to
+pass through to get an inverted image on the imaging plane➁math: r=
+(x,y,z),r ′ = (x′,y ′,z ′), r′f ′ = rz Similar Triangles Principle− − − − − − − − − − − − − − →x′f ′ = xz , y′f ′ = yz , where
+fis focal length,⇒p ′ = (x′,y ′) = (fxz ,f yz ).
+Lens.a lens focuses light onto the film: some objects are "in focus", other points
+project to a "circle of confusion" in the image.
+Camera parameters.➀coordinate system:1. World coordinate system 2. Cam-
+era coordinate system➁goal:project a point in world coordinates into camera
+Step 1, World→Camera.
