@@ -1,0 +1,165 @@
+
+<!--PRINT-COVER-START-->
+<section class="cover">
+  <div class="kicker">CITY UNIVERSITY OF HONG KONG · CS6382</div>
+  <h1>算法分析与博弈论<br>期末习题汇编</h1>
+  <div class="sub">题目册 · 按考试题型编次</div>
+  <div class="rule"></div>
+  <div class="meta">
+    2026/27 Semester A　·　期末考试 2026-12-19（周六）09:30–11:30<br>
+    题源：本期作业 A2／A3、In-class Exercise I–II、期中 Quiz、2025/26 期末卷、往年作业与 Tutorial、课堂讲义例题<br>
+    编制：2026-12-11　·　配套《答案册》另册
+  </div>
+  <div class="quote">本册只收博弈论部分。第 1–4 章（经典算法、近似算法、在线算法、随机算法）按教师 11-23 口述不考，未收录；算法题源另见《题型盘点》。</div>
+</section>
+<!--PRINT-COVER-END-->
+
+<h2 class="part"><span class="no">使用说明</span><span class="pname">怎么用这本册子</span></h2>
+
+<div class="note">
+<!--PRINT-NOTE-START-->
+<b>一、顺序就是考试顺序。</b>第一编合作博弈（6-7）约 20 分、第二编机制设计与匹配（8）约 20 分、第三编公平分配（10-11）约 20 分、第四编第 5 章基础。老师 11-23 口述「Shapley value, core, VCG 掌握好拿 50 不难」，答案册里标 ★ 的是这一档。<br>
+<b>二、先做题，再看答案。</b>本册不含解答。每题下方只有考点标签，不当提示；答案册按同一编号排列，含结论、关键步骤与「本地无官方解」的标注。<br>
+<b>三、每题都标了来源与分值。</b>来源写法：作业 A2 Q1(b) 指本期 Assignment 2 第 1 题 (b)；期中 B 指 2026-11-02 Quiz 的 B 题；2025/26 指往届期末卷；PPT 指课堂讲义例题（我已把叙述改成可做的题面，数字照原页）。<br>
+<b>四、编号 T1–T14。</b>T 是题型，不是章节；同一题型下按「本期 → 期中 → 期末 → 往年 → 讲义」排序，越靠前越像这次会出的。<br>
+<b>五、留白不是漏印。</b>证明题只给题面，草稿纸自己备；计算题的数字都可以手算，不需要计算器。
+</div>
+<!--PRINT-NOTE-END-->
+
+<h2 class="part"><span class="no">目录</span><span class="pname">题型与题量</span></h2>
+
+<div class="toc">
+  <div class="lvl1">第一编　合作博弈（6-7）</div>
+  <div class="lvl2">T1　单调性／超可加性／凸性／simple game／WVG 判定<span class="n">7 题</span></div>
+  <div class="lvl2">T2　Shapley 值计算<span class="n">5 题</span></div>
+  <div class="lvl2">T3　Core 的求解与判定<span class="n">6 题</span></div>
+  <div class="lvl2">T4　Core 的存在性：凸游戏与 simple game<span class="n">2 题</span></div>
+  <div class="lvl2">T5　ε-core／least core／strong core<span class="n">2 题</span></div>
+  <div class="lvl2">T6　Hedonic game：IS／NS／CS<span class="n">3 题</span></div>
+  <div class="lvl1">第二编　机制设计与匹配（8）</div>
+  <div class="lvl2">T7　VCG：分配、支付、效用、反对<span class="n">4 题</span></div>
+  <div class="lvl2">T8　拍卖规则比较与 DSIC 反例<span class="n">2 题</span></div>
+  <div class="lvl2">T9　匹配：GS、最优性、DA、配额<span class="n">4 题</span></div>
+  <div class="lvl1">第三编　公平分配（10-11）</div>
+  <div class="lvl2">T10　公平性判定：EF／EF1／EFX／PROPX／补贴<span class="n">2 题</span></div>
+  <div class="lvl2">T11　算法执行与加权份额<span class="n">2 题</span></div>
+  <div class="lvl2">T12　图上的 MMS<span class="n">1 题</span></div>
+  <div class="lvl1">第四编　第 5 章基础与陌生模型</div>
+  <div class="lvl2">T13　Nash 均衡、minimax、PoA、NS 存在性<span class="n">4 题</span></div>
+  <div class="lvl2">T14　陌生模型读题（无本地题源，给框架）<span class="n">—</span></div>
+  <div class="lvl1">附录</div>
+  <div class="lvl2">题源索引表（题号 ↔ 来源 ↔ 分值）</div>
+</div>
+
+<h2 class="part"><span class="no">第一编</span><span class="pname">合作博弈（6-7）</span></h2>
+
+<div class="part-intro">
+本章是本次期末的基本盘：判定 → Shapley → core 三步几乎是固定套路，2025/26 卷 Q3 与本期 A2 Q1 结构完全相同，期中 B 也是同一骨架换了数字。<b>先把这三步练到不出算术错</b>，再攻凸游戏与 strong core 的证明。<br>
+读题时先分清三件事：题目问的是<b>性质判定</b>（一句话＋理由）、<b>数值计算</b>（要写步骤）、还是<b>构造／证明</b>（要给一般性论证）。
+</div>
+
+<h3 class="type">T1　单调性／超可加性／凸性／simple game／WVG 判定<span class="cnt">7 题</span></h3>
+<p class="type-note">这一型的答案永远长这样：先给「是／否」，再给一组不等式或一个反例。判定 monotonic 只需检查覆盖关系；判定 superadditive 只需找一对不相交联盟；凸性（supermodular）严格更强，反例通常出现在「两个 coalition 有交集」处。</p>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T1-1</span><span class="psrc"><b>作业 A2（2026/27A）Q1(a)</b> · <span class="marks">10 marks</span></span></div>
+  <div class="ptag">判定 · 三玩家 · 8 个联盟值</div>
+  <p class="en">Consider the following game:</p>
+  <table>
+    <thead><tr><th class="l">$C$</th><th>$\varnothing$</th><th>$\{a\}$</th><th>$\{b\}$</th><th>$\{c\}$</th><th>$\{a,b\}$</th><th>$\{a,c\}$</th><th>$\{b,c\}$</th><th>$\{a,b,c\}$</th></tr></thead>
+    <tbody><tr><td class="l">$v(C)$</td><td>0</td><td>4</td><td>2</td><td>5</td><td>8</td><td>7</td><td>12</td><td>16</td></tr></tbody>
+  </table>
+  <p class="en">Is this game monotonic? Is it superadditive? Explain why.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T1-2</span><span class="psrc"><b>期中 Quiz B Q1</b> · <span class="marks">10 marks</span></span></div>
+  <div class="ptag">判定 · 同一骨架换数字 · 期中卷与期末同型</div>
+  <table>
+    <thead><tr><th class="l">$C$</th><th>$\varnothing$</th><th>$\{a\}$</th><th>$\{b\}$</th><th>$\{c\}$</th><th>$\{a,b\}$</th><th>$\{a,c\}$</th><th>$\{b,c\}$</th><th>$\{a,b,c\}$</th></tr></thead>
+    <tbody><tr><td class="l">$v(C)$</td><td>0</td><td>3</td><td>4</td><td>7</td><td>12</td><td>10</td><td>15</td><td>19</td></tr></tbody>
+  </table>
+  <p class="en">Is this game monotonic? Is it superadditive? Explain why.</p>
+  <p class="hint">期中原卷这里失分：把 $v(\{a,c\})=v(\{a\})+v(\{c\})$ 当成「不满足严格大于」。超可加允许取等号。</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T1-3</span><span class="psrc"><b>2025/26 期末 Q3(a)</b> · <span class="marks">5 marks</span></span></div>
+  <div class="ptag">判定 · 期末卷第一小问的典型长度</div>
+  <table>
+    <thead><tr><th class="l">$C$</th><th>$\varnothing$</th><th>$\{a\}$</th><th>$\{b\}$</th><th>$\{c\}$</th><th>$\{a,b\}$</th><th>$\{a,c\}$</th><th>$\{b,c\}$</th><th>$\{a,b,c\}$</th></tr></thead>
+    <tbody><tr><td class="l">$v(C)$</td><td>0</td><td>7</td><td>2</td><td>12</td><td>10</td><td>17</td><td>15</td><td>22</td></tr></tbody>
+  </table>
+  <p class="en">Is this game monotonic? Is it superadditive?</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T1-4</span><span class="psrc"><b>往年作业 A2（Core 部分）Q1</b> · 年份待核</span></div>
+  <div class="ptag">判定 · 往年卷里 superadditive 为「否」的样本</div>
+  <table>
+    <thead><tr><th class="l">$C$</th><th>$\varnothing$</th><th>$\{a\}$</th><th>$\{b\}$</th><th>$\{c\}$</th><th>$\{a,b\}$</th><th>$\{a,c\}$</th><th>$\{b,c\}$</th><th>$\{a,b,c\}$</th></tr></thead>
+    <tbody><tr><td class="l">$v(C)$</td><td>0</td><td>1</td><td>5</td><td>10</td><td>10</td><td>17</td><td>13</td><td>22</td></tr></tbody>
+  </table>
+  <p class="en">Is this game monotonic? Is it superadditive?</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T1-5</span><span class="psrc"><b>往年 Tutorial 2 · Q3 Q1</b> · <span class="marks">4 marks</span></span></div>
+  <div class="ptag">判定 · 用编号玩家，注意别把 $v(\{1,2\})$ 写成 $v(12)$ 的歧义</div>
+  <table>
+    <thead><tr><th class="l">$C$</th><th>$\varnothing$</th><th>$\{1\}$</th><th>$\{2\}$</th><th>$\{3\}$</th><th>$\{1,2\}$</th><th>$\{1,3\}$</th><th>$\{2,3\}$</th><th>$\{1,2,3\}$</th></tr></thead>
+    <tbody><tr><td class="l">$v(C)$</td><td>0</td><td>2</td><td>3</td><td>4</td><td>6</td><td>8</td><td>5</td><td>16</td></tr></tbody>
+  </table>
+  <p class="en">Is the game monotonic? Is the game superadditive?</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T1-6</span><span class="psrc"><b>PPT 6-7 合作博弈</b> · 凸性（supermodular）判定</span></div>
+  <div class="ptag">证明 + 反例 · 凸性比超可加严格</div>
+  <p class="en">(i) Let $v(C)=|C|^2$ for every coalition $C\subseteq N$. Prove that $v$ is convex, i.e. for all $T\subseteq S$ and $i\notin S$, $v(T\cup\{i\})-v(T)\le v(S\cup\{i\})-v(S)$.</p>
+  <p class="en">(ii) Consider the ice-cream game: $N=\{C,M,P\}$, $v(\varnothing)=v(\{C\})=v(\{M\})=v(\{P\})=0$, $v(\{C,M\})=v(\{C,P\})=500$, $v(\{M,P\})=0$, $v(N)=750$. Show that this game is <i>not</i> convex.</p>
+  <p class="hint">(ii) 只需找一对集合使 $v(A\cup B)+v(A\cap B)<v(A)+v(B)$；注意超可加与凸性不是一回事。</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T1-7</span><span class="psrc"><b>PPT 6-7 合作博弈</b> · WVG 表示</span></div>
+  <div class="ptag">构造性反证 · 加权的不可表示</div>
+  <p class="en">Let $G=(N,v)$ be the simple game with $N=\{1,2,3,4\}$ and $v(C)=1$ iff $C\cap\{1,3\}\neq\varnothing$ and $C\cap\{2,4\}\neq\varnothing$; otherwise $v(C)=0$. Show that $G$ cannot be represented as a weighted voting game $[q;w_1,w_2,w_3,w_4]$.</p>
+</section>
+
+<h3 class="type">T2　Shapley 值计算<span class="cnt">5 题</span></h3>
+<p class="type-note">三个玩家只有 6 个排列，用系数写法最快：$\phi_i=\tfrac{2}{6}v(\{i\})+\tfrac{1}{6}\sum_{j\ne i}\big(v(\{i,j\})-v(\{j\})\big)+\tfrac{2}{6}\big(v(N)-v(N\setminus\{i\})\big)$。算完必须检查 $\sum_i\phi_i=v(N)$。</p>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T2-1</span><span class="psrc"><b>作业 A2 Q1(b)</b> · <span class="marks">10 marks</span></span></div>
+  <div class="ptag">Shapley · 用 T1-1 的同一个游戏</div>
+  <p class="en">For the game in T1-1, derive the Shapley value and show the steps.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T2-2</span><span class="psrc"><b>期中 Quiz B Q2</b> · <span class="marks">5 marks</span></span></div>
+  <div class="ptag">Shapley · 期中卷只给 5 分，步骤要短</div>
+  <p class="en">For the game in T1-2, derive the Shapley value and show the steps.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T2-3</span><span class="psrc"><b>2025/26 期末 Q3(b)</b> · <span class="marks">5 marks</span></span></div>
+  <div class="ptag">Shapley · 与 Q3(c) 连做，答案可互相校验</div>
+  <p class="en">For the game in T1-3, derive the Shapley value and show the steps.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T2-4</span><span class="psrc"><b>往年作业 A2（Shapley 部分）Q2</b> · 年份待核</span></div>
+  <div class="ptag">Shapley · 编号玩家 · 含「是否单调」的前置小问</div>
+  <table>
+    <thead><tr><th class="l">$C$</th><th>$\{1\}$</th><th>$\{2\}$</th><th>$\{3\}$</th><th>$\{1,2\}$</th><th>$\{1,3\}$</th><th>$\{2,3\}$</th><th>$\{1,2,3\}$</th></tr></thead>
+    <tbody><tr><td class="l">$v(C)$</td><td>3</td><td>1</td><td>3</td><td>8</td><td>4</td><td>5</td><td>15</td></tr></tbody>
+  </table>
+  <p class="en">(i) Is the game monotonic? Is the game superadditive? (ii) Derive the Shapley value and show the steps.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T2-5</span><span class="psrc"><b>往年 Tutorial 2 · Q3 Q2</b> · <span class="marks">12 marks</span></span></div>
+  <div class="ptag">Shapley · 12 分的量，要求写排列表</div>
+  <p class="en">For the game in T1-5, derive the Shapley value and show the steps.</p>
+</section>

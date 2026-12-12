@@ -1,0 +1,110 @@
+
+<h3 class="type">T3　Core 的求解与判定<span class="cnt">6 题</span></h3>
+<p class="type-note">三步：① 令 $\sum_i x_i=v(N)$；② 写每个 singleton 与每个二人联盟的下界；③ 用「两人联盟不等式 + 总和」把变量压到一维，给出区间。若某划分的总价值也等于 $v(N)$（如 $v(\{a,b\})+v(\{c\})=v(N)$），答案要同时列出该划分下的 core outcome。</p>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T3-1</span><span class="psrc"><b>作业 A2 Q1(c)</b> · <span class="marks">10 marks</span></span></div>
+  <div class="ptag">Core · 求全部 · 用 T1-1 的游戏</div>
+  <p class="en">Find all the cores of the game in T1-1 and show the steps.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T3-2</span><span class="psrc"><b>期中 Quiz B Q3</b> · <span class="marks">5 marks</span></span></div>
+  <div class="ptag">Core · 期中答案用「划分 + 分配」的写法</div>
+  <p class="en">For the game in T1-2, find all the cores of this game and show the steps.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T3-3</span><span class="psrc"><b>2025/26 期末 Q3(c)</b> · <span class="marks">10 marks</span></span></div>
+  <div class="ptag">Core · 与 T1-3／T2-3 同一游戏，答案应互相自洽</div>
+  <p class="en">For the game in T1-3, find all the cores of this game.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T3-4</span><span class="psrc"><b>往年作业 A2（Core 部分）Q2–Q3</b> · 年份待核</span></div>
+  <div class="ptag">Core · 第二问是「改一个值，core 怎么变」的敏感度题</div>
+  <p class="en">For the game in T1-4: (i) find all the core of this game; (ii) now change $v(\{b\})$ to $2$, find all the core of this game.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T3-5</span><span class="psrc"><b>往年 Tutorial 2 · Q3 Q3</b> · <span class="marks">4 marks</span></span></div>
+  <div class="ptag">Core · 只判一个点，不需要求全部</div>
+  <p class="en">For the game in T1-5, suppose the Shapley value is $\phi$. Is $(\{1,2,3\},\phi)$ in the core?</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T3-6</span><span class="psrc"><b>PPT 6-7 合作博弈</b> · 冰淇淋游戏</div>
+  <div class="ptag">Core · 三个候选点，考「谁可以偏离」</div>
+  <p class="en">For the ice-cream game in T1-6(ii), decide whether each of the following outcomes is in the core, and explain by naming a deviating coalition when it is not: (i) $(200,200,350)$; (ii) $(250,250,250)$; (iii) $(750,0,0)$.</p>
+</section>
+
+<h3 class="type">T4　Core 的存在性：凸游戏与 simple game<span class="cnt">2 题</span></h3>
+<p class="type-note">两条定理都要会「正反两向」。凸游戏的证明是构造性的（按顺序付边际贡献），simple game 的证明只用 veto 的定义；这两条是 6-7 里最像「必背证明」的内容。</p>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T4-1</span><span class="psrc"><b>PPT 6-7 合作博弈</b> · 凸游戏 core 非空</span></div>
+  <div class="ptag">证明 · 构造 + 验证 · 顺带给出多项式算法</div>
+  <p class="en">Prove that every convex game has a non-empty core. Give the explicit payoff vector used in the proof, verify that it is feasible, and explain why it can be computed in time polynomial in $n$ given oracle access to $v$.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T4-2</span><span class="psrc"><b>PPT 6-7 合作博弈</b> · simple game 的 core</span></div>
+  <div class="ptag">证明 · 两个方向 + 一个推论</div>
+  <p class="en">Prove: a simple game has a non-empty core if and only if it has a veto player. Then state and prove the corollary: in a simple game, a payoff vector $x$ is in the core iff $x_i=0$ for every non-veto player $i$. Finally, explain why checking whether a given player is a veto player is easy.</p>
+</section>
+
+<h3 class="type">T5　ε-core／least core／strong core<span class="cnt">2 题</span></h3>
+<p class="type-note">这一型考的是「core 空了怎么办」：放宽到 ε-core 与 least core，或者换更强的 strong core。2025/26 的 Q4 整题 20 分都在 strong core 上，而本届课件没有对应页，属于「范围外但题型在」的部分。</p>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T5-1</span><span class="psrc"><b>PPT 6-7 合作博弈</b> · ε-core 与 least core</span></div>
+  <div class="ptag">计算 + 定义 · 空 core 的最小松弛</div>
+  <p class="en">Let $N=\{1,2,3\}$ and $v(C)=1$ if $|C|\ge 2$, $v(C)=0$ otherwise (the WVG $[2;1,1,1]$). (i) Show that the core is empty. (ii) Show that $(1/3,1/3,1/3)$ is in the $1/3$-core, and that the $\varepsilon$-core is empty for every $\varepsilon<1/3$. (iii) Deduce the value $\varepsilon^*(G)$ of the least core, and state the definition of the least core.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T5-2</span><span class="psrc"><b>2025/26 期末 Q4</b> · <span class="marks">20 marks</span></span></div>
+  <div class="ptag">Strong core · 全文最长的一题 · 先读定义再动手</div>
+  <p class="en">In the cooperative approach to game theory, the conventional game contains a characteristic function which, if utilities are transferable, assigns a real number to each coalition. But a characteristic function cannot model situations where the payoff that a coalition $C$ can earn may depend on the coalition structure formed by the players in $N\setminus C$.</p>
+  <p class="en">Let $N=\{1,\dots,n\}$ denote the set of players. A set $P=\{S_1,\dots,S_m\}$ is a partition of $N$ if $S_i\cap S_j=\varnothing$ for all $i,j=1,\dots,m$, $i\neq j$ and $\bigcup_{i=1}^m S_i=N$. The finest partition $[N]$ is the one where each player is in their own separate coalition. A <i>partition function</i> $v(S;P)$ is a real valued function of a coalition and a partition (which has that coalition as a member), where $P$ is a partition of $N$ and $S$ is a coalition in $P$. A <i>partition function game</i> is denoted by a pair $(N,v)$.</p>
+  <p class="en"><b>Example 1.</b> Let $N=\{1,2,3\}$. There are five partitions for this set of players, and the partition function is defined as:</p>
+  <p class="en">$v(N;\{N\})=15$; $v(\{i\};\{\{i\},\{j,k\}\})=1$, $v(\{j,k\};\{\{i\},\{j,k\}\})=9$; $v(\{1\};[N])=v(\{2\};[N])=2$, and $v(\{3\};[N])=4$, where $[N]=\{\{1\},\{2\},\{3\}\}$.</p>
+  <p class="en">Given a partition function game $(N,v)$, a payoff vector $(x_1,\dots,x_n)$ is <i>feasible</i> if $\sum_{i\in N}x_i=v(N;\{N\})$. A feasible payoff vector belongs to the <i>strong-core</i> if in every non-trivial partition, at least one non-singleton coalition will not deviate, and in the finest partition $[N]$, all coalitions (singletons) will not deviate.</p>
+  <p class="en"><b>Definition 1.</b> The <i>strong-core</i> of a partition function game $(N,v)$ is the set of feasible payoff vectors $(x_1,\dots,x_n)$, such that for every partition $P=\{S_1,\dots,S_m\}\neq[N]$, there is at least one coalition $S_i\in P$ with $|S_i|>1$, satisfying $\sum_{j\in S_i}x_j\ge v(S_i;P)$, and for the finest partition $[N]$, $x_i\ge v(\{i\};[N])$, $i=1,\dots,n$.</p>
+  <p class="en"><b>Q1 <span class="marks">(10 marks)</span></b> For Example 1, given a feasible payoff $\vec{x}=(5,5,5)$, is $\vec{x}$ in the strong-core? Explain why.</p>
+  <p class="en"><b>Q2 <span class="marks">(10 marks)</span></b> A partition function game $(N,v)$ is <i>symmetric</i> if for every partition $P=\{S_1,\dots,S_m\}$, $|S_i|=|S_j|\Rightarrow v(S_i;P)=v(S_j;P)$. Let $(N,v)$ be a symmetric partition function game with $n\ge 3$, such that for every partition $P=\{S_1,\dots,S_m\}$, $v(N;\{N\})>\sum_{S_i\in P}v(S_i;P)$, and if $|S_i|\ge|S_j|$, then $v(S_i;P)/|S_i|\le v(S_j;P)/|S_j|$, $i,j\in\{1,\dots,m\}$. Prove: A feasible payoff $(x_1,\dots,x_n)$ with equal shares, i.e., $x_i=x_j$, $\forall i,j\in N$ belongs to the strong-core of $(N,v)$.</p>
+</section>
+
+<h3 class="type">T6　Hedonic game：IS／NS／CS<span class="cnt">3 题</span></h3>
+<p class="type-note">Hedonic 题的固定套路：先把所有划分列出来（3 个玩家只有 5 个），再逐个检查「单人偏离」（IS/NS）与「联盟阻断」（CS）。注意 IS 与 NS 的差别只有一句：加入新联盟时，原成员是否也要不反对。</p>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T6-1</span><span class="psrc"><b>作业 A2 Q2</b> · <span class="marks">30 marks</span></span></div>
+  <div class="ptag">Hedonic · NS／CS · 三个小问层层递进</div>
+  <p class="en">Let $N$ be a finite set of players. A coalition is a non-empty subset of $N$. Each player $i\in N$ has preference over the coalitions to which he/she belongs, based solely on the members of the coalitions. For two coalitions $S\ni i$ and $T\ni i$, $S\succ_i T$ means that player $i$ strictly prefers $S$ to $T$. An outcome of a hedonic game is a partition $\pi$ of $N$; $\pi(i)$ denotes the unique coalition containing $i$.</p>
+  <p class="en"><b>Definition 1.</b> Consider a partition $\pi$, a player $i\in N$ and a pair of coalitions $X,Y$ with $i\notin X$, $i\in Y$. A deviation of $i$ from $Y$ to $X$ is an <i>NS-deviation</i> if $X\cup\{i\}\succ_i Y$. A coalition $X\subseteq N$ <i>strongly blocks</i> $\pi$ if $X\succ_j\pi(j)$ for all $j\in X$. A partition $\pi$ is <i>Nash Stable</i> (NS) if no player $i$ has an NS-deviation from $\pi(i)$ to another coalition $X\in\pi$ or to $\varnothing$. A partition $\pi$ is <i>Core Stable</i> (CS) if no coalition $X\subseteq N$ strongly blocks $\pi$.</p>
+  <p class="en">Consider $N=\{a,b,c\}$ with preferences: $a$: $\{a,b\}\succ_a\{a,c\}\succ_a\{a,b,c\}\succ_a\{a\}$; $b$: $\{b,c\}\succ_b\{a,b\}\succ_b\{a,b,c\}\succ_b\{b\}$; $c$: $\{a,c\}\succ_c\{c\}\succ_c\{a,b,c\}\succ_c\{b,c\}$.</p>
+  <p class="en"><b>Q1 <span class="marks">(10 marks)</span></b> For $\pi=\{\{a,b\},\{c\}\}$, does there exist an NS-deviation of some player? Explain why.　<b>Q2 <span class="marks">(10 marks)</span></b> Is $\pi=\{\{a,b\},\{c\}\}$ core stable? Explain why.　<b>Q3 <span class="marks">(10 marks)</span></b> Does there exist a Nash stable partition of $N$? If yes, find one and justify; if no, explain why.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T6-2</span><span class="psrc"><b>期中 Quiz D</b> · <span class="marks">20 marks</span></span></div>
+  <div class="ptag">Hedonic · IS／CS · 与 T6-1 只差一个定义</div>
+  <p class="en"><b>Definition 1.</b> A deviation of $i$ from $Y$ to $X$ is an <i>IS-deviation</i> if $X\cup\{i\}\succ_i Y$, and $X\cup\{i\}\succeq_j X$ for every $j\in X$. A coalition $X\subseteq N$ strongly blocks $\pi$ if $X\succ_j\pi(j)$ for all $j\in X$. $\pi$ is <i>Individually Stable</i> (IS) if no player $i$ has an IS-deviation from $\pi(i)$ to another coalition $X\in\pi\cup\{\varnothing\}$; $\pi$ is <i>Core Stable</i> (CS) if no coalition strongly blocks $\pi$.</p>
+  <p class="en">Consider $N=\{a,b,c\}$ with preferences: $a$: $\{a,b\}\succ_a\{a,b,c\}\succ_a\{a,c\}\succ_a\{a\}$; $b$: $\{b,c\}\succ_b\{a,b\}\succ_b\{a,b,c\}\succ_b\{b\}$; $c$: $\{a,c\}\succ_c\{a,b,c\}\succ_c\{c\}\succ_c\{b,c\}$.</p>
+  <p class="en"><b>Q1 <span class="marks">(6 marks)</span></b> For $\pi=\{\{a,b\},\{c\}\}$, does there exist an IS-deviation of some player? Explain why.　<b>Q2 <span class="marks">(6 marks)</span></b> Is $\pi=\{\{a,c\},\{b\}\}$ core stable? Explain why.　<b>Q3 <span class="marks">(8 marks)</span></b> Does there exist a partition of $N$ that is both individually stable and core stable? If yes, find one and justify; if no, explain why.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T6-3</span><span class="psrc"><b>往年 Tutorial 2 · Q5</b> · <span class="marks">20 marks</span></span></div>
+  <div class="ptag">Hedonic · 五个玩家 · IR／CS／NS</div>
+  <p class="en">There are 5 players $P=\{1,2,3,4,5\}$ with preferences:</p>
+  <ul>
+    <li>Player 1: $\{1,2,4\}\succ_1\{1,2,3\}\succ_1\{1\}\succ_1\cdots$</li>
+    <li>Player 2: $\{2,3\}\succ_2\{1,2,3\}\succ_2\{2\}\succ_2\cdots$</li>
+    <li>Player 3: $\{2,3\}\succ_3\{3\}\succ_3\cdots$</li>
+    <li>Player 4: $\{4,5\}\succ_4\{4\}\succ_4\cdots$</li>
+    <li>Player 5: $\{4,5\}\succ_5\{5\}\succ_5\cdots$</li>
+  </ul>
+  <p class="en"><b>Q1 <span class="marks">(5 marks)</span></b> A coalition structure is individually rational if no player strictly prefers being alone to their current coalition. Is $\{\{1,2\},\{3,4,5\}\}$ individually rational for all players? Why?　<b>Q2 <span class="marks">(5 marks)</span></b> A coalition structure is in the core if no coalition $S$ makes every member strictly better off. Is $\{\{1,2,3\},\{4,5\}\}$ core-stable? Why?　<b>Q3 <span class="marks">(10 marks)</span></b> Find a Nash-stable partition and justify why no player has an incentive to deviate.</p>
+</section>

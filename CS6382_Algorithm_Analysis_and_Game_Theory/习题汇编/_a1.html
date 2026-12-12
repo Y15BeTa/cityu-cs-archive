@@ -1,0 +1,213 @@
+
+<section class="cover">
+  <div class="kicker">CITY UNIVERSITY OF HONG KONG · CS6382</div>
+  <h1>算法分析与博弈论<br>期末习题汇编</h1>
+  <div class="sub">答案册 · 与题目册同编号</div>
+  <div class="rule"></div>
+  <div class="meta">
+    2026/27 Semester A　·　期末考试 2026-12-19（周六）09:30–11:30<br>
+    收录 44 题的结论、关键步骤与易错点；有官方答案的标注来源，无官方答案的标「无本地解」<br>
+    编制：2026-12-11　·　配套《题目册》
+  </div>
+  <div class="quote">先做，再看。答案只给到「能自己复现」的程度：计算题给算式，证明题给骨架，构造题给方向。标 ★ 的是老师口述「掌握好拿 50」的那一档。</div>
+</section>
+
+<h2 class="part"><span class="no">使用说明</span><span class="pname">答案册怎么用</span></h2>
+
+<div class="note">
+<b>一、编号与题目册一一对应。</b>T3-2 就是题目册的 T3-2，不另编。<br>
+<b>二、三种标注。</b>「官方答案」= 教师或助教给的解（A2、期中 Quiz）；「推得」= 我按定义重算，可与原答案对照；「无本地解」= 本地没有答案，只给思路与缺口，不冒充结论。<br>
+<b>三、★ 的用法。</b>★ 标在老师口述的得分点上（core／Shapley／VCG 的计算）。时间不够时，先把 ★ 的题做到能闭卷复现。<br>
+<b>四、答案不是范文。</b>考场上写 3–5 行能自洽的推导，比背 15 行完整解答更稳；本册故意保留「先写什么」的顺序。
+</div>
+
+<h2 class="part"><span class="no">第一编</span><span class="pname">合作博弈 · 答案</span></h2>
+
+<h3 class="type">T1　判定<span class="cnt">7 题</span></h3>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T1-1</span><span class="psrc">官方答案（作业 A2）</span></div>
+  <p class="key">单调：是。超可加：否。</p>
+  <p>单调只需查覆盖：$v(\{a\})=4\le v(\{a,b\})=8$、$v(\{b\})=2\le 12$、$v(\{c\})=5\le 7$，两人联盟都不超过 $v(N)=16$。</p>
+  <p>超可加要找一对不相交联盟。取 $\{a\}$ 与 $\{c\}$：$v(\{a,c\})=7<4+5=9$，故不是超可加。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T1-2</span><span class="psrc">推得（与期中官方一致）</span></div>
+  <p class="key">单调：是。超可加：是。</p>
+  <p>六组不等式：$12\ge 3+4$；$10=3+7$；$15\ge 4+7$；$19\ge 3+15$；$19\ge 4+10$；$19=7+12$。</p>
+  <p class="flag">期中这问失分：把 $10=3+7$ 读成「不是严格大于」。超可加是 $\ge$，取等号算满足。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T1-3</span><span class="psrc">推得</span></div>
+  <p class="key">单调：是。超可加：否。</p>
+  <p>反例：$v(\{a,c\})=17<7+12=19$。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T1-4</span><span class="psrc">官方答案（往年 A2：单调、不超可加）</span></div>
+  <p class="key">单调：是。超可加：否。</p>
+  <p>反例：$v(\{b,c\})=13<5+10=15$。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T1-5</span><span class="psrc">推得</span></div>
+  <p class="key">单调：是。超可加：否。</p>
+  <p>反例：$v(\{2,3\})=5<3+4=7$。（注意 $\{1,2\}=6\ge 2+3$、$\{1,3\}=8\ge 2+4$ 都满足，只看 $\{2,3\}$ 这一对。）</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T1-6</span><span class="psrc">推得（PPT 6-7）</span></div>
+  <p class="key">(i) 是凸的；(ii) 冰淇淋游戏不凸。</p>
+  <p class="step">(i) 令 $|S|=s$、$|T|=t$。$v(S\cup\{i\})-v(S)=(s+1)^2-s^2=2s+1$，$v(T\cup\{i\})-v(T)=2t+1$；$t<s$ 时 $2t+1<2s+1$，边际随联盟变大而增。</p>
+  <p class="step">(ii) 取 $A=\{C,M\}$、$B=\{C,P\}$：$v(A\cup B)+v(A\cap B)=750+0<500+500=v(A)+v(B)$，破坏 supermodular 不等式。</p>
+  <p class="flag">超可加 ≠ 凸：冰淇淋游戏是超可加的（$500\ge 0$、$750\ge 500$），但不凸。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T1-7</span><span class="psrc">推得（PPT 6-7）</span></div>
+  <p class="key">不存在这样的权重与配额。</p>
+  <p>假设 $G=[q;w_1,w_2,w_3,w_4]$。由 $\{1,2\}$ 与 $\{3,4\}$ 获胜：$w_1+w_2\ge q$、$w_3+w_4\ge q$，相加得 $W:=w_1+w_2+w_3+w_4\ge 2q$。</p>
+  <p>由 $\{1,3\}$ 与 $\{2,4\}$ 失败：$w_1+w_3<q$、$w_2+w_4<q$，相加得 $W<2q$。矛盾。</p>
+</section>
+
+<h3 class="type">T2　Shapley 值<span class="cnt">5 题</span></h3>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T2-1</span><span class="psrc">官方答案 ★</span></div>
+  <p class="key">$\phi=(4,\;11/2,\;13/2)$。</p>
+  <p class="step">$\phi_a=\frac{2(4)+(8-2)+(7-5)+2(16-12)}{6}=\frac{8+6+2+8}{6}=4$。</p>
+  <p class="step">$\phi_b=\frac{2(2)+(8-4)+(12-5)+2(16-7)}{6}=\frac{33}{6}=\frac{11}{2}$；$\phi_c=\frac{2(5)+(7-4)+(12-2)+2(16-8)}{6}=\frac{39}{6}=\frac{13}{2}$。</p>
+  <p>校验：$4+5.5+6.5=16=v(N)$。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T2-2</span><span class="psrc">官方答案 ★</span></div>
+  <p class="key">$\phi=(25/6,\;43/6,\;23/3)$。</p>
+  <p class="step">$\phi_a=\frac{6+8+3+8}{6}=\frac{25}{6}$，$\phi_b=\frac{8+9+8+18}{6}=\frac{43}{6}$，$\phi_c=\frac{14+7+11+14}{6}=\frac{46}{6}=\frac{23}{3}$。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T2-3</span><span class="psrc">推得</span></div>
+  <p class="key">$\phi=(41/6,\;10/3,\;71/6)$，和 $=22=v(N)$。</p>
+  <p class="step">$\phi_a=\frac{14+8+5+14}{6}=\frac{41}{6}$；$\phi_b=\frac{4+3+3+10}{6}=\frac{20}{6}=\frac{10}{3}$；$\phi_c=\frac{24+10+13+24}{6}=\frac{71}{6}$。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T2-4</span><span class="psrc">官方答案（往年 A2）</span></div>
+  <p class="key">(i) 单调、不超可加（$4<3+3$）；(ii) $\phi=(17/3,\;31/6,\;25/6)$。</p>
+  <p class="step">$\phi_1=\frac{2(3)+2(15-5)+(8-1)+(4-3)}{6}=\frac{34}{6}=\frac{17}{3}$。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T2-5</span><span class="psrc">推得</span></div>
+  <p class="key">$\phi=(11/2,\;9/2,\;6)$，和 $=16$。</p>
+  <p class="step">$\phi_1=\frac{4+3+4+22}{6}=\frac{33}{6}$；$\phi_2=\frac{6+4+1+16}{6}=\frac{27}{6}$；$\phi_3=\frac{8+6+2+20}{6}=6$。</p>
+</section>
+
+<h3 class="type">T3　Core<span class="cnt">6 题</span></h3>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T3-1</span><span class="psrc">官方答案 ★</span></div>
+  <p class="key">$\big(\{a,b,c\},(4,x,12-x)\big)$ 与 $\big(\{\{a\},\{b,c\}\},(4,x,12-x)\big)$，$4\le x\le 7$。</p>
+  <p class="step">总和 16；二人联盟给 $x_c\le 8$、$x_b\le 9$、$x_a\le 4$，故 $x_a=4$；再由 $x_b+x_c=12$、$x_b\ge 2$、$x_c\ge 5$ 得 $4\le x_b\le 7$。</p>
+  <p class="step">因 $v(\{a\})+v(\{b,c\})=4+12=16=v(N)$，划分 $\{a\},\{b,c\}$ 也能达到总和 16，故一并列出。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T3-2</span><span class="psrc">官方答案 ★</span></div>
+  <p class="key">$(x,12-x,7)$，$3\le x\le 4$；划分取 $\{a,b,c\}$ 或 $\{a,b\},\{c\}$。</p>
+  <p class="step">$x_b+x_c\ge 15\Rightarrow x_a\le 4$；$x_a+x_b\ge 12\Rightarrow x_c\le 7$，而 $x_c\ge 7$，故 $x_c=7$；余下 $x_a+x_b=12$、$3\le x_a\le 4$。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T3-3</span><span class="psrc">推得</span></div>
+  <p class="key">大联盟下唯一：$(7,3,12)$。另有划分 $\{a,b\},\{c\}$：$(x,10-x,12)$，$7\le x\le 8$。</p>
+  <p class="step">$x_b+x_c\ge 15\Rightarrow x_a\le 7$，而 $x_a\ge 7$，故 $x_a=7$；$x_a+x_b\ge 10\Rightarrow x_b\ge 3$，$x_b+x_c=15$ 与 $x_c\ge 12$ 给 $x_b\le 3$，故 $x_b=3$。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T3-4</span><span class="psrc">官方答案 + 推得</span></div>
+  <p class="key">(i) $(17-x,5,x)$，$10\le x\le 12$，即 $(x,5,17-x)$，$5\le x\le 7$。</p>
+  <p class="key">(ii) 改 $v(\{b\})=2$ 后：$t:=x_b\in[2,5]$，$x_a\in[10-t,\ \min(9,12-t)]$，$x_c=22-t-x_a$。</p>
+  <p class="step">(i) $x_b=5$（由 $x_a+x_c\ge 17$ 与总和 22），$x_c\in[10,12]$。</p>
+  <p class="step">(ii) $x_a+x_c=22-t$；由 $x_a+x_b\ge 10$ 得 $x_a\ge 10-t$，由 $x_b+x_c\ge 13$、$x_c\ge 10$ 得上界。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T3-5</span><span class="psrc">官方答案：是</span></div>
+  <p class="key">在 core 里。</p>
+  <p>$\phi=(5.5,4.5,6)$：$5.5\ge 2$、$4.5\ge 3$、$6\ge 4$；$5.5+4.5=10\ge 6$、$5.5+6=11.5\ge 8$、$4.5+6=10.5\ge 5$；总和 16。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T3-6</span><span class="psrc">推得（PPT 6-7）</span></div>
+  <p class="key">(200,200,350) 不在；(250,250,250) 在；(750,0,0) 在。</p>
+  <p class="step">第一个：$\{C,M\}$ 拿 $200+200=400<500=v(\{C,M\})$，可以偏离。</p>
+  <p class="step">后两个：$x_C+x_M\ge 500$、$x_C+x_P\ge 500$、$x_M+x_P\ge 0$ 全部满足。</p>
+</section>
+
+<h3 class="type">T4　Core 的存在性<span class="cnt">2 题</span></h3>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T4-1</span><span class="psrc">推得（PPT 6-7）</span></div>
+  <p class="key">取 $x_i=v(\{1,\dots,i\})-v(\{1,\dots,i-1\})$，则 $x$ 在 core。</p>
+  <p class="step">可行：$x_1+\cdots+x_n$ 望远镜求和 $=v(N)$。</p>
+  <p class="step">稳定：对任意 $C=\{i_1<\cdots<i_k\}$，把 $v(C)$ 写成沿链的边际和，再用凸性把每一步的边际放大到 $1..i_t$ 那段链上，得 $v(C)\le x_{i_1}+\cdots+x_{i_k}$，所以 $C$ 无法偏离。</p>
+  <p class="step">多项式：只需 $n$ 次 $v(\{1,\dots,i\})$ 查询；虽然游戏有 $2^n$ 个值，构造只需要 $n$ 个。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T4-2</span><span class="psrc">推得（PPT 6-7）</span></div>
+  <p class="key">core 非空 $\iff$ 存在 veto player。</p>
+  <p class="step">($\Leftarrow$) veto 玩家 $i$：取 $x_i=1$、其余 $0$。任何含 $i$ 的 $C$ 有 $\sum_C x=1\ge v(C)$；不含 $i$ 的 $C$ 有 $v(C)=0$。</p>
+  <p class="step">($\Rightarrow$) 若无 veto，任取 $x$，$\sum x=1$ 故某 $x_i>0$；因 $i$ 非 veto，$v(N\setminus\{i\})=1$，而 $x(N\setminus\{i\})=1-x_i<1$，故 $N\setminus\{i\}$ 偏离。</p>
+  <p class="step">推论：非 veto 玩家必须拿 0；判断 veto 只需一次查询 $v(N\setminus\{i\})$，共 $O(n)$ 次。</p>
+</section>
+
+<h3 class="type">T5　ε-core 与 strong core<span class="cnt">2 题</span></h3>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T5-1</span><span class="psrc">推得（PPT 6-7）</span></div>
+  <p class="key">core 空；$\varepsilon^*=1/3$；$\varepsilon$-core 空当且仅当 $\varepsilon<1/3$。</p>
+  <p class="step">core 空：任取和为 1 的 $x$，有某个 $x_i>0$，则 $x(N\setminus\{i\})=1-x_i<1=v(N\setminus\{i\})$。</p>
+  <p class="step">$(1/3,1/3,1/3)$：任何 $|C|\ge 2$ 的联盟拿 $2/3\ge 1-1/3$，单点拿 $1/3\ge 0-1/3$。</p>
+  <p class="step">必要性：$\varepsilon$-core 要求 $x_i\le\varepsilon$ 对每个 $i$（由 $C=N\setminus\{i\}$），求和得 $1\le 3\varepsilon$。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T5-2</span><span class="psrc">Q1 推得；Q2 无本地解</span></div>
+  <p class="key">Q1：$(5,5,5)$ 在 strong-core 里。</p>
+  <p class="step">唯一性：总和 $=15=v(N;\{N\})$。非平凡划分 $P$ 里唯一的二人块拿 10，而 $v(S_i;P)=9$，故 $10\ge 9$；三个划分（$\{1\}|\{2,3\}$、$\{2\}|\{1,3\}$、$\{3\}|\{1,2\}$）都满足。</p>
+  <p class="step">最细划分：$5\ge v(\{1\};[N])=2$、$5\ge 2$、$5\ge 4$。</p>
+  <p class="key">Q2：主论证可用「人均值随块变大而不增」。</p>
+  <p class="step">设等分 $x_i=v(N)/n$。对任一非平凡划分 $P$，取最大的块 $S^\ast$（$|S^\ast|\ge 2$）。由条件，人均值在更大的块上不更大，故 $S^\ast$ 的人均值最小；又 $\sum_i v(S_i;P)<v(N)$，所以 $S^\ast$ 的人均值 $<v(N)/n$，即 $v(S^\ast;P)<|S^\ast|\cdot v(N)/n=\sum_{j\in S^\ast}x_j$，这一块不偏离。</p>
+  <p class="flag">缺口：最细划分的条件 $x_i\ge v(\{i\};[N])$ 不能由上面两条直接推出（[N] 全为单点，人均条件失效）。本题本地无官方解，这一条要么题干还隐含了别的条件，要么需要额外论证；考场上把上面的主论证写完整，把这一条单独标出即可。</p>
+</section>
+
+<h3 class="type">T6　Hedonic<span class="cnt">3 题</span></h3>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T6-1</span><span class="psrc">官方答案（作业 A2）★</span></div>
+  <p class="key">Q1 有：$b$ 从 $\{a,b\}$ 偏向 $\{c\}$。Q2 是 core stable。Q3 不存在 NS 划分。</p>
+  <p class="step">Q1：$\{b,c\}\succ_b\{a,b\}$，且 $c$ 不反对（NS 不需要原成员同意）。</p>
+  <p class="step">Q2：$\{a,b\}$ 里两人都已满意；$\{a,c\}$ 中 $a$ 更爱 $\{a,b\}$；$\{b,c\}$ 中 $c$ 更爱 $\{c\}$；三人大联盟中 $a$ 更爱 $\{a,b\}$。无阻断联盟。</p>
+  <p class="step">Q3：五个划分各有一个偏离者——$\{abc\}$ 里 $c$ 想走；$\{ab\}|\{c\}$ 里 $b$ 想走；$\{ac\}|\{b\}$ 里 $b$ 想走；$\{bc\}|\{a\}$ 里 $a$ 想走；全单点里 $a$ 想走。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T6-2</span><span class="psrc">官方答案（期中 D，满分）</span></div>
+  <p class="key">Q1 无 IS-deviation；Q2 不是 core stable；Q3 有，$\pi^\ast=\{\{a,b\},\{c\}\}$ 既 IS 又 CS。</p>
+  <p class="step">Q1：$b$ 想去 $\{c\}$，但 $c$ 反对（$\{c\}\succ_c\{b,c\}$）；$a,b$ 都不想单飞；$c$ 想进 $\{a,b\}$，但 $a,b$ 都更爱 $\{a,b\}$。</p>
+  <p class="step">Q2：$\{a,b\}$ 阻断 $\{\{a,c\},\{b\}\}$：$a$ 更爱 $\{a,b\}$，$b$ 也更爱 $\{a,b\}$。</p>
+  <p class="step">Q3：$\pi^\ast$ 在 Q1 已证 IS；CS 因为 $a$ 已在最爱的 $\{a,b\}$，不含 $a$ 的联盟里 $b$、$c$、$\{b,c\}$ 都不严格改进。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T6-3</span><span class="psrc">推得（往年 Tutorial 2）</span></div>
+  <p class="key">Q1 否；Q2 否；Q3 不存在 NS 划分。</p>
+  <p class="step">Q1：玩家 2 在 $\{1,2\}$ 里，但 $\{2\}\succ_2\{1,2\}$，故不 IR。</p>
+  <p class="step">Q2：$\{2,3\}$ 阻断 $\{\{1,2,3\},\{4,5\}\}$：2 与 3 都更爱 $\{2,3\}$。</p>
+  <p class="step">Q3：要 NS，3 必须在 $\{2,3\}$（否则他宁可单飞），这同时把 2 拉进 $\{2,3\}$；4、5 必须在 $\{4,5\}$；于是 1 落单，而 1 更爱 $\{1,2,3\}$，可以加入 $\{2,3\}$ → 偏离。矛盾。</p>
+</section>

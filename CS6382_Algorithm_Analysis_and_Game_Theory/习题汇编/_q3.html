@@ -1,0 +1,119 @@
+
+<h2 class="part"><span class="no">第二编</span><span class="pname">机制设计与匹配（8）</span></h2>
+
+<div class="part-intro">
+第 8 讲分两块：拍卖（VCG、一价／二价、组合拍卖）与匹配（GS、DA、TTC、配额）。期末这一编通常是一道 VCG 计算题，加一道「谁反对／是否 DSIC」的讨论题。<b>VCG 的支付只算外部性</b>：把你拿掉以后，其他人最多能拿多少，减去他们在当前分配里实际拿到的。
+</div>
+
+<h3 class="type">T7　VCG：分配、支付、效用、反对<span class="cnt">4 题</span></h3>
+<p class="type-note">固定四步：① 枚举福利最大的分配（两件物品、三人时只有 7 种）；② 写出每个赢家的「无我福利」；③ 减掉其他人在当前分配中的所得；④ 用「总支付 vs 某人的估值」解释反对。</p>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T7-1</span><span class="psrc"><b>期中 Quiz C</b> · <span class="marks">20 marks</span></span></div>
+  <div class="ptag">VCG · 组合估值 · 反对来自「卖家收入」而不是福利</div>
+  <p class="en">Suppose that a VCG mechanism is used to sell two goods, cake and coffee, to three buyers, Alice, Bob, Carol. Their evaluation values for each combination of the goods are given in the table. Assume all bidders are rational, taking a dominant strategy if it exists.</p>
+  <table>
+    <thead><tr><th class="l"></th><th>cake</th><th>coffee</th><th>both</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Alice</td><td>\$12</td><td>\$4</td><td>\$17</td></tr>
+      <tr><td class="l">Bob</td><td>\$5</td><td>\$9</td><td>\$13</td></tr>
+      <tr><td class="l">Carol</td><td>\$4</td><td>\$3</td><td>\$19</td></tr>
+    </tbody>
+  </table>
+  <p class="en"><b>Q1 <span class="marks">(15 marks)</span></b> Show the winners and which good they receive under the dominant strategy equilibrium. Compute the payment of each winner, and show the steps.　<b>Q2 <span class="marks">(5 marks)</span></b> Discuss why Carol might have an objection to the outcome.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T7-2</span><span class="psrc"><b>2025/26 期末 Q2</b> · <span class="marks">20 marks</span></span></div>
+  <div class="ptag">VCG · 与 T7-1 同型但数字不同 · 注意赢家换了人</div>
+  <p class="en">Suppose that a VCG mechanism is used to sell two goods, cake and coffee, to three buyers, Alice, Bob, Carol. Their evaluation values for each combination of the goods are given in the table. Assume all bidders are rational, taking a dominant strategy if it exists.</p>
+  <table>
+    <thead><tr><th class="l"></th><th>cake</th><th>coffee</th><th>both</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Alice</td><td>\$5</td><td>\$3</td><td>\$10</td></tr>
+      <tr><td class="l">Bob</td><td>\$4</td><td>\$8</td><td>\$12</td></tr>
+      <tr><td class="l">Carol</td><td>\$7</td><td>\$2</td><td>\$11</td></tr>
+    </tbody>
+  </table>
+  <p class="en"><b>Q1 <span class="marks">(10 marks)</span></b> Show the winners and which good they receive under the dominant strategy equilibrium. Compute the payment of each winner.　<b>Q2 <span class="marks">(10 marks)</span></b> Discuss why Alice might have an objection to the outcome.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T7-3</span><span class="psrc"><b>PPT 8 拍卖与匹配</b> · VCG quiz（四买家两件物品）</span></div>
+  <div class="ptag">VCG · 四行表 · 支付的两个减项别弄反</div>
+  <p class="en">Four bidders bid for two goods, coffee and cake, with the following valuations. Show the winners and their payments under the VCG mechanism.</p>
+  <table>
+    <thead><tr><th class="l"></th><th>coffee</th><th>cake</th><th>both</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Bidder 1</td><td>\$6</td><td>\$0</td><td>\$6</td></tr>
+      <tr><td class="l">Bidder 2</td><td>\$0</td><td>\$0</td><td>\$8</td></tr>
+      <tr><td class="l">Bidder 3</td><td>\$0</td><td>\$5</td><td>\$5</td></tr>
+      <tr><td class="l">Bidder 4</td><td>\$3</td><td>\$1</td><td>\$5</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T7-4</span><span class="psrc"><b>PPT 8 拍卖与匹配</b> · Clarke tax</span></div>
+  <div class="ptag">VCG 的公共项目版本 · 讨论「为什么说真话」</div>
+  <p class="en">VCG can be used for group decision making, not only for selling goods. Example: decide whether to extend this lecture by 60 minutes (to 180 minutes in total). Each participant declares a monetary value for the choice (e.g. \$20 for extending, -\$100 against, 0 for indifferent). Explain how to guarantee that each participant declares their true value, and compute the Clarke tax of a participant who is pivotal.</p>
+</section>
+
+<h3 class="type">T8　拍卖规则比较与 DSIC 反例<span class="cnt">2 题</span></h3>
+<p class="type-note">这一型只考「换一个支付规则，说真话还是不是占优策略」。反例的构造套路：让某人报高一点点就能赢，而支付额仍低于自己的估值。</p>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T8-1</span><span class="psrc"><b>In-class Exercise Part I · Ex4</b></span></div>
+  <div class="ptag">DSIC 反例 · 二三价平均 · 三买家</div>
+  <p class="en">Consider the auction rule that gives the good to the highest bidder and charges the average of the second- and third-highest bids. Show that truthful bidding is not a dominant strategy. Use the instance $(v_A,v_B,v_C)=(100,80,20)$ and fix $b_A=100$, $b_C=20$.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T8-2</span><span class="psrc"><b>PPT 8 拍卖与匹配</b> · winner determination</span></div>
+  <div class="ptag">组合拍卖 · 最优分配 + 复杂度</div>
+  <p class="en">Each bidder bids for a single bundle: A: \$40 for $\{1,2\}$; B: \$50 for $\{2,3\}$; C: \$30 for $\{3\}$; D: \$60 for $\{1,3\}$; E: \$10 for $\{1\}$. The auctioneer assigns the goods so that the social surplus (the sum of winners' bids) is maximized. (i) Find an optimal set of winners and its revenue. (ii) Explain why this winner determination problem is hard in general, and describe one way to prune the search tree.</p>
+</section>
+
+<h3 class="type">T9　匹配：GS、最优性、DA、配额<span class="cnt">4 题</span></h3>
+<p class="type-note">GS 手走只考「谁先提、谁拒谁、谁升级」；结论题考「男最优 / 女最差」；讨论题考合谋与配额。手走时把每一轮写成表，比在图上画箭头稳。</p>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T9-1</span><span class="psrc"><b>PPT 6-7 合作博弈</b> · GS 手走（$3\times3$）</span></div>
+  <div class="ptag">执行 · 稳定性 · 全部稳定匹配</div>
+  <p class="en">Three men and three women have the following preference lists (most preferred first).</p>
+  <table>
+    <thead><tr><th class="l">Man</th><th>1st</th><th>2nd</th><th>3rd</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Ian</td><td>Amy</td><td>Bella</td><td>Clare</td></tr>
+      <tr><td class="l">John</td><td>Bella</td><td>Amy</td><td>Clare</td></tr>
+      <tr><td class="l">Kyle</td><td>Amy</td><td>Bella</td><td>Clare</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th class="l">Woman</th><th>1st</th><th>2nd</th><th>3rd</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Amy</td><td>John</td><td>Ian</td><td>Kyle</td></tr>
+      <tr><td class="l">Bella</td><td>Ian</td><td>John</td><td>Kyle</td></tr>
+      <tr><td class="l">Clare</td><td>Ian</td><td>John</td><td>Kyle</td></tr>
+    </tbody>
+  </table>
+  <p class="en">(i) Run the Gale–Shapley deferred acceptance algorithm with men proposing, showing each proposal. (ii) Verify that the output is stable. (iii) Find all stable matchings of this instance. (iv) Which one is man-optimal?</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T9-2</span><span class="psrc"><b>PPT 6-7 合作博弈</b> · 男最优 / 女最差</span></div>
+  <div class="ptag">证明 · 两个定理共用一条「有效伴侣」性质</div>
+  <p class="en">Let $w$ be a <i>valid partner</i> of man $m$ if there is a stable matching in which $m$ is matched to $w$. Prove: (i) the Gale–Shapley algorithm with men proposing outputs the man-optimal matching, i.e. every man gets his best valid partner; (ii) the same matching is woman-pessimal, i.e. every woman gets her worst valid partner.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T9-3</span><span class="psrc"><b>PPT 8 拍卖与匹配</b> · DA 中的合谋</span></div>
+  <div class="ptag">讨论 · 分两种情形：都变好 / 部分变好</div>
+  <p class="en">In the deferred acceptance (DA) mechanism, discuss whether a group of women can collude and obtain a better matching than under truth-telling. Consider separately: (i) every member of the group obtains a strictly better partner; (ii) some members obtain better partners while the others are matched as before.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T9-4</span><span class="psrc"><b>PPT 8 拍卖与匹配</b> · 区域配额</span></div>
+  <div class="ptag">构造反例 · 公平 + 不浪费 与区域配额冲突</div>
+  <p class="en">In school choice, each school has an individual maximum quota, and each region has a regional maximum quota. Show that fairness and nonwastefulness (including regional nonwastefulness) are incompatible with regional maximum quotas. Hint: construct a small instance in which no matching satisfies both properties.</p>
+</section>

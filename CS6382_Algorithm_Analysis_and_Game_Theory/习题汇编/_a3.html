@@ -1,0 +1,129 @@
+
+<h2 class="part"><span class="no">第三编</span><span class="pname">公平分配 · 答案</span></h2>
+
+<h3 class="type">T10　公平性判定<span class="cnt">2 题</span></h3>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T10-1</span><span class="psrc">推得（PPT 10-11）</span></div>
+  <p class="key">EFX $\Rightarrow$ PROPX：$c_i(X_i)\le s_i+\max_{e\in X_i}c_i(e)$，其中 $s_i=c_i(M)/n$。</p>
+  <p class="step">记 $m_i=\max_{e\in X_i}c_i(e)$，取达到最大的一件 $e^\ast$。</p>
+  <p class="step">EFX：对每个 $j\ne i$，$c_i(X_i\setminus\{e^\ast\})\le c_i(X_j)$。对 $j$ 求和：$(n-1)c_i(X_i\setminus\{e^\ast\})\le c_i(M)-c_i(X_i)$。</p>
+  <p class="step">移项：$n\,c_i(X_i)\le c_i(M)+(n-1)m_i$，两边除以 $n$ 即得。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T10-2</span><span class="psrc">官方答案（往年 A3）</span></div>
+  <p class="key">(a) 充要条件：对任意 $i,j$，$v_j(A_j)\ge v_i(A_j)$（每件东西在拥有者眼里最值钱）。</p>
+  <p class="step">必要性：EF 给 $v_i(A_i)+p_i\ge v_i(A_j)+p_j$；EQ 给 $v_i(A_i)+p_i=v_j(A_j)+p_j$。两式相减得 $v_j(A_j)\ge v_i(A_j)$。</p>
+  <p class="key">(b) 最大福利分配满足该条件，因而 EF+EQ with subsidy。</p>
+  <p class="step">若某 $i,j$ 有 $v_i(A_j)>v_j(A_j)$，把 $A_j$ 改给 $i$、$j$ 拿空集，福利增加 $v_i(A_j)-v_j(A_j)>0$，与最大性矛盾。</p>
+  <p class="step">取 $C\ge\max_i v_i(A_i)$，令 $p_i=C-v_i(A_i)$。则 EQ 自动成立（都等于 $C$），EF 化为 $v_j(A_j)\ge v_i(A_j)$，正是 (a)。</p>
+</section>
+
+<h3 class="type">T11　算法执行与加权<span class="cnt">2 题</span></h3>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T11-1</span><span class="psrc">官方答案（In-class II）</span></div>
+  <p class="key">不成立。直接加权推广连加权 PROPX 都保证不了。</p>
+  <p class="step">两 agent、十件 chore：$s_1=1/5$、$s_2=4/5$。agent 1 对 $e_1..e_5$ 每件 $1/10$、对 $e_6..e_{10}$ 每件 $1/10$；agent 2 对 $e_1..e_5$ 每件 $1/5$、对 $e_6..e_{10}$ 每件 $0$。</p>
+  <p class="step">袋子 $B=\{e_1..e_5\}$：agent 2 可接受（去掉任一件后 $4/5\le 4/5$），agent 1 不可接受（去掉任一件后 $4/10>1/5$）。加进 $e_6$ 后两人都不可接受，算法把 $B$ 给 agent 2。</p>
+  <p class="step">agent 1 拿 $\{e_6..e_{10}\}$，成本 $1/2>1/5$，连加权 PROPX 都破坏（去掉任一件仍是 $4/10$）。但加权比例分配其实存在：给 agent 1 两件（$1/5$）、其余给 agent 2（$3/5$）。</p>
+  <p class="flag">原因：等分时「袋子对离开者的成本」正好等于他带走的份额；加权后，袋子对别人的成本不等于离开者的份额，阈值就不守恒。加权 PROPX 的保证要换 Bid-and-Take（讲义 Theorem 9）。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T11-2</span><span class="psrc">推得（PPT 10-11）</span></div>
+  <p class="key">RR 的 EF1 依赖可加性；一般估值要用 TECE。</p>
+  <p class="step">可加时，第 $i$ 个选的人拿到的每件都不差于后面的人拿到的同轮件，嫉妒最多来自一件。不可加时「拿走一件」不能把差额抵消，EF1 的界失效。</p>
+  <p class="step">替代：Top-Envy-Cycle-Elimination（TECE），对单调、组合成本函数也返回 EF1；在 IDO 实例上还返回 EFX。</p>
+</section>
+
+<h3 class="type">T12　图上 MMS<span class="cnt">1 题</span></h3>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T12-1</span><span class="psrc">无本地解</span></div>
+  <p class="key">本地没有这题的答案；下面只给可核实的第一步，不冒充结论。</p>
+  <p class="step">(a) 简单图（无重边、可带自环）：每条边只连着两个 agent，可以把分配看成「给每条边定向」——边归它的一个端点。自环只能归自己。先证 $n=3$ 的情形，再对 $n$ 归纳。</p>
+  <p class="step">(b) 一般多重图：重边让同一对 agent 之间可以「一人一半」，是 (a) 的反例来源；先想清楚重边为什么不破坏存在性，再推广。</p>
+  <p class="flag">考场上这题先拿 (a)：写出 MMS 定义、local utility、以及「每条边二选一」的构造，把 $u_v(X_v)\ge \mathrm{MMS}_v$ 的验证写完整；(b) 只写归约思路也有步骤分。</p>
+</section>
+
+<h2 class="part"><span class="no">第四编</span><span class="pname">第 5 章 · 答案</span></h2>
+
+<h3 class="type">T13　Nash 与 PoA<span class="cnt">4 题</span></h3>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T13-1</span><span class="psrc">官方答案（作业 A2）★</span></div>
+  <p class="key">Q1：均衡 $2$，最优 $3/2$，$\mathrm{PoA}=4/3$。Q2：均衡 $1$，最优 $\to 0$，PoA 无界。</p>
+  <p class="step">Q1：加了 $v\to w$ 的零成本边后，全走 $o\to v\to w\to d$，成本 $1+0+1=2$；最优仍是两条老路各一半，$3/2$。</p>
+  <p class="step">Q2：均衡全走 $x^p$ 边，成本 $1$。最优：$\min_x x^{p+1}+(1-x)$，$x^\star=(1/(p+1))^{1/p}$，$C_{\min}=1-\frac{p}{p+1}(1/(p+1))^{1/p}\to 0$。</p>
+  <p class="key">Q3：</p>
+  <p class="step">均衡时所有被用路径同成本 $L$，故 $\sum_P f_P c_P(f)=rL$，且对任意路径 $c_P(f)\ge L$，故 $\sum_P f^\star_P c_P(f)\ge rL$。</p>
+  <p class="step">把 $c_P(f)=\sum_{e\in P}c_e(f_e)$ 展开、交换求和：$\sum_e f_e c_e(f_e)=rL$，$\sum_e f^\star_e c_e(f_e)\ge rL$。两式相减即得。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T13-2</span><span class="psrc">无本地解</span></div>
+  <p class="key">构造题，本地没有参考答案。</p>
+  <p class="step">做法：固定 $n=3$、$m=2$，把四类分配（都在 1／都在 2／2+1／1+2）逐一写条件，再让每个条件都被违反。关键是让某人对「单独占一个资源」的估值高于「和别人共享另一个」。</p>
+  <p class="flag">我按 $n\le 5$、$m\le 3$、取值 $0..3$ 做过穷举，没找到反例——说明反例的结构比「小整数 + 两资源」更细，或者需要特定的人数。考场上先把 NS 定义与「每人只想加入」的条件写清楚，再构造；不要空着。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T13-3</span><span class="psrc">推得（PPT 5）</span></div>
+  <p class="key">两个纯策略 Nash 均衡：$(F,D)$ 与 $(D,F)$。</p>
+  <p class="step">划线：对 Fight 的最佳回应是 Dodge；对 Dodge 的最佳回应是 Fight。故 $(F,D)$、$(D,F)$ 都稳定。</p>
+  <p class="step">与囚徒困境的区别：这里没有占优策略（最佳回应取决于对手），均衡不唯一，而且 $(D,D)=(0,0)$ 比 $(-1000,-1000)$ 好但仍不是均衡。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T13-4</span><span class="psrc">推得（PPT 5）</span></div>
+  <p class="key">无纯策略均衡；唯一混合均衡是各 $1/3$，博弈值 $0$。</p>
+  <p class="step">纯策略：任何一方固定出石头，对方出布即可赢，故没有纯 NE。</p>
+  <p class="step">混合：设对手以 $(p_R,p_S,p_P)$ 出招，自己三种纯策略的期望收益都要相等（否则会偏向一种），解得 $p_R=p_S=p_P=1/3$，值 $0$。</p>
+  <p class="step">LP：$\max v$ s.t. $\sum_i p_i\,a_{ij}\ge v$ 对所有 $j$，$\sum_i p_i=1$，$p_i\ge 0$（minimax 定理保证对偶最优值相等）。</p>
+</section>
+
+<h3 class="type">T14　陌生模型<span class="cnt">无题源</span></h3>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T14</span><span class="psrc">方法说明</span></div>
+  <p class="key">本地没有「新游戏」题源，只有读题框架；不要背模型，练「把定义搬到新对象上」。</p>
+  <p class="step">做法：拿 T5-2 当演练——题面自带 partition function 的全部定义，你只需要现场读懂再代数。限时 25 分钟，只看题面不看答案。</p>
+  <p class="step">检查清单：玩家是谁／每人能做什么／目标函数是什么／硬约束是什么／能不能对上 core、Shapley、VCG、EF、MMS 之一。</p>
+</section>
+
+<h2 class="part"><span class="no">附录</span><span class="pname">结论速查</span></h2>
+
+<div class="part-intro">只列可一句话核对的数值结论；推导见前文。考试前 10 分钟扫这一页。</div>
+
+<table style="font-size:9pt; width:100%">
+  <thead><tr><th class="l">题</th><th class="l">结论</th></tr></thead>
+  <tbody>
+    <tr><td class="l">T1-1</td><td class="l">单调 ✓；超可加 ✗（$v(\{a,c\})=7<9$）</td></tr>
+    <tr><td class="l">T1-2</td><td class="l">单调 ✓；超可加 ✓</td></tr>
+    <tr><td class="l">T1-3</td><td class="l">单调 ✓；超可加 ✗（$17<19$）</td></tr>
+    <tr><td class="l">T1-4</td><td class="l">单调 ✓；超可加 ✗（$13<15$）</td></tr>
+    <tr><td class="l">T1-5</td><td class="l">单调 ✓；超可加 ✗（$5<7$）</td></tr>
+    <tr><td class="l">T2-1</td><td class="l">$(4,\ 5.5,\ 6.5)$</td></tr>
+    <tr><td class="l">T2-2</td><td class="l">$(25/6,\ 43/6,\ 23/3)$</td></tr>
+    <tr><td class="l">T2-3</td><td class="l">$(41/6,\ 10/3,\ 71/6)$</td></tr>
+    <tr><td class="l">T2-4</td><td class="l">$(17/3,\ 31/6,\ 25/6)$</td></tr>
+    <tr><td class="l">T2-5</td><td class="l">$(11/2,\ 9/2,\ 6)$</td></tr>
+    <tr><td class="l">T3-1</td><td class="l">$(4,x,12-x)$，$4\le x\le 7$</td></tr>
+    <tr><td class="l">T3-2</td><td class="l">$(x,12-x,7)$，$3\le x\le 4$</td></tr>
+    <tr><td class="l">T3-3</td><td class="l">唯一 $(7,3,12)$</td></tr>
+    <tr><td class="l">T3-4</td><td class="l">$(17-x,5,x)$，$10\le x\le 12$</td></tr>
+    <tr><td class="l">T3-5</td><td class="l">Shapley 在 core 内</td></tr>
+    <tr><td class="l">T7-1</td><td class="l">A cake、B coffee；付 $10,7$</td></tr>
+    <tr><td class="l">T7-2</td><td class="l">C cake、B coffee；付 $5,4$</td></tr>
+    <tr><td class="l">T7-3</td><td class="l">1 coffee、3 cake；付 $3,2$</td></tr>
+    <tr><td class="l">T8-2</td><td class="l">A+C，收入 70</td></tr>
+    <tr><td class="l">T9-1</td><td class="l">GS：$I$-$A$、$J$-$B$、$K$-$C$；共 2 个稳定匹配</td></tr>
+    <tr><td class="l">T13-1</td><td class="l">PoA $=4/3$；Pigou 变体无界</td></tr>
+    <tr><td class="l">T13-3</td><td class="l">$(F,D)$、$(D,F)$</td></tr>
+    <tr><td class="l">T13-4</td><td class="l">各 $1/3$，值 0</td></tr>
+  </tbody>
+</table>
+
+<p class="foot">CS6382 期末习题汇编 · 答案册 · 编制 2026-12-11 · 配套《题目册》44 题</p>

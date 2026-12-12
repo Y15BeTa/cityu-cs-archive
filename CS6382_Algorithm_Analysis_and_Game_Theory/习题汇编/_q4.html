@@ -1,0 +1,161 @@
+
+<h2 class="part"><span class="no">第三编</span><span class="pname">公平分配（10-11）</span></h2>
+
+<div class="part-intro">
+公平分配在期末固定是一道 20 分题，通常 (a) 问定义或简单构造，(b)(c) 问一般情形。<b>老师明确说今年换 model</b>，所以背 A3 的解法没用；要练的是「把 PROP／EF／EF1／EFX／MMS 的定义在陌生模型上重写一遍」。
+</div>
+
+<h3 class="type">T10　公平性判定：EF／EF1／EFX／PROPX／补贴<span class="cnt">2 题</span></h3>
+<p class="type-note">判定的关键是把「对谁而言」写清楚：$c_i(\cdot)$ 是 agent $i$ 自己的成本／估值。EF 是对所有 $j$；EF1 是允许拿走一件；EFX 是允许拿走任意一件；PROPX 是「自己的份额 + 最贵一件」。</p>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T10-1</span><span class="psrc"><b>PPT 10-11 公平分配</b> · EFX ⇒ PROPX</span></div>
+  <div class="ptag">证明 · 一页纸的求和 · 定义按讲义 pp.62–64</div>
+  <p class="en">State the definitions of EFX and PROPX for indivisible chores with additive costs (as in Lecture 10-11), and prove Lemma 2: every EFX allocation is PROPX. Hint: for a fixed agent $i$, write the EFX inequality against every other agent $j$, and sum over $j$.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T10-2</span><span class="psrc"><b>往年作业 A3</b> · 年份待核 · <span class="marks">2 小问</span></span></div>
+  <div class="ptag">补贴 · 充要条件 + 福利最大化的性质</div>
+  <p class="en">There is a set $M=\{e_1,\dots,e_m\}$ of indivisible goods and $N=\{1,\dots,n\}$ agents, each with an additive valuation $v_i:2^M\to\mathbb{R}_{\ge 0}$. An allocation $A=(A_1,\dots,A_n)$ is a partition of $M$. A payment vector $p=(p_1,\dots,p_n)$ with $p_i\ge 0$ is allowed.</p>
+  <p class="en"><b>Definition 1 (EF).</b> $A$ is envy-free if $v_i(A_i)\ge v_i(A_j)$ for any $i,j\in N$.　<b>Definition 2 (EQ).</b> $A$ is equitable if $v_i(A_i)=v_j(A_j)$ for any $i,j\in N$.　<b>Definition 3 (EF and EQ with subsidy).</b> $A$ is EF and EQ with subsidy if there is $p$ such that $v_i(A_i)+p_i\ge v_i(A_j)+p_j$ and $v_i(A_i)+p_i=v_j(A_j)+p_j$ hold simultaneously for any $i,j\in N$.　<b>Definition 4.</b> The utilitarian social welfare is $SW(A)=\sum_{i\in N}v_i(A_i)$.</p>
+  <p class="en">(a) Give a sufficient and necessary condition to judge whether an allocation can be EF and EQ with subsidy. (b) Based on your condition, argue that the maximum utilitarian social welfare allocation is EF and EQ with subsidy.</p>
+</section>
+
+<h3 class="type">T11　算法执行与加权份额<span class="cnt">2 题</span></h3>
+<p class="type-note">算法执行题要么让你走一遍（RR／TECE／Moving Knife／Bid-and-Take），要么问「为什么这个算法只在 additive 下成立」。加权版本把 $1/n$ 换成 $s_i$，这是今年 Part II 的第一题。</p>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T11-1</span><span class="psrc"><b>In-class Exercise Part II · Q1</b></span></div>
+  <div class="ptag">加权 · moving knife 的直接推广是否成立</div>
+  <p class="en">For indivisible chores, let $c_i$ be an additive cost function with $c_i(M)=1$, and let shares satisfy $s_i>0$, $\sum_i s_i=1$. Weighted proportionality requires $c_i(X_i)\le s_i$; for indivisible chores, weighted PROPX requires $c_i(X_i\setminus\{e\})\le s_i$ for every $e\in X_i$. The lecture's moving-knife algorithm processes chores in a common non-increasing cost order and grows a bag while some remaining agent can accept it under PROPX. Does the direct weighted extension (replace each threshold $1/n$ by $s_i$) generate a weighted proportional allocation? Prove or give a counterexample.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T11-2</span><span class="psrc"><b>PPT 10-11 公平分配</b> · Round-Robin 的边界</span></div>
+  <div class="ptag">讨论 · 为什么只对 additive 成立</div>
+  <p class="en">Round-Robin (each agent in turn takes the item she likes most among the remaining ones) returns an EF1 allocation. Explain why the guarantee relies on additive valuations, and describe what goes wrong for a general monotone valuation. Which algorithm in the lecture replaces it, and what does it guarantee?</p>
+</section>
+
+<h3 class="type">T12　图上的 MMS<span class="cnt">1 题</span></h3>
+<p class="type-note">这是 2025/26 的压轴题：把「可分的蛋糕／不可分的物品」换成图的边，每个 agent 只关心与自己相邻的边（local utility）。(a) 简单图，(b) 一般多重图；先拿 (a)。</p>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T12-1</span><span class="psrc"><b>2025/26 期末 Q5</b> · <span class="marks">20 marks</span></span></div>
+  <div class="ptag">MMS · 图模型 · 先证 (a) 再推广</div>
+  <p class="en">Consider a fair division problem defined on a connected multigraph $G=(V,E)$ with $|V|=n\ge 3$. The vertex set $V$ represents a group of $n$ agents, and the edge set $E$ represents a collection of indivisible goods to be allocated among them. Since $G$ is a multigraph, multiple edges may exist between the same pair of vertices, and self-loops are also allowed.</p>
+  <p class="en">Each agent $v\in V$ has a non-negative utility value $u_v(e)\ge 0$ for every edge $e\in E$. Utilities are additive, i.e. for $E'\subseteq E$, $u_v(E')=\sum_{e\in E'}u_v(e)$. Utilities are also <i>local</i>: $u_v(e)>0$ only if $e$ is incident to $v$. An allocation is a partition of $E$ into $n$ (possibly empty) bundles $(X_v)_{v\in V}$, each assigned to agent $v$.</p>
+  <p class="en"><b>Max–Min Share.</b> For each $v$, $\mathrm{MMS}_v=\max_{\Pi=(\pi_1,\dots,\pi_n)}\min_{k\in\{1,\dots,n\}}u_v(\pi_k)$, where the maximum is over all partitions of $E$ into $n$ disjoint subsets. An allocation is an MMS allocation if $u_v(X_v)\ge \mathrm{MMS}_v$ for all $v\in V$.</p>
+  <p class="en"><b>Q1 <span class="marks">(5 marks)</span></b> Prove that an MMS allocation always exists when there is at most one edge between any two vertices in the multigraph $G$ (self-loops are still allowed).　<b>Q2 <span class="marks">(15 marks)</span></b> Prove that an MMS allocation always exists for the described general multigraph.</p>
+</section>
+
+<h2 class="part"><span class="no">第四编</span><span class="pname">第 5 章基础与陌生模型</span></h2>
+
+<div class="part-intro">
+第 5 章只考基础：Nash 均衡、混合策略、minimax、PoA／PoS。<b>Bayesian game 与 5.3 不考</b>（教师 11-23 口述）。这一编题量不大，但第四道「新游戏」题的读题能力从这里练起。
+</div>
+
+<h3 class="type">T13　Nash 均衡、minimax、PoA、NS 存在性<span class="cnt">4 题</span></h3>
+<p class="type-note">纯策略 Nash 用「划线法」：对每个对手策略划出最佳回应，双划线即均衡。混合策略的零和博弈化成 LP（minimax 定理）。PoA 的答案永远写成「均衡成本 ÷ 最优成本」。</p>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T13-1</span><span class="psrc"><b>作业 A2 Q3</b> · <span class="marks">40 marks</span></span></div>
+  <div class="ptag">Selfish routing · Braess + Pigou + 变分不等式</div>
+  <p class="en">Let $G=(V,E)$ be a selfish routing network with origin $o$ and destination $d$, and $r$ units of traffic. A flow $f=(f_P)_{P\in\mathcal{P}}$ has $\sum_P f_P=r$; $f_e=\sum_{P\ni e}f_P$; $c_P(f)=\sum_{e\in P}c_e(f_e)$; $C(f)=\sum_P f_P c_P(f)$. A flow $f$ is an equilibrium if $f_P>0$ only when $P\in\arg\min_{P\in\mathcal{P}}c_P(f)$. The price of anarchy is the ratio between the equilibrium travel time and the minimum-possible average travel time.</p>
+  <p class="en"><b>Figure 1 (Braess).</b> In network (a): $o\to v$ has $c(x)=x$, $v\to d$ has $c(x)=1$, $o\to w$ has $c(x)=1$, $w\to d$ has $c(x)=x$. At equilibrium half of the traffic uses $o\to v\to d$ and half uses $o\to w\to d$, and the travel time is $3/2$. Network (b) adds a zero-cost link $v\to w$ ($c(x)=0$).</p>
+  <p class="en"><b>Q1 <span class="marks">(10 marks)</span></b> For one unit of traffic in network (b), compute the equilibrium travel time, the minimum-possible travel time, and the PoA. Show the steps.</p>
+  <p class="en"><b>Figure 2 (Pigou, nonlinear).</b> Two parallel edges from $o$ to $d$: the upper has $c(x)=1$, the lower has $c(x)=x^p$ with $p$ large. One unit of traffic.</p>
+  <p class="en"><b>Q2 <span class="marks">(10 marks)</span></b> Compute the equilibrium travel time and the minimum-possible travel time, and show that the PoA is unbounded as $p\to\infty$.</p>
+  <p class="en"><b>Q3 <span class="marks">(20 marks)</span></b> Let $f$ and $f^\star$ be the equilibrium and minimum-cost flows. Prove $\sum_{e\in E}(f^\star_e-f_e)c_e(f_e)\ge 0$.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T13-2</span><span class="psrc"><b>作业 A3</b> · <span class="marks">1 题</span></span></div>
+  <div class="ptag">构造反例 · Nash stable 不一定存在 · 与期末 10-11 同主题</div>
+  <p class="en">There are $n$ agents $N=\{1,\dots,n\}$ and $m$ indivisible but shareable resources $M=\{j_1,\dots,j_m\}$. Each agent is assigned to exactly one resource, and each resource can be shared by any number of agents. An allocation $X=(X_1,\dots,X_m)$ partitions $N$, where $X_j$ is the set of agents assigned to resource $j$. Each agent $i$ has a valuation $v_i:M\times\{1,\dots,n\}\to\mathbb{R}$, where $v_i(j,k)$ is the utility of agent $i$ when assigned to $j$ and exactly $k$ agents share it. $v_i$ is monotone nondecreasing if $v_i(j,k_1)\le v_i(j,k_2)$ for all $1\le k_1\le k_2\le n$.</p>
+  <p class="en">An allocation $X$ is <i>Nash stable</i> if for every $i\in N$ and every $j\in M\setminus\{r_i(X)\}$, $v_i(r_i(X),|X_{r_i(X)}|)\ge v_i(j,|X_j|+1)$, where $r_i(X)$ is the resource of agent $i$.</p>
+  <p class="en"><b>Question.</b> Prove that when all agents have monotone nondecreasing valuation functions, a Nash-stable allocation may not exist. Specifically, construct a concrete instance $(N,M,(v_i)_{i\in N})$ in which every $v_i$ is monotone nondecreasing, and rigorously prove that no Nash-stable allocation exists for that instance.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T13-3</span><span class="psrc"><b>PPT 5 博弈论基础</b> · Chicken / Hawk–Dove</span></div>
+  <div class="ptag">纯策略 Nash · 两个均衡 · 与囚徒困境对比</div>
+  <p class="en">Two drivers play the Hawk–Dove (Chicken) game. Payoffs $(\text{row},\text{col})$: (Fight, Fight) $=(-1000,-1000)$; (Fight, Dodge) $=(+1,-1)$; (Dodge, Fight) $=(-1,+1)$; (Dodge, Dodge) $=(0,0)$. Find all pure-strategy Nash equilibria, and explain why this game differs from Prisoner's Dilemma.</p>
+</section>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T13-4</span><span class="psrc"><b>PPT 5 博弈论基础</b> · 零和与混合策略</span></div>
+  <div class="ptag">混合 NE · minimax ⟺ LP</div>
+  <p class="en">Consider Rock–Scissor–Paper with payoffs $+1$ for a win, $-1$ for a loss, $0$ for a draw. (i) Show that the game has no pure-strategy Nash equilibrium. (ii) Find the unique mixed-strategy Nash equilibrium and the value of the game. (iii) Explain how the equilibrium is computed as a linear program via the minimax theorem.</p>
+</section>
+
+<h3 class="type">T14　陌生模型读题<span class="cnt">无本地题源</span></h3>
+<p class="type-note">老师 11-23 明确：有一题来自「从没见过的新游戏」，且不出课件原题。本地没有这类题源，只能练流程。</p>
+
+<section class="prob">
+  <div class="phead"><span class="pid">T14-0</span><span class="psrc">读题框架 · 非题目</span></div>
+  <div class="ptag">四步：玩家／策略 → 目标与约束 → 套定义 → 拿 (a)</div>
+  <p class="en"><b>Step 1 玩家与策略.</b> 谁在决策？每个人能做什么？是同时还是轮流？</p>
+  <p class="en"><b>Step 2 目标函数与约束.</b> 最大化什么（福利／参与时间／覆盖）？硬约束是什么（每个事件排一次、不重叠）？</p>
+  <p class="en"><b>Step 3 这是哪一类.</b> 能不能对上 core／Shapley／VCG／EF／MMS／近似比 的定义？对不上就说明它是新模型，只能用「定义 + 构造 + 反例」三件套。</p>
+  <p class="en"><b>Step 4 先做 (a).</b> 老师原话「各题 (a) 通常不难」：(a) 往往是「写出定义」「验证一个给定解」「说明为什么某性质成立」。</p>
+  <p class="hint">演练素材：T5-2（partition function）就是一道现成的陌生模型题——定义在题面里，你只需要现场读懂再代数。合上答案，限时 25 分钟做一遍。</p>
+</section>
+
+<h2 class="part"><span class="no">附录</span><span class="pname">题源索引表</span></h2>
+
+<div class="part-intro">
+按题号回查原始材料。分值取自题面；「年份待核」表示本地文件未写年份，按正文判断是往年材料，不推断具体年份。
+</div>
+
+<table style="font-size:8.6pt; width:100%">
+  <thead><tr><th class="l">题号</th><th class="l">来源</th><th>分值</th><th class="l">考点</th></tr></thead>
+  <tbody>
+    <tr><td class="l">T1-1</td><td class="l">作业 A2（2026/27A）Q1(a)</td><td>10</td><td class="l">monotonic／superadditive</td></tr>
+    <tr><td class="l">T1-2</td><td class="l">期中 Quiz B Q1</td><td>10</td><td class="l">同上，换数字</td></tr>
+    <tr><td class="l">T1-3</td><td class="l">2025/26 期末 Q3(a)</td><td>5</td><td class="l">同上</td></tr>
+    <tr><td class="l">T1-4</td><td class="l">往年 A2（Core）Q1</td><td>—</td><td class="l">同上</td></tr>
+    <tr><td class="l">T1-5</td><td class="l">往年 Tutorial 2 Q3 Q1</td><td>4</td><td class="l">同上，编号玩家</td></tr>
+    <tr><td class="l">T1-6</td><td class="l">PPT 6-7</td><td>—</td><td class="l">凸性判定 + 反例</td></tr>
+    <tr><td class="l">T1-7</td><td class="l">PPT 6-7</td><td>—</td><td class="l">WVG 表示不存在</td></tr>
+    <tr><td class="l">T2-1</td><td class="l">作业 A2 Q1(b)</td><td>10</td><td class="l">Shapley</td></tr>
+    <tr><td class="l">T2-2</td><td class="l">期中 Quiz B Q2</td><td>5</td><td class="l">Shapley</td></tr>
+    <tr><td class="l">T2-3</td><td class="l">2025/26 期末 Q3(b)</td><td>5</td><td class="l">Shapley</td></tr>
+    <tr><td class="l">T2-4</td><td class="l">往年 A2（Shapley）Q2</td><td>—</td><td class="l">Shapley + 判定</td></tr>
+    <tr><td class="l">T2-5</td><td class="l">往年 Tutorial 2 Q3 Q2</td><td>12</td><td class="l">Shapley</td></tr>
+    <tr><td class="l">T3-1</td><td class="l">作业 A2 Q1(c)</td><td>10</td><td class="l">全部 core</td></tr>
+    <tr><td class="l">T3-2</td><td class="l">期中 Quiz B Q3</td><td>5</td><td class="l">全部 core</td></tr>
+    <tr><td class="l">T3-3</td><td class="l">2025/26 期末 Q3(c)</td><td>10</td><td class="l">全部 core</td></tr>
+    <tr><td class="l">T3-4</td><td class="l">往年 A2（Core）Q2–Q3</td><td>—</td><td class="l">core + 敏感度</td></tr>
+    <tr><td class="l">T3-5</td><td class="l">往年 Tutorial 2 Q3 Q3</td><td>4</td><td class="l">Shapley 是否在 core</td></tr>
+    <tr><td class="l">T3-6</td><td class="l">PPT 6-7 冰淇淋</td><td>—</td><td class="l">core 判定</td></tr>
+    <tr><td class="l">T4-1</td><td class="l">PPT 6-7</td><td>—</td><td class="l">凸游戏 core 非空</td></tr>
+    <tr><td class="l">T4-2</td><td class="l">PPT 6-7</td><td>—</td><td class="l">simple game veto</td></tr>
+    <tr><td class="l">T5-1</td><td class="l">PPT 6-7</td><td>—</td><td class="l">ε-core／least core</td></tr>
+    <tr><td class="l">T5-2</td><td class="l">2025/26 期末 Q4</td><td>20</td><td class="l">strong core／partition function</td></tr>
+    <tr><td class="l">T6-1</td><td class="l">作业 A2 Q2</td><td>30</td><td class="l">Hedonic NS／CS</td></tr>
+    <tr><td class="l">T6-2</td><td class="l">期中 Quiz D</td><td>20</td><td class="l">Hedonic IS／CS</td></tr>
+    <tr><td class="l">T6-3</td><td class="l">往年 Tutorial 2 Q5</td><td>20</td><td class="l">Hedonic 5 人</td></tr>
+    <tr><td class="l">T7-1</td><td class="l">期中 Quiz C</td><td>20</td><td class="l">VCG 支付 + 反对</td></tr>
+    <tr><td class="l">T7-2</td><td class="l">2025/26 期末 Q2</td><td>20</td><td class="l">VCG</td></tr>
+    <tr><td class="l">T7-3</td><td class="l">PPT 8</td><td>—</td><td class="l">VCG 四人版</td></tr>
+    <tr><td class="l">T7-4</td><td class="l">PPT 8</td><td>—</td><td class="l">Clarke tax</td></tr>
+    <tr><td class="l">T8-1</td><td class="l">In-class I Ex4</td><td>—</td><td class="l">DSIC 反例</td></tr>
+    <tr><td class="l">T8-2</td><td class="l">PPT 8</td><td>—</td><td class="l">winner determination</td></tr>
+    <tr><td class="l">T9-1</td><td class="l">PPT 6-7</td><td>—</td><td class="l">GS 手走</td></tr>
+    <tr><td class="l">T9-2</td><td class="l">PPT 6-7</td><td>—</td><td class="l">男最优／女最差</td></tr>
+    <tr><td class="l">T9-3</td><td class="l">PPT 8</td><td>—</td><td class="l">DA 合谋</td></tr>
+    <tr><td class="l">T9-4</td><td class="l">PPT 8</td><td>—</td><td class="l">区域配额</td></tr>
+    <tr><td class="l">T10-1</td><td class="l">PPT 10-11</td><td>—</td><td class="l">EFX⇒PROPX</td></tr>
+    <tr><td class="l">T10-2</td><td class="l">往年 A3</td><td>—</td><td class="l">EF+EQ 补贴</td></tr>
+    <tr><td class="l">T11-1</td><td class="l">In-class II Q1</td><td>—</td><td class="l">加权 moving knife</td></tr>
+    <tr><td class="l">T11-2</td><td class="l">PPT 10-11</td><td>—</td><td class="l">RR 与 additive</td></tr>
+    <tr><td class="l">T12-1</td><td class="l">2025/26 期末 Q5</td><td>20</td><td class="l">图上 MMS</td></tr>
+    <tr><td class="l">T13-1</td><td class="l">作业 A2 Q3</td><td>40</td><td class="l">selfish routing／PoA</td></tr>
+    <tr><td class="l">T13-2</td><td class="l">作业 A3</td><td>—</td><td class="l">NS 存在性反例</td></tr>
+    <tr><td class="l">T13-3</td><td class="l">PPT 5</td><td>—</td><td class="l">Chicken 纯 NE</td></tr>
+    <tr><td class="l">T13-4</td><td class="l">PPT 5</td><td>—</td><td class="l">混合 NE／minimax</td></tr>
+  </tbody>
+</table>
+
+<p class="foot">CS6382 期末习题汇编 · 题目册 · 编制 2026-12-11 · 共 44 题 · 答案见《答案册》</p>

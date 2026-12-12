@@ -1,0 +1,84 @@
+
+<h2 class="part"><span class="no">第二编</span><span class="pname">机制设计与匹配 · 答案</span></h2>
+
+<h3 class="type">T7　VCG<span class="cnt">4 题</span></h3>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T7-1</span><span class="psrc">官方答案 ★</span></div>
+  <p class="key">赢家：Alice 拿 cake、Bob 拿 coffee；支付 $p_A=10$、$p_B=7$，Carol 付 0。</p>
+  <p class="step">福利最大分配：$12+9=21$。对手方案：Carol 全拿 19、Alice 全拿 17、Bob 全拿 13、Carol cake + Bob coffee $=13$。</p>
+  <p class="step">$p_A=\underbrace{19}_{\text{无 Alice 时最优}}-\underbrace{9}_{\text{Bob 在当前分配}}=\;10$；$p_B=19-12=7$。</p>
+  <p class="key">Q2：总支付 $17<19$（Carol 对两件货的估值）。</p>
+  <p class="step">Carol 出 $17+\varepsilon$（$0<\varepsilon\le 2$）买两件，卖家收入更高、Carol 仍非负。反对针对的是<b>卖家收入</b>，不是社会福利——VCG 的 21 仍大于 19，且这不是机制内的单方偏离。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T7-2</span><span class="psrc">推得（结构同 T7-1）</span></div>
+  <p class="key">赢家：Carol 拿 cake、Bob 拿 coffee；$p_B=4$、$p_C=5$，Alice 付 0。</p>
+  <p class="step">福利最大：$7+8=15$。对手方案：Carol 全拿 11、Alice cake + Bob coffee 13、Bob 全拿 12。</p>
+  <p class="step">$p_B=11-7=4$（无 Bob 时 Carol 全拿 11）；$p_C=13-8=5$（无 Carol 时 Alice cake + Bob coffee 13）。</p>
+  <p class="key">Q2：总支付 $9<10$（Alice 对两件货的估值）。</p>
+  <p class="step">Alice 出 $9+\varepsilon$ 买两件，卖家多赚、Alice 仍非负；与 T7-1 的 Carol 同一逻辑。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T7-3</span><span class="psrc">推得（PPT 8）</span></div>
+  <p class="key">赢家：Bidder 1 拿 coffee、Bidder 3 拿 cake；$p_1=3$、$p_3=2$。</p>
+  <p class="step">$6+5=11$ 为最大（Bidder 2 全拿 8、Bidder 4 coffee + Bidder 3 cake $=8$）。</p>
+  <p class="step">$p_1=8-5=3$（无 1 时 2 全拿 8）；$p_3=8-6=2$（无 3 时 2 全拿 8）。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T7-4</span><span class="psrc">推得（PPT 8）</span></div>
+  <p class="key">Clarke 税：只有当你的声明改变了结果（你是 pivotal）时才付，付额 $=\big|\sum_{j\ne i}b_j\big|$。</p>
+  <p class="step">规则：若 $\sum_j b_j\ge 0$ 就延长。对 pivotal 的 $i$（其他人净值为负、靠 $i$ 才过），收 $-\sum_{j\ne i}b_j$。</p>
+  <p class="step">说真话最优：你的支付不取决于自己的声明，只取决于「你是否改变了结果」；虚报只能改变结果而不改变支付，故不划算。</p>
+</section>
+
+<h3 class="type">T8　拍卖规则与 DSIC<span class="cnt">2 题</span></h3>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T8-1</span><span class="psrc">官方答案（In-class I）</span></div>
+  <p class="key">说真话不是占优策略。</p>
+  <p class="step">固定 $b_A=100$、$b_C=20$。若 $B$ 报 $80$：输，效用 0。若报 $101$：赢，付 $(100+20)/2=60$，效用 $80-60=20>0$。</p>
+  <p class="step">所以偏离严格更优 → 该规则不满足 DSIC。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T8-2</span><span class="psrc">推得（PPT 8）</span></div>
+  <p class="key">(i) A + C 中标，收入 $70$。(ii) 归约为 set packing，NP-hard；$2^n$ 种组合。</p>
+  <p class="step">A 占 $\{1,2\}$、C 占 $\{3\}$，不冲突；D（$\{1,3\}$）与两者都冲突，B 与 C 冲突，故 70 最优。</p>
+  <p class="step">剪枝：用 LP 松弛（允许一件货被分给多人）算出当前子树的上界，若上界不超过已知最好解就剪掉。</p>
+</section>
+
+<h3 class="type">T9　匹配<span class="cnt">4 题</span></h3>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T9-1</span><span class="psrc">推得（PPT 6-7）</span></div>
+  <p class="key">GS 输出 $\{I\text{-}A,\ J\text{-}B,\ K\text{-}C\}$；全部稳定匹配 2 个；它就是男最优。</p>
+  <p class="step">轮次：Ian→Amy（接受）；John→Bella（接受）；Kyle→Amy（Amy 更爱 Ian，拒）；Kyle→Bella（更爱 John，拒）；Kyle→Clare（接受）。</p>
+  <p class="step">另一个稳定匹配：$\{I\text{-}B,\ J\text{-}A,\ K\text{-}C\}$。检验：$I$-$A$ 不阻断（Amy 已得第一）；$J$-$B$ 不阻断（Bella 已得第一）。</p>
+  <p class="step">男最优：Ian 得第一、John 得第一、Kyle 得第三（他的第一、第二都被拒），没有男人能更好。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T9-2</span><span class="psrc">推得（PPT 6-7）</span></div>
+  <p class="key">两个定理共用一个引理：若某男被「有效伴侣」拒绝，则存在另一个稳定匹配让他更差。</p>
+  <p class="step">(i) 反证：设 GS 输出里 $m$ 拿到不是最好的有效伴侣 $w$，则存在稳定匹配 $S$ 使 $m$ 与 $w$ 配对且 $m$ 更爱 $w$。沿 $S$ 的配对链追踪，会推出某个女人同时被两个稳定匹配「升级」，与「女人只升级不降级」矛盾。</p>
+  <p class="step">(ii) 女最差：若某女 $w$ 在 GS 输出里拿到的不是最差有效伴侣，则存在稳定匹配给她更差的伴侣；同一链式论证给出矛盾。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T9-3</span><span class="psrc">推得（PPT 8）</span></div>
+  <p class="key">(i) 不可能全体严格变好；(ii) 部分变好、部分不变，可能。</p>
+  <p class="step">(i) DA 的输出对真实偏好稳定，而男最优 = 女最差：每个女人已拿到自己在所有稳定匹配中最差的伴侣，没有「全体都更好」的稳定匹配可去。</p>
+  <p class="step">(ii) 但 DA 只对提议方（男）是 strategyproof；接收方合谋改变偏好列表，可以牺牲一部分人、让另一部分人变好。所以对女方的策略proof 性不成立。</p>
+</section>
+
+<section class="prob ans">
+  <div class="phead"><span class="pid">T9-4</span><span class="psrc">官方答案（PPT 8 p76）</span></div>
+  <p class="key">两个学生、两所学校同属一个区域，$q_1=q_2=1$、$q_R=1$。</p>
+  <p class="step">偏好：$A:1\succ 2$，$B:2\succ 1$；学校 $1:B\succ A$，$2:A\succ B$。</p>
+  <p class="step">若 $A$ 去 1、$B$ 去 2：$B$ 对 $A$ 有 justified envy（学校 1 更爱 $B$）。若 $A$ 去 2、$B$ 去 1：$A$ 在区域层面主张学校 1 的空位（$q_R=1$ 已满，无法再收）。</p>
+  <p class="step">两种匹配各违反一条，故公平与（区域）不浪费不可兼得。</p>
+</section>
