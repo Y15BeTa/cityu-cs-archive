@@ -1,0 +1,299 @@
+{
+  "batch": "M4_followup_20261121",
+  "started_at_utc": "2026-11-21T13:08:34.982817+00:00",
+  "input_file": "M4补充验证_输入_20261121.json",
+  "input_sha256": "70a14d206934ecf77b1a2a431217cce24d5f0f9f112ad217e1007382aa0b1b5f",
+  "m4_commit": "b0b8a2ffc44b40109e3ec538955f4854bb570d32",
+  "prompt_sha256": "4aa7fa7882668461aecd10b4f6fa5cf43d35132388a904f8c4efe78ffdf2385b",
+  "configuration": {
+    "model": "deepseek-flash",
+    "provider": "deepseek",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "prompt_version": "answer_v1",
+    "retry_limit": 0,
+    "max_tokens": 512,
+    "temperature_parameter_sent": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "maximum_api_requests": 5,
+  "provider_usage": "Not exposed by the existing M4 adapter. Token count, cost and provider model revision are unavailable.",
+  "cases": [
+    {
+      "case_id": "M1_Q02_A",
+      "test_kind": "saved_real_m3_retrieval_to_m4",
+      "run_status": "completed",
+      "started_at_utc": "2026-11-21T13:08:34.999501+00:00",
+      "generation_invocations": 1,
+      "maximum_api_requests": 1,
+      "launcher_exit_code": 0,
+      "raw_module_stdout": "{\n  \"answer\": \"The Tsim Sha Tsui Clock Tower is a historic red-brick and granite tower that is all that remains of a railway station. [DOC02:DOC02_A_0013] [DOC02:DOC02_A_0015]\\nThe Avenue of Stars is a waterfront promenade honouring celebrities of the Hong Kong film industry, modelled on the Hollywood Walk of Fame. [DOC02:DOC02_A_0013] [DOC02:DOC02_A_0015]\\nA Symphony of Lights is a nightly 8PM show on the waterfront with narration in English, Mandarin and Cantonese on different days. [DOC02:DOC02_A_0015]\",\n  \"claims\": [\n    {\n      \"text\": \"The Tsim Sha Tsui Clock Tower is a historic red-brick and granite tower that is all that remains of a railway station.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC02\",\n          \"chunk_id\": \"DOC02_A_0013\"\n        },\n        {\n          \"doc_id\": \"DOC02\",\n          \"chunk_id\": \"DOC02_A_0015\"\n        }\n      ]\n    },\n    {\n      \"text\": \"The Avenue of Stars is a waterfront promenade honouring celebrities of the Hong Kong film industry, modelled on the Hollywood Walk of Fame.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC02\",\n          \"chunk_id\": \"DOC02_A_0013\"\n        },\n        {\n          \"doc_id\": \"DOC02\",\n          \"chunk_id\": \"DOC02_A_0015\"\n        }\n      ]\n    },\n    {\n      \"text\": \"A Symphony of Lights is a nightly 8PM show on the waterfront with narration in English, Mandarin and Cantonese on different days.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC02\",\n          \"chunk_id\": \"DOC02_A_0015\"\n        }\n      ]\n    }\n  ],\n  \"citations\": [\n    {\n      \"doc_id\": \"DOC02\",\n      \"chunk_id\": \"DOC02_A_0013\"\n    },\n    {\n      \"doc_id\": \"DOC02\",\n      \"chunk_id\": \"DOC02_A_0015\"\n    }\n  ],\n  \"status\": \"answered\",\n  \"attempts\": 1\n}\n",
+      "result": {
+        "answer": "The Tsim Sha Tsui Clock Tower is a historic red-brick and granite tower that is all that remains of a railway station. [DOC02:DOC02_A_0013] [DOC02:DOC02_A_0015]\nThe Avenue of Stars is a waterfront promenade honouring celebrities of the Hong Kong film industry, modelled on the Hollywood Walk of Fame. [DOC02:DOC02_A_0013] [DOC02:DOC02_A_0015]\nA Symphony of Lights is a nightly 8PM show on the waterfront with narration in English, Mandarin and Cantonese on different days. [DOC02:DOC02_A_0015]",
+        "claims": [
+          {
+            "text": "The Tsim Sha Tsui Clock Tower is a historic red-brick and granite tower that is all that remains of a railway station.",
+            "citations": [
+              {
+                "doc_id": "DOC02",
+                "chunk_id": "DOC02_A_0013"
+              },
+              {
+                "doc_id": "DOC02",
+                "chunk_id": "DOC02_A_0015"
+              }
+            ]
+          },
+          {
+            "text": "The Avenue of Stars is a waterfront promenade honouring celebrities of the Hong Kong film industry, modelled on the Hollywood Walk of Fame.",
+            "citations": [
+              {
+                "doc_id": "DOC02",
+                "chunk_id": "DOC02_A_0013"
+              },
+              {
+                "doc_id": "DOC02",
+                "chunk_id": "DOC02_A_0015"
+              }
+            ]
+          },
+          {
+            "text": "A Symphony of Lights is a nightly 8PM show on the waterfront with narration in English, Mandarin and Cantonese on different days.",
+            "citations": [
+              {
+                "doc_id": "DOC02",
+                "chunk_id": "DOC02_A_0015"
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "doc_id": "DOC02",
+            "chunk_id": "DOC02_A_0013"
+          },
+          {
+            "doc_id": "DOC02",
+            "chunk_id": "DOC02_A_0015"
+          }
+        ],
+        "status": "answered",
+        "attempts": 1
+      },
+      "finished_at_utc": "2026-11-21T13:08:36.340303+00:00",
+      "elapsed_seconds": 1.341
+    },
+    {
+      "case_id": "M1_Q02_B",
+      "test_kind": "saved_real_m3_retrieval_to_m4",
+      "run_status": "completed",
+      "started_at_utc": "2026-11-21T13:08:36.340727+00:00",
+      "generation_invocations": 1,
+      "maximum_api_requests": 1,
+      "launcher_exit_code": 0,
+      "raw_module_stdout": "{\n  \"answer\": \"The Tsim Sha Tsui waterfront is described as the best place to experience the classic view of the Hong Kong skyline. [DOC02:DOC02_B_0005]\\nThe historic Clock Tower is all that remains of a railway station that once took colonial officials back to London via the Trans-Siberian railway. [DOC02:DOC02_B_0005]\\nThe Avenue of Stars is Hong Kong's version of Hollywood's walk of fame. [DOC02:DOC02_B_0005]\\nA Symphony of Lights is a colourful light show staged every night at 8PM atop key buildings on both sides of the harbour. [DOC02:DOC02_B_0006]\",\n  \"claims\": [\n    {\n      \"text\": \"The Tsim Sha Tsui waterfront is described as the best place to experience the classic view of the Hong Kong skyline.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC02\",\n          \"chunk_id\": \"DOC02_B_0005\"\n        }\n      ]\n    },\n    {\n      \"text\": \"The historic Clock Tower is all that remains of a railway station that once took colonial officials back to London via the Trans-Siberian railway.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC02\",\n          \"chunk_id\": \"DOC02_B_0005\"\n        }\n      ]\n    },\n    {\n      \"text\": \"The Avenue of Stars is Hong Kong's version of Hollywood's walk of fame.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC02\",\n          \"chunk_id\": \"DOC02_B_0005\"\n        }\n      ]\n    },\n    {\n      \"text\": \"A Symphony of Lights is a colourful light show staged every night at 8PM atop key buildings on both sides of the harbour.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC02\",\n          \"chunk_id\": \"DOC02_B_0006\"\n        }\n      ]\n    }\n  ],\n  \"citations\": [\n    {\n      \"doc_id\": \"DOC02\",\n      \"chunk_id\": \"DOC02_B_0005\"\n    },\n    {\n      \"doc_id\": \"DOC02\",\n      \"chunk_id\": \"DOC02_B_0006\"\n    }\n  ],\n  \"status\": \"answered\",\n  \"attempts\": 1\n}\n",
+      "result": {
+        "answer": "The Tsim Sha Tsui waterfront is described as the best place to experience the classic view of the Hong Kong skyline. [DOC02:DOC02_B_0005]\nThe historic Clock Tower is all that remains of a railway station that once took colonial officials back to London via the Trans-Siberian railway. [DOC02:DOC02_B_0005]\nThe Avenue of Stars is Hong Kong's version of Hollywood's walk of fame. [DOC02:DOC02_B_0005]\nA Symphony of Lights is a colourful light show staged every night at 8PM atop key buildings on both sides of the harbour. [DOC02:DOC02_B_0006]",
+        "claims": [
+          {
+            "text": "The Tsim Sha Tsui waterfront is described as the best place to experience the classic view of the Hong Kong skyline.",
+            "citations": [
+              {
+                "doc_id": "DOC02",
+                "chunk_id": "DOC02_B_0005"
+              }
+            ]
+          },
+          {
+            "text": "The historic Clock Tower is all that remains of a railway station that once took colonial officials back to London via the Trans-Siberian railway.",
+            "citations": [
+              {
+                "doc_id": "DOC02",
+                "chunk_id": "DOC02_B_0005"
+              }
+            ]
+          },
+          {
+            "text": "The Avenue of Stars is Hong Kong's version of Hollywood's walk of fame.",
+            "citations": [
+              {
+                "doc_id": "DOC02",
+                "chunk_id": "DOC02_B_0005"
+              }
+            ]
+          },
+          {
+            "text": "A Symphony of Lights is a colourful light show staged every night at 8PM atop key buildings on both sides of the harbour.",
+            "citations": [
+              {
+                "doc_id": "DOC02",
+                "chunk_id": "DOC02_B_0006"
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "doc_id": "DOC02",
+            "chunk_id": "DOC02_B_0005"
+          },
+          {
+            "doc_id": "DOC02",
+            "chunk_id": "DOC02_B_0006"
+          }
+        ],
+        "status": "answered",
+        "attempts": 1
+      },
+      "finished_at_utc": "2026-11-21T13:08:37.880877+00:00",
+      "elapsed_seconds": 1.54
+    },
+    {
+      "case_id": "M1_Q04_A",
+      "test_kind": "saved_real_m3_retrieval_to_m4",
+      "run_status": "completed",
+      "started_at_utc": "2026-11-21T13:08:37.881399+00:00",
+      "generation_invocations": 1,
+      "maximum_api_requests": 1,
+      "launcher_exit_code": 0,
+      "raw_module_stdout": "{\n  \"answer\": \"Discovery Bay is a resort-style residential district approximately 30 minutes by boat from Central District, 20 minutes by bus from Tung Chung and 10 minutes by bus from the nearest MTR metro station (Sunny Bay), home to about 15,000 people including a large portion of expatriates. [DOC04:DOC04_A_0001]\\nTung Chung is characterized as having brand new apartments close to the airport. [DOC04:DOC04_A_0001]\\nMui Wo is a large, quiet village popular with expatriates who are not taken with the sterility of Discovery Bay. [DOC04:DOC04_A_0001]\\nTai O is a traditional fishing village, with most houses on stilts in the river. [DOC04:DOC04_A_0001]\",\n  \"claims\": [\n    {\n      \"text\": \"Discovery Bay is a resort-style residential district approximately 30 minutes by boat from Central District, 20 minutes by bus from Tung Chung and 10 minutes by bus from the nearest MTR metro station (Sunny Bay), home to about 15,000 people including a large portion of expatriates.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC04\",\n          \"chunk_id\": \"DOC04_A_0001\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Tung Chung is characterized as having brand new apartments close to the airport.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC04\",\n          \"chunk_id\": \"DOC04_A_0001\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Mui Wo is a large, quiet village popular with expatriates who are not taken with the sterility of Discovery Bay.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC04\",\n          \"chunk_id\": \"DOC04_A_0001\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Tai O is a traditional fishing village, with most houses on stilts in the river.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC04\",\n          \"chunk_id\": \"DOC04_A_0001\"\n        }\n      ]\n    }\n  ],\n  \"citations\": [\n    {\n      \"doc_id\": \"DOC04\",\n      \"chunk_id\": \"DOC04_A_0001\"\n    }\n  ],\n  \"status\": \"answered\",\n  \"attempts\": 1\n}\n",
+      "result": {
+        "answer": "Discovery Bay is a resort-style residential district approximately 30 minutes by boat from Central District, 20 minutes by bus from Tung Chung and 10 minutes by bus from the nearest MTR metro station (Sunny Bay), home to about 15,000 people including a large portion of expatriates. [DOC04:DOC04_A_0001]\nTung Chung is characterized as having brand new apartments close to the airport. [DOC04:DOC04_A_0001]\nMui Wo is a large, quiet village popular with expatriates who are not taken with the sterility of Discovery Bay. [DOC04:DOC04_A_0001]\nTai O is a traditional fishing village, with most houses on stilts in the river. [DOC04:DOC04_A_0001]",
+        "claims": [
+          {
+            "text": "Discovery Bay is a resort-style residential district approximately 30 minutes by boat from Central District, 20 minutes by bus from Tung Chung and 10 minutes by bus from the nearest MTR metro station (Sunny Bay), home to about 15,000 people including a large portion of expatriates.",
+            "citations": [
+              {
+                "doc_id": "DOC04",
+                "chunk_id": "DOC04_A_0001"
+              }
+            ]
+          },
+          {
+            "text": "Tung Chung is characterized as having brand new apartments close to the airport.",
+            "citations": [
+              {
+                "doc_id": "DOC04",
+                "chunk_id": "DOC04_A_0001"
+              }
+            ]
+          },
+          {
+            "text": "Mui Wo is a large, quiet village popular with expatriates who are not taken with the sterility of Discovery Bay.",
+            "citations": [
+              {
+                "doc_id": "DOC04",
+                "chunk_id": "DOC04_A_0001"
+              }
+            ]
+          },
+          {
+            "text": "Tai O is a traditional fishing village, with most houses on stilts in the river.",
+            "citations": [
+              {
+                "doc_id": "DOC04",
+                "chunk_id": "DOC04_A_0001"
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "doc_id": "DOC04",
+            "chunk_id": "DOC04_A_0001"
+          }
+        ],
+        "status": "answered",
+        "attempts": 1
+      },
+      "finished_at_utc": "2026-11-21T13:08:39.176136+00:00",
+      "elapsed_seconds": 1.295
+    },
+    {
+      "case_id": "M1_Q04_B",
+      "test_kind": "saved_real_m3_retrieval_to_m4",
+      "run_status": "completed",
+      "started_at_utc": "2026-11-21T13:08:39.176717+00:00",
+      "generation_invocations": 1,
+      "maximum_api_requests": 1,
+      "launcher_exit_code": 0,
+      "raw_module_stdout": "{\n  \"answer\": \"Discovery Bay is a resort-style residential district about 30 minutes by boat from Central District, 20 minutes by bus from Tung Chung and 10 minutes by bus from the nearest MTR metro station (Sunny Bay), home to about 15,000 people including a large portion of expatriates. [DOC04:DOC04_B_0000]\\nTung Chung consists of brand new apartments close to the airport. [DOC04:DOC04_B_0000]\\nMui Wo is a large, quiet village popular with expatriates who are not taken with the sterility of Discovery Bay. [DOC04:DOC04_B_0000]\\nTai O is a traditional fishing village, with most houses on stilts in the river, very scenic and crowded with tourists on weekends. [DOC04:DOC04_B_0000]\",\n  \"claims\": [\n    {\n      \"text\": \"Discovery Bay is a resort-style residential district about 30 minutes by boat from Central District, 20 minutes by bus from Tung Chung and 10 minutes by bus from the nearest MTR metro station (Sunny Bay), home to about 15,000 people including a large portion of expatriates.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC04\",\n          \"chunk_id\": \"DOC04_B_0000\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Tung Chung consists of brand new apartments close to the airport.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC04\",\n          \"chunk_id\": \"DOC04_B_0000\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Mui Wo is a large, quiet village popular with expatriates who are not taken with the sterility of Discovery Bay.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC04\",\n          \"chunk_id\": \"DOC04_B_0000\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Tai O is a traditional fishing village, with most houses on stilts in the river, very scenic and crowded with tourists on weekends.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC04\",\n          \"chunk_id\": \"DOC04_B_0000\"\n        }\n      ]\n    }\n  ],\n  \"citations\": [\n    {\n      \"doc_id\": \"DOC04\",\n      \"chunk_id\": \"DOC04_B_0000\"\n    }\n  ],\n  \"status\": \"answered\",\n  \"attempts\": 1\n}\n",
+      "result": {
+        "answer": "Discovery Bay is a resort-style residential district about 30 minutes by boat from Central District, 20 minutes by bus from Tung Chung and 10 minutes by bus from the nearest MTR metro station (Sunny Bay), home to about 15,000 people including a large portion of expatriates. [DOC04:DOC04_B_0000]\nTung Chung consists of brand new apartments close to the airport. [DOC04:DOC04_B_0000]\nMui Wo is a large, quiet village popular with expatriates who are not taken with the sterility of Discovery Bay. [DOC04:DOC04_B_0000]\nTai O is a traditional fishing village, with most houses on stilts in the river, very scenic and crowded with tourists on weekends. [DOC04:DOC04_B_0000]",
+        "claims": [
+          {
+            "text": "Discovery Bay is a resort-style residential district about 30 minutes by boat from Central District, 20 minutes by bus from Tung Chung and 10 minutes by bus from the nearest MTR metro station (Sunny Bay), home to about 15,000 people including a large portion of expatriates.",
+            "citations": [
+              {
+                "doc_id": "DOC04",
+                "chunk_id": "DOC04_B_0000"
+              }
+            ]
+          },
+          {
+            "text": "Tung Chung consists of brand new apartments close to the airport.",
+            "citations": [
+              {
+                "doc_id": "DOC04",
+                "chunk_id": "DOC04_B_0000"
+              }
+            ]
+          },
+          {
+            "text": "Mui Wo is a large, quiet village popular with expatriates who are not taken with the sterility of Discovery Bay.",
+            "citations": [
+              {
+                "doc_id": "DOC04",
+                "chunk_id": "DOC04_B_0000"
+              }
+            ]
+          },
+          {
+            "text": "Tai O is a traditional fishing village, with most houses on stilts in the river, very scenic and crowded with tourists on weekends.",
+            "citations": [
+              {
+                "doc_id": "DOC04",
+                "chunk_id": "DOC04_B_0000"
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "doc_id": "DOC04",
+            "chunk_id": "DOC04_B_0000"
+          }
+        ],
+        "status": "answered",
+        "attempts": 1
+      },
+      "finished_at_utc": "2026-11-21T13:08:40.517591+00:00",
+      "elapsed_seconds": 1.341
+    },
+    {
+      "case_id": "M4_NEG01_reused_B",
+      "test_kind": "generation_only_negative_control",
+      "run_status": "completed",
+      "started_at_utc": "2026-11-21T13:08:40.518267+00:00",
+      "generation_invocations": 1,
+      "maximum_api_requests": 1,
+      "launcher_exit_code": 0,
+      "raw_module_stdout": "{\n  \"answer\": \"The supplied evidence is insufficient to answer this question.\",\n  \"claims\": [],\n  \"citations\": [],\n  \"status\": \"insufficient_evidence\",\n  \"attempts\": 1\n}\n",
+      "result": {
+        "answer": "The supplied evidence is insufficient to answer this question.",
+        "claims": [],
+        "citations": [],
+        "status": "insufficient_evidence",
+        "attempts": 1
+      },
+      "finished_at_utc": "2026-11-21T13:08:41.157982+00:00",
+      "elapsed_seconds": 0.639
+    }
+  ],
+  "finished_at_utc": "2026-11-21T13:08:41.158688+00:00",
+  "input_unchanged": true
+}

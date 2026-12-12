@@ -1,0 +1,501 @@
+--- a/README.md
++++ b/README.md
+@@ -1,133 +1,61 @@
+ # RAG Question Answering with Verifiable Citations
+ 
+-CS5481 group project, Semester A 2026/27.
++CS5481 Topic 5, Semester A 2026/27. Hong Kong tourism over a frozen four-document English Wikivoyage corpus.
+ 
+-| Name | Student ID | Module |
+-|---|---|---|
+-| TODO | TODO | M1 Data collection, cleaning and chunking |
+-| TODO | TODO | M2 Document embedding and vector store |
+-| TODO | TODO | M3 Question embedding and semantic retrieval |
+-| TODO | TODO | M4 LLM generation with citations |
+-| TODO | TODO | M5 Evaluation and A/B comparison |
++## Snapshot and scope
+ 
+-**Sini YANG 60560744** is the repository owner.
++This local integration candidate combines M5 commit `6ca8231dead7bf3d996ee35e4063f37a7f57a60f` and the M2 review at `fdc00dcdc6b864891cf6e18ebd5f10f981389dd8`, plus the local provenance repair described in `submission/LOCAL_CHANGES.md`. It has not been merged into GitHub main. Historical evaluation CSVs are unchanged. The formal set remains 24 answerable and five unanswerable questions; new candidate questions in `examples/` are not part of that set.
+ 
+----
++M1 owns data cleaning/chunking; M2 embedding/storage; M3 retrieval/CLI integration; M4 generation/citation checks; M5 evaluation and scoring. Names, student IDs, confirmed percentages and signatures belong in the group's contribution statement and slides.
+ 
+-## 1. Repository layout
++## Setup
+ 
+-```
+-src/          pipeline code, one file per module (see src/README.md)
+-data/         manifest, cleaned text, A/B chunks, evaluation questions
+-artifacts/    vector databases (NOT committed, rebuild from chunks)
+-prompts/      generation prompt versions
+-examples/     small real examples per module
+-results/      per-question records and summary tables
+-docs/         one method note per module
+-writing/      m1..m5 report sections (one file per member)
+-slides/       m1..m5 slides (one file per member)
+-speaking/     m1..m5 speech notes (one file per member)
+-submission/   final merged report, slides and contribution sheet
++Use Python 3.10–3.12, preferably 3.12, from the repository root.
++
++```bash
++python -m venv .venv
++# Activate .venv using the command appropriate for your operating system.
++python -m pip install -r requirements.txt
+ ```
+ 
+-Every folder has a `README.md` stating who owns it and what goes in it.
+-
+-## 2. Who owns what
+-
+-| Member | Code | Data | Docs |
+-|---|---|---|---|
+-| M1 | `src/prepare.py` | `data/manifest.csv`, `data/clean/`, `data/chunks/` | `docs/data_notes.md` |
+-| M2 | `src/embed_index.py`, `src/vector_store.py` | `artifacts/vector_db/` | `docs/vector_store.md` |
+-| M3 | `src/retrieval.py`, `main.py` | `examples/retrieval_sample.json` | `docs/retrieval.md` |
+-| M4 | `src/generate.py` | `prompts/`, `examples/generation_cases.jsonl` | `docs/generation.md` |
+-| M5 | `src/evaluate.py` | `data/eval/`, `results/` | `docs/evaluation.md` |
+-
+-Shared files that need a review before merging: `README.md`, `config.yaml`,
+-`main.py`.
+-
+-## 3. Branch and pull request rules
+-
+-**Never push directly to `main`.** `main` must always stay runnable.
+-
+-One branch per member:
+-
+-| Member | Branch |
+-|---|---|
+-| M1 | `m1-data` |
+-| M2 | `m2-vector` |
+-| M3 | `m3-retrieval` |
+-| M4 | `m4-generation` |
+-| M5 | `m5-eval` |
++## Offline verification
+ 
+ ```bash
+-# first time
+-git clone https://github.com/Yangliz08/CS5481-teamproject.git
+-cd CS5481-teamproject
+-git checkout -b m1-data            # use YOUR branch name
+-
+-# before starting work each day
+-git checkout main
+-git pull origin main
+-git checkout m1-data
+-git merge main
+-
+-# when a piece is done
+-git add .
+-git commit -m "M1: add A/B chunking, 800/1600 chars"
+-git push -u origin m1-data
++python -m unittest discover -s tests
++python -m src.validate_eval_set --min-answerable 20 --min-unanswerable 5
++python -m src.validate_summary --per-question results/per_question.csv --summary results/summary.csv
++python -m src.evaluate --mode mock --output-dir tmp/mock
+ ```
+ 
+-Then open a Pull Request on GitHub and ask one other member to review it.
++These commands do not call an LLM. Mock output is synthetic and must never be reported as measured performance. The package was checked with 97 offline tests, the frozen QA validator, summary recomputation and mock evaluation. No new live generation or real embedding build was performed for this package.
+ 
+-## 4. What not to commit
++## Rebuild and retrieve
+ 
+-`.gitignore` already excludes these:
++The committed chunks are the authoritative frozen inputs: A has 506 chunks, B has 225. Avoid regenerating them before comparing to the preserved results.
+ 
+-- `*.parquet`, `train.csv`, large raw data
+-- `artifacts/vector_db/` (commit the rebuild command instead)
+-- `.env` and any file containing an API key
+-
+-Large files go through the group chat. Commit a small sample (e.g. the first 10
+-chunks) so others can verify the format.
+-
+-## 5. Running the pipeline
+-
+-```powershell
+-python -m pip install -r requirements.txt
+-
+-python prepare.py
++```bash
+ python -m src.embed_index build --strict
+ python -m src.embed_index verify
+-python -m src.retrieval --backend src.m2_adapter:create_backend --stream A --query "..."
+-
+-# Safe end-to-end wiring smoke; generated text is synthetic and not an answer.
+-python main.py --stream A --query "..." --mock-generation
+-
+-# M5 QA-set validation and non-network mock evaluation.
+-python -m src.validate_eval_set
+-python -m src.evaluate --mode mock --output-dir tmp/m5-mock
+-
+-# Retrieval-only live-run estimate; this does not call M4 or the LLM API.
++python main.py --stream A --query "What does the name Hong Kong mean in Cantonese?"
+ python -m src.evaluate --mode real --estimate-only
+ ```
+ 
+-`main.py` does not make a live LLM call unless `--approved-max-llm-calls N` matches
+-its calculated upper bound. M5's `evaluate.py` has the same approval gate. Before
+-running with a live bound, confirm the estimated request count with the user.
+-M4 reads `LLM_API_URL`, `LLM_MODEL`, and `LLM_API_KEY` from the process environment;
+-never put the key in a file or command history.
++A real build downloads/loads the configured FastEmbed model and writes local SQLite indexes; model binaries and generated indexes are excluded from this archive. `embedding.version=main` does not pin an immutable artifact. The previously resolved model snapshot is recorded in `docs/vector_store.md`; rebuilds may differ if upstream artifacts change. Hash embeddings are only for offline smoke checks, never for experiment results.
+ 
+-M2 specifics (checks, rebuild, counts, score contract): `docs/vector_store.md`.
+-M5 evidence mapping, metric rules, configuration provenance and current limits:
+-`docs/evaluation.md`.
++## Live generation environment
+ 
+-## 6. Milestones
++M4 reads `LLM_API_URL`, `LLM_MODEL`, and `LLM_API_KEY` from the process environment. The agreed provider is `deepseek`, the configured model is `deepseek-flash`, and the full HTTPS endpoint is `https://api.deepseek.com/chat/completions`. Supply the key securely in the local environment; do not put it in files, screenshots, source archives or shell history.
+ 
+-| Date | Checkpoint |
+-|---|---|
+-| Nov 15 | Members claimed, topic and config agreed, each member drafted questions |
+-| Nov 16-17 | One real question answered end to end with a citation |
+-| Nov 18 | M1 chunks, M2 index and M3 retrieval runnable; M5 question set verified |
+-| Nov 20-21 | M4 generation connected; full pipeline verified; A/B results and failure analysis done |
+-| Nov 22-23 | Each member submits report section, slides and speech; merge, proofread, rehearse |
+-| Nov 24 | Internal submission target (confirm the official deadline with the TA) |
++Before an evaluation that can generate answers, `LLM_MODEL` must match `generation.model`. The runner checks a present mismatch before opening the backend and rechecks immediately before generation. Missing LLM variables are compatible with retrieval-only estimation. Main and evaluation have explicit request-bound gates; inspect the estimate and authorize the exact live-call ceiling only when intentionally rerunning. A full A/B run can issue up to 58 calls at retry_limit=0, depending on retrieved evidence. No such rerun is needed to inspect the saved results.
++
++Future evaluation rows record `generation_model_actual` and the opened A/B index metadata (config fingerprint, source hash and SQLite SHA-256 when available). These fields do not retroactively establish the provenance of old CSV rows.
++
++## Results and interpretation
++
++A: Hit@5 23/24; answer accuracy 22/24; unanswerable refusal 3/5.
++B: Hit@5 15/24; answer accuracy 16/24; unanswerable refusal 4/5.
++Citation ID validity is 29/29 in both streams, including refusals; it does not demonstrate semantic faithfulness. The original M1_Q01/A network error is retained; its appended tagged rerun supplies the effective summary row. See `docs/evaluation.md` and `results/scoring_provenance.md` for the single-scorer/Claude-assisted protocol and tuning overlap.
++
++## Layout and data rights
++
++`src/` and `main.py`: source; `data/`: frozen corpus, chunks and QA; `prompts/`: prompt; `tests/`: offline checks; `results/`: preserved measured records; `docs/`: module notes. Older member writing, slides and speech drafts are omitted from this source archive; the assembled artifacts are distributed alongside it. See `THIRD_PARTY_NOTICES.md` for Wikivoyage attribution and licensing.
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,6 +1,10 @@
+-# Core (the pipeline runs with these two)
++# Core runtime and source-preparation dependencies
+ numpy>=1.23
+ PyYAML>=6.0
++
++# M1 raw-source download and HTML cleaning (frozen chunks are already included).
++requests>=2.31,<3
++beautifulsoup4>=4.12,<5
+ 
+ # --- Choose ONE embedding backend -----------------------------------------
+ # Recommended on a CPU-only laptop: ONNX, no PyTorch, ~100 MB model download.
+--- a/prepare.py
++++ b/prepare.py
+@@ -142,7 +142,8 @@
+ 
+         doc_id = document["doc_id"]
+ 
+-        clean_path = ROOT / document["clean_file"]
++        # The frozen manifest was produced on Windows; accept it on POSIX too.
++        clean_path = ROOT / document["clean_file"].replace("\\", "/")
+ 
+         text = clean_path.read_text(
+             encoding="utf-8"
+--- a/docs/evaluation.md
++++ b/docs/evaluation.md
+@@ -38,7 +38,7 @@
+ The commands were verified from the repository root with Python 3.10–3.12 (the supported CI matrix). Set the interpreter once in PowerShell:
+ 
+ ```powershell
+-$py = 'C:\Users\Administrator\AppData\Local\Programs\Python\Python39\python.exe'
++$py = 'python'  # Python 3.10–3.12 on PATH
+ ```
+ 
+ ```powershell
+@@ -101,3 +101,7 @@
+ - The corpus contains only four English Wikivoyage documents; conclusions should not be generalized to HKTB or Chinese-language sources. The integrated shared config has been corrected to this corpus scope.
+ - In the location-weight ablation, A Hit@5 changed from 0.9167 at weight 0 to 0.9583 at weight 8.0, while B changed from 0.7083 to 0.625. These are observed values; no cause is assigned here.
+ - M5_U02 asks for a *current 2026* Disneyland admission price and M5_U03 asks for current Octopus amounts. The frozen corpus contains historical/undated figures but does not establish that they are current; the unanswerable labels are therefore based on the temporal requirement. Reviewers should preserve that wording and judge refusal against it rather than treating any historical number as a current answer.
++
++## Local candidate provenance repair on 22 November 2026
++
++Future real evaluation checks `LLM_MODEL` against the configured model before opening the backend when both are present, and requires a matching configured/runtime model before nonempty generation. Retrieval-only estimation needs no LLM key/model. Future `run_config` records the actual environment model and the opened A/B index metadata, including the configuration fingerprint, chunk-source SHA-1 and SQLite SHA-256 where available. Historical result CSVs are unchanged: their missing identity fields have not been reconstructed or relabelled as contemporaneous evidence. The local candidate passed 97 offline tests; this is separate from the historical real experiment.
+--- a/slides/README.md
++++ b/slides/README.md
+@@ -1,7 +1,3 @@
+-# slides/
++# Slides
+ 
+-Each member writes **only their own file**.
+-
+-- `m1_slides.pptx` ... `m5_slides.pptx` — 1-2 slides, about 2.5 minutes each.
+-
+-The merged deck becomes `submission/presentation.pptx` at the end.
++Plan approximately two minutes per technical member for the ten-minute group presentation, followed by five minutes of Q&A. The assembled CityUHK deck has ten main slides and one contribution appendix. Confirm real member names and percentages before presenting.
+--- a/submission/README.md
++++ b/submission/README.md
+@@ -1,9 +1,3 @@
+-# submission/
++# Submission assembly
+ 
+-Final assembled materials, created at the end by the assigned members.
+-
+-| File | Contents |
+-|---|---|
+-| `report.pdf` | All member sections merged (body text max 6 pages) |
+-| `presentation.pptx` | All slides merged |
+-| `contributions.docx` | Contribution percentages with all signatures (not counted in the 6 pages) |
++The assembled group-review report and CityUHK deck are distributed alongside this source archive. The report must have at most six main-content pages, references/appendix as needed, then a dedicated contribution page with true percentages and every member signature immediately before the appended slides. Names/IDs, percentages summing to 100%, and all signatures must be completed by the group. The draft is not a signed final submission. Submit source code via Canvas as specified by the course; confirm accepted archive/file formats in the actual submission entry.
+--- a/src/evaluate.py
++++ b/src/evaluate.py
+@@ -24,6 +24,8 @@
+ import csv
+ import json
+ import math
++import os
++import hashlib
+ import sys
+ from numbers import Real
+ from pathlib import Path
+@@ -365,6 +367,46 @@
+     return per_question, summary_path
+ 
+ 
++def _validate_model_identity(config: Mapping[str, Any], *, required: bool = False) -> Optional[str]:
++    """Check the model M4 actually reads, without printing credentials."""
++    configured = (config.get("generation", {}) or {}).get("model")
++    actual = os.environ.get("LLM_MODEL", "")
++    if configured is not None and (not isinstance(configured, str) or not configured.strip()):
++        raise DatasetError("generation.model must be a nonempty string")
++    if configured and actual and configured != actual:
++        raise DatasetError("LLM_MODEL differs from generation.model; align them before evaluation")
++    if required and (not configured or not actual):
++        raise DatasetError("generation.model and LLM_MODEL must both be set before generation")
++    return actual or None
++
++
++def _index_provenance(backend: Any, strategies: Sequence[str]) -> Dict[str, Any]:
++    """Record identities from the opened indexes, rather than YAML guesses."""
++    store = getattr(backend, "store", None)
++    if store is None or not callable(getattr(store, "open", None)):
++        return {strategy: {"status": "unavailable"} for strategy in strategies}
++    result = {}
++    fields = ("strategy_id", "config_fingerprint", "source_sha1", "model_id", "dim",
++              "normalized", "schema_version", "demo", "n_source_records", "n_rejected", "n_failed")
++    for strategy in strategies:
++        index = store.open(strategy)
++        metadata = index.meta()
++        if not isinstance(metadata, Mapping):
++            result[strategy] = {"status": "unavailable"}
++            continue
++        entry = {key: metadata[key] for key in fields if key in metadata}
++        entry["status"] = "recorded"
++        path = getattr(index, "path", None)
++        if isinstance(path, (str, Path)) and Path(path).is_file():
++            digest = hashlib.sha256()
++            with Path(path).open("rb") as handle:
++                for block in iter(lambda: handle.read(1 << 20), b""):
++                    digest.update(block)
++            entry["sqlite_sha256"] = digest.hexdigest()
++        result[strategy] = entry
++    return result
++
++
+ def _load_real_runtime(config_path: Path, retry_limit_override: Optional[int] = None) -> Tuple[Mapping[str, Any], Any, Callable[..., Any], Callable[..., Any], int]:
+     try:
+         import yaml
+@@ -405,6 +447,7 @@
+         raise DatasetError("generation.provider must be a nonempty string or null")
+ 
+     # Validate all configuration before opening the vector-store backend.
++    _validate_model_identity(config)
+     backend = create_backend(config)
+ 
+     def do_retrieve(question: Mapping[str, Any], stream: str, k: int) -> List[Dict[str, Any]]:
+@@ -412,6 +455,8 @@
+                         backend=backend, config=config)
+ 
+     def to_m4(question: str, chunks: List[Dict[str, str]]) -> Mapping[str, Any]:
++        if chunks:
++            _validate_model_identity(config, required=True)
+         return answer(
+             question, chunks, retry_limit=retry_limit, provider=provider,
+             max_tokens=max_tokens, temperature=temperature,
+@@ -479,6 +524,8 @@
+         "location_weight": (config.get("retrieval", {}) or {}).get("location_weight"),
+         "generation_provider": (config.get("generation", {}) or {}).get("provider"),
+         "generation_model": (config.get("generation", {}) or {}).get("model"),
++        "generation_model_actual": os.environ.get("LLM_MODEL", "") or None,
++        "index_provenance": _index_provenance(backend, strategies),
+         "generation_prompt_version": (config.get("generation", {}) or {}).get("prompt_version"),
+         "generation_max_tokens": (config.get("generation", {}) or {}).get("max_tokens"),
+         "generation_temperature_setting": (config.get("generation", {}) or {}).get("temperature"),
+--- a/tests/test_evaluation_config.py
++++ b/tests/test_evaluation_config.py
+@@ -2,6 +2,7 @@
+ from __future__ import annotations
+ 
+ import tempfile
++import os
+ import unittest
+ from pathlib import Path
+ from unittest.mock import Mock, patch
+@@ -21,6 +22,7 @@
+             "  top_k: 5\n"
+             "generation:\n"
+             "  provider: deepseek\n"
++            "  model: deepseek-flash\n"
+             "  retry_limit: 0\n"
+             "  max_tokens: 777\n"
+             "  temperature: 0.25\n",
+@@ -30,7 +32,8 @@
+     def test_real_runtime_forwards_all_shared_generation_settings(self):
+         backend = Mock()
+         answer = Mock(return_value={"status": "answered"})
+-        with patch("src.m2_adapter.create_backend", return_value=backend) as factory, \
++        with patch.dict(os.environ, {"LLM_MODEL": "deepseek-flash"}), \
++             patch("src.m2_adapter.create_backend", return_value=backend) as factory, \
+              patch("src.generate.answer", answer), \
+              patch("src.retrieval.retrieve", return_value=[]):
+             config, actual_backend, retrieve_fn, answer_fn, retry = _load_real_runtime(self.config)
+--- /dev/null
++++ b/tests/test_run_provenance.py
+@@ -0,0 +1,83 @@
++"""Offline tests for model and index identity recorded by real evaluation."""
++import hashlib
++import json
++import os
++import tempfile
++import unittest
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import Mock, patch
++
++from src.evaluate import _index_provenance, _load_real_runtime, _validate_model_identity
++from src.validate_eval_set import DatasetError
++
++
++class RunProvenanceTests(unittest.TestCase):
++    config = {"generation": {"model": "deepseek-flash"}}
++
++    def test_matching_model_is_accepted(self):
++        with patch.dict(os.environ, {"LLM_MODEL": "deepseek-flash"}):
++            self.assertEqual(_validate_model_identity(self.config, required=True), "deepseek-flash")
++        with patch.dict(os.environ, {"LLM_MODEL": "deepseek-flash "}):
++            with self.assertRaises(DatasetError):
++                _validate_model_identity(self.config, required=True)
++
++    def test_missing_model_allows_retrieval_only(self):
++        with patch.dict(os.environ, {}, clear=True):
++            self.assertIsNone(_validate_model_identity(self.config))
++
++    def test_missing_model_blocks_generation(self):
++        with patch.dict(os.environ, {}, clear=True):
++            with self.assertRaises(DatasetError):
++                _validate_model_identity(self.config, required=True)
++
++    def test_mismatch_fails_before_backend_and_generation(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            path = Path(tmp) / "config.yaml"
++            path.write_text("generation:\n  model: deepseek-flash\n", encoding="utf-8")
++            with patch.dict(os.environ, {"LLM_MODEL": "other-model"}), \
++                 patch("src.m2_adapter.create_backend") as backend, \
++                 patch("src.generate.answer") as answer:
++                with self.assertRaisesRegex(DatasetError, "differs"):
++                    _load_real_runtime(path)
++                backend.assert_not_called()
++                answer.assert_not_called()
++
++    def test_runtime_environment_change_blocks_generation(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            path = Path(tmp) / "config.yaml"
++            path.write_text("generation:\n  model: deepseek-flash\n", encoding="utf-8")
++            with patch.dict(os.environ, {"LLM_MODEL": "deepseek-flash"}), \
++                 patch("src.m2_adapter.create_backend"), \
++                 patch("src.generate.answer") as answer:
++                _, _, _, generate, _ = _load_real_runtime(path)
++                os.environ["LLM_MODEL"] = "changed-model"
++                with self.assertRaises(DatasetError):
++                    generate("question", [{"text": "evidence"}])
++                answer.assert_not_called()
++
++    def test_records_actual_index_metadata_and_file_digest(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            path = Path(tmp) / "index.sqlite3"
++            path.write_bytes(b"frozen index bytes")
++            metadata = {"config_fingerprint": "abc123", "source_sha1": "sourcehash",
++                        "model_id": "actual-model", "source_file": "local-example-path"}
++            index = SimpleNamespace(path=path, meta=lambda: metadata)
++            backend = SimpleNamespace(store=SimpleNamespace(open=lambda strategy: index))
++            recorded = _index_provenance(backend, ["A", "B"])
++            self.assertEqual(recorded["A"]["config_fingerprint"], "abc123")
++            self.assertEqual(recorded["B"]["model_id"], "actual-model")
++            self.assertEqual(recorded["A"]["sqlite_sha256"], hashlib.sha256(path.read_bytes()).hexdigest())
++            self.assertNotIn("source_file", recorded["A"])
++            self.assertEqual(json.loads(json.dumps(recorded)), recorded)
++
++    def test_protocol_backend_without_store_is_explicitly_unavailable(self):
++        recorded = _index_provenance(SimpleNamespace(), ["A"])
++        self.assertEqual(recorded, {"A": {"status": "unavailable"}})
++
++    def test_mock_backend_metadata_is_not_misreported(self):
++        self.assertEqual(_index_provenance(Mock(), ["B"])["B"]["status"], "unavailable")
++
++
++if __name__ == "__main__":
++    unittest.main()
+--- /dev/null
++++ b/THIRD_PARTY_NOTICES.md
+@@ -0,0 +1,11 @@
++# Third-party source attribution
++
++The frozen Wikivoyage source text, cleaned text and derived text chunks are attributed to Wikivoyage contributors and distributed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/ . Derived corpus text remains subject to this license. This notice does not assign a new license to the team's source code or to third-party embedding models.
++
++Frozen revisions:
++- Hong Kong, revision 5431932: https://en.wikivoyage.org/w/index.php?oldid=5431932
++- Hong Kong/Kowloon, revision 5435962: https://en.wikivoyage.org/w/index.php?oldid=5435962
++- Hong Kong/New Territories, revision 5435967: https://en.wikivoyage.org/w/index.php?oldid=5435967
++- Hong Kong/Lantau, revision 5351791: https://en.wikivoyage.org/w/index.php?oldid=5351791
++
++Adaptations include HTML extraction/cleaning, character-based chunking and source-derived evaluation questions. The raw files and manifest retain source URLs and hashes. Downloaded embedding models are excluded; their use remains subject to their original terms.
+--- /dev/null
++++ b/submission/LOCAL_CHANGES.md
+@@ -0,0 +1,14 @@
++# Local integration changes on 22 November 2026
++
++Base: m2-review fdc00dcdc6b864891cf6e18ebd5f10f981389dd8, containing m5-eval 6ca8231dead7bf3d996ee35e4063f37a7f57a60f. This local candidate has not been pushed or merged.
++
++- Added actual versus configured generation model checks and future-run index provenance to src/evaluate.py.
++- Added eight offline regression tests and updated one existing fixture; 97 tests pass.
++- Corrected Python example, presentation timing and package setup documentation.
++- Declared M1 download/HTML-cleaning dependencies (requests and beautifulsoup4).
++- Normalized Windows separators in frozen manifest paths for M1 chunking on POSIX.
++- Added third-party source attribution.
++- Preserved the frozen 29 questions, chunks and historical result CSVs byte for byte.
++- No paid LLM requests or fresh semantic index build were made for this package.
++
++The group should review these local changes before adopting them as its final source version. Missing provenance in historical runs cannot be repaired by adding metadata to later code.
+--- /dev/null
++++ b/submission/VERIFICATION.md
+@@ -0,0 +1,13 @@
++# Local verification on 22 November 2026
++
++- Python 3.12.14: 97 offline unittest cases passed.
++- QA validator: 29 records, 24 answerable and five unanswerable; structural/text-anchor checks passed.
++- Summary validator: saved metrics recompute from preserved per-question rows.
++- Mock evaluation completed; synthetic outputs were excluded from the archive and report.
++- M1 chunks regenerated in memory on POSIX after path normalization: all 506 A records and 225 B records exactly match the frozen JSON records. No chunk files were overwritten.
++- The frozen manifest, QA, chunks and three experimental CSV files byte-match the M2 review base; SHA-256 values are listed in FROZEN_INPUTS_SHA256.json.
++- No new paid LLM calls, semantic embedding build, GitHub push or merge was performed.
++
++Commands: `python -m unittest discover -s tests`; `python -m src.validate_eval_set --min-answerable 20 --min-unanswerable 5`; `python -m src.validate_summary --per-question results/per_question.csv --summary results/summary.csv`; `python -m src.evaluate --mode mock --output-dir tmp/mock`.
++
++The 21/21 real M2 index checks are historical module evidence, not a fresh real-index verification in this packaging session.
+--- /dev/null
++++ b/submission/FROZEN_INPUTS_SHA256.json
+@@ -0,0 +1,9 @@
++{
++  "data/manifest.csv": "249d7e5e3db0ea1eb7d98427b52ab1437700ec9c2257be9a27fd6af273e5871c",
++  "data/eval/qa.jsonl": "b9be25ee9a805b988a6f64fea036d9177d320687c6381413fab1b02eed3432fe",
++  "data/chunks/A.jsonl": "e818bfab2a41137bb7d4591bf89506b8058afddb247f1f58bbe27a0e68932a63",
++  "data/chunks/B.jsonl": "4dd11d824030f1322a114575c3d8e9fea37b6e2230746449be2e0e4ffa0fac3a",
++  "results/per_question.csv": "3b1e411a9a624f26afaea6cfc49a29b8ffacf08b99479e96d2cd7b5326f04333",
++  "results/summary.csv": "b7cffa770d5fd158c6b06c220b1564370fd791bbfa6d40a88e26673281b88728",
++  "results/ablation_hit_at_k.csv": "e88b1e70064d3c4fb5bf0a44acaec8a7e6b308151f59b512aef4bdecc8d0639c"
++}

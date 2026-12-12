@@ -1,0 +1,223 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[top=14mm,bottom=14mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=6mm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,array,tabularx,colortbl,xcolor,fancyhdr,lastpage,hyperref}
+\setmainfont{Menlo}[Scale=0.92]
+\setsansfont{Menlo}[Scale=0.92]
+\setmonofont{Menlo}[Scale=0.92]
+\setCJKmainfont{STHeiti Light.ttc}[Path=/System/Library/Fonts/,FontIndex=1,BoldFont={STHeiti Medium.ttc},BoldFeatures={FontIndex=1}]
+\setCJKsansfont{STHeiti Light.ttc}[Path=/System/Library/Fonts/,FontIndex=1,BoldFont={STHeiti Medium.ttc},BoldFeatures={FontIndex=1}]
+\setCJKmonofont{STHeiti Light.ttc}[Path=/System/Library/Fonts/,FontIndex=1,BoldFont={STHeiti Medium.ttc},BoldFeatures={FontIndex=1}]
+\definecolor{navy}{HTML}{1B4F8A}
+\definecolor{accent}{HTML}{1B5699}
+\definecolor{pale}{HTML}{DFEAFA}
+\definecolor{soft}{HTML}{F2F7FC}
+\definecolor{lineblue}{HTML}{DBE7F2}
+\definecolor{ink}{HTML}{1A2430}
+\definecolor{muted}{HTML}{5D6B79}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={CS5481 B+树、SQL、Regex与必背英文四页速查表},pdfauthor={Personal study reference}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontsize{8}{10}\selectfont\color{navy}CS5481 · B+ / SQL / Regex / Key terms}
+\fancyhead[R]{\fontsize{8}{10}\selectfont\color{muted}2026-12-03}
+\fancyfoot[L]{\fontsize{8}{10}\selectfont\color{muted}复习自用 · 本课闭卷}
+\fancyfoot[R]{\fontsize{8}{10}\selectfont\color{navy}\thepage\,/\,\pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.28}
+\arrayrulecolor{lineblue}
+\newcommand{\ptitle}[1]{{\fontsize{18}{23}\selectfont\bfseries\color{navy}#1}\par\vspace{2pt}}
+\newcommand{\stitle}[1]{\par\vspace{4pt}{\fontsize{11.5}{15}\selectfont\bfseries\color{navy}#1}\par\vspace{2pt}}
+\newcommand{\smallnote}[1]{{\fontsize{8}{10.5}\selectfont\color{muted}#1\par}}
+\begin{document}\color{ink}\fontsize{10}{13.2}\selectfont\raggedright
+
+\ptitle{B+ tree | 容量与操作速记}
+\smallnote{CS5481 · 2026-12-01 · 第 1 页 / 共 4 页 · 自用复习材料，本课闭卷}
+\stitle{1 | 先认 order，再代数字}
+本课 order p = 内部节点最多的 children（孩子数）。内部先数孩子，再减 1 数 keys（键）；叶子直接数键。题面若另给定义或叶容量，按题面。\par
+\par\begingroup\fontsize{9}{12}\selectfont\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{36mm}>{\raggedright\arraybackslash}p{32mm}>{\raggedright\arraybackslash}p{19mm}*{3}{>{\raggedright\arraybackslash}X}}
+\rowcolor{pale} \multicolumn{1}{c}{\color{navy}\bfseries 数什么} & \multicolumn{1}{c}{\color{navy}\bfseries Min 最少} & \multicolumn{1}{c}{\color{navy}\bfseries Max 最多} & \multicolumn{1}{c}{\color{navy}\bfseries p=4} & \multicolumn{1}{c}{\color{navy}\bfseries p=5} & \multicolumn{1}{c}{\color{navy}\bfseries p=6} \\
+\rowcolor{soft}
+非根内部：children & $\lceil p/2\rceil$ & $p$ & 2-4 & 3-5 & 3-6 \\ \hline
+非根内部：keys & $\lceil p/2\rceil-1$ & $p-1$ & 1-3 & 2-4 & 2-5 \\ \hline
+\rowcolor{soft}
+普通叶：keys & $\lceil(p-1)/2\rceil$ & $p-1$ & 2-3 & 2-4 & 3-5 \\ \hline
+\end{tabularx}\endgroup\par
+$\lceil x\rceil$ = round up（向上取整）；如 $\lceil2.5\rceil=3$。内部节点：$\text{keys}=\text{children}-1$。\par
+\stitle{2 | Root 根节点例外}
+根兼叶：非空时允许只有 1 个键，上限仍为 $p-1$；空树可以有 0 个键。内部根：$2\le\text{children}\le p$，$1\le\text{keys}\le p-1$。删除后内部根只剩 1 个孩子，让孩子升为新根（root contraction）。\par
+\stitle{3 | 操作判断：上限管插入，下限管删除}
+\par\begingroup\fontsize{9}{12}\selectfont\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{44mm}>{\raggedright\arraybackslash}X}
+\rowcolor{pale} \multicolumn{1}{c}{\color{navy}\bfseries 场景} & \multicolumn{1}{c}{\color{navy}\bfseries 做什么 / 检查什么} \\
+\rowcolor{soft}
+Full 满 vs overflow 溢出 & 恰好达到上限可保留；插入后超过上限才 split。 \\ \hline
+Leaf split 叶分裂 & 把溢出后的键尽量均分；copy up 分隔键，叶中仍保留。奇数个键哪边多一个，按题目或本课例题。 \\ \hline
+\rowcolor{soft}
+Internal split 内部分裂 & 中间分隔键移入父节点；它不再留在分裂后的两个内部节点中，孩子指针也须重分。 \\ \hline
+Underflow 不足 & 删除后低于下限：先检查紧邻 sibling 能否借。借出后兄弟也必须合法；否则 merge。 \\ \hline
+\rowcolor{soft}
+Borrow / merge & 借位后更新 separator；合并后父节点少一个孩子，删除对应分隔键；父不足则继续向上修复。 \\ \hline
+\end{tabularx}\endgroup\par
+本套题约定：separator = 右侧子树的最小键，等值走右侧。删除分隔键对应的数据时，即使未低于下限，也要检查父节点是否需要更新；其他题按其约定。\par
+\stitle{4 | 两个已做例子（p=4）}
+\par\begingroup\setlength{\fboxsep}{6pt}\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-12pt}{\fontsize{9}{12}\selectfont\ttfamily\raggedright
+\strut [20,25,30]\ 插\ 28\ \ensuremath{\rightarrow}\ [20,25]\ |\ [28,30]；copy\ up\ 28\\
+\strut [28,30]\ |\ [40,50]\ 删\ 40\ \ensuremath{\rightarrow}\ [28,30,50]；父节点删\ separator\ 40
+}}\endgroup\par
+口诀：内部先孩子，再减一数键；叶子直接数键。最大管分裂，最小管借并，根另算。\par
+英文短答：The sibling is at minimum occupancy. It cannot lend a key. Merge the two leaves.\par
+\smallnote{依据：本课 L7 p35-38、B+树查阅笔记；数值例子来自 12-01 自编热身。}
+\newpage
+\ptitle{SQL | 语法、顺序与易错点}
+\smallnote{CS5481 · 2026-12-01 · 第 2 页 / 共 4 页 · 目标：读题 \ensuremath{\rightarrow} 选操作 \ensuremath{\rightarrow} 写查询 \ensuremath{\rightarrow} 验结果}
+\stitle{1 | 书写顺序：六个基本子句}
+\par\begingroup\setlength{\fboxsep}{6pt}\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-12pt}{\fontsize{9}{12}\selectfont\ttfamily\raggedright
+\strut SELECT\ \ \ 列或表达式\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ --\ SELECT\ DISTINCT\ 可去重\\
+\strut FROM\ \ \ \ \ 表\ /\ JOIN\ 表\ ON\ 连接条件\\
+\strut WHERE\ \ \ \ 行条件\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ --\ 可省略\\
+\strut GROUP\ BY\ 分组列\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ --\ 可省略\\
+\strut HAVING\ \ \ 组条件\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ --\ 可省略\\
+\strut ORDER\ BY\ 排序列\ ASC;\ \ \ \ \ \ \ \ \ \ \ \ \ \ --\ DESC\ 降序；可省略
+}}\endgroup\par
+逻辑理解：FROM/JOIN \ensuremath{\rightarrow} WHERE \ensuremath{\rightarrow} GROUP BY/聚合 \ensuremath{\rightarrow} HAVING \ensuremath{\rightarrow} SELECT 表达式 \ensuremath{\rightarrow} ORDER BY。若有 DISTINCT，在输出结果中去重，再排序；这不是物理执行计划。\par
+\smallnote{L8 p31 把最终列投影画在排序之后。本卡区分输出表达式计算与最终显示。}
+ORDER BY 可以使用输出别名；逻辑阶段不等于数据库实际执行步骤。\par
+\stitle{2 | 每一步负责什么}
+\par\begingroup\fontsize{9}{12}\selectfont\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{36mm}>{\raggedright\arraybackslash}p{50mm}>{\raggedright\arraybackslash}X}
+\rowcolor{pale} \multicolumn{1}{c}{\color{navy}\bfseries 子句 / 函数} & \multicolumn{1}{c}{\color{navy}\bfseries 一句话用途} & \multicolumn{1}{c}{\color{navy}\bfseries 易错边界} \\
+\rowcolor{soft}
+JOIN ... ON & 按连接条件匹配行 & 相同 sid 不会自动分组；一对多会展开多行。 \\ \hline
+LEFT JOIN & 左表全保留 & 未匹配行右侧补 NULL；WHERE 再筛右表字段可能丢掉它。 \\ \hline
+\rowcolor{soft}
+WHERE / HAVING & WHERE 筛行；HAVING 筛组 & 组内次数条件写 HAVING COUNT(...) >= 2。 \\ \hline
+GROUP BY & 按指定列形成组 & 基本写法：SELECT 中非聚合列列入 GROUP BY。 \\ \hline
+\rowcolor{soft}
+COUNT(*) / COUNT(col) & 前者数行；后者数非 NULL 值 & 无匹配学生：LEFT JOIN 后可分别为 1 / 0。 \\ \hline
+ORDER BY / NULL & ORDER BY 列 ASC 或 DESC & 写 ORDER BY，不是 ordered by；判空用 IS NULL。 \\ \hline
+\end{tabularx}\endgroup\par
+\stitle{3 | 完整小模板：每位学生的尝试次数，含 0 次}
+\par\begingroup\setlength{\fboxsep}{6pt}\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-12pt}{\fontsize{9}{12}\selectfont\ttfamily\raggedright
+\strut SELECT\ s.sid,\ s.name,\ COUNT(a.aid)\ AS\ n\\
+\strut FROM\ Students\ AS\ s\\
+\strut LEFT\ JOIN\ Attempts\ AS\ a\ ON\ s.sid\ =\ a.sid\\
+\strut GROUP\ BY\ s.sid,\ s.name\\
+\strut ORDER\ BY\ s.sid\ ASC;
+}}\endgroup\par
+为什么这样选：保留所有学生 \ensuremath{\rightarrow} LEFT JOIN；只数真实尝试 \ensuremath{\rightarrow} COUNT(a.aid)；每位学生一组 \ensuremath{\rightarrow} GROUP BY；指定次序 \ensuremath{\rightarrow} ORDER BY s.sid ASC。\par
+若只保留次数至少 2：在 GROUP BY 后、ORDER BY 前加 HAVING COUNT(a.aid) >= 2。\par
+为什么是 {\color{accent}\texttt{a.aid}}：{\color{accent}\texttt{Attempts AS a}} 给尝试表起别名；{\color{accent}\texttt{aid}} 是每次尝试的非空编号。无匹配时 {\color{accent}\texttt{a.aid}} 为 NULL，COUNT 不计它；{\color{accent}\texttt{s.sid}} 仍有值，数它会把零次学生计成 1。并非只能用 aid，应选能标识真实匹配的非空列。\par
+为什么分组两列：每组对应同一个 {\color{accent}\texttt{(sid, name)}}；sid 唯一，不会额外拆组，还能区分同名学生。基础可移植写法将输出的非聚合列都列入 GROUP BY；部分数据库识别主键依赖时可只写 sid。\par
+\stitle{4 | 交卷前的 5 个检查}
+表名是否与题面一致？同名列是否写别名？ON 条件是否完整？零记录有没有保留？排序是否写了列名和方向？\par
+常用词：query 查询；row 行；group 组；aggregate 聚合；include 包含；ascending 升序。\par
+\smallnote{依据：L8 p30-40、12-01 热身与 SQL 基础笔记；逻辑阶段另核对 PostgreSQL 官方 SELECT / Description（2026-12-01）。官方文档：https://www.postgresql.org/docs/current/sql-select.html}
+\newpage
+\ptitle{Regex | 读题、积木与常用模板}
+\smallnote{CS5481 · 2026-12-01 · 第 3 页 / 共 4 页 · Python re；先判断整串验证、抽取还是清洗}
+\stitle{1 | 先选函数，再写 pattern（模式）}
+\par\begingroup\fontsize{9}{12}\selectfont\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{36mm}>{\raggedright\arraybackslash}p{50mm}>{\raggedright\arraybackslash}X}
+\rowcolor{pale} \multicolumn{1}{c}{\color{navy}\bfseries 函数} & \multicolumn{1}{c}{\color{navy}\bfseries 用途 / 返回值} & \multicolumn{1}{c}{\color{navy}\bfseries 易错点} \\
+\rowcolor{soft}
+{\color{accent}\texttt{re.fullmatch(p, s)}} & 整串验证；Match / None & 全串都必须符合，常用 {\color{accent}\texttt{r'...'}} 原始字符串。 \\ \hline
+{\color{accent}\texttt{re.match(p, s)}} / {\color{accent}\texttt{re.search(p, s)}} & 前者只从开头；后者任意位置找第一处 & 都返回 Match / None；match 不保证整串符合。 \\ \hline
+\rowcolor{soft}
+{\color{accent}\texttt{re.findall(p, s)}} & 找所有不重叠匹配；list & 无捕获组取整段；1组取组内容；多组取tuple。 \\ \hline
+{\color{accent}\texttt{re.sub(p, repl, s)}} / {\color{accent}\texttt{re.split(p, s)}} & 替换为新字符串 / 按模式切成list & sub第二项是替换内容；split的捕获组也会入结果。 \\ \hline
+\end{tabularx}\endgroup\par
+\stitle{2 | 四类积木：允许谁、几次、位置、组合}
+\par\begingroup\fontsize{9}{12}\selectfont\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{36mm}>{\raggedright\arraybackslash}p{50mm}>{\raggedright\arraybackslash}X}
+\rowcolor{pale} \multicolumn{1}{c}{\color{navy}\bfseries 类型} & \multicolumn{1}{c}{\color{navy}\bfseries 写法} & \multicolumn{1}{c}{\color{navy}\bfseries 意思 / 边界} \\
+\rowcolor{soft}
+字符集 & {\color{accent}\texttt{[A-Za-z]}}、{\color{accent}\texttt{[0-9]}}、{\color{accent}\texttt{[\textasciicircum{}0-9]}} & 一位字母、0-9数字、不是0-9的字符；方括号只选一位。 \\ \hline
+特殊字符 & {\color{accent}\texttt{\textbackslash{}d}}、{\color{accent}\texttt{\textbackslash{}w}}、{\color{accent}\texttt{\textbackslash{}s}}、{\color{accent}\texttt{.}}、{\color{accent}\texttt{\textbackslash{}.}} & 数字、字母数字下划线、空白；点默认不匹配换行；反斜线点是字面点。 \\ \hline
+\rowcolor{soft}
+量词 & {\color{accent}\texttt{*}}、{\color{accent}\texttt{+}}、{\color{accent}\texttt{?}}、{\color{accent}\texttt{\{n\}}}、{\color{accent}\texttt{\{m,n\}}} & 0+、1+、0或1、恰好n、m至n；只作用于前一个原子。 \\ \hline
+位置 & {\color{accent}\texttt{\textasciicircum{}}}、{\color{accent}\texttt{\$}}、{\color{accent}\texttt{\textbackslash{}b}} & 开头、结尾、词边界；\$也可在末尾换行之前，整串验证优先fullmatch。 \\ \hline
+\rowcolor{soft}
+组合 & {\color{accent}\texttt{(...)}}、{\color{accent}\texttt{(?:...)}}、{\color{accent}\texttt{A|B}}、{\color{accent}\texttt{\textbackslash{}1}} & 捕获、只打包、二选一、引用第1组已匹配的内容。 \\ \hline
+\end{tabularx}\endgroup\par
+Python字符串默认：{\color{accent}\texttt{\textbackslash{}d}}、{\color{accent}\texttt{\textbackslash{}w}}不限ASCII，{\color{accent}\texttt{\textbackslash{}w}}含中文；题目只要英文/0-9时写显式字符集。优先级：分组 > 量词 > 拼接 > 或。\par
+\stitle{3 | 可改写骨架：验证用 fullmatch}
+\par\begingroup\setlength{\fboxsep}{6pt}\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-12pt}{\fontsize{9}{12}\selectfont\ttfamily\raggedright
+\strut \#\ 文件名：非空，首位字母/数字/下划线，扩展名小写\\
+\strut filename\ =\ r'[A-Za-z0-9\_][A-Za-z0-9\_-]*\textbackslash{}.(?:csv|json)'\\
+\strut \#\ 两种日期：只验证格式，不验证闰年和真实日期\\
+\strut date\ =\ r'(?:[0-9]\{2\}/[0-9]\{2\}/[0-9]\{4\}|[0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\})'\\
+\strut \#\ 电话：只接受\ (123)456-7890、(123)\ 456-7890、123-456-7890\\
+\strut phone\ =\ r'(?:\textbackslash{}([0-9]\{3\}\textbackslash{})\ ?|[0-9]\{3\}-)[0-9]\{3\}-[0-9]\{4\}'\\
+\strut \#\ IPv4：每段0-255；多位段不许前导0\\
+\strut part\ =\ r'(?:25[0-5]|2[0-4][0-9]|1[0-9]\{2\}|[1-9]?[0-9])'\\
+\strut ipv4\ =\ part\ +\ r'(?:\textbackslash{}.'\ +\ part\ +\ r')\{3\}'\\
+\strut \#\ 连续空白并成一个空格，再去首尾空白\\
+\strut clean\ =\ re.sub(r'\textbackslash{}s+',\ '\ ',\ s).strip()
+}}\endgroup\par
+邮箱简化题型：{\color{accent}\texttt{[A-Za-z0-9\_-]+@[A-Za-z0-9\_-]+(?:\textbackslash{}.[A-Za-z0-9\_-]+)+}}；按题面字符要求调整，不作为完整互联网邮箱规范。\par
+\stitle{4 | 理解题：给一个 counterexample（反例）}
+{\color{accent}\texttt{[0-9]\{1,3\}}} 只管位数，999仍符合；IPv4还要限制数值。{\color{accent}\texttt{ab*}}可匹配a，{\color{accent}\texttt{(?:ab)*}}可匹配空串。{\color{accent}\texttt{.*}}贪婪，{\color{accent}\texttt{.*?}}尽量少；{\color{accent}\texttt{findall(r'(ab)+', 'abab')}} 得 {\color{accent}\texttt{['ab']}}，不是整段。\par
+自检：empty空串 / 最短最长 / 多一个字符 / 错误字符 / 首尾边界。IPv4正例0.0.0.0、255.255.255.255；反例256.1.1.1、1.2.03.4。\par
+\smallnote{依据：11-19 Regex笔记、Tutorial3 §3、HW1 Q2；函数和Unicode边界核对Python官方re文档（2026-12-01）：https://docs.python.org/3/library/re.html}
+\newpage
+\begingroup\fontsize{10}{13.2}\selectfont\setlength{\parskip}{1.8pt}\renewcommand{\arraystretch}{1.12}
+\renewcommand{\stitle}[1]{\par\vspace{2pt}{\fontsize{11}{14}\selectfont\bfseries\color{navy}#1}\par\vspace{1pt}}
+\ptitle{必背英文 | 推荐与简答速记}
+\smallnote{CS5481 · 2026-12-03 · 第 4 页 / 共 4 页 · 第1区优先背，其余先认词；自选复习重点，不代替完整范围}
+\stitle{1 | 优先背：推荐方法、依据与冷启动}
+\par\begingroup\fontsize{9.2}{12.2}\selectfont\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{54mm}>{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}X}
+\rowcolor{pale} \multicolumn{1}{c}{\color{navy}\bfseries 英文词组} & \multicolumn{1}{c}{\color{navy}\bfseries 中文} & \multicolumn{1}{c}{\color{navy}\bfseries 记忆线索 / 答题依据} \\
+\rowcolor{soft}
+content-based recommendation & 基于内容的推荐 & 用 item features 与 user preferences，推荐符合偏好的内容。 \\ \hline
+collaborative filtering & 协同过滤 & 利用多个用户的 interaction data，寻找用户或物品间的偏好规律。 \\ \hline
+\rowcolor{soft}
+item features & 物品特征 & 活动的主题、标签、介绍；不是用户的点击记录。 \\ \hline
+user preferences & 用户偏好 & 用户喜欢什么；可由历史行为或主动选择兴趣获得。 \\ \hline
+\rowcolor{soft}
+interaction data & 交互数据 & click 点击、rating 评分、registration 报名等用户与物品的互动。 \\ \hline
+cold start & 冷启动 & 新用户无历史，难找相似用户；可先询问兴趣，或先推荐热门活动。 \\ \hline
+\end{tabularx}\endgroup\par
+\stitle{2 | 其他简答词：先能读懂，再练解释}
+\par\begingroup\fontsize{9.2}{12.2}\selectfont\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{54mm}>{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}X}
+\rowcolor{pale} \multicolumn{1}{c}{\color{navy}\bfseries 英文词组} & \multicolumn{1}{c}{\color{navy}\bfseries 中文} & \multicolumn{1}{c}{\color{navy}\bfseries 一句话用途 / 边界} \\
+\rowcolor{soft}
+crawling / scraping & 爬行 / 抓取提取 & 沿链接寻找页面 / 从页面提取指定字段；可在同一网站内进行。 \\ \hline
+source URL / raw HTML & 来源网址 / 原始网页 & 定位来源并获取更新 / 保存采集当时的内容，便于核对和重新提取。 \\ \hline
+\rowcolor{soft}
+pipeline / validation & 处理流程 / 校验 & 获取 \ensuremath{\rightarrow} 提取 \ensuremath{\rightarrow} 标准化 \ensuremath{\rightarrow} 验证 \ensuremath{\rightarrow} 保存；检查来源与明确规则。 \\ \hline
+LLM4DE / DE4LLM & LLM帮助DE / DE支持LLM & 模型辅助清洗数据 / 清洗、组织数据供模型使用；4读作for。 \\ \hline
+\rowcolor{soft}
+missing / flag for review & 缺失 / 标记待复核 & 无依据的值不当事实；字段可设NULL并标记，保留原始证据。 \\ \hline
+histogram / box plot & 直方图 / 箱线图 & 看分布形状 / 看中位数、四分位数及潜在离群点。 \\ \hline
+\rowcolor{soft}
+node / edge / centrality & 节点 / 边 / 中心性 & 网络中的实体 / 实体关系 / 节点在网络中的重要程度。 \\ \hline
+anomaly / outlier & 异常 / 离群点 & 偏离通常模式的观测；少见或偏离不一定表示数据错误。 \\ \hline
+\rowcolor{soft}
+privacy / security & 隐私 / 安全 & 保护个人信息与合理使用 / 防止未授权访问、破坏或泄露。 \\ \hline
+\end{tabularx}\endgroup\par
+\stitle{3 | 数据质量：六个维度不要混}
+\par\begingroup\fontsize{9.2}{12.2}\selectfont\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{54mm}>{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}X}
+\rowcolor{pale} \multicolumn{1}{c}{\color{navy}\bfseries 英文词组} & \multicolumn{1}{c}{\color{navy}\bfseries 中文} & \multicolumn{1}{c}{\color{navy}\bfseries 判断线索} \\
+\rowcolor{soft}
+accuracy / validity & 准确性 / 有效性 & 是否符合真实事实 / 是否符合规定的格式、范围与规则。 \\ \hline
+completeness / uniqueness & 完整性 / 唯一性 & 必要字段是否缺失 / 同一实体或事件是否被重复记录。 \\ \hline
+\rowcolor{soft}
+consistency / timeliness & 一致性 / 及时性 & 同一信息在不同位置是否矛盾 / 需要时是否可用且足够新。 \\ \hline
+\end{tabularx}\endgroup\par
+\stitle{4 | 四项指标：整体对不对、挑得准不准、好果找全没}
+统一例子（教学示意）：20颗草莓，10好10坏；挑出4颗（3好1坏），剩下7好9坏。把“好果”换成“相关文档”，“挑出”换成“返回”，就对应检索题。\par
+\par\begingroup\fontsize{9.2}{12.2}\selectfont\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}p{44mm}>{\centering\arraybackslash}p{65mm}>{\centering\arraybackslash}X}
+\rowcolor{pale} \multicolumn{1}{c}{\color{navy}\bfseries 指标} & \multicolumn{1}{c}{\color{navy}\bfseries 记忆问题} & \multicolumn{1}{c}{\color{navy}\bfseries 公式} & \multicolumn{1}{c}{\color{navy}\bfseries 本例结果} \\
+\rowcolor{soft}
+Accuracy 准确率 & 整盒的好坏判断，对了多少？ & $\frac{\text{挑对的好果}+\text{正确留下的坏果}}{\text{全部草莓}}$ & $\frac{3+9}{20}=60\%$ \\ \hline
+Precision 查准率 & 挑出的篮子里，好果占多少？ & $\frac{\text{挑出的好果}}{\text{挑出的全部草莓}}$ & $\frac{3}{4}=75\%$ \\ \hline
+\rowcolor{soft}
+Recall 召回率 & 原有的好果中，挑回了多少？ & $\frac{\text{挑出的好果}}{\text{原有的全部好果}}$ & $\frac{3}{10}=30\%$ \\ \hline
+F1-score F1得分 & 挑得准与找得全，能否兼顾？ & $\frac{2PR}{P+R}$ & $\approx42.9\%$ \\ \hline
+\end{tabularx}\endgroup\par
+记忆：Accuracy看整体；Precision看篮子；Recall看原有好果；F1兼顾准和全。P=precision，R=recall；F1是调和平均，不是普通平均。此处Accuracy指分类准确率；上方数据质量accuracy指数据符合真实情况。\par
+\stitle{5 | 短英文可直接仿写}
+Content-based recommendation uses item features and user preferences.\par
+Collaborative filtering uses user interaction data.\par
+If the value is missing or uncertain, flag the record for review.（缺失或不确定，标记待复核。）\par
+读题动词：explain 解释；compare 比较；justify 给理由；design 设计；validate 校验。先说“依据”，再说“处理”。\par
+\smallnote{依据：L1 p23；L2 p23、41；L3 p3-9；L4 p15、28-30、49；L5 p36；L6 p2；L9 p6、20-24、34；L10 p16、21；L11 p7-8及安全/隐私部分。基于内容对照、冷启动缓解、校验流程、英文短句及草莓例子为教学归纳。四指标定义核对scikit-learn官方文档（2026-12-03）；Accuracy/F1为补充，含尚未自测内容。}
+\endgroup
+\end{document}

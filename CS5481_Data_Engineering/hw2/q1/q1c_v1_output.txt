@@ -1,0 +1,52 @@
+
+=== a) raw u.data ===
+shape: (100000, 4)
+columns: ['user_id', 'movie_id', 'rating', 'timestamp']
+
+=== b) 筛选 20 个用户 ===
+ratings kept: 3049 rows, 20 distinct users
+users with no rating: none
+
+=== c) join cardinality ===
+before join: 3049 rows
+after  join: 3049 rows
+equal: True
+
+=== d) 缺失检查 ===
+NA in user_id: 0
+NA in movie_id: 0
+NA in rating: 0
+
+=== e) table (i) — integrated ===
+shape: (3049, 23)
+columns: ['user_id', 'movie_id', 'rating', 'timestamp', 'age', 'gender', 'occupation', 'zip_code', 'gender_F', 'gender_M', 'occ_administrator', 'occ_educator', 'occ_entertainment', 'occ_executive', 'occ_homemaker', 'occ_lawyer', 'occ_librarian', 'occ_other', 'occ_programmer', 'occ_scientist', 'occ_student', 'occ_technician', 'occ_writer']
+ user_id  movie_id  rating  timestamp  age gender    occupation zip_code
+       6        86       3  883603013   42      M     executive    98101
+       7        32       4  891350932   57      M administrator    91344
+      10        16       4  877888877   53      M        lawyer    90703
+      20       288       1  879667584   42      F     homemaker    95660
+      13       526       3  882141053   47      M      educator    29206
+
+=== f) table (ii) — triplets for Surprise ===
+shape: (3049, 3)
+columns: ['user_id', 'movie_id', 'rating']
+ user_id  movie_id  rating
+       6        86       3
+       7        32       4
+      10        16       4
+      20       288       1
+      13       526       3
+
+=== h) dtypes of table (ii) ===
+user_id     int64
+movie_id    int64
+rating      int64
+any NA: False
+
+=== g) Surprise Dataset ===
+reader.rating_scale: (1, 5)
+Dataset object: DatasetAutoFolds
+n_users: 20, n_items: 973, n_ratings: 3049
+rating range in trainset: (1, 5)
+
+DONE — no model was trained.

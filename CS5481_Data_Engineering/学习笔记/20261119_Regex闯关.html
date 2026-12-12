@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regex 闯关 · CS5481</title>
+<style>
+:root{
+  --bg:#0b0f1f; --bg2:#131a33; --card:#161d38; --card2:#1b2344;
+  --line:rgba(255,255,255,.10); --txt:#e9edf9; --muted:#93a0c4;
+  --mint:#5eead4; --violet:#a78bfa; --amber:#fbbf24; --pink:#f472b6;
+  --red:#fb7185; --green:#34d399;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1000px 600px at 12% -10%, rgba(167,139,250,.18), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(94,234,212,.12), transparent 55%),
+    var(--bg);
+  color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px; line-height:1.65; min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+code,.mono{font-family:var(--mono);font-size:.95em}
+code{
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.06);
+  padding:1px 6px; border-radius:6px; white-space:nowrap;
+}
+.hud{
+  position:sticky; top:0; z-index:40;
+  display:flex; align-items:center; gap:14px;
+  padding:10px clamp(14px,4vw,28px);
+  background:rgba(11,15,31,.72); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  display:flex; align-items:center; gap:8px; background:none; border:0;
+  color:var(--txt); font-weight:700; font-size:15px; cursor:pointer; padding:4px 0;
+}
+.brand b{color:var(--mint)}
+.track{flex:1; height:8px; background:rgba(255,255,255,.07); border-radius:99px; overflow:hidden; min-width:60px}
+.track i{display:block; height:100%; width:0%; border-radius:99px;
+  background:linear-gradient(90deg,var(--mint),var(--violet)); transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.hudstat{font-size:13px; color:var(--muted); white-space:nowrap}
+.hudstat b{color:var(--amber); font-size:15px}
+.iconbtn{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04); color:var(--txt); cursor:pointer; font-size:15px;
+}
+.iconbtn:hover{background:rgba(255,255,255,.09)}
+#combo{
+  position:fixed; right:18px; top:70px; z-index:45; padding:6px 12px; border-radius:99px;
+  background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(244,114,182,.22));
+  border:1px solid rgba(251,191,36,.35); color:var(--amber); font-weight:700; font-size:13px;
+  opacity:0; transform:translateY(-6px); transition:.25s; pointer-events:none;
+}
+#combo.on{opacity:1; transform:none}
+main{max-width:880px; margin:0 auto; padding:clamp(18px,4vw,40px) clamp(14px,4vw,24px) 80px}
+.screen{display:none; animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- home ---------- */
+.hero{padding:22px 0 8px}
+.kicker{
+  display:inline-block; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--mint); border:1px solid rgba(94,234,212,.3); background:rgba(94,234,212,.08);
+  padding:3px 10px; border-radius:99px; margin-bottom:14px;
+}
+h1{font-size:clamp(30px,6vw,44px); line-height:1.15; margin:0 0 10px; letter-spacing:-.02em}
+h1 span{background:linear-gradient(100deg,var(--mint),var(--violet) 70%,var(--pink));
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.lead{color:var(--muted); max-width:56ch; margin:0 0 22px}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+  border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--txt);
+  padding:11px 18px; border-radius:12px; font-size:15px; font-weight:600; text-decoration:none;
+  transition:.18s;
+}
+.btn:hover{background:rgba(255,255,255,.1); transform:translateY(-1px)}
+.btn.primary{
+  background:linear-gradient(135deg,var(--mint),#7dd3fc); color:#071018; border:0;
+  box-shadow:0 8px 24px -8px rgba(94,234,212,.6);
+}
+.btn.primary:hover{box-shadow:0 12px 30px -8px rgba(94,234,212,.75)}
+.btn:disabled{opacity:.4; cursor:not-allowed; transform:none}
+.hero-actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.map{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:30px}
+.lvl{
+  position:relative; text-align:left; cursor:pointer; color:inherit;
+  background:linear-gradient(180deg,var(--card),var(--bg2));
+  border:1px solid var(--line); border-radius:16px; padding:16px 16px 14px;
+  display:grid; grid-template-columns:auto 1fr auto; gap:4px 12px; align-items:center;
+  transition:.18s; font-family:inherit;
+}
+.lvl:hover{transform:translateY(-2px); border-color:rgba(94,234,212,.35)}
+.lvl .num{
+  grid-row:1 / span 2; width:38px; height:38px; border-radius:12px;
+  display:grid; place-items:center; font-family:var(--mono); font-weight:700;
+  background:rgba(94,234,212,.1); color:var(--mint); border:1px solid rgba(94,234,212,.2);
+}
+.lvl .lname{font-weight:700; font-size:15px}
+.lvl .ldesc{grid-column:2; color:var(--muted); font-size:12.5px; line-height:1.45}
+.lvl .stars{grid-row:1 / span 2; grid-column:3; color:#3d4767; letter-spacing:2px; font-size:14px}
+.lvl .stars b{color:var(--amber); font-weight:400}
+.lvl.done{border-color:rgba(52,211,153,.35)}
+.lvl.locked{opacity:.45; cursor:not-allowed}
+.lvl.locked:hover{transform:none; border-color:var(--line)}
+.lvl .lock{position:absolute; right:14px; top:12px; font-size:13px}
+.howto{margin-top:26px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.howto div{background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:13px; color:var(--muted)}
+.howto b{display:block; color:var(--txt); font-size:13.5px; margin-bottom:2px}
+.storenote{margin:14px 0 0; font-size:12.5px; color:var(--muted)}
+.storenote.warn{color:var(--amber)}
+
+/* ---------- level ---------- */
+.lhead{display:flex; align-items:center; gap:12px; margin-bottom:18px}
+.lhead .iconbtn{flex:none}
+.lhead .lh{flex:1}
+.lhead .kicker{margin:0 0 4px; padding:2px 8px; font-size:10.5px}
+.lhead h2{margin:0; font-size:clamp(20px,4vw,26px); letter-spacing:-.01em}
+.dots{display:flex; gap:6px}
+.dots i{width:7px; height:7px; border-radius:99px; background:rgba(255,255,255,.16); transition:.2s}
+.dots i.on{background:var(--mint); width:18px}
+.dots i.done{background:rgba(94,234,212,.45)}
+.step{display:none}
+.step.on{display:block; animation:rise .3s cubic-bezier(.2,.8,.2,1)}
+.ask{font-size:17px; margin:6px 0 16px}
+.ask .q{color:var(--mint); font-weight:700; margin-right:6px}
+.muted{color:var(--muted); font-size:13.5px}
+.card{
+  background:linear-gradient(180deg,var(--card),rgba(19,26,51,.6));
+  border:1px solid var(--line); border-radius:16px; padding:18px;
+}
+.opts{display:grid; gap:10px; margin:14px 0}
+.opt{
+  text-align:left; cursor:pointer; color:inherit; font-family:inherit; font-size:15px;
+  background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px;
+  padding:13px 15px; transition:.15s; display:flex; align-items:center; gap:10px;
+}
+.opt:hover{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.2)}
+.opt .key{
+  flex:none; width:24px;height:24px;border-radius:7px; display:grid;place-items:center;
+  background:rgba(255,255,255,.08); font-size:12px; color:var(--muted); font-family:var(--mono);
+}
+.opt.right{border-color:rgba(52,211,153,.7); background:rgba(52,211,153,.12)}
+.opt.right .key{background:var(--green); color:#062018}
+.opt.wrong{border-color:rgba(251,113,133,.6); background:rgba(251,113,133,.1); animation:shake .35s}
+.opt.dim{opacity:.45}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+mark{background:rgba(94,234,212,.25); color:#ecfffb; border-radius:4px; padding:0 2px; box-shadow:0 0 0 1px rgba(94,234,212,.35)}
+.fb{
+  display:none; margin:12px 0 4px; padding:12px 14px; border-radius:12px; font-size:14px;
+  border:1px solid var(--line); background:rgba(255,255,255,.04);
+}
+.fb.on{display:block; animation:rise .25s}
+.fb.good{border-color:rgba(52,211,153,.4); background:rgba(52,211,153,.08)}
+.fb.bad{border-color:rgba(251,113,133,.4); background:rgba(251,113,133,.07)}
+.fb b{color:var(--txt)}
+.row{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px}
+.spacer{flex:1}
+
+/* ---------- board L1 ---------- */
+.board{position:relative; display:grid; grid-template-columns:1fr 1.35fr; gap:clamp(30px,9vw,90px); margin:10px 0 8px}
+.lines{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0}
+.linkpath{fill:none; stroke:var(--mint); stroke-width:2; opacity:.55; stroke-linecap:round}
+.col{display:grid; gap:10px; align-content:start; position:relative; z-index:1}
+.chip{
+  cursor:pointer; text-align:left; color:inherit; font-family:inherit;
+  background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px;
+  padding:12px 14px; transition:.15s; font-size:14px;
+}
+.chip.sym{font-family:var(--mono); font-size:17px; font-weight:600; text-align:center}
+.chip:hover{background:rgba(255,255,255,.08)}
+.chip.sel{border-color:var(--mint); background:rgba(94,234,212,.14); box-shadow:0 0 0 3px rgba(94,234,212,.12)}
+.chip.linked{border-color:rgba(52,211,153,.55); background:rgba(52,211,153,.1); cursor:default}
+.chip.bad{animation:shake .35s; border-color:var(--red)}
+.tip{color:var(--muted); font-size:13px; margin-top:6px}
+
+/* ---------- demo ---------- */
+.demo{background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:14px; padding:16px; margin:12px 0}
+.seg{display:inline-flex; background:rgba(0,0,0,.25); border:1px solid var(--line); border-radius:10px; padding:3px; gap:3px}
+.seg button{
+  border:0; background:none; color:var(--muted); font-family:var(--mono); font-size:15px;
+  padding:6px 14px; border-radius:8px; cursor:pointer;
+}
+.seg button.on{background:rgba(94,234,212,.15); color:var(--mint)}
+.demo .out{font-family:var(--mono); font-size:20px; margin:14px 0 4px; color:var(--mint); letter-spacing:.5px}
+.demo .meta{font-size:12.5px; color:var(--muted)}
+.roles{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 2px}
+.roles span{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:10px; padding:5px 10px}
+.roles b{color:var(--txt); font-weight:600}
+.roles code{background:rgba(94,234,212,.1); border-color:rgba(94,234,212,.2)}
+
+/* ---------- boss ---------- */
+.editor{
+  display:flex; align-items:center; gap:8px; background:#0a0e1c;
+  border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:12px 0;
+}
+.editor .slash{color:var(--muted); font-family:var(--mono)}
+.editor input{
+  flex:1; min-width:0; background:none; border:0; outline:none; color:var(--mint);
+  font-family:var(--mono); font-size:15px; padding:2px 0;
+}
+.editor.bad{border-color:rgba(251,113,133,.6)}
+.cases{display:grid; gap:6px; margin:10px 0}
+.case{
+  display:flex; align-items:center; gap:10px; font-size:13px; padding:7px 10px;
+  border-radius:9px; background:rgba(255,255,255,.03); border:1px solid transparent;
+}
+.case code{background:none; border:0; padding:0; color:var(--txt)}
+.case .res{margin-left:auto; font-size:12px; color:var(--muted)}
+.case.ok{border-color:rgba(52,211,153,.35); background:rgba(52,211,153,.07)}
+.case.ok .res{color:var(--green)}
+.case.no{border-color:rgba(251,113,133,.3); background:rgba(251,113,133,.06)}
+.case.no .res{color:var(--red)}
+.status{font-size:13px; color:var(--muted)}
+.status.good{color:var(--green); font-weight:700}
+.hintbox{font-size:13.5px}
+
+/* ---------- modal / finish ---------- */
+.modal{position:fixed; inset:0; z-index:70; display:none; place-items:center; padding:20px;
+  background:rgba(5,8,18,.7); backdrop-filter:blur(8px)}
+.modal.on{display:grid}
+.modal .card{max-width:400px; width:100%; text-align:center; padding:28px 24px;
+  animation:pop .4s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:scale(.9); opacity:0}to{transform:scale(1); opacity:1}}
+.bigstars{font-size:38px; letter-spacing:6px; color:var(--amber); margin-bottom:6px; line-height:1}
+.bigstars span{display:inline-block; animation:star .5s backwards}
+.bigstars span:nth-child(1){animation-delay:.05s}
+.bigstars span:nth-child(2){animation-delay:.15s}
+.bigstars span:nth-child(3){animation-delay:.25s}
+@keyframes star{from{transform:scale(0) rotate(-30deg); opacity:0}to{transform:none; opacity:1}}
+.modal h3{margin:6px 0 8px; font-size:22px}
+.modal p{color:var(--muted); font-size:14px; margin:0 0 20px}
+.confetti{position:fixed; inset:0; pointer-events:none; z-index:65; overflow:hidden}
+.confetti i{position:absolute; top:-14px; width:8px; height:14px; border-radius:2px; animation:fall 1.7s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg); opacity:.2}}
+
+.finalhead{text-align:center; margin:10px 0 26px}
+.finalhead .bigstars{font-size:30px}
+.finalhead h1{font-size:clamp(26px,5vw,36px); margin:8px 0 6px}
+.skel{display:grid; gap:12px}
+.skel .card{padding:16px}
+.skel .name{display:flex; align-items:center; gap:8px; font-weight:700; margin-bottom:8px}
+.skel .tag{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mint);
+  border:1px solid rgba(94,234,212,.3); border-radius:99px; padding:1px 8px}
+.skel .pat{
+  display:block; background:#0a0e1c; border:1px solid var(--line); border-radius:10px;
+  padding:11px 12px; font-family:var(--mono); font-size:13px; color:var(--mint);
+  overflow-x:auto; white-space:nowrap; margin-bottom:8px;
+}
+.skel p{margin:0; font-size:13.5px; color:var(--muted)}
+.rules{counter-reset:r; display:grid; gap:8px; margin:12px 0 0}
+.rules div{position:relative; padding-left:30px; font-size:14px; color:var(--muted)}
+.rules div:before{
+  counter-increment:r; content:counter(r); position:absolute; left:0; top:2px;
+  width:20px; height:20px; border-radius:6px; display:grid; place-items:center;
+  background:rgba(167,139,250,.15); color:var(--violet); font-size:11px; font-weight:700;
+}
+.rules b{color:var(--txt)}
+.prec .prow{display:flex; align-items:baseline; gap:12px; padding:7px 0; border-bottom:1px dashed var(--line); font-size:14px}
+.prec .prow:last-of-type{border-bottom:0}
+.prec .prow b{width:20px; color:var(--mint); font-family:var(--mono)}
+.prec .prow code{min-width:120px}
+.prec .prow span{color:var(--muted); font-size:13.5px}
+.check{display:grid; gap:6px; margin-top:10px}
+.check label{display:flex; gap:10px; align-items:flex-start; font-size:14px; color:var(--muted); cursor:pointer; padding:8px 10px; border-radius:10px; border:1px solid transparent}
+.check label:hover{background:rgba(255,255,255,.04)}
+.check input{margin-top:4px; accent-color:var(--mint); width:16px; height:16px}
+.check input:checked + span{color:var(--txt)}
+.toast{
+  position:fixed; left:50%; bottom:26px; transform:translate(-50%,14px); z-index:80;
+  background:var(--card2); border:1px solid var(--line); color:var(--txt);
+  padding:10px 16px; border-radius:12px; font-size:13.5px; opacity:0;
+  transition:.25s; pointer-events:none; box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+
+@media (max-width:700px){
+  .map{grid-template-columns:1fr}
+  .howto{grid-template-columns:1fr}
+  .board{grid-template-columns:1fr; gap:14px}
+  .lines{display:none}
+  .lvl .ldesc{font-size:12px}
+  .chip.sym{text-align:left}
+  .editor input{font-size:14px}
+}
+@media print{
+  body{background:#fff; color:#111}
+  .hud,.modal,.toast,.btn,.check{display:none !important}
+  .screen{display:none !important}
+  #screen-finish{display:block !important}
+  .card,.skel .pat{border-color:#ddd; background:#fff; color:#111; box-shadow:none}
+  .skel .pat{color:#0b6b5d}
+  .muted,.skel p,.rules div{color:#444}
+}
+</style>
+</head>
+<body>
+
+<header class="hud">
+  <button class="brand" id="homeBtn">⌂ <span>Regex 闯关 · <b>CS5481</b></span></button>
+  <div class="track"><i id="bar"></i></div>
+  <div class="hudstat"><b id="starCount">0</b>/15 ★</div>
+  <button class="iconbtn" id="soundBtn" title="音效开关" aria-label="音效开关">🔊</button>
+  <button class="iconbtn" id="resetBtn" title="重新开始" aria-label="重新开始">⟳</button>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="screen on" id="screen-home">
+  <div class="hero">
+    <span class="kicker">CS5481 · 闭卷 · 5 关约 35 分钟</span>
+    <h1>把 regex 玩成<span>肌肉记忆</span></h1>
+    <p class="lead">不是背语法表。每一关只练一件事，答错立刻告诉你为什么，最后你能闭卷写出 IPv4、日期、邮箱和电话。</p>
+    <div class="hero-actions">
+      <button class="btn primary" id="continueBtn">开始第 1 关 →</button>
+      <button class="btn" id="skipToCheat">先看速查卡</button>
+    </div>
+  </div>
+
+  <div class="map" id="map">
+    <button class="lvl" data-level="1">
+      <span class="num">01</span>
+      <span class="lname">符号连连看</span>
+      <span class="ldesc">6 个符号，连线配对</span>
+      <span class="stars" data-stars="1">☆☆☆</span>
+    </button>
+    <button class="lvl" data-level="2">
+      <span class="num">02</span>
+      <span class="lname">贪吃 vs 克制</span>
+      <span class="ldesc">.* 和 .*? 到底吃多少</span>
+      <span class="stars" data-stars="2">☆☆☆</span>
+    </button>
+    <button class="lvl" data-level="3">
+      <span class="num">03</span>
+      <span class="lname">函数与返回值</span>
+      <span class="ldesc">findall 为什么变成 tuple</span>
+      <span class="stars" data-stars="3">☆☆☆</span>
+    </button>
+    <button class="lvl" data-level="4">
+      <span class="num">04</span>
+      <span class="lname">边界狙击</span>
+      <span class="ldesc">只抓 #ok，不抓 tag#hidden</span>
+      <span class="stars" data-stars="4">☆☆☆</span>
+    </button>
+    <button class="lvl" data-level="5">
+      <span class="num">05</span>
+      <span class="lname">Boss：现场写 pattern</span>
+      <span class="ldesc">邮编 / IPv4 / 日期 / 文件名</span>
+      <span class="stars" data-stars="5">☆☆☆</span>
+    </button>
+  </div>
+
+  <div class="howto">
+    <div><b>答错不扣命</b>每题都能重试，错一次只是少一颗星。</div>
+    <div><b>卡住有提示</b>Boss 关点「提示」，代价是一颗星。</div>
+    <div><b>进度保存</b>浏览器允许就自动存；不允许时会解锁全部关卡。</div>
+  </div>
+  <p class="storenote" id="storeNote"></p>
+</section>
+
+<!-- ================= L1 ================= -->
+<section class="screen" id="screen-l1">
+  <div class="lhead">
+    <button class="iconbtn" data-back>←</button>
+    <div class="lh"><span class="kicker">第 1 关 · 积木</span><h2>符号连连看</h2></div>
+  </div>
+  <p class="muted">先点左边的符号，再点右边它对应的含义。连对 6 组通关。</p>
+  <div class="board" id="board1">
+    <svg class="lines" id="lines1" aria-hidden="true"></svg>
+    <div class="col left">
+      <button class="chip sym" data-key="d">\d</button>
+      <button class="chip sym" data-key="w">\w</button>
+      <button class="chip sym" data-key="s">\s</button>
+      <button class="chip sym" data-key="dot">.</button>
+      <button class="chip sym" data-key="neg">[^0-9]</button>
+      <button class="chip sym" data-key="b">\b</button>
+    </div>
+    <div class="col right">
+      <button class="chip def" data-key="b">词边界：零宽，不占字符</button>
+      <button class="chip def" data-key="dot">任意一个字符（默认不含换行）</button>
+      <button class="chip def" data-key="d">一个数字 0–9</button>
+      <button class="chip def" data-key="neg">一个「不是数字」的字符</button>
+      <button class="chip def" data-key="s">空白：空格 / Tab / 换行</button>
+      <button class="chip def" data-key="w">字母、数字或下划线</button>
+    </div>
+  </div>
+  <div class="fb" id="fb1"></div>
+  <p class="tip">小提示：<code>\w</code> 里的下划线也算「单词字符」，这是最容易漏的一个。</p>
+</section>
+
+<!-- ================= L2 ================= -->
+<section class="screen" id="screen-l2">
+  <div class="lhead">
+    <button class="iconbtn" data-back>←</button>
+    <div class="lh"><span class="kicker">第 2 关 · 量词</span><h2>贪吃 vs 克制</h2></div>
+    <div class="dots" data-dots></div>
+  </div>
+
+  <div class="step on">
+    <p class="ask"><span class="q">Q1</span>文本 <code>a1b2b</code>，pattern <code>a.*b</code> 会匹配到哪一段？</p>
+    <div class="opts">
+      <button class="opt" data-ok="0" data-why="这是「克制版」的结果：.*? 才只吃到第一个 b。"><span class="key">A</span><span class="mono"><mark>a1b</mark>2b</span></button>
+      <button class="opt" data-ok="1" data-why="对。.* 默认贪吃：先一路吃到最远的 b，能收尾就停，所以整段都是匹配。"><span class="key">B</span><span class="mono"><mark>a1b2b</mark></span></button>
+    </div>
+    <div class="fb"></div>
+    <div class="row"><span class="spacer"></span><button class="btn primary next" disabled>下一题 →</button></div>
+  </div>
+
+  <div class="step">
+    <p class="ask"><span class="q">Q2</span>同样文本，<code>a.*?b</code> 会匹配到哪一段？</p>
+    <div class="opts">
+      <button class="opt" data-ok="1" data-why="对。.*? 先只吃最少，检查后面的 b；一成功立刻收手，所以在第一个 b 停。"><span class="key">A</span><span class="mono"><mark>a1b</mark>2b</span></button>
+      <button class="opt" data-ok="0" data-why="这是贪吃版 a.*b 的结果，不是 .*? 的。"><span class="key">B</span><span class="mono"><mark>a1b2b</mark></span></button>
+    </div>
+    <div class="fb"></div>
+    <div class="row"><span class="spacer"></span><button class="btn primary next" disabled>下一题 →</button></div>
+  </div>
+
+  <div class="step">
+    <p class="ask"><span class="q">Q3</span>文本 <code>&lt;b&gt;x&lt;/b&gt;&lt;b&gt;y&lt;/b&gt;</code>，<code>&lt;b&gt;.*?&lt;/b&gt;</code> 匹配到？</p>
+    <div class="opts">
+      <button class="opt" data-ok="1" data-why="对。非贪婪在第一个 &lt;/b&gt; 就停，只拿到第一对标签——这就是抓 HTML 标签要用 .*? 的原因。"><span class="key">A</span><span class="mono"><mark>&lt;b&gt;x&lt;/b&gt;</mark>&lt;b&gt;y&lt;/b&gt;</span></button>
+      <button class="opt" data-ok="0" data-why="这是 .* 贪吃版：一口气吃到最后一个 &lt;/b&gt;。"><span class="key">B</span><span class="mono"><mark>&lt;b&gt;x&lt;/b&gt;&lt;b&gt;y&lt;/b&gt;</mark></span></button>
+    </div>
+    <div class="fb"></div>
+    <div class="row"><span class="spacer"></span><button class="btn primary next" disabled>完成本关 →</button></div>
+  </div>
+</section>
+
+<!-- ================= L3 ================= -->
+<section class="screen" id="screen-l3">
+  <div class="lhead">
+    <button class="iconbtn" data-back>←</button>
+    <div class="lh"><span class="kicker">第 3 关 · 函数</span><h2>函数与返回值</h2></div>
+    <div class="dots" data-dots></div>
+  </div>
+
+  <div class="step on">
+    <p class="ask"><span class="q">实验</span>先看：<code>\s</code> 和 <code>\s+</code> 差在哪？</p>
+    <div class="demo">
+      <div class="seg" id="seg3">
+        <button class="on" data-p="one">\s</button>
+        <button data-p="plus">\s+</button>
+      </div>
+      <div class="out" id="subOut">a__b</div>
+      <div class="meta" id="subMeta">输入 'a  b'（中间两个空格）· 匹配 2 次，每次吃掉 1 个空格</div>
+    </div>
+    <div class="roles">
+      <span><b>找什么</b><code id="rolePat">\s</code>空白</span>
+      <span><b>换成什么</b><code>_</code>一个下划线字符</span>
+      <span><b>在哪儿找</b><code>'a  b'</code></span>
+    </div>
+    <p class="muted">量词改变的不是「吃几个字符」，而是「一次匹配吃多长」。<code>+</code> 把连续的两个空格合成 <b>一次</b> 匹配。</p>
+    <p class="muted">方向别反：<code>re.sub(找什么, 换成什么, 在哪儿找)</code>。原串里没有下划线，下划线是我们写进去的；想把下划线换回空格，要写 <code>re.sub(r'_', ' ', 'a__b')</code> → <code>'a  b'</code>。</p>
+    <div class="row"><span class="spacer"></span><button class="btn primary next">我懂了，继续 →</button></div>
+  </div>
+
+  <div class="step">
+    <p class="ask"><span class="q">Q1</span><code>re.sub(r'\d+', '#', 'a12b345')</code> 输出？</p>
+    <div class="opts">
+      <button class="opt" data-ok="1" data-why="对。\d+ 把 12 当成一次匹配、345 当成一次，所以只换两个 #。"><span class="key">A</span><span class="mono">a#b#</span></button>
+      <button class="opt" data-ok="0" data-why="这是 \d（没有 +）的结果：每个数字各算一次匹配。"><span class="key">B</span><span class="mono">a##b###</span></button>
+      <button class="opt" data-ok="0" data-why="没匹配到才会原样返回；这里是有匹配的。"><span class="key">C</span><span class="mono">a12b345</span></button>
+    </div>
+    <div class="fb"></div>
+    <div class="row"><span class="spacer"></span><button class="btn primary next" disabled>下一题 →</button></div>
+  </div>
+
+  <div class="step">
+    <p class="ask"><span class="q">Q2</span><code>re.findall(r'(\w+)@(\w+)', 'a@b c@d')</code> 返回？</p>
+    <div class="opts">
+      <button class="opt" data-ok="1" data-why="对。有两个捕获组时，findall 每组返回一个 tuple，外面再套 list。"><span class="key">A</span><span class="mono">[('a','b'), ('c','d')]</span></button>
+      <button class="opt" data-ok="0" data-why="这是没有括号（或全用 (?:) ）时的结果：返回整段匹配。"><span class="key">B</span><span class="mono">['a@b', 'c@d']</span></button>
+      <button class="opt" data-ok="0" data-why="findall 永远返回 list（为空时是 []），不会返回 None。"><span class="key">C</span><span class="mono">None</span></button>
+    </div>
+    <div class="fb"></div>
+    <div class="row"><span class="spacer"></span><button class="btn primary next" disabled>下一题 →</button></div>
+  </div>
+
+  <div class="step">
+    <p class="ask"><span class="q">Q3</span>没有匹配时，<code>re.search(r'zzz', 'abc')</code> 返回？</p>
+    <div class="opts">
+      <button class="opt" data-ok="1" data-why="对。search / match / fullmatch 找不到就返回 None；直接 .group() 会 AttributeError。"><span class="key">A</span><span class="mono">None</span></button>
+      <button class="opt" data-ok="0" data-why="[] 是 findall 的失败返回值，不是 search 的。"><span class="key">B</span><span class="mono">[]</span></button>
+      <button class="opt" data-ok="0" data-why="Python 的 re 模块用 None 表示没匹配，不是 False。"><span class="key">C</span><span class="mono">False</span></button>
+    </div>
+    <div class="fb"></div>
+    <div class="row"><span class="spacer"></span><button class="btn primary next" disabled>下一题 →</button></div>
+  </div>
+
+  <div class="step">
+    <p class="ask"><span class="q">收尾</span>括号的第二个作用：记账。</p>
+    <div class="card">
+      <div class="mono" style="font-size:13.5px; line-height:2">
+        re.findall(r'(\w+)@(\w+)', 'a@b') &nbsp;→&nbsp; <span style="color:var(--amber)">[('a', 'b')]</span><br>
+        re.findall(r'\w+@\w+', 'a@b') &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→&nbsp; <span style="color:var(--mint)">['a@b']</span><br>
+        re.findall(r'(?:\w+)@(?:\w+)', 'a@b') →&nbsp; <span style="color:var(--mint)">['a@b']</span>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:12px"><code>(?:...)</code> 只分组、不记账，所以 findall 还是返回整段。<b>想要整段就别加无谓的括号，或者用 (?:)。</b></p>
+    <div class="row"><span class="spacer"></span><button class="btn primary next">完成本关 →</button></div>
+  </div>
+</section>
+
+<!-- ================= L4 ================= -->
+<section class="screen" id="screen-l4">
+  <div class="lhead">
+    <button class="iconbtn" data-back>←</button>
+    <div class="lh"><span class="kicker">第 4 关 · 边界</span><h2>边界狙击</h2></div>
+  </div>
+  <p class="muted">目标：只抓合法的 hashtag。<b>合法</b> = # 后第一个字符是字母；# 前面不能是字母、数字、下划线或 #。</p>
+  <div class="card" style="margin:14px 0">
+    <div id="hlText" style="font-size:15.5px; line-height:1.9">Follow #DataEngineering and #CS5481, not #123 or tag#hidden.</div>
+    <div class="meta muted" id="hlMeta" style="margin-top:8px">点下面的 pattern，看它到底抓到什么。</div>
+  </div>
+  <div class="opts" id="opts4">
+    <button class="opt" data-p="#\w+" data-ok="0" data-why="#\w+ 抓了 4 个：#123 混进来，tag#hidden 里的 #hidden 也中招。"><span class="key">A</span><code>#\w+</code></button>
+    <button class="opt" data-p="#[A-Za-z]\w*" data-ok="0" data-why="排除了 #123，但 tag#hidden 里的 #hidden 还是中招——因为 # 前面是什么它不管。"><span class="key">B</span><code>#[A-Za-z]\w*</code></button>
+    <button class="opt" data-p="(?<![A-Za-z0-9_#])#[A-Za-z]\w*" data-ok="1" data-why="对。负向后行断言 (?&lt;!...) 要求 # 前面不能是单词字符或 #，所以只剩两个合法标签。"><span class="key">C</span><code>(?&lt;![A-Za-z0-9_#])#[A-Za-z]\w*</code></button>
+    <button class="opt" data-p="^#[A-Za-z]\w*" data-ok="0" data-why="^ 把位置钉死在整串开头，这里开头是 Follow，所以一个也抓不到。"><span class="key">D</span><code>^#[A-Za-z]\w*</code></button>
+  </div>
+  <div class="fb" id="fb4"></div>
+  <div class="row"><span class="spacer"></span><button class="btn primary next" disabled>完成本关 →</button></div>
+</section>
+
+<!-- ================= L5 ================= -->
+<section class="screen" id="screen-l5">
+  <div class="lhead">
+    <button class="iconbtn" data-back>←</button>
+    <div class="lh"><span class="kicker">第 5 关 · Boss</span><h2>现场写 pattern</h2></div>
+    <div class="dots" data-dots></div>
+  </div>
+
+  <div class="step on" data-task="postal">
+    <p class="ask"><span class="q">1/4</span>验证加拿大邮编：<code>A1A 1A1</code>（字母-数字-字母，空格，数字-字母-数字；大小写都行；整串）</p>
+    <div class="editor"><span class="slash">/</span><input class="pat" spellcheck="false" autocomplete="off" placeholder="写你的 pattern"><span class="slash">/</span></div>
+    <div class="cases"></div>
+    <div class="row"><button class="btn ghost hintbtn" type="button">提示</button><span class="status"></span><span class="spacer"></span><button class="btn primary next" disabled>下一题 →</button></div>
+    <div class="fb hintbox"></div>
+  </div>
+
+  <div class="step" data-task="ipv4">
+    <p class="ask"><span class="q">2/4</span>验证 IPv4：四段 0–255，点分隔；不允许前导零（<code>0</code> 可以，<code>01</code> 不行）。</p>
+    <div class="editor"><span class="slash">/</span><input class="pat" spellcheck="false" autocomplete="off" placeholder="写你的 pattern"><span class="slash">/</span></div>
+    <div class="cases"></div>
+    <div class="row"><button class="btn ghost hintbtn" type="button">提示</button><span class="status"></span><span class="spacer"></span><button class="btn primary next" disabled>下一题 →</button></div>
+    <div class="fb hintbox"></div>
+  </div>
+
+  <div class="step" data-task="date">
+    <p class="ask"><span class="q">3/4</span>提取日期：只认 <code>mm/dd/yyyy</code> 和 <code>yyyy-mm-dd</code> 两种格式（不检查月份天数）。</p>
+    <div class="editor"><span class="slash">/</span><input class="pat" spellcheck="false" autocomplete="off" placeholder="写你的 pattern"><span class="slash">/g</span></div>
+    <div class="cases"></div>
+    <div class="row"><button class="btn ghost hintbtn" type="button">提示</button><span class="status"></span><span class="spacer"></span><button class="btn primary next" disabled>下一题 →</button></div>
+    <div class="fb hintbox"></div>
+  </div>
+
+  <div class="step" data-task="file">
+    <p class="ask"><span class="q">4/4</span>验证文件名：整串就是一个文件名（不能有目录和空格），以 <code>.csv</code> 或 <code>.json</code> 结尾（小写）；点号前面那部分，第一个字符是字母、数字或下划线，后面可以带连字符。</p>
+    <div class="editor"><span class="slash">/</span><input class="pat" spellcheck="false" autocomplete="off" placeholder="写你的 pattern"><span class="slash">/</span></div>
+    <div class="cases"></div>
+    <div class="row"><button class="btn ghost hintbtn" type="button">提示</button><span class="status"></span><span class="spacer"></span><button class="btn primary next" disabled>完成本关 →</button></div>
+    <div class="fb hintbox"></div>
+  </div>
+</section>
+
+<!-- ================= FINISH ================= -->
+<section class="screen" id="screen-finish">
+  <div class="finalhead">
+    <div class="bigstars" id="finalStars">★★★</div>
+    <h1>通关。现在能带走的<span>速查卡</span></h1>
+    <p class="lead" style="margin:6px auto 0">闭卷前看这个，进考场前默写这四条。</p>
+  </div>
+
+  <h3 style="margin:26px 0 10px">四条骨架（能默写）</h3>
+  <div class="skel">
+    <div class="card">
+      <div class="name">邮箱 <span class="tag">tutorial 版</span></div>
+      <code class="pat">[A-Za-z0-9_-]+@[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)+</code>
+      <p>用户名 @ 域名，域名至少有一段「点 + 后缀」。<code>(?:)</code> 不捕获，findall 才会返回整串。</p>
+    </div>
+    <div class="card">
+      <div class="name">IPv4 <span class="tag">考试高频</span></div>
+      <code class="pat">(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}</code>
+      <p>「一段 + 3 次（点 + 段）」。每段四个分支从大到小：250–255 / 240–249 / 100–199 / 0–99（无前导零）。</p>
+    </div>
+    <div class="card">
+      <div class="name">电话 <span class="tag">小红书回忆</span></div>
+      <code class="pat">(?:\(\d{3}\)\s?|\d{3}-)\d{3}-\d{4}</code>
+      <p><code>(123) 456-7890</code> 或 <code>123-456-7890</code>。先选区号写法，再补后 7 位。</p>
+    </div>
+    <div class="card">
+      <div class="name">日期 <span class="tag">HW1 Q2</span></div>
+      <code class="pat">\d{2}/\d{2}/\d{4}|\d{4}-\d{2}-\d{2}</code>
+      <p>两个格式用 <code>|</code> 并列；<code>/</code> 和 <code>-</code> 都是普通字符，不用转义。</p>
+    </div>
+  </div>
+
+  <h3 style="margin:26px 0 10px">五条铁律（易错清单）</h3>
+  <div class="rules">
+    <div><b>验证用 fullmatch，抽取用 findall / search。</b>看到 validate / format / 整串，就想到 fullmatch。</div>
+    <div><b>量词决定「一次匹配吃多长」。</b><code>\s+</code> 把两个空格当一次匹配，所以只换出一个下划线。</div>
+    <div><b>有捕获组，findall 就返回组。</b>要整段：别加括号，或写 <code>(?:...)</code>。</div>
+    <div><b>目标嵌在词里，先想边界。</b><code>tag#hidden</code> 要用负向后行 <code>(?&lt;!...)</code>；单词用 <code>\b</code>。</div>
+    <div><b>顺序敏感。</b>IPv4 的 <code>25[0-5]</code> 放最前；<code>a|ab</code> 左边优先，在 "ab" 上只会拿到 "a"。</div>
+  </div>
+
+  <h3 style="margin:26px 0 10px">优先级（从高到低）</h3>
+  <div class="card prec">
+    <div class="prow"><b>1</b><code>(...)</code><span>分组：括号里的先算</span></div>
+    <div class="prow"><b>2</b><code>* &nbsp;+&nbsp; ? &nbsp;{n,m}</code><span>量词：只粘前一个原子</span></div>
+    <div class="prow"><b>3</b><code>abcd</code><span>拼接：依次匹配，没有符号</span></div>
+    <div class="prow"><b>4</b><code>|</code><span>或：最低，会把整条 pattern 劈开</span></div>
+    <p class="muted" style="margin:10px 0 0">口诀：括号 &gt; 量词 &gt; 拼接 &gt; 或。<code>ab*</code> 是 a 后跟 b*；<code>^ab|cd$</code> 是“以 ab 开头”或“以 cd 结尾”。</p>
+  </div>
+
+  <h3 style="margin:26px 0 10px">闭卷默写台</h3>
+  <div class="card">
+    <div class="check">
+      <label><input type="checkbox"><span>不看上面，写出 IPv4 的整串 pattern</span></label>
+      <label><input type="checkbox"><span>写出 <code>mm/dd/yyyy</code> 或 <code>yyyy-mm-dd</code></span></label>
+      <label><input type="checkbox"><span>解释 <code>re.findall(r'(\w+)@(\w+)', 'a@b')</code> 为什么是 tuple</span></label>
+      <label><input type="checkbox"><span>解释 <code>\s+</code> 和 <code>\s</code> 替换结果为什么不同</span></label>
+      <label><input type="checkbox"><span>说出 <code>(?&lt;![A-Za-z0-9_#])</code> 在防什么</span></label>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:22px">
+    <button class="btn" id="againBtn">再玩一次</button>
+    <button class="btn" onclick="window.print()">打印 / 存 PDF</button>
+    <span class="spacer"></span>
+    <button class="btn primary" data-back>回到首页</button>
+  </div>
+</section>
+
+</main>
+
+<div class="modal" id="modal">
+  <div class="card">
+    <div class="bigstars" id="mStars"><span>★</span><span>★</span><span>★</span></div>
+    <h3 id="mTitle">通关！</h3>
+    <p id="mText"></p>
+    <button class="btn primary" id="mNext">下一关 →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="combo">🔥</div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var STORE = "cs5481_regex_game_v1";
+  var Game = { stars:{}, combo:0, sound:true, hints:0, err:{}, unlockAll:false };
+  var AC = null;
+
+  /* ---------- storage ---------- */
+  var MEM = {};
+  var Store = { mode: "memory", canSave: false };
+  (function probeStore(){
+    var pk = STORE + "_probe";
+    try {
+      localStorage.setItem(pk, "1");
+      if(localStorage.getItem(pk) === "1"){ localStorage.removeItem(pk); Store.mode = "local"; Store.canSave = true; return; }
+    } catch(e){}
+    try {
+      sessionStorage.setItem(pk, "1");
+      if(sessionStorage.getItem(pk) === "1"){ sessionStorage.removeItem(pk); Store.mode = "session"; Store.canSave = true; return; }
+    } catch(e){}
+    try {
+      var before = location.hash;
+      history.replaceState(null, "", "#" + STORE + "=probe");
+      if(location.hash.indexOf("probe") >= 0){
+        history.replaceState(null, "", location.pathname + location.search + (before && before !== "#" ? before : ""));
+        Store.mode = "hash"; Store.canSave = true; return;
+      }
+    } catch(e){}
+    Store.mode = "memory"; Store.canSave = false;
+  })();
+  function storeGet(){
+    try {
+      if(Store.mode === "local") return localStorage.getItem(STORE);
+      if(Store.mode === "session") return sessionStorage.getItem(STORE);
+      if(Store.mode === "hash"){
+        var tag = "#" + STORE + "=";
+        var h = location.hash || "";
+        var i = h.indexOf(tag);
+        if(i >= 0) return decodeURIComponent(h.slice(i + tag.length).split("&")[0]);
+        return null;
+      }
+    } catch(e){}
+    return MEM[STORE] || null;
+  }
+  function storeSet(v){
+    try {
+      if(Store.mode === "local"){ localStorage.setItem(STORE, v); return true; }
+      if(Store.mode === "session"){ sessionStorage.setItem(STORE, v); return true; }
+      if(Store.mode === "hash"){ history.replaceState(null, "", "#" + STORE + "=" + encodeURIComponent(v)); return true; }
+    } catch(e){}
+    MEM[STORE] = v;
+    return false;
+  }
+  function save(){
+    var ok = storeSet(JSON.stringify({stars:Game.stars, sound:Game.sound}));
+    if(!ok && Store.canSave){ Store.canSave = false; Store.mode = "memory"; Game.unlockAll = true; renderHome(); }
+  }
+  function load(){
+    try {
+      var raw = storeGet();
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      if(d && d.stars) Game.stars = d.stars;
+      if(d && typeof d.sound === "boolean") Game.sound = d.sound;
+    } catch(e){}
+  }
+
+  /* ---------- sound ---------- */
+  function beep(freq, dur, type){
+    if(!Game.sound) return;
+    try{
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      var o = AC.createOscillator(), g = AC.createGain();
+      o.type = type || "sine";
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.05, AC.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0008, AC.currentTime + (dur||0.13));
+      o.connect(g); g.connect(AC.destination);
+      o.start(); o.stop(AC.currentTime + (dur||0.13));
+    }catch(e){}
+  }
+  function chord(list){
+    list.forEach(function(f,i){ setTimeout(function(){ beep(f,0.16,"triangle"); }, i*90); });
+  }
+
+  /* ---------- ui ---------- */
+  function show(id){
+    $$(".screen").forEach(function(s){ s.classList.remove("on"); });
+    var el = document.getElementById(id);
+    if(el) el.classList.add("on");
+    window.scrollTo({top:0, behavior:"instant"});
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1900);
+  }
+  function setCombo(n){
+    var el = $("#combo");
+    if(n >= 2){ el.textContent = "🔥 x" + n; el.classList.add("on"); }
+    else { el.classList.remove("on"); }
+  }
+  function confetti(){
+    var box = $("#confetti");
+    var colors = ["#5eead4","#a78bfa","#fbbf24","#f472b6","#34d399","#7dd3fc"];
+    for(var i=0;i<46;i++){
+      var s = document.createElement("i");
+      s.style.left = (Math.random()*100) + "%";
+      s.style.background = colors[i % colors.length];
+      s.style.animationDelay = (Math.random()*0.35) + "s";
+      s.style.transform = "rotate(" + (Math.random()*180) + "deg)";
+      box.appendChild(s);
+    }
+    setTimeout(function(){ box.innerHTML = ""; }, 2200);
+  }
+  function renderHome(){
+    var done = 0;
+    $$(".lvl").forEach(function(card){
+      var n = +card.dataset.level;
+      var s = Game.stars[n] || 0;
+      if(s) done++;
+      card.querySelector(".stars").innerHTML = s
+        ? ("<b>" + "★★★".slice(0,s) + "</b>" + "☆☆☆".slice(0,3-s))
+        : "☆☆☆";
+      card.classList.toggle("done", !!s);
+      var locked = !Game.unlockAll && n > 1 && !Game.stars[n-1];
+      card.classList.toggle("locked", locked);
+      var old = card.querySelector(".lock");
+      if(old) old.remove();
+      if(locked){
+        var l = document.createElement("span");
+        l.className = "lock"; l.textContent = "🔒";
+        card.appendChild(l);
+      }
+    });
+    var total = 0;
+    for(var k in Game.stars) total += Game.stars[k];
+    $("#starCount").textContent = total;
+    $("#bar").style.width = (done/5*100) + "%";
+    var next = 1;
+    for(var i=1;i<=5;i++){ if(!Game.stars[i]){ next = i; break; } if(i===5) next = 0; }
+    var btn = $("#continueBtn");
+    if(next === 0){ btn.textContent = "看速查卡 →"; btn.dataset.go = "finish"; }
+    else { btn.textContent = (done ? "继续第 " + next + " 关 →" : "开始第 1 关 →"); btn.dataset.go = String(next); }
+    updateStoreNote();
+  }
+  function updateStoreNote(){
+    var el = $("#storeNote");
+    if(!el) return;
+    if(Store.canSave){
+      el.textContent = "进度已自动保存（本机浏览器），关掉再开还在。";
+      el.className = "storenote";
+    } else {
+      el.textContent = "这个预览环境不允许保存进度，已解锁全部 5 关（可直接点第 5 关）。想要自动存档，用 Chrome 打开这个文件。";
+      el.className = "storenote warn";
+    }
+  }
+
+  /* ---------- steps ---------- */
+  function initSteps(secId){
+    var sec = document.getElementById(secId);
+    var items = $$(".step", sec);
+    var dots = $(".dots", sec);
+    if(dots){
+      dots.innerHTML = "";
+      items.forEach(function(){ dots.appendChild(document.createElement("i")); });
+    }
+    function paint(){
+      items.forEach(function(el,i){ el.classList.toggle("on", i === state.i); });
+      if(dots){
+        $$("i", dots).forEach(function(d,i){
+          d.classList.toggle("on", i === state.i);
+          d.classList.toggle("done", i < state.i);
+        });
+      }
+    }
+    var state = { i:0, items:items, paint:paint, next:function(){
+      if(state.i < items.length-1){ state.i++; paint(); return true; }
+      return false;
+    }};
+    paint();
+    return state;
+  }
+
+  /* ---------- level completion ---------- */
+  function completeLevel(n){
+    var err = Game.err[n] || 0;
+    var stars = err === 0 ? 3 : (err <= 2 ? 2 : 1);
+    if(n === 5 && Game.hints > 0) stars = Math.max(1, 3 - Game.hints);
+    Game.stars[n] = Math.max(Game.stars[n] || 0, stars);
+    save();
+    confetti();
+    chord([523,659,784,1047]);
+    var m = $("#modal");
+    var starHtml = "";
+    for(var i=0;i<3;i++){ starHtml += "<span>" + (i < stars ? "★" : "☆") + "</span>"; }
+    $("#mStars").innerHTML = starHtml;
+    $("#mTitle").textContent = stars === 3 ? "完美通关！" : "通关！";
+    var tips = {
+      1:"六个积木认全了。下一关看量词怎么决定「吃多少」。",
+      2:"贪吃和克制分清了——抓 HTML 标签、抓括号内容全靠这个。",
+      3:"返回值陷阱都过了一遍，特别是 findall 变 tuple。",
+      4:"边界意识有了：目标嵌在词里，就要管 # 前面是什么。",
+      5:"Boss 通过。你刚刚现场写出了考题级别的 pattern。"
+    };
+    $("#mText").textContent = tips[n] || "";
+    var nextBtn = $("#mNext");
+    if(n < 5){ nextBtn.textContent = "第 " + (n+1) + " 关 →"; nextBtn.dataset.go = String(n+1); }
+    else { nextBtn.textContent = "看速查卡 →"; nextBtn.dataset.go = "finish"; }
+    m.classList.add("on");
+  }
+
+  /* ---------- navigation ---------- */
+  function startLevel(n){
+    Game.cur = n;
+    Game.err[n] = 0;
+    Game.hints = 0;
+    Game.combo = 0;
+    setCombo(0);
+    var secId = "screen-l" + n;
+    show(secId);
+    if(n === 1) initL1();
+    if(n === 2) initL2();
+    if(n === 3) initL3();
+    if(n === 4) initL4();
+    if(n === 5) initL5();
+  }
+
+  /* ---------- L1 ---------- */
+  var L1 = { sel:null, matched:0 };
+  function initL1(){
+    L1 = { sel:null, matched:0 };
+    Game.err[1] = 0;
+    $$("#board1 .chip").forEach(function(c){
+      c.classList.remove("linked","sel","bad");
+      c.disabled = false;
+    });
+    $("#fb1").className = "fb";
+    $("#fb1").innerHTML = "";
+    drawLines();
+  }
+  function drawLines(){
+    var board = $("#board1");
+    var svg = $("#lines1");
+    if(!board || !svg) return;
+    var bb = board.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + bb.width + " " + bb.height);
+    svg.innerHTML = "";
+    $$(".chip.linked", board).forEach(function(a){
+      var key = a.dataset.key;
+      var b = $('.def[data-key="' + key + '"]', board);
+      if(!b) return;
+      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      var x1 = ra.right - bb.left, y1 = ra.top + ra.height/2 - bb.top;
+      var x2 = rb.left - bb.left, y2 = rb.top + rb.height/2 - bb.top;
+      var mid = (x1 + x2) / 2;
+      var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("d", "M" + x1 + "," + y1 + " C" + mid + "," + y1 + " " + mid + "," + y2 + " " + x2 + "," + y2);
+      p.setAttribute("class", "linkpath");
+      svg.appendChild(p);
+    });
+  }
+  function l1Click(e){
+    var chip = e.currentTarget;
+    if(chip.classList.contains("linked")) return;
+    var board = $("#board1");
+    if(chip.classList.contains("sym")){
+      $$(".chip.sym", board).forEach(function(c){ c.classList.remove("sel"); });
+      chip.classList.add("sel");
+      L1.sel = chip;
+      return;
+    }
+    if(!L1.sel){ toast("先点左边的符号"); return; }
+    var fb = $("#fb1");
+    if(L1.sel.dataset.key === chip.dataset.key){
+      L1.sel.classList.remove("sel");
+      L1.sel.classList.add("linked");
+      chip.classList.add("linked");
+      L1.sel = null;
+      L1.matched++;
+      Game.combo++;
+      setCombo(Game.combo);
+      beep(720, 0.1, "sine");
+      drawLines();
+      fb.className = "fb good on";
+      fb.innerHTML = "<b>连上了。</b>还剩 " + (6 - L1.matched) + " 组。";
+      if(L1.matched === 6){
+        setTimeout(function(){ completeLevel(1); }, 420);
+      }
+    } else {
+      Game.err[1] = (Game.err[1]||0) + 1;
+      Game.combo = 0; setCombo(0);
+      beep(170, 0.14, "square");
+      chip.classList.add("bad");
+      L1.sel.classList.add("bad");
+      var sel = L1.sel;
+      setTimeout(function(){ chip.classList.remove("bad"); sel.classList.remove("bad"); }, 400);
+      fb.className = "fb bad on";
+      fb.innerHTML = "不对：左边是 <code>" + sel.textContent + "</code>，右边说的是别的意思。再选一次。";
+    }
+  }
+
+  /* ---------- L2 ---------- */
+  function initL2(){
+    var steps = initSteps("screen-l2");
+    Game.err[2] = 0;
+    $$("#screen-l2 .opt").forEach(function(b){
+      b.classList.remove("right","wrong","dim");
+      b.disabled = false;
+    });
+    $$("#screen-l2 .step").forEach(function(s){ delete s.dataset.done; });
+    $$("#screen-l2 .fb").forEach(function(f){ f.className = "fb"; f.innerHTML = ""; });
+    $$("#screen-l2 .next").forEach(function(b){ b.disabled = true; });
+    bindOpts("#screen-l2", steps, 2);
+    steps.paint();
+  }
+
+  /* ---------- generic option binding ---------- */
+  function bindOpts(secId, steps, level){
+    var sec = document.getElementById(secId);
+    $$(".opt", sec).forEach(function(btn){
+      btn.onclick = function(){
+        var step = btn.closest(".step");
+        if(btn.disabled || step.dataset.done) return;
+        var fb = $(".fb", step);
+        var ok = btn.dataset.ok === "1";
+        if(ok){
+          btn.classList.add("right");
+          step.dataset.done = "1";
+          $$(".opt", step).forEach(function(b){
+            b.disabled = true;
+            if(b !== btn) b.classList.add("dim");
+          });
+          Game.combo++;
+          setCombo(Game.combo);
+          beep(680, 0.1, "sine");
+          fb.className = "fb good on";
+          fb.innerHTML = "<b>✓</b> " + (btn.dataset.why || "").replace(/^对。/, "");
+          var nx = $(".next", step);
+          if(nx) nx.disabled = false;
+        } else {
+          Game.err[level] = (Game.err[level]||0) + 1;
+          Game.combo = 0; setCombo(0);
+          beep(180, 0.12, "square");
+          btn.classList.add("wrong");
+          setTimeout(function(){ btn.classList.remove("wrong"); }, 420);
+          fb.className = "fb bad on";
+          fb.innerHTML = "<b>再想想。</b>" + (btn.dataset.why || "");
+        }
+      };
+    });
+    $$(".next", sec).forEach(function(btn){
+      btn.onclick = function(){
+        if(btn.disabled) return;
+        if(!steps.next()) completeLevel(level);
+      };
+    });
+  }
+
+  /* ---------- L3 ---------- */
+  function initL3(){
+    var steps = initSteps("screen-l3");
+    Game.err[3] = 0;
+    $$("#screen-l3 .opt").forEach(function(b){
+      b.classList.remove("right","wrong","dim"); b.disabled = false;
+    });
+    $$("#screen-l3 .step").forEach(function(s){ delete s.dataset.done; });
+    $$("#screen-l3 .fb").forEach(function(f){ f.className = "fb"; f.innerHTML = ""; });
+    $$("#screen-l3 .step").forEach(function(s){
+      var n = $(".next", s);
+      if(n && $(".opts", s)) n.disabled = true;
+    });
+    bindOpts("#screen-l3", steps, 3);
+    var seg = $("#seg3");
+    if(seg && !seg.dataset.bound){
+      seg.dataset.bound = "1";
+      $$("button", seg).forEach(function(b){
+        b.onclick = function(){
+          $$("button", seg).forEach(function(x){ x.classList.remove("on"); });
+          b.classList.add("on");
+          var plus = b.dataset.p === "plus";
+          var rp = $("#rolePat");
+          if(rp) rp.textContent = b.textContent;
+          $("#subOut").textContent = plus ? "a_b" : "a__b";
+          $("#subMeta").textContent = plus
+            ? "输入 'a  b'（中间两个空格）· 匹配 1 次，一次吃掉整段两个空格"
+            : "输入 'a  b'（中间两个空格）· 匹配 2 次，每次吃掉 1 个空格";
+          beep(plus ? 620 : 500, 0.07, "sine");
+        };
+      });
+    }
+    steps.paint();
+  }
+
+  /* ---------- L4 ---------- */
+  var L4TEXT = "Follow #DataEngineering and #CS5481, not #123 or tag#hidden.";
+  function initL4(){
+    Game.err[4] = 0;
+    var t = $("#hlText");
+    t.textContent = L4TEXT;
+    $("#hlMeta").textContent = "点下面的 pattern，看它到底抓到什么。";
+    var fb = $("#fb4");
+    fb.className = "fb"; fb.innerHTML = "";
+    $$("#opts4 .opt").forEach(function(b){
+      b.classList.remove("right","wrong","dim"); b.disabled = false;
+      b.onclick = function(){ l4Try(b); };
+    });
+    var nx = $("#screen-l4 .next");
+    nx.disabled = true;
+    nx.onclick = function(){ if(!nx.disabled) completeLevel(4); };
+  }
+  function escapeHtml(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function l4Try(btn){
+    var p = btn.dataset.p, fb = $("#fb4");
+    var re;
+    try { re = new RegExp(p, "g"); } catch(e){ toast("正则写法有误"); return; }
+    var matches = L4TEXT.match(re) || [];
+    var out = "", last = 0, m;
+    re.lastIndex = 0;
+    while((m = re.exec(L4TEXT)) !== null){
+      out += escapeHtml(L4TEXT.slice(last, m.index)) + "<mark>" + escapeHtml(m[0]) + "</mark>";
+      last = m.index + m[0].length;
+      if(m[0].length === 0) re.lastIndex++;
+    }
+    out += escapeHtml(L4TEXT.slice(last));
+    $("#hlText").innerHTML = out;
+    $("#hlMeta").textContent = "这个 pattern 抓到 " + matches.length + " 个：" + (matches.length ? matches.join("  ") : "（没有）");
+    beep(480, 0.06, "sine");
+
+    if(btn.dataset.ok === "1"){
+      btn.classList.add("right");
+      $$("#opts4 .opt").forEach(function(b){ b.disabled = true; if(b !== btn) b.classList.add("dim"); });
+      Game.combo++; setCombo(Game.combo);
+      beep(700, 0.12, "sine");
+      fb.className = "fb good on";
+      fb.innerHTML = "<b>✓ 就它。</b>" + btn.dataset.why.replace(/^对。/, "") + " 负向后行断言 <code>(?&lt;!...)</code> 是零宽的：只检查前面那个字符，不消耗它。";
+      $("#screen-l4 .next").disabled = false;
+    } else {
+      Game.err[4] = (Game.err[4]||0) + 1;
+      Game.combo = 0; setCombo(0);
+      beep(180, 0.12, "square");
+      btn.classList.add("wrong");
+      setTimeout(function(){ btn.classList.remove("wrong"); }, 420);
+      fb.className = "fb bad on";
+      fb.innerHTML = "<b>还差一点。</b>" + btn.dataset.why;
+    }
+  }
+
+  /* ---------- L5 ---------- */
+  var TASKS = {
+    postal: {
+      mode: "match",
+      cases: [["K1A 0B1",true],["k1a 0b1",true],["123 456",false],["K1A0B1",false],["K1AA 0B1",false],["K1A  0B1",false],["K1A 0B1 ",false]],
+      hint: "先写三段：<code>[A-Za-z]\\d[A-Za-z]</code>，再补一个空格和三格 <code>\\d[A-Za-z]\\d</code>。整串要贴边，所以用 fullmatch 的思路。"
+    },
+    ipv4: {
+      mode: "match",
+      cases: [["192.168.1.1",true],["0.0.0.0",true],["255.255.255.255",true],["256.1.1.1",false],["192.168.01.1",false],["1.2.3.",false],["1.2.3.4.5",false]],
+      hint: "三步：① 0–99 写 <code>[1-9]?\\d</code>（一位数，或 1–9 开头的两位数，天然排除 01）；② 补三个大分支 <code>1\\d\\d</code>、<code>2[0-4]\\d</code>、<code>25[0-5]</code>；③ 用 <code>(?:A|B|C|D)</code> 包成“一段”，再写 <code>一段(?:\\.一段){3}</code>。"
+    },
+    date: {
+      mode: "find",
+      text: "Due 07/04/2021, updated 2022-12-31, wrong 2022/12/31, short 07-04-21",
+      expect: ["07/04/2021","2022-12-31"],
+      hint: "两个格式用 <code>|</code> 并列：<code>\\d{2}/\\d{2}/\\d{4}</code> 和 <code>\\d{4}-\\d{2}-\\d{2}</code>。注意 <code>2022/12/31</code> 是年的位置不对，应该抓不到。"
+    },
+    file: {
+      mode: "match",
+      cases: [["reviews_2026.csv",true],["book-data.json",true],["image.jpg",false],["/tmp/data.csv",false],[".csv",false],["a b.csv",false],["Book.CSV",false]],
+      hint: "分两半：点号前 = <code>[A-Za-z0-9_]</code> 再跟 <code>[A-Za-z0-9_-]*</code>；点号后 = <code>(?:csv|json)</code>。点要写成 <code>\\.</code>——不转义的话它表示“任意字符”。"
+    }
+  };
+  var L5 = { i:0, steps:null, passed:{}, hints:{} };
+
+  function initL5(){
+    Game.err[5] = 0;
+    L5.passed = {}; L5.hints = {};
+    var sec = document.getElementById("screen-l5");
+    L5.steps = initSteps("screen-l5");
+    $$(".step", sec).forEach(function(step){
+      delete step.dataset.done;
+      var task = step.dataset.task;
+      var input = $(".pat", step);
+      input.value = "";
+      var edit = $(".editor", step);
+      edit.classList.remove("bad");
+      var fb = $(".fb", step);
+      fb.className = "fb hintbox";
+      fb.innerHTML = "";
+      $(".status", step).textContent = "";
+      $(".status", step).className = "status";
+      var nx = $(".next", step);
+      nx.disabled = true;
+      nx.onclick = function(){
+        if(nx.disabled) return;
+        if(!L5.steps.next()) completeLevel(5);
+      };
+      var hb = $(".hintbtn", step);
+      hb.disabled = false;
+      hb.onclick = function(){
+        if(L5.hints[task]) { fb.className = "fb hintbox on"; fb.innerHTML = TASKS[task].hint; return; }
+        L5.hints[task] = 1;
+        Game.hints++;
+        hb.disabled = true;
+        fb.className = "fb hintbox on";
+        fb.innerHTML = TASKS[task].hint;
+        toast("用掉一个提示，本关最多 2 星");
+      };
+      renderCases(step, task);
+      var timer = null;
+      input.oninput = function(){
+        clearTimeout(timer);
+        timer = setTimeout(function(){ checkTask(step, task); }, 260);
+      };
+      input.onkeydown = function(e){ if(e.key === "Enter") checkTask(step, task); };
+    });
+    L5.steps.paint();
+  }
+
+  function renderCases(step, task){
+    var box = $(".cases", step);
+    box.innerHTML = "";
+    var t = TASKS[task];
+    if(t.mode === "match"){
+      t.cases.forEach(function(c){
+        var d = document.createElement("div");
+        d.className = "case";
+        d.innerHTML = "<code></code><span class=\"res\">?</span>";
+        d.querySelector("code").textContent = c[0];
+        d.dataset.expect = c[1] ? "1" : "0";
+        box.appendChild(d);
+      });
+    } else {
+      var d = document.createElement("div");
+      d.className = "case";
+      d.innerHTML = "<code></code><span class=\"res\">?</span>";
+      d.querySelector("code").textContent = t.text;
+      box.appendChild(d);
+    }
+  }
+
+  function checkTask(step, task){
+    var t = TASKS[task];
+    var input = $(".pat", step);
+    var p = input.value;
+    var edit = $(".editor", step);
+    var status = $(".status", step);
+    var nx = $(".next", step);
+    var chips = $$(".case", step);
+    var ok = true;
+
+    if(p === ""){
+      edit.classList.remove("bad");
+      chips.forEach(function(c){ c.className = "case"; c.querySelector(".res").textContent = "?"; });
+      status.textContent = "";
+      status.className = "status";
+      nx.disabled = true;
+      return;
+    }
+    var re;
+    try { re = new RegExp(t.mode === "match" ? "^(?:" + p + ")$" : p, t.mode === "match" ? "" : "g"); }
+    catch(err){
+      edit.classList.add("bad");
+      status.textContent = "正则写法有误：" + err.message;
+      status.className = "status";
+      nx.disabled = true;
+      return;
+    }
+    edit.classList.remove("bad");
+
+    if(t.mode === "match"){
+      chips.forEach(function(c, i){
+        var got = re.test(t.cases[i][0]);
+        var want = t.cases[i][1];
+        var correct = got === want;
+        c.className = "case " + (correct ? "ok" : "no");
+        var label;
+        if(got) label = want ? "✓ 匹配" : "✗ 不该匹配";
+        else label = want ? "✗ 漏掉了" : "✓ 不匹配";
+        c.querySelector(".res").textContent = label;
+        if(!correct) ok = false;
+      });
+    } else {
+      var got = t.text.match(re);
+      var arr = got ? Array.from(got) : [];
+      var pass = JSON.stringify(arr) === JSON.stringify(t.expect);
+      chips[0].className = "case " + (pass ? "ok" : "no");
+      chips[0].querySelector(".res").textContent = pass ? "✓ 抓到的正是这两个" : ("抓到 " + arr.length + " 个：" + (arr.join(" | ") || "无"));
+      ok = pass;
+    }
+
+    if(ok){
+      status.textContent = "✓ 全部通过";
+      status.className = "status good";
+      nx.disabled = false;
+      step.dataset.done = "1";
+      if(!L5.passed[task]){
+        L5.passed[task] = 1;
+        chord([660, 880]);
+      }
+    } else {
+      status.textContent = "有 " + (t.mode === "match"
+        ? chips.filter(function(c){ return c.classList.contains("no"); }).length
+        : 1) + " 个对不上，再改改";
+      status.className = "status";
+      nx.disabled = true;
+      step.dataset.done = "";
+    }
+  }
+
+  /* ---------- wiring ---------- */
+  function bindNav(){
+    $$("[data-back]").forEach(function(b){
+      b.addEventListener("click", function(){
+        renderHome();
+        show("screen-home");
+      });
+    });
+    $$(".lvl").forEach(function(card){
+      card.addEventListener("click", function(){
+        var n = +card.dataset.level;
+        if(!Game.unlockAll && n > 1 && !Game.stars[n-1]){ toast("先过第 " + (n-1) + " 关"); return; }
+        startLevel(n);
+      });
+    });
+    $("#continueBtn").addEventListener("click", function(){
+      var go = this.dataset.go;
+      if(go === "finish"){ show("screen-finish"); renderFinal(); }
+      else startLevel(+go);
+    });
+    $("#skipToCheat").addEventListener("click", function(){ show("screen-finish"); renderFinal(); });
+    $("#homeBtn").addEventListener("click", function(){ renderHome(); show("screen-home"); });
+    $("#mNext").addEventListener("click", function(){
+      var go = this.dataset.go;
+      $("#modal").classList.remove("on");
+      renderHome();
+      if(go === "finish"){ show("screen-finish"); renderFinal(); }
+      else startLevel(+go);
+    });
+    $("#soundBtn").addEventListener("click", function(){
+      Game.sound = !Game.sound;
+      this.textContent = Game.sound ? "🔊" : "🔇";
+      save();
+      if(Game.sound) beep(620, 0.08, "sine");
+    });
+    $("#resetBtn").addEventListener("click", function(){
+      if(!window.confirm("清空全部进度，重新开始？")) return;
+      Game.stars = {}; Game.err = {}; save();
+      renderHome(); show("screen-home");
+      toast("已重置");
+    });
+    $("#againBtn").addEventListener("click", function(){
+      Game.stars = {}; save(); renderHome(); show("screen-home");
+    });
+    $$("#board1 .chip").forEach(function(c){ c.addEventListener("click", l1Click); });
+    window.addEventListener("resize", function(){ if($("#screen-l1").classList.contains("on")) drawLines(); });
+  }
+
+  function renderFinal(){
+    var total = 0;
+    for(var k in Game.stars) total += Game.stars[k];
+    $("#finalStars").textContent = total === 15 ? "★★★" : (total >= 9 ? "★★☆" : "★☆☆");
+  }
+
+  /* ---------- boot ---------- */
+  load();
+  if(!Store.canSave) Game.unlockAll = true;
+  $("#soundBtn").textContent = Game.sound ? "🔊" : "🔇";
+  bindNav();
+  renderHome();
+  renderFinal();
+  drawLines();
+})();
+</script>
+</body>
+</html>

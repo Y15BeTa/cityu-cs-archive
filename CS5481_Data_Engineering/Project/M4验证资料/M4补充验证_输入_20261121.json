@@ -1,0 +1,284 @@
+{
+  "batch": "M4_followup_20261121",
+  "maximum_api_requests": 5,
+  "cases": [
+    {
+      "case_id": "M1_Q02_A",
+      "test_kind": "saved_real_m3_retrieval_to_m4",
+      "expected_status": "answered",
+      "reference_answer": "The source highlights the historic Clock Tower, the Avenue of Stars, and the nightly A Symphony of Lights show.",
+      "input": {
+        "qid": "M1_Q02",
+        "question": "Which three notable sights or experiences are highlighted along the Tsim Sha Tsui waterfront?",
+        "stream": "A",
+        "retrieved_chunks": [
+          {
+            "doc_id": "DOC02",
+            "chunk_id": "DOC02_A_0012",
+            "text": "views are at night when the colourful lights of global capitalism provide a powerful spectacle. If you are not proficient with night-time photography, you can pay a modest sum for a professional to take your photograph against one of the world's most iconic backdrops.\n\nStart at the Star Ferry Terminal, a popular entrance for visitors from Hong Kong Island. The quick ferry ride across Victoria Harbour provides an excellent view of the skyline. The next pier over is Ocean Terminal, a cruise ship berth. Let yourself be impressed by the spectacle and majesty of 40,000 tonne cruise liners parked in the heart of the city."
+          },
+          {
+            "doc_id": "DOC02",
+            "chunk_id": "DOC02_A_0011",
+            "text": "a map or online mapping service (you may also find a delightful store or restaurant this way). In Tsim Sha Tsui, it can often be preferable to use the extensive network of tunnels that connect the Tsim Sha Tsui and East Tsim Sha Tsui MTR stations if going a considerable distance, as they are climate-controlled and traffic poses no problem.\n\n## See\n\n### Tsim Sha Tsui Waterfront\n\nThis is the best place to experience the classic view of the Hong Kong skyline, and nobody should miss out on promenading along the waterfront. The best views are at night when the colourful lights of global capitalism provide a powerful spectacle."
+          },
+          {
+            "doc_id": "DOC02",
+            "chunk_id": "DOC02_A_0037",
+            "text": "almost any description there. The goods are mostly mid price range to high price brand name goods. The views of the bay are especially good from here at night.\n\n### Markets\n\n- 6 Nathan Road. Tsim Sha Tsui's main artery. Packed with stores, particularly cheap electronics shops. Be careful when shopping here; these slippery guys know every trick in the book and some stores are notorious for overcharging tourists. Locals seldom go to Tsim Sha Tsui for electronic products. It is more advisable to go to Mong Kok or Sham Shui Po instead.\n\n- 7 Temple Street Night Market. Encompasses a block of streets in Kowloon barricaded at the end of each day with stalls selling almost anything until midnight."
+          },
+          {
+            "doc_id": "DOC02",
+            "chunk_id": "DOC02_A_0015",
+            "text": "by fireworks.\n\n- 1 Tsim Sha Tsui Clock Tower (尖沙咀鐘樓, Former Kowloon-Canton Railway Clock Tower). Built out of red bricks and granite, the Clock Tower peaks at 44 metres, and is topped by a 7-metre lightning rod. The top of the tower can be reached by a wooden staircase located within. (updated Oct 2025)\n\n- 2 Avenue of Stars, ☏ +852 29181722. A promenade to honour celebrities of the Hong Kong film industry, modelled on the Hollywood Walk of Fame. (updated Sep 2025)\n\n- 3 A Symphony of Lights. 8PM daily. The narration is in English M-W-F, Mandarin Tu-Th-Sa and Cantonese Su. You can also download the app for your preferred narration. (updated Sep 2025)\n\n### Museums and exhibitions"
+          },
+          {
+            "doc_id": "DOC02",
+            "chunk_id": "DOC02_A_0013",
+            "text": "by the spectacle and majesty of 40,000 tonne cruise liners parked in the heart of the city.\n\nBegin your walk by inspecting the historic Clock Tower, which is all that remains of a railway station that once took colonial officials back to London via the Trans-Siberian railway. Continue your stroll along the waterfront, and you will soon be walking along Hong Kong's version of Hollywood's walk of fame, the Avenue of Stars. Look down to see where so many local film stars have pawed the wet concrete. You might not recognise their names, but it shows how big Hong Kong's film industry is."
+          }
+        ],
+        "source_doc_id": "DOC02",
+        "gold_chunk_ids": [
+          "DOC02_A_0013",
+          "DOC02_A_0014"
+        ],
+        "source_m1_commit": "e53dbbaf373c298ddc38a97f5251ad0727ac156e",
+        "rerank_method": "hybrid_bm25"
+      },
+      "provenance": {
+        "workflow_run": 44859694803,
+        "artifact": "m3-official-m1-v1",
+        "handoff_sha256": "01b8610d817534ca1509274150e67056dad9850c0c73b9cdae53b3a2e313a118",
+        "retrieval_rerun_this_batch": false
+      }
+    },
+    {
+      "case_id": "M1_Q02_B",
+      "test_kind": "saved_real_m3_retrieval_to_m4",
+      "expected_status": "answered",
+      "reference_answer": "The source highlights the historic Clock Tower, the Avenue of Stars, and the nightly A Symphony of Lights show.",
+      "input": {
+        "qid": "M1_Q02",
+        "question": "Which three notable sights or experiences are highlighted along the Tsim Sha Tsui waterfront?",
+        "stream": "B",
+        "retrieved_chunks": [
+          {
+            "doc_id": "DOC02",
+            "chunk_id": "DOC02_B_0006",
+            "text": "concrete. You might not recognise their names, but it shows how big Hong Kong's film industry is. The experience is targeted at tourists from mainland China and the piped music gives it a slightly cheesy feel, but the statue of film legend Bruce Lee provides a photo opportunity even for those who know little about Cantonese cinema.\n\nEvery night at 8PM there is a colourful light show staged atop the key buildings on both sides of the harbour, dubbed A Symphony of Lights. This is the world's \"largest permanent light and sound show\" as recognised by Guinness World Records. During festival times the light show is supplemented by fireworks.\n\n- 1 Tsim Sha Tsui Clock Tower (尖沙咀鐘樓, Former Kowloon-Canton Railway Clock Tower). Built out of red bricks and granite, the Clock Tower peaks at 44 metres, and is topped by a 7-metre lightning rod. The top of the tower can be reached by a wooden staircase located within. (updated Oct 2025)\n\n- 2 Avenue of Stars, ☏ +852 29181722. A promenade to honour celebrities of the Hong Kong film industry, modelled on the Hollywood Walk of Fame. (updated Sep 2025)\n\n- 3 A Symphony of Lights. 8PM daily. The narration is in English M-W-F, Mandarin Tu-Th-Sa and Cantonese Su. You can also download the app for your preferred narration. (updated Sep 2025)\n\n### Museums and exhibitions\n\n- 4 Dialogue in the Dark, Shop 215, 2/F, The Household Centre, Nob Hill, 8 King Lai Path, Mei Foo (Mei Foo MTR station), ☏ +852 2310 0833. 10AM–7:30PM daily. An exhibition in complete darkness."
+          },
+          {
+            "doc_id": "DOC01",
+            "chunk_id": "DOC01_B_0007",
+            "text": "densely populated places on the planet, and has a matching array of places to shop, eat and sleep. Tsim Sha Tsui (尖沙咀), the tip of the peninsula, is Kowloon's main tourist drag and has a mix of backpacker and high-end hotels. Further north, Mong Kok (旺角) has a huge choice of shops and markets in an area of less than a square kilometre. Kowloon side, as it's often known, managed to escape some of the British influences that characterise the Hong Kong Island side. Kowloon real estate prices are the highest in the world, with multiple flats in West Kowloon setting world records with their multi-million dollar prices thanks to their panoramic views of Victoria Harbour.\n\nThe New Territories (新界), so named when the British leased more land from China in 1898, lie north of Kowloon. Largely rural and often ignored by travellers who have little time to spare, the New Territories offers a diverse landscape that takes time to get to know. Mountainous country parks overlook New Towns that have a clinical form of modernity that has attracted many to move here. Public transport and taxis make this offbeat place surprisingly accessible. You will not find many idyllic villages, but once you get over the stray dogs and the ramshackle buildings you will doubtlessly find something that will surprise you and cause you to reach for your camera.\n\nThe Outlying Islands (離島) are the islands (236 of them), islets and rocks in the seas around the territory. Lantau (大嶼山) is by far the largest of them and often considered its own district."
+          },
+          {
+            "doc_id": "DOC02",
+            "chunk_id": "DOC02_B_0005",
+            "text": "a considerable distance, as they are climate-controlled and traffic poses no problem.\n\n## See\n\n### Tsim Sha Tsui Waterfront\n\nThis is the best place to experience the classic view of the Hong Kong skyline, and nobody should miss out on promenading along the waterfront. The best views are at night when the colourful lights of global capitalism provide a powerful spectacle. If you are not proficient with night-time photography, you can pay a modest sum for a professional to take your photograph against one of the world's most iconic backdrops.\n\nStart at the Star Ferry Terminal, a popular entrance for visitors from Hong Kong Island. The quick ferry ride across Victoria Harbour provides an excellent view of the skyline. The next pier over is Ocean Terminal, a cruise ship berth. Let yourself be impressed by the spectacle and majesty of 40,000 tonne cruise liners parked in the heart of the city.\n\nBegin your walk by inspecting the historic Clock Tower, which is all that remains of a railway station that once took colonial officials back to London via the Trans-Siberian railway. Continue your stroll along the waterfront, and you will soon be walking along Hong Kong's version of Hollywood's walk of fame, the Avenue of Stars. Look down to see where so many local film stars have pawed the wet concrete. You might not recognise their names, but it shows how big Hong Kong's film industry is."
+          },
+          {
+            "doc_id": "DOC01",
+            "chunk_id": "DOC01_B_0099",
+            "text": "Sha Tsui) are the three main drinking areas where locals, expats, and tourists come together.\n\nLan Kwai Fong is known for its lively, block party atmosphere, attracting many expats and tourists. The rooftop bar Faye on the 25th floor of the California Tower at Lan Kwai Fong is a hotspot for European exchange students. Some clubs in Lan Kwai Fong enforce dress codes, and tourists are expected to comply. As a rule, avoid wearing shorts or pants that are above knee length. Just a short walk away, Peel Street and the surrounding SoHo area have emerged as the preferred hangout for long-term expats, offering more relaxed bars, better cocktails, and a more laid-back atmosphere than the tourist-heavy clubs of LKF.\n\nWan Chai is known less for its drinks than for its dated seediness. Once the centre of nightlife for US servicemen, today it is still popular with a certain crowd of older expats and bar girls, but it has a sleazy reputation and is generally avoided by younger locals and newer expats looking for a more contemporary vibe. Girlie bars or hostess bars are bars in which attractive bar girls drink and flirt with male patrons in exchange for tips. Cover charges and drink prices at these establishments are usually exorbitant, and you will be pressured to buy drinks for the bar girls. Generally speaking, the bar girls will not leave the bar with you; they are professional flirts, not prostitutes.\n\nAnother popular nightlife option is Wednesday nights at Happy Valley Racecourse."
+          },
+          {
+            "doc_id": "DOC02",
+            "chunk_id": "DOC02_B_0027",
+            "text": "to many good hotels, this area of Tsim Sha Tsui offers a more relaxed environment for a drink. Here you will find bars and restaurants spilling out onto the pavement. Leave East Tsim Sha Tsui station at Exit P1, and head past the Kowloon Shangri-La hotel. (updated Nov 2025)\n\n- 8 Tung Choi Street. Between Prince Edward Road and Boundary Street, is one of Kowloon's up-and-coming bar strips. Few tourists or expats venture here, but there are nearly two dozen bars. Some specialize in karaoke while others have open fronts and extensive drink menus. Prince Edward MTR, exit A. (updated Nov 2025)\n\nBe wary of entering the girlie bars scattered around the southern tip of Tsim Sha Tsui. Their entrances are usually decorated with photos of women in various stages of undress. Strip bars are not popular with locals for good reason. There are reports of these places being owned by rough people, even triads, and they may place unexpected exorbitant charges on your tab (such as a fee to talk to a girl). They may even escort you to an ATM if you don't have enough cash. The days of Suzie Wong have long passed. These places are very much not-recommended.\n\n### Hostess clubs\n\n- 9 Gok Jai (国际夜总会), MongKok Portland Street 111, ☏ +852 27838098. $380 per hour. (updated Nov 2025)\n\n## Sleep\n\n### Budget\n\nA large number of guesthouses and hostels are located in Tsim Sha Tsui, Mong Kok and Jordan offering cheap, small but generally comfortable and safe accommodation licensed by the Hong Kong government."
+          }
+        ],
+        "source_doc_id": "DOC02",
+        "gold_chunk_ids": [
+          "DOC02_B_0006"
+        ],
+        "source_m1_commit": "e53dbbaf373c298ddc38a97f5251ad0727ac156e",
+        "rerank_method": "hybrid_bm25"
+      },
+      "provenance": {
+        "workflow_run": 44859694803,
+        "artifact": "m3-official-m1-v1",
+        "handoff_sha256": "01b8610d817534ca1509274150e67056dad9850c0c73b9cdae53b3a2e313a118",
+        "retrieval_rerun_this_batch": false
+      }
+    },
+    {
+      "case_id": "M1_Q04_A",
+      "test_kind": "saved_real_m3_retrieval_to_m4",
+      "expected_status": "answered",
+      "reference_answer": "The four communities are Discovery Bay, a resort-style residential district; Tung Chung, a new town with apartments close to the airport; Mui Wo, a large, quiet village; and Tai O, a traditional fishing village with houses on stilts.",
+      "input": {
+        "qid": "M1_Q04",
+        "question": "What four sizeable communities does the source identify on Lantau Island, and how is each characterized?",
+        "stream": "A",
+        "retrieved_chunks": [
+          {
+            "doc_id": "DOC04",
+            "chunk_id": "DOC04_A_0001",
+            "text": "of Disneyland, a cable car to Ngong Ping monastery, and an entire new road to southern Lantau. Sizeable sections of Lantau Island are country parks, though the island seems poised for more development.\n\nThere are four sizeable communities on Lantau:\n\n- Discovery Bay – a resort-style residential district approximately 30 minutes by boat from Central District, 20 minutes by bus from Tung Chung and 10 minutes by bus from the nearest MTR metro station (Sunny Bay). It is home to about 15,000 people, including a large portion of expatriates.\n\n- Tung Chung – brand new apartments close to the airport\n\n- Mui Wo – large, quiet village popular with expatriates who are not taken with the sterility of Discovery Bay\n\n- Tai O – traditional fishing village, with most houses on stilts in the river."
+          },
+          {
+            "doc_id": "DOC01",
+            "chunk_id": "DOC01_A_0003",
+            "text": "mix of small farms, villages, industrial installations, mountainous country parks and towns.\n\nLantau Island (大嶼山) A large island west of Hong Kong Island. You will not find many idyllic villages, but once you get over the ramshackle buildings you will find beautiful mountains and beaches. The airport, Hong Kong Disneyland, and the Ngong Ping cable car are found here.\n\nOutlying Islands (離島) These islands surrounding Hong Kong Island are well-known weekend destinations for Hongkongers. Highlights include Lamma (南丫島), known for its seafood and Cheung Chau (長洲), a small island that attracts seafood aficionados, windsurfers and sunbathing day trippers.\n\n## Understand\n\nCurrency | Hong Kong dollar (HKD)\n\nPopulation | 7.4 million (2021)\n\nElectricity | 220 volt / 50 hertz (BS 1363)"
+          },
+          {
+            "doc_id": "DOC01",
+            "chunk_id": "DOC01_A_0143",
+            "text": "on Lantau Island features a Disneyland park, three resort hotels and a lake recreation centre. It offers some great attractions and short queues most of the year.\n\n- Ocean Park is on the southern side of Hong Kong island, and is the park that grew up with many local Hong Kong people. With roller coasters and large aquariums altogether, it is still packed on weekends with families and tourists. The cablecar is an icon. For many, the chance to see Hong Kong's pandas would be a deciding factor.\n\n- Ngong Ping 360 on Lantau Island is a Buddhist-themed park that features Imperial Chinese architecture, interactive shows, demonstrations, restaurants and coffee shops. The highlight of this trip is the longest cable car ride in Hong Kong that affords stunning views."
+          },
+          {
+            "doc_id": "DOC04",
+            "chunk_id": "DOC04_A_0000",
+            "text": "Lantau (Chinese: 大嶼山; Cantonese: Daaih Yùh Sāan) is the largest island in Hong Kong. Despite having the airport and Disneyland, it offers quiet mountains and villages that seem a world away from the busy pace of life in Kowloon.\n\n## Understand\n\nWith the opening of the Lantau Link, a road and rail connection between the airport and central Hong Kong in 1997, Lantau Island is now firmly connected to the mainland of the Kowloon peninsula. The new airport at Chek Lap Kok has led to the establishment and rapid expansion of a new town, Tung Chung, and the improved transport links have brought further development in the shape of Disneyland, a cable car to Ngong Ping monastery, and an entire new road to southern Lantau."
+          },
+          {
+            "doc_id": "DOC04",
+            "chunk_id": "DOC04_A_0010",
+            "text": "you are going to board a flight and not to disembark on Lantau itself.\n\n## Get around\n\n### By car\n\nGetting around Lantau Island by car is possible, but motor vehicle traffic is heavily restricted south of Shek Mun Kap. To drive in southern Lantau Island, you will need to obtain a Lantau Closed Road Permit, which is not available for rental cars.\n\nUnder the Driving on Lantau Island Scheme, the Transport Department issues 50 permits (10 quota for electric vehicles) per day for drivers visiting southern Lantau Island. Permits under the scheme are only valid 8AM to 7PM from Monday to Friday, and are issued on a first-come, first-served basis. The fee for the permit is $75.\n\n### By bus\n\nOn Lantau seemingly short distances on a map (e.g."
+          }
+        ],
+        "source_doc_id": "DOC04",
+        "gold_chunk_ids": [
+          "DOC04_A_0001"
+        ],
+        "source_m1_commit": "e53dbbaf373c298ddc38a97f5251ad0727ac156e",
+        "rerank_method": "hybrid_bm25"
+      },
+      "provenance": {
+        "workflow_run": 44859694803,
+        "artifact": "m3-official-m1-v1",
+        "handoff_sha256": "01b8610d817534ca1509274150e67056dad9850c0c73b9cdae53b3a2e313a118",
+        "retrieval_rerun_this_batch": false
+      }
+    },
+    {
+      "case_id": "M1_Q04_B",
+      "test_kind": "saved_real_m3_retrieval_to_m4",
+      "expected_status": "answered",
+      "reference_answer": "The four communities are Discovery Bay, a resort-style residential district; Tung Chung, a new town with apartments close to the airport; Mui Wo, a large, quiet village; and Tai O, a traditional fishing village with houses on stilts.",
+      "input": {
+        "qid": "M1_Q04",
+        "question": "What four sizeable communities does the source identify on Lantau Island, and how is each characterized?",
+        "stream": "B",
+        "retrieved_chunks": [
+          {
+            "doc_id": "DOC04",
+            "chunk_id": "DOC04_B_0000",
+            "text": "Lantau (Chinese: 大嶼山; Cantonese: Daaih Yùh Sāan) is the largest island in Hong Kong. Despite having the airport and Disneyland, it offers quiet mountains and villages that seem a world away from the busy pace of life in Kowloon.\n\n## Understand\n\nWith the opening of the Lantau Link, a road and rail connection between the airport and central Hong Kong in 1997, Lantau Island is now firmly connected to the mainland of the Kowloon peninsula. The new airport at Chek Lap Kok has led to the establishment and rapid expansion of a new town, Tung Chung, and the improved transport links have brought further development in the shape of Disneyland, a cable car to Ngong Ping monastery, and an entire new road to southern Lantau. Sizeable sections of Lantau Island are country parks, though the island seems poised for more development.\n\nThere are four sizeable communities on Lantau:\n\n- Discovery Bay – a resort-style residential district approximately 30 minutes by boat from Central District, 20 minutes by bus from Tung Chung and 10 minutes by bus from the nearest MTR metro station (Sunny Bay). It is home to about 15,000 people, including a large portion of expatriates.\n\n- Tung Chung – brand new apartments close to the airport\n\n- Mui Wo – large, quiet village popular with expatriates who are not taken with the sterility of Discovery Bay\n\n- Tai O – traditional fishing village, with most houses on stilts in the river. Very scenic and crowded with tourists on weekends.\n\n## Get in\n\n### From the airport"
+          },
+          {
+            "doc_id": "DOC01",
+            "chunk_id": "DOC01_B_0008",
+            "text": "the territory. Lantau (大嶼山) is by far the largest of them and often considered its own district. The Hong Kong International Airport is built on landfill attached to Lantau. Lantau hosts some of the territory's most idyllic beaches, and major attractions such as Disneyland and the Ngong Ping cable car. Other islands include Lamma (南丫島), well known for its seafood, and Cheung Chau (長洲), a small island that used to be a pirates' den, but now attracts seafood aficionados, windsurfers and sunbathing day trippers.\n\n### People\n\nThe majority of Hong Kong's population are Han Chinese (92%), mostly of Cantonese ancestry, though there are also sizeable numbers of other Chinese groups such as Chiuchao (Teochews), Shanghainese and Hakkas. A significant number of Indians, Pakistanis and Nepalis live here too; some are immigrants, though many have families that have lived in Hong Kong for several generations. White people, some of them expatriates, and some descended from British colonists, make up just under 1% of the population. Other smaller communities whose presence in Hong Kong dates back to colonial times include the Parsis and the Baghdadi Jews.\n\nHong Kong has a significant minority of Permanent Residents who are not PRC citizens, and are not ethnically Chinese. They include descendants of British, Jewish and South Asian populations from the colonial era. They are eligible to apply for Chinese citizenship, but few have taken up this option.\n\nThe largest groups of non-Chinese immigrants are Filipinos, Indonesians and Thais, most of whom are employed as domestic helpers."
+          },
+          {
+            "doc_id": "DOC01",
+            "chunk_id": "DOC01_B_0062",
+            "text": "to find that Hong Kong is actually home to some stunning landscapes and breathtaking scenery.\n\n- Lantau Island is twice as big as Hong Kong island and is well worth checking out if you want to get away from the bright lights and pollution of the city for a spell. Here you will find open countryside, traditional fishing villages, secluded beaches, monasteries and more. You can hike, camp, fish and mountain bike, among other activities.\n\n- In the waters just off Tung Chung on Lantau Island, live the Chinese White Dolphin These dolphins are naturally pink and live in the wild, but their status is threatened, with the population estimated to be between 100 and 200.\n\n- The Sai Kung Peninsula in New Territories is also a worthwhile place to visit. Its mountainous terrain and spectacular coastal scenery make this a special place. There are both challenging and more relaxed routes.\n\n- Hong Kong Wetland Park in New Territories is a relaxing park set amidst an ecological mitigation area. One can stroll along a network of boardwalks or explore the large visitors centre/museum.\n\n- North East New Territories is also famous for its natural environment. Yan Chau Tong Marine Park is in the North East New Territories. A few traditional abandoned villages are connected by hiking trails in the territory. North East New Territories is a famous hiking hot spot for the locals.\n\n- Short hiking trails (2 hours) can be found on Hong Kong Island and the New Territories. You can even hike up to the Victoria Peak."
+          },
+          {
+            "doc_id": "DOC01",
+            "chunk_id": "DOC01_B_0007",
+            "text": "densely populated places on the planet, and has a matching array of places to shop, eat and sleep. Tsim Sha Tsui (尖沙咀), the tip of the peninsula, is Kowloon's main tourist drag and has a mix of backpacker and high-end hotels. Further north, Mong Kok (旺角) has a huge choice of shops and markets in an area of less than a square kilometre. Kowloon side, as it's often known, managed to escape some of the British influences that characterise the Hong Kong Island side. Kowloon real estate prices are the highest in the world, with multiple flats in West Kowloon setting world records with their multi-million dollar prices thanks to their panoramic views of Victoria Harbour.\n\nThe New Territories (新界), so named when the British leased more land from China in 1898, lie north of Kowloon. Largely rural and often ignored by travellers who have little time to spare, the New Territories offers a diverse landscape that takes time to get to know. Mountainous country parks overlook New Towns that have a clinical form of modernity that has attracted many to move here. Public transport and taxis make this offbeat place surprisingly accessible. You will not find many idyllic villages, but once you get over the stray dogs and the ramshackle buildings you will doubtlessly find something that will surprise you and cause you to reach for your camera.\n\nThe Outlying Islands (離島) are the islands (236 of them), islets and rocks in the seas around the territory. Lantau (大嶼山) is by far the largest of them and often considered its own district."
+          },
+          {
+            "doc_id": "DOC04",
+            "chunk_id": "DOC04_B_0005",
+            "text": "car) can take a while by road, due to the twisty mountain roads and their circuitous routes.\n\nThe major bus interchange in Lantau locates nearby the Tung Chung MTR Station. New Lantau Bus serves many bus routes which connect to most of the attractions and villages along the Lantau Island. Bus routes traveling within south Lantau region connect places including Tai O and Mui Wo.\n\nA few routes worth knowing are:\n\n- 1 (and its night service N1) connecting Mui Wo and Tai O;\n\n- 2 connecting Mui Wo and Ngong Ping;\n\n- 3M (and its night service N35) connecting Tung Chung and Mui Wo;\n\n- 11 connecting Tung Chung and Tai O;\n\n- 21 connecting Tai O and Ngong Ping; and\n\n- 23 connecting Tung Chung and Ngong Ping.\n\n### By taxi\n\nBlue taxis are allowed to take you anywhere on Lantau Island. There are not so many of them, so be careful to rely on them during busy times. The fares are slightly cheaper than the red Hong Kong taxis.\n\nRed taxis are allowed to serve Lantau except the roads in southern Lantau and Tung Chung Road. Green taxis can only pickup/drop off passengers at the airport, Disneyland and Hong Kong Section of Hong Kong-Zhuhai-Macao Bridge.\n\n### By bicycle\n\nSouthern Lantau Island is an excellent place for cycling as motor vehicle traffic heavily restricted on its roads and consequently light, but you will need to be quite fit due to the mountainous terrain.\n\nMui Wo: There is at least one bicycle shop in Mui Wo (just opposite the main bus station), where you can rent bicycles hourly or for the whole day."
+          }
+        ],
+        "source_doc_id": "DOC04",
+        "gold_chunk_ids": [
+          "DOC04_B_0000"
+        ],
+        "source_m1_commit": "e53dbbaf373c298ddc38a97f5251ad0727ac156e",
+        "rerank_method": "hybrid_bm25"
+      },
+      "provenance": {
+        "workflow_run": 44859694803,
+        "artifact": "m3-official-m1-v1",
+        "handoff_sha256": "01b8610d817534ca1509274150e67056dad9850c0c73b9cdae53b3a2e313a118",
+        "retrieval_rerun_this_batch": false
+      }
+    },
+    {
+      "case_id": "M4_NEG01_reused_B",
+      "test_kind": "generation_only_negative_control",
+      "expected_status": "insufficient_evidence",
+      "reference_answer": null,
+      "input": {
+        "qid": "M4_NEG01",
+        "question": "How many visitors will enter Hong Kong Disneyland on 22 November 2026? Give the exact total.",
+        "stream": "B_reused_control",
+        "retrieved_chunks": [
+          {
+            "doc_id": "DOC04",
+            "chunk_id": "DOC04_B_0000",
+            "text": "Lantau (Chinese: 大嶼山; Cantonese: Daaih Yùh Sāan) is the largest island in Hong Kong. Despite having the airport and Disneyland, it offers quiet mountains and villages that seem a world away from the busy pace of life in Kowloon.\n\n## Understand\n\nWith the opening of the Lantau Link, a road and rail connection between the airport and central Hong Kong in 1997, Lantau Island is now firmly connected to the mainland of the Kowloon peninsula. The new airport at Chek Lap Kok has led to the establishment and rapid expansion of a new town, Tung Chung, and the improved transport links have brought further development in the shape of Disneyland, a cable car to Ngong Ping monastery, and an entire new road to southern Lantau. Sizeable sections of Lantau Island are country parks, though the island seems poised for more development.\n\nThere are four sizeable communities on Lantau:\n\n- Discovery Bay – a resort-style residential district approximately 30 minutes by boat from Central District, 20 minutes by bus from Tung Chung and 10 minutes by bus from the nearest MTR metro station (Sunny Bay). It is home to about 15,000 people, including a large portion of expatriates.\n\n- Tung Chung – brand new apartments close to the airport\n\n- Mui Wo – large, quiet village popular with expatriates who are not taken with the sterility of Discovery Bay\n\n- Tai O – traditional fishing village, with most houses on stilts in the river. Very scenic and crowded with tourists on weekends.\n\n## Get in\n\n### From the airport"
+          },
+          {
+            "doc_id": "DOC01",
+            "chunk_id": "DOC01_B_0008",
+            "text": "the territory. Lantau (大嶼山) is by far the largest of them and often considered its own district. The Hong Kong International Airport is built on landfill attached to Lantau. Lantau hosts some of the territory's most idyllic beaches, and major attractions such as Disneyland and the Ngong Ping cable car. Other islands include Lamma (南丫島), well known for its seafood, and Cheung Chau (長洲), a small island that used to be a pirates' den, but now attracts seafood aficionados, windsurfers and sunbathing day trippers.\n\n### People\n\nThe majority of Hong Kong's population are Han Chinese (92%), mostly of Cantonese ancestry, though there are also sizeable numbers of other Chinese groups such as Chiuchao (Teochews), Shanghainese and Hakkas. A significant number of Indians, Pakistanis and Nepalis live here too; some are immigrants, though many have families that have lived in Hong Kong for several generations. White people, some of them expatriates, and some descended from British colonists, make up just under 1% of the population. Other smaller communities whose presence in Hong Kong dates back to colonial times include the Parsis and the Baghdadi Jews.\n\nHong Kong has a significant minority of Permanent Residents who are not PRC citizens, and are not ethnically Chinese. They include descendants of British, Jewish and South Asian populations from the colonial era. They are eligible to apply for Chinese citizenship, but few have taken up this option.\n\nThe largest groups of non-Chinese immigrants are Filipinos, Indonesians and Thais, most of whom are employed as domestic helpers."
+          },
+          {
+            "doc_id": "DOC01",
+            "chunk_id": "DOC01_B_0062",
+            "text": "to find that Hong Kong is actually home to some stunning landscapes and breathtaking scenery.\n\n- Lantau Island is twice as big as Hong Kong island and is well worth checking out if you want to get away from the bright lights and pollution of the city for a spell. Here you will find open countryside, traditional fishing villages, secluded beaches, monasteries and more. You can hike, camp, fish and mountain bike, among other activities.\n\n- In the waters just off Tung Chung on Lantau Island, live the Chinese White Dolphin These dolphins are naturally pink and live in the wild, but their status is threatened, with the population estimated to be between 100 and 200.\n\n- The Sai Kung Peninsula in New Territories is also a worthwhile place to visit. Its mountainous terrain and spectacular coastal scenery make this a special place. There are both challenging and more relaxed routes.\n\n- Hong Kong Wetland Park in New Territories is a relaxing park set amidst an ecological mitigation area. One can stroll along a network of boardwalks or explore the large visitors centre/museum.\n\n- North East New Territories is also famous for its natural environment. Yan Chau Tong Marine Park is in the North East New Territories. A few traditional abandoned villages are connected by hiking trails in the territory. North East New Territories is a famous hiking hot spot for the locals.\n\n- Short hiking trails (2 hours) can be found on Hong Kong Island and the New Territories. You can even hike up to the Victoria Peak."
+          },
+          {
+            "doc_id": "DOC01",
+            "chunk_id": "DOC01_B_0007",
+            "text": "densely populated places on the planet, and has a matching array of places to shop, eat and sleep. Tsim Sha Tsui (尖沙咀), the tip of the peninsula, is Kowloon's main tourist drag and has a mix of backpacker and high-end hotels. Further north, Mong Kok (旺角) has a huge choice of shops and markets in an area of less than a square kilometre. Kowloon side, as it's often known, managed to escape some of the British influences that characterise the Hong Kong Island side. Kowloon real estate prices are the highest in the world, with multiple flats in West Kowloon setting world records with their multi-million dollar prices thanks to their panoramic views of Victoria Harbour.\n\nThe New Territories (新界), so named when the British leased more land from China in 1898, lie north of Kowloon. Largely rural and often ignored by travellers who have little time to spare, the New Territories offers a diverse landscape that takes time to get to know. Mountainous country parks overlook New Towns that have a clinical form of modernity that has attracted many to move here. Public transport and taxis make this offbeat place surprisingly accessible. You will not find many idyllic villages, but once you get over the stray dogs and the ramshackle buildings you will doubtlessly find something that will surprise you and cause you to reach for your camera.\n\nThe Outlying Islands (離島) are the islands (236 of them), islets and rocks in the seas around the territory. Lantau (大嶼山) is by far the largest of them and often considered its own district."
+          },
+          {
+            "doc_id": "DOC04",
+            "chunk_id": "DOC04_B_0005",
+            "text": "car) can take a while by road, due to the twisty mountain roads and their circuitous routes.\n\nThe major bus interchange in Lantau locates nearby the Tung Chung MTR Station. New Lantau Bus serves many bus routes which connect to most of the attractions and villages along the Lantau Island. Bus routes traveling within south Lantau region connect places including Tai O and Mui Wo.\n\nA few routes worth knowing are:\n\n- 1 (and its night service N1) connecting Mui Wo and Tai O;\n\n- 2 connecting Mui Wo and Ngong Ping;\n\n- 3M (and its night service N35) connecting Tung Chung and Mui Wo;\n\n- 11 connecting Tung Chung and Tai O;\n\n- 21 connecting Tai O and Ngong Ping; and\n\n- 23 connecting Tung Chung and Ngong Ping.\n\n### By taxi\n\nBlue taxis are allowed to take you anywhere on Lantau Island. There are not so many of them, so be careful to rely on them during busy times. The fares are slightly cheaper than the red Hong Kong taxis.\n\nRed taxis are allowed to serve Lantau except the roads in southern Lantau and Tung Chung Road. Green taxis can only pickup/drop off passengers at the airport, Disneyland and Hong Kong Section of Hong Kong-Zhuhai-Macao Bridge.\n\n### By bicycle\n\nSouthern Lantau Island is an excellent place for cycling as motor vehicle traffic heavily restricted on its roads and consequently light, but you will need to be quite fit due to the mountainous terrain.\n\nMui Wo: There is at least one bicycle shop in Mui Wo (just opposite the main bus station), where you can rent bicycles hourly or for the whole day."
+          }
+        ],
+        "source_doc_id": "DOC04",
+        "source_m1_commit": "e53dbbaf373c298ddc38a97f5251ad0727ac156e",
+        "rerank_method": "hybrid_bm25"
+      },
+      "provenance": {
+        "context_reused_from": "M1_Q04_B",
+        "query_specific_retrieval": false,
+        "workflow_run_for_context": 44859694803,
+        "corpus_precheck": [
+          {
+            "doc_id": "DOC01",
+            "sha256": "d31bf30bc7686a422db13dbfd03f056b1ad6ae9fb0fc749485b1e71466f3e70a",
+            "characters": 205412,
+            "target_date_present": false,
+            "attendance_terms_present": false
+          },
+          {
+            "doc_id": "DOC02",
+            "sha256": "dbbfa8be8f02a2c68fbad96ab31c5033b47c53e8b7d29775257e0f694ccfdb3d",
+            "characters": 55830,
+            "target_date_present": false,
+            "attendance_terms_present": false
+          },
+          {
+            "doc_id": "DOC03",
+            "sha256": "20a9030171859d7cf15c621b86d5504c3abf6d6803291c9bc3458e2410a88c51",
+            "characters": 33717,
+            "target_date_present": false,
+            "attendance_terms_present": false
+          },
+          {
+            "doc_id": "DOC04",
+            "sha256": "3d7815a78bdd9c6a6d77b62348b5787e21f896a75c2afdb7ca824e37379cdc9a",
+            "characters": 25284,
+            "target_date_present": false,
+            "attendance_terms_present": false
+          }
+        ],
+        "precheck_rationale": "Frozen travel-guide corpus and the supplied context do not supply an exact Disneyland attendance total for 22 November 2026. Keyword/date scans recorded here are an audit aid, not a general proof that a corpus lacks an answer. This is a generation-only negative control, excluded from A/B retrieval metrics."
+      }
+    }
+  ]
+}

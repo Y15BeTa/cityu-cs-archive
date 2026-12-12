@@ -1,0 +1,65 @@
+{
+  "qid": "M1_Q01",
+  "stream": "B",
+  "run_status": "completed",
+  "started_at_utc": "2026-11-21T11:47:50.513944+00:00",
+  "input_file": "M3_M1_Q01_B_20261121.json",
+  "input_sha256": "351eb1dbd544eb80463179b5a19f652558194ee4a3d1b3da20f6d2ee8721ba0b",
+  "source_m1_commit": "e53dbbaf373c298ddc38a97f5251ad0727ac156e",
+  "source_m3_workflow_run": 44859694803,
+  "m4_commit": "b0b8a2ffc44b40109e3ec538955f4854bb570d32",
+  "prompt_sha256": "4aa7fa7882668461aecd10b4f6fa5cf43d35132388a904f8c4efe78ffdf2385b",
+  "configuration": {
+    "model": "deepseek-flash",
+    "provider": "deepseek",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "prompt_version": "answer_v1",
+    "retry_limit": 0,
+    "max_tokens": 512,
+    "temperature_parameter_sent": false,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "generation_invocations": 1,
+  "maximum_api_requests": 1,
+  "provider_usage": "Not exposed by the existing M4 adapter.",
+  "launcher_exit_code": 0,
+  "raw_module_stdout": "{\n  \"answer\": \"The main districts or island groups of Hong Kong are Hong Kong Island, Kowloon, the New Territories, Lantau Island, and the Outlying Islands. [DOC01:DOC01_B_0000] [DOC01:DOC01_B_0001]\",\n  \"claims\": [\n    {\n      \"text\": \"The main districts or island groups of Hong Kong are Hong Kong Island, Kowloon, the New Territories, Lantau Island, and the Outlying Islands.\",\n      \"citations\": [\n        {\n          \"doc_id\": \"DOC01\",\n          \"chunk_id\": \"DOC01_B_0000\"\n        },\n        {\n          \"doc_id\": \"DOC01\",\n          \"chunk_id\": \"DOC01_B_0001\"\n        }\n      ]\n    }\n  ],\n  \"citations\": [\n    {\n      \"doc_id\": \"DOC01\",\n      \"chunk_id\": \"DOC01_B_0000\"\n    },\n    {\n      \"doc_id\": \"DOC01\",\n      \"chunk_id\": \"DOC01_B_0001\"\n    }\n  ],\n  \"status\": \"answered\",\n  \"attempts\": 1\n}\n",
+  "result": {
+    "answer": "The main districts or island groups of Hong Kong are Hong Kong Island, Kowloon, the New Territories, Lantau Island, and the Outlying Islands. [DOC01:DOC01_B_0000] [DOC01:DOC01_B_0001]",
+    "claims": [
+      {
+        "text": "The main districts or island groups of Hong Kong are Hong Kong Island, Kowloon, the New Territories, Lantau Island, and the Outlying Islands.",
+        "citations": [
+          {
+            "doc_id": "DOC01",
+            "chunk_id": "DOC01_B_0000"
+          },
+          {
+            "doc_id": "DOC01",
+            "chunk_id": "DOC01_B_0001"
+          }
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "doc_id": "DOC01",
+        "chunk_id": "DOC01_B_0000"
+      },
+      {
+        "doc_id": "DOC01",
+        "chunk_id": "DOC01_B_0001"
+      }
+    ],
+    "status": "answered",
+    "attempts": 1
+  },
+  "finished_at_utc": "2026-11-21T11:47:51.774195+00:00",
+  "elapsed_seconds": 1.252,
+  "input_unchanged": true
+}

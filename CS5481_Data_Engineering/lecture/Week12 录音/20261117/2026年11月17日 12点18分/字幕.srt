@@ -1,0 +1,719 @@
+1
+00:00:00,000 --> 00:00:24,760
+The tasks, the tasks, etc. And that's the different prompts. And we can also have like automatic prompts searching, like discrete prompts and also continuous prompts, which directly embeds in the invariant space. So not necessarily mapping to some specific tokens.
+
+2
+00:00:24,760 --> 00:00:30,760
+Then we have the large language models for data pre-processing.
+
+3
+00:00:30,760 --> 00:00:40,760
+We can use large language models to do data cleaning, to handle, for example, to clean
+
+4
+00:00:40,760 --> 00:00:45,760
+the data and also to create the pipeline for data pre-processing.
+
+5
+00:00:45,760 --> 00:00:55,520
+So you can re-generate, you can re-use the large-dumpt models to do two things.
+
+6
+00:00:55,520 --> 00:01:03,000
+One thing is to help you organize your ideas, like architectural design, to help you design
+
+7
+00:01:03,000 --> 00:01:06,760
+some systems or to design the basic structure.
+
+8
+00:01:06,760 --> 00:01:13,560
+And the other is to help you to generate the code or the tools to realize such kind of
+
+9
+00:01:13,560 --> 00:01:14,560
+pre-processing.
+
+10
+00:01:14,560 --> 00:01:21,560
+and to realize the pre-processing pipeline.
+
+11
+00:01:21,560 --> 00:01:27,560
+Then also large-time models can be used to augment the data.
+
+12
+00:01:27,560 --> 00:01:31,560
+When you like to train whatever AI models,
+
+13
+00:01:31,560 --> 00:01:35,560
+you usually face the difficulty of data shortage.
+
+14
+00:01:35,560 --> 00:01:41,560
+Then you can use large-time models to generate data or augment the data.
+
+15
+00:01:41,560 --> 00:01:47,440
+Currently we know that many of the large-dumped model companies, what they're doing is that
+
+16
+00:01:47,440 --> 00:01:54,640
+they just use other large-dumped models to augment the data, which is a little bit like
+
+17
+00:01:54,640 --> 00:02:07,720
+data generation or distillation.
+
+18
+00:02:07,720 --> 00:02:14,000
+then they're using such kind of data augmentation techniques.
+
+19
+00:02:14,000 --> 00:02:20,740
+So they would like to distill data from other large-time models,
+
+20
+00:02:20,740 --> 00:02:27,840
+and then they use that model to enhance their own model's knowledge
+
+21
+00:02:27,840 --> 00:02:30,120
+or their own model's ability.
+
+22
+00:02:30,120 --> 00:02:41,880
+Okay, so then we also have the data collection process for innovation to data distillation
+
+23
+00:02:41,880 --> 00:02:50,760
+we also use some self-instruct to use the instruction and fine tuning to make sure that
+
+24
+00:02:50,760 --> 00:02:57,960
+the large-dump models can both track in by itself iteratively.
+
+25
+00:02:57,960 --> 00:03:06,280
+this is a general self-instruct structure so which is a little bit like you sample some tools from
+
+26
+00:03:06,280 --> 00:03:15,560
+the uh the task pool uh sample some tasks from the taskbook and then to do instruction generation
+
+27
+00:03:16,440 --> 00:03:23,320
+and then to do classifications to indicate whether different types of output output first of
+
+28
+00:03:23,320 --> 00:03:28,960
+input first to do some instance generation first you generate the
+
+29
+00:03:28,960 --> 00:03:33,920
+instruction then you generate the instance namely you you you make up the
+
+30
+00:03:33,920 --> 00:03:37,140
+whole thing like when you have the instruction you need to have that
+
+31
+00:03:37,140 --> 00:03:43,480
+I'm sure all you need to have the data and then you do some filtering that you
+
+32
+00:03:43,480 --> 00:03:45,100
+to add to the task force.
+
+33
+00:03:48,900 --> 00:03:52,360
+So currently we have something called RSI, right?
+
+34
+00:03:52,900 --> 00:03:58,120
+So it's a little bit like some self-instruction framework.
+
+35
+00:04:02,020 --> 00:04:06,340
+Okay, so then later on, we can use large-structing models
+
+36
+00:04:06,340 --> 00:04:11,180
+for text analysis to analyze, to do data extraction,
+
+37
+00:04:11,180 --> 00:04:15,180
+to do sentiment analysis, text summarization, etc.
+
+38
+00:04:15,180 --> 00:04:24,180
+So that is what we do using large language models for different data engineering tasks.
+
+39
+00:04:24,180 --> 00:04:33,180
+And later on, we can also utilize different abilities or capabilities of large language models
+
+40
+00:04:33,180 --> 00:04:39,180
+to perform data-based systems or data curing tasks, etc.
+
+41
+00:04:39,180 --> 00:04:47,180
+For example, we can use semantic understanding capabilities, or we can use reasoning abilities,
+
+42
+00:04:47,180 --> 00:04:54,180
+and also planning abilities of large-time models, and also the multi-domain knowledge,
+
+43
+00:04:54,180 --> 00:05:00,180
+open-world knowledge, etc., these kinds of abilities of large-time models, too.
+
+44
+00:05:00,000 --> 00:05:24,000
+And then we can improve the data management. For example, we can do structured information extraction to extract data and then to create the table, et cetera. And we can also manually write the code to instruct large number models by coded program.
+
+45
+00:05:24,000 --> 00:05:37,880
+And we can also do the natural language model to use the large-strips models to automatically
+
+46
+00:05:37,880 --> 00:05:43,600
+write down the query, sample query or some database query.
+
+47
+00:05:43,600 --> 00:05:50,760
+And we can also further design the data agent to use the automatic system to automatically
+
+48
+00:05:50,760 --> 00:05:59,180
+do the data pre-processing and also data engineering tasks.
+
+49
+00:05:59,180 --> 00:06:06,640
+So among different stages of large-length models, like pre-training, for-intuning, post-training,
+
+50
+00:06:06,640 --> 00:06:13,160
+and also prompting, rag, agent, these kind of usage steps and the basic training steps,
+
+51
+00:06:13,160 --> 00:06:16,000
+we can all use large-length models too.
+
+52
+00:06:16,000 --> 00:06:23,000
+In different steps of large-time models, data engineering is always useful.
+
+53
+00:06:23,000 --> 00:06:31,000
+So, usually for example, we need to do data mix for the pre-training, which means that
+
+54
+00:06:31,000 --> 00:06:37,000
+we need to make sure that when we have different sources of data, their percentage or their
+
+55
+00:06:37,000 --> 00:06:46,280
+the sequence of we feed the data into the system for training is efficient and is appropriate.
+
+56
+00:06:47,400 --> 00:06:54,360
+And we also do data synthesis or data augmentation and also filter the data,
+
+57
+00:06:55,960 --> 00:07:03,640
+the duplication selection, etc. So these are all data engineering tasks or data related tasks.
+
+58
+00:07:03,640 --> 00:07:10,640
+when we would like to do pre-training fine-tuning instead.
+
+59
+00:07:10,640 --> 00:07:24,640
+Okay, so let's lecture 5 and lecture 6 is about the data engineering and large-scale models.
+
+60
+00:07:24,640 --> 00:07:31,640
+Then in lecture 7 and lecture 8 we have the storage part, data storage part.
+
+61
+00:07:31,640 --> 00:07:39,260
+we talked about two topics one is data indexing so how we index the data to
+
+62
+00:07:39,260 --> 00:07:45,260
+make sure that the data curing can be more efficient and the other topic is data curing
+
+63
+00:07:45,260 --> 00:07:53,140
+so how we curate the data so for data indexing we talk about some basic
+
+64
+00:07:53,140 --> 00:07:59,640
+knowledge of the file system and also we talk about the indexing techniques
+
+65
+00:07:59,640 --> 00:08:04,880
+especially we talked about the tree structure like the B tree, B plus tree.
+
+66
+00:08:04,880 --> 00:08:12,400
+So, usually for data we have the relational databases to store the data.
+
+67
+00:08:12,400 --> 00:08:21,560
+Traditionally, which we can consider relational databases are like a group of tables.
+
+68
+00:08:21,560 --> 00:08:34,560
+And in parallel, we also have NoSQL databases, which we store the non-relational database.
+
+69
+00:08:34,560 --> 00:08:46,560
+So we already have these four types of NoSQL databases, like column family, graph database, document, key value chain, etc.
+
+70
+00:08:46,560 --> 00:08:56,900
+So for data indexing, it is actually a data structure that is like an actual data structure
+
+71
+00:08:56,900 --> 00:09:01,740
+that can help us to retrieve the data more efficiently.
+
+72
+00:09:01,740 --> 00:09:10,520
+So usually we build up the indexes by using different, like using the hashing techniques
+
+73
+00:09:10,520 --> 00:09:26,180
+And one particular idea that we further improve the data indexing is that we make sure that it's dynamic and we can dynamically change the hierarchical structure of that.
+
+74
+00:09:26,640 --> 00:09:29,460
+Then finally we have these kind of tree structure.
+
+75
+00:09:29,460 --> 00:09:32,520
+So we talked about the B tree and the B plus tree.
+
+76
+00:09:33,160 --> 00:09:38,680
+So especially the B plus tree that I used quite a lot in the industry.
+
+77
+00:09:40,520 --> 00:09:50,040
+and for B plus 3, so really we need to have different rules like the half full and also we
+
+78
+00:09:50,040 --> 00:09:59,960
+remove all the data pointers to the leaf nodes and need to be balanced etc etc.
+
+79
+00:10:00,000 --> 00:10:11,500
+It has different schemas or it has different rules to make sure that a tree satisfies the B-tree structure.
+
+80
+00:10:14,740 --> 00:10:20,600
+And you also have some homework to do the B-tree.
+
+81
+00:10:23,080 --> 00:10:27,900
+In lecture 8, we have the data curing part.
+
+82
+00:10:27,900 --> 00:10:47,140
+So for data curing part, we mainly talk about the relational data base, how we use relational algebra, and also SQL curing to do the data curing process, as well as some no SQL curing techniques.
+
+83
+00:10:47,140 --> 00:10:52,600
+So data curing usually just means the retrieval of the data from the database.
+
+84
+00:10:53,320 --> 00:11:00,600
+And usually you need to have some curing to get the requested data.
+
+85
+00:11:03,040 --> 00:11:09,760
+And for relational databases, usually the underlying principle or underlying theory
+
+86
+00:11:09,760 --> 00:11:12,520
+is relational algebra.
+
+87
+00:11:12,520 --> 00:11:23,120
+So for relational algebra, we have six basic operators, so these six different operators.
+
+88
+00:11:23,120 --> 00:11:28,700
+And also there are some additional operators.
+
+89
+00:11:28,700 --> 00:11:40,380
+And then we show that the SQL query are just using a system or using a language to realize
+
+90
+00:11:40,380 --> 00:11:46,320
+such kind of relational algebra.
+
+91
+00:11:46,320 --> 00:11:51,300
+And also there are some SQL how to write the SQL language you have different.
+
+92
+00:11:51,300 --> 00:11:56,700
+Select from, where, group, having, etc.
+
+93
+00:11:56,700 --> 00:12:07,980
+For NoSQL query, let's just take the document databases as an example.
+
+94
+00:12:07,980 --> 00:12:17,700
+You may have MongoDB, so if you are doing AI projects, etc., you may use MongoDB.
+
+95
+00:12:17,700 --> 00:12:22,700
+And install the script web pages to install the document.
+
+96
+00:12:22,700 --> 00:12:32,200
+So then the query is just using some functions, so we have some encapsulated functions to
+
+97
+00:12:32,200 --> 00:12:40,860
+find some specific domain and type of the data itself.
+
+98
+00:12:40,860 --> 00:12:49,460
+In lecture 9 and lecture 10, we talked about the data-driven application.
+
+99
+00:12:49,460 --> 00:12:59,580
+So for data-driven applications, we have the, I think we talked about four of the applications
+
+100
+00:12:59,580 --> 00:13:01,580
+examples.
+
+101
+00:13:01,580 --> 00:13:08,540
+So the first two are information retrieval and recommendation, these kinds of information
+
+102
+00:13:08,540 --> 00:13:10,540
+filtering techniques.
+
+103
+00:13:10,540 --> 00:13:17,640
+The last two we talked about, like social network analysis and anomaly detection.
+
+104
+00:13:17,640 --> 00:13:24,080
+So for information retrieval, usually we have the query, and then we have some documents
+
+105
+00:13:24,080 --> 00:13:25,720
+indexed.
+
+106
+00:13:25,720 --> 00:13:32,180
+And then we would like to do some similarity search or matching to find the necessary and
+
+107
+00:13:32,180 --> 00:13:33,180
+ranked document.
+
+108
+00:13:33,180 --> 00:13:38,960
+So that is the information retrieval.
+
+109
+00:13:38,960 --> 00:13:51,740
+And a key idea is how we evaluate the similarity of the searching criteria, which we have different
+
+110
+00:13:51,740 --> 00:14:01,000
+techniques by similarity, by keyword matching, and also which is generalized approach, page
+
+111
+00:14:01,000 --> 00:14:07,580
+rank, and also learning to rank.
+
+112
+00:14:07,580 --> 00:14:18,740
+And for recommender system, we have the information filtering system that suggests items or it
+
+113
+00:14:18,740 --> 00:14:24,280
+can recommend items that are of interest to a particular person.
+
+114
+00:14:24,280 --> 00:14:32,080
+And the basic idea for that is to use collaborative filtering to do such kind of thing.
+
+115
+00:14:32,080 --> 00:14:38,600
+And also for collaborative filtering, you have item or user-based filtering techniques
+
+116
+00:14:38,600 --> 00:14:45,040
+or matrix factorization based, latent space filtering techniques.
+
+117
+00:14:45,040 --> 00:14:51,580
+So we choose you use a latent vector to represent the user and the item, then later on you can
+
+118
+00:14:51,580 --> 00:14:59,840
+calculate based on the product itself to calculate the interest score or preference score.
+
+119
+00:15:00,000 --> 00:15:29,280
+For social networks, we actually use the graph theory to represent that. So for graph theory, we need to have nodes and edges. And for the graph theory, we utilize social networks, then we have the sociograms, and there are lots of social network properties or social network features.
+
+120
+00:15:30,000 --> 00:15:39,000
+we need to care about the centrality, plastering, or some link prediction, etc.
+
+121
+00:15:39,000 --> 00:15:51,000
+So we have different social network analysis, like propagation, centrality, coherency, etc.
+
+122
+00:15:51,000 --> 00:16:02,920
+so the last example we talked about is this anomaly detection so for anomaly detection
+
+123
+00:16:03,640 --> 00:16:12,680
+it tries to identify a rare items event or observation that may of great importance so the
+
+124
+00:16:12,680 --> 00:16:19,680
+The idea is that the amount may be rare, but the importance is high.
+
+125
+00:16:19,680 --> 00:16:27,680
+So you may want to explore some great interest from these rare items.
+
+126
+00:16:27,680 --> 00:16:32,680
+And for anomaly detection, we have point anomalies.
+
+127
+00:16:32,680 --> 00:16:36,680
+You solely use the features and also some contextual anomalies.
+
+128
+00:16:36,680 --> 00:16:41,680
+You use some contextual information like time, location.
+
+129
+00:16:41,680 --> 00:16:48,560
+and also you have collective anomalies which is that you put a lot of data together in order to
+
+130
+00:16:49,680 --> 00:17:00,080
+test the anomaly based on the data labels for anomaly detection we have supervised
+
+131
+00:17:00,080 --> 00:17:05,360
+semi-supervised or unsupervised anomaly detection so for these two types
+
+132
+00:17:05,360 --> 00:17:12,360
+So for supervised users need to do data augmentation.
+
+133
+00:17:12,360 --> 00:17:21,360
+And for semi-supervised, you can use one class classification to learn the normal pattern.
+
+134
+00:17:21,360 --> 00:17:25,360
+And for unsupervised, you may have different rules.
+
+135
+00:17:25,360 --> 00:17:34,360
+To do clustering, to do some neighborhood-based method, distance-based method, etc.
+
+136
+00:17:34,360 --> 00:17:39,320
+to solve this unsupervised anomaly detection.
+
+137
+00:17:41,080 --> 00:17:45,400
+Okay, so this is the last lecture,
+
+138
+00:17:45,720 --> 00:17:47,220
+which is the data management.
+
+139
+00:17:47,960 --> 00:17:52,780
+So previous lectures talked about
+
+140
+00:17:52,780 --> 00:17:55,080
+like from processing pipeline,
+
+141
+00:17:55,880 --> 00:17:58,920
+from the data storage,
+
+142
+00:17:59,480 --> 00:18:02,600
+from different perspectives.
+
+143
+00:18:02,600 --> 00:18:12,860
+However, for data management, it is kind of across all the stages, across all the data
+
+144
+00:18:12,860 --> 00:18:13,860
+life cycle.
+
+145
+00:18:13,860 --> 00:18:21,640
+So then we care about data quality, security, privacy, as well as some other governance
+
+146
+00:18:21,640 --> 00:18:26,840
+perspective, architecture database, software, hardware, etc.
+
+147
+00:18:26,840 --> 00:18:32,100
+We are pretty careful about the whole data life cycle.
+
+148
+00:18:32,100 --> 00:18:36,400
+And then we have six dimensions for data quality.
+
+149
+00:18:36,400 --> 00:18:45,100
+So we have accuracy, completeness, consistency, validity, uniqueness, and timeliness to measure
+
+150
+00:18:45,100 --> 00:18:51,500
+the data quality, different data quality.
+
+151
+00:18:51,500 --> 00:19:01,500
+So generally we, for all these six dimensions that are important.
+
+152
+00:19:01,500 --> 00:19:06,540
+And essentially we need to improve the data quality.
+
+153
+00:19:06,540 --> 00:19:07,540
+How can we do that?
+
+154
+00:19:07,540 --> 00:19:13,160
+We can monitor that and for example for accuracy, completeness, etc.
+
+155
+00:19:13,160 --> 00:19:20,560
+We need to do something like data cleaning or data pre-processing to make sure that they
+
+156
+00:19:20,560 --> 00:19:28,500
+are of high quality to be used by the AI models or subsequent applications.
+
+157
+00:19:28,500 --> 00:19:39,560
+And for data security, that actually wants to deal with the system security, the information
+
+158
+00:19:39,560 --> 00:19:45,320
+security, so also throughout the entire data lifecycle.
+
+159
+00:19:45,320 --> 00:19:53,500
+And also it deals with data masking, encryption, reduction of sensitive information, etc.
+
+160
+00:19:53,500 --> 00:19:59,740
+So trying to make sure also it controls the access and administration.
+
+161
+00:20:00,000 --> 00:20:26,440
+of the data. So there are many of the data security risks like the phishing attack, malware, ransomware, etc. And here is one example of the techniques we're dealing with data security issues like the data masking. We mask several of the key information or sensitive information.
+
+162
+00:20:30,000 --> 00:20:43,140
+Last one, we talk about the data privacy, which is of great importance in our days, like AI model training, how the big companies can utilize our data.
+
+163
+00:20:43,140 --> 00:20:56,140
+So then we have many of the data privacy regulation laws, like the GDPR and also some other laws as well.
+
+164
+00:20:56,140 --> 00:21:13,360
+And for this data privacy, they're giving the data owner or individuals rights to control their data, to control their name, location, contact information, or some online behavior, etc.
+
+165
+00:21:13,900 --> 00:21:22,880
+So whether I gave the right of the data to be used by some other big platforms, etc.
+
+166
+00:21:22,880 --> 00:21:34,240
+etc so then for data privacy preserving techniques we have like data perturbation so you perturb the
+
+167
+00:21:35,600 --> 00:21:42,240
+the true data a little bit by adding some noises so generally the noise can be like gaoxing etc
+
+168
+00:21:44,960 --> 00:21:52,240
+okay so and also we have like random responses and also some federated learning etc for
+
+169
+00:21:52,880 --> 00:21:56,880
+data private pre-zoning.
+
+170
+00:21:56,880 --> 00:22:00,880
+These are actually the courses
+
+171
+00:22:00,880 --> 00:22:04,880
+we talked about.
+
+172
+00:22:04,880 --> 00:22:08,880
+Then we have around
+
+173
+00:22:08,880 --> 00:22:12,880
+this is our first half of the lecture.
+
+174
+00:22:12,880 --> 00:22:16,880
+Let's do this first.
+
+175
+00:22:16,880 --> 00:22:20,880
+Then we have around 10 minutes to
+
+176
+00:22:20,880 --> 00:22:30,380
+to finish this LOQ, so the evaluation learning outcome questionnaire of this course.
+
+177
+00:22:30,380 --> 00:22:41,320
+So I would appreciate if you can either log on to this one or go to the Canvas to perform
+
+178
+00:22:41,320 --> 00:22:44,200
+this learning outcome questionnaire.
+
+179
+00:22:44,200 --> 00:22:51,440
+So we'll have 10 minutes to finish that, and you can start now.
+
+180
+00:22:51,440 --> 00:22:53,700
+So I'll send you an email.

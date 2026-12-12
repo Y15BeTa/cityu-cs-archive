@@ -1,0 +1,9 @@
+{
+  "data/manifest.csv": "249d7e5e3db0ea1eb7d98427b52ab1437700ec9c2257be9a27fd6af273e5871c",
+  "data/eval/qa.jsonl": "b9be25ee9a805b988a6f64fea036d9177d320687c6381413fab1b02eed3432fe",
+  "data/chunks/A.jsonl": "e818bfab2a41137bb7d4591bf89506b8058afddb247f1f58bbe27a0e68932a63",
+  "data/chunks/B.jsonl": "4dd11d824030f1322a114575c3d8e9fea37b6e2230746449be2e0e4ffa0fac3a",
+  "results/per_question.csv": "3b1e411a9a624f26afaea6cfc49a29b8ffacf08b99479e96d2cd7b5326f04333",
+  "results/summary.csv": "b7cffa770d5fd158c6b06c220b1564370fd791bbfa6d40a88e26673281b88728",
+  "results/ablation_hit_at_k.csv": "e88b1e70064d3c4fb5bf0a44acaec8a7e6b308151f59b512aef4bdecc8d0639c"
+}

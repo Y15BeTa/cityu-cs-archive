@@ -1,0 +1,39 @@
+{
+  "qid": "M1_Q01",
+  "question": "Which five geographical areas are identified as the main districts or island groups of Hong Kong?",
+  "stream": "A",
+  "retrieved_chunks": [
+    {
+      "doc_id": "DOC01",
+      "chunk_id": "DOC01_A_0003",
+      "text": "mix of small farms, villages, industrial installations, mountainous country parks and towns.\n\nLantau Island (大嶼山) A large island west of Hong Kong Island. You will not find many idyllic villages, but once you get over the ramshackle buildings you will find beautiful mountains and beaches. The airport, Hong Kong Disneyland, and the Ngong Ping cable car are found here.\n\nOutlying Islands (離島) These islands surrounding Hong Kong Island are well-known weekend destinations for Hongkongers. Highlights include Lamma (南丫島), known for its seafood and Cheung Chau (長洲), a small island that attracts seafood aficionados, windsurfers and sunbathing day trippers.\n\n## Understand\n\nCurrency | Hong Kong dollar (HKD)\n\nPopulation | 7.4 million (2021)\n\nElectricity | 220 volt / 50 hertz (BS 1363)"
+    },
+    {
+      "doc_id": "DOC01",
+      "chunk_id": "DOC01_A_0013",
+      "text": "Hong Kong Island's urban development is densely packed on reclaimed land along the northern shore. This is the place to start if you are looking for evidence of the territory's colonial past. Central (中環) (formerly Victoria) is where you will find the machinery of government grinding away much as it always has done, except that Beijing, not London, is the boss that keeps a watchful eye. Seek a glimpse of Government House (香港禮賓府), which had been home to 25 British governors, and is now the official residence of the Chief Executive. Nearby, the Legislative Council (LegCo) continues to make the laws that govern the territory.\n\nRising up from Central is the Escalator and the Peak Tram."
+    },
+    {
+      "doc_id": "DOC01",
+      "chunk_id": "DOC01_A_0002",
+      "text": "British settlement, the main centre of finance and government, and the main focus of most tourists. Here you will find Hong Kong's tallest skyscrapers, as well as its most historically significant colonial buildings. The Peak is the tallest point on the island, with the best views.\n\nKowloon (九龍) The peninsula to the north of Hong Kong Island, with great views of the island. It offers a chaotic mix of malls, street markets, and residential tenements. Kowloon is one of the most densely populated places in the world. Kowloon includes Tsim Sha Tsui (尖沙咀) and its many budget hotels and upscale stores, and Mong Kok (旺角), a shopping district.\n\nNew Territories (新界) The New Territories contain a curious mix of small farms, villages, industrial installations, mountainous country parks and towns."
+    },
+    {
+      "doc_id": "DOC03",
+      "chunk_id": "DOC03_A_0000",
+      "text": "The New Territories (新界) of Hong Kong were leased by China to the British in 1898. Largely rural and often ignored by travellers who have little time to spare, they offer a diverse landscape that takes time to get to know.\n\nBecause this area is huge, every part is different. Most of the population live at the west and north. The eastern part is called Sai Kung (西貢), though the Chinese name literally means \"west Kung\".\n\nMountainous country parks are located in here. The longest path in Hong Kong MacLehose Trail is located from Tuen Mun to Pak Tam Chung. You won't find many idyllic villages, but once you get over the stray dogs and chaotic streets, you will doubtlessly find something that will surprise and cause you to reach for your camera.\n\n## Get in\n\n### By train"
+    },
+    {
+      "doc_id": "DOC01",
+      "chunk_id": "DOC01_A_0000",
+      "text": "Hong Kong (香港 Hēunggóng in Cantonese) is a city with multiple personalities. The population is mainly Chinese, but British influence is still quite visible. It has absorbed people and cultural influences from places as diverse as Vietnam and Vancouver and proudly proclaims itself to be Asia's World City.\n\nHong Kong is a global financial hub, and has been a major destination for tourists and business people from around the world for at least a century. Today it is also a major tourism destination for mainland China's increasingly affluent population.\n\nHong Kong is much more than a harbour city with crowded streets: this territory with its cloudy mountains and rocky islands also offers rural landscapes with breathtaking views."
+    }
+  ],
+  "source_doc_id": "DOC01",
+  "gold_chunk_ids": [
+    "DOC01_A_0002",
+    "DOC01_A_0003"
+  ],
+  "source_m1_commit": "e53dbbaf373c298ddc38a97f5251ad0727ac156e",
+  "rerank_method": "hybrid_bm25"
+}

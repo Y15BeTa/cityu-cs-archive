@@ -1,0 +1,63 @@
+# Shared configuration for the RAG question-answering project.
+#
+# Every member edits only the block they own. Numbers marked TODO must be
+# agreed by the whole group before the official experiment and then frozen.
+#
+# NEVER put API keys here. Use environment variables (see below).
+
+# ---------------------------------------------------------------- corpus
+corpus:
+  topic: TODO                     # e.g. "CS5481 lecture notes"
+  version: v1                     # bump when the corpus changes
+  language: en
+
+# ---------------------------------------------------------------- chunking (M1)
+chunking:
+  strategy_A:
+    chunk_size: 800               # characters
+    overlap: 100
+  strategy_B:
+    chunk_size: 1600
+    overlap: 100
+  # actual chunk counts are recorded in docs/data_notes.md after the first run
+
+# ---------------------------------------------------------------- embedding (M2 / M3)
+embedding:
+  model: TODO                     # must be the SAME model for documents and questions
+  version: TODO
+  dimension: TODO
+  query_prefix: ""                # required by some models, e.g. "query: "
+  document_prefix: ""             # e.g. "passage: "
+  normalize: true
+
+# ---------------------------------------------------------------- vector store (M2)
+vector_store:
+  backend: TODO                   # faiss | chroma | qdrant | sqlite-vec ...
+  collection_A: kb_A
+  collection_B: kb_B
+  metric: cosine                  # cosine | l2 | ip
+  store_similarity: true          # true = higher is better (similarity), false = distance
+
+# ---------------------------------------------------------------- retrieval (M3)
+retrieval:
+  top_k: 5
+  score_threshold: null           # optional; if set, record the value and reason in docs/retrieval.md
+
+# ---------------------------------------------------------------- generation (M4)
+generation:
+  provider: TODO                  # openai | deepseek | azure | local
+  model: TODO
+  temperature: 0
+  max_tokens: 512
+  prompt_version: answer_v1
+  retry_limit: 2
+  api_key_env: LLM_API_KEY        # the key itself is read from this env variable
+
+# ---------------------------------------------------------------- evaluation (M5)
+evaluation:
+  qa_set_version: v1
+  answerable_questions: 20        # minimum required by the project
+  unanswerable_questions: 5
+  metrics:
+    - hit_at_k
+    - answer_accuracy

@@ -1,0 +1,263 @@
+Team-based learning. So, which is the idea that we would like you to prepare for your group project, final report, presentation, as well as when you are preparing for the final exam.
+Then we have adopted this team-based learning technique, which we kind of developed a small AI tool for you.
+If you're interested, then you can use this team-based learning tool to enhance your team learning.
+Or you can also use this by yourself to try to learn this course, try to ask questions, etc.
+So, and then we actually will give you some website and send you some instructions and announcements, etc.
+Now let's invite our InBest Learning coordinator,
+Pey, the PD from our lab, to introduce this course assistant
+tool.
+Let me see.
+So.
+Okay, so then, uh, I will introduce this, uh, InBase learning tool to you.
+So, we'll introduce that and you can also use that later.
+Okay, uh, I will share this, uh, website to you guys.
+This web lab is supposed to help you with learning with the artificial intelligence.
+This is the panel for admin, so you wouldn't see this when you create your account.
+You will see a different page which in the overview, in the course, it will be blank.
+But don't worry about it, once everybody is registered, we will assign you to the course.
+And here the purpose is just to demonstrate how the thing works.
+And the main function or the key function here will be the chat here.
+And the chat is the AI agent we do for you to help you develop your understanding of the course with artificial intelligence.
+you can ask questions here. Say for example you can ask AI like how to how to
+one plus one just an example. And it will give you the answer also you can ask AI
+like why also this is integrated with this course we put upload the course
+file in this back end so then when you ask question about this course they will
+have clear instruction and they will have all the knowledge it requires and
+And also, let me give you an example of one of the course, which is not this one.
+You will be assigned to different groups.
+And then in groups, you can set up a learning goal for yourself.
+So then, what kind of goals you want to achieve.
+You can track it and see if you make it before the final exam or before the end of the deal.
+So you can see every day that I finish my assignment, that I finish my presentations.
+And professor, we will analyze at the back end, like which question you guys...
+So in the analysis page, the professor will eventually see which question everyone asks
+the most and he, Professor will give more clear like, qualifications on that question.
+But I strongly encourage everyone to register in this and then using the chat here to help
+if he was assignment or everything in this course.
+Yeah.
+Okay, so, what you can do with this course, we call Course Claw, which is my course agent system. So, we have all the course materials here. Later on, we will register your email. Do they need to register or we just help them to create?
+I think so I can sign up.
+Here there is a create account.
+Once you create the account, or preferably they can create
+themselves, but we can also have a list and then create the
+account for them.
+Yeah, so we can also impart the account from the
+from the canvas right from the system directly to to to this one so that you
+you don't need to create your account and then we will set some default
+password for you and you can also create the account by yourself and after you
+you're done with this, then you can use the Course Claw.
+You can go to the web page.
+And so the main idea is for you to...
+The main idea for you is to use the corresponding clause, this one, 5481, and then you can ask
+or you can discuss something like for example what's the can you guess what what will be the final exam problems etc.
+So via this website and if you're not familiar with some parts you can also use this website to help you get familiar with the content
+So if you have questions, you can also ask here, etc.
+Does it have some prepared material already for when to ask questions?
+What do you mean by prepared material?
+Like some pass quiz?
+Yeah, we have something in the system already.
+Yeah, so the vector slide is there.
+It says on the right corner it has a reference check, I assume it has a React module.
+Is it possible for us to review the reference?
+Can they view the reference? I think so.
+What do you mean my reference? I don't think you guys can see it.
+It's in the back end, I don't think it will be shared, but it will be really similar to what it has in the account, right?
+yeah yeah yeah yeah I think it just that's a good point so I think we can see the reference
+yeah yeah yeah and also we maybe maybe you can show something here
+that you ask some questions.
+For example, you would like to introduce
+the data querying techniques
+for NoSQL
+database.
+NoSQL.
+Let me try.
+OK, so introduce data querying techniques for, no?
+That's easy.
+As you can see, there are some references here.
+Like this one.
+Key value stores, document databases, wide-column stores, etc.
+Then they will try to graph databases, etc.
+And then if you have other questions you can also answer.
+Ask them to get some points. So this is the course system. Do we allow them to build up their own course system? No.
+I strongly recommend it.
+It's not a student yet, but we could do that.
+Okay, if you want to test that function, because we did not test that part yet.
+If you are interested in your Google project, he can help you to build up for your own group use.
+Later on, we will send you an announcement regarding how to use this and the contact person page.
+and how you would like to use that.
+Okay, so thank you, Paige.
+Okay, so that's the
+team-based learning part.
+Later on,
+in the end, let's cover a little bit of the
+group project and also the final exam arrangement. So as you can see, so this is
+the assessment pattern. So we have continuous assessment for 60% and final
+exam for 40%. So the reason why we have a slightly larger portion of this
+continuous assessment because we would like to reduce the workload right so and so and also we
+evaluate your continuous contribution to this class and so we have two individual homework assignments
+is bearing 50 of the total score and you i guess you already submitted this homework assignment
+individual homework assignments so generally this individual homework assignment will be
+so i guess for most of you it will not be a problem so unless you did not submit it or you
+submit something wrong exactly uh and for the group project presentation that's also another 30
+30% and for this one I will introduce shortly and then we have the final exam 40% for this
+final exam so I shortly introduce this a little bit so it will be a closed book exam so no
+materials or electronics are allowed so this is good for you because you can in this AI
+AI area so I think in this AI time so I think maybe it's important for you to just come down
+and read the paper but based materials a little bit try to write down something instead of relying
+on the AI for everything so then we use the close book exam and then the 10 13 time will be December
+9 in the evening so you may check this time again to confirm that and also so
+the scope of the exam will cover the lectures tutorials homework assignments
+so let's focus will be put on memorization so just try to get the whole
+outline of this lecture and put on the key focus. You can put on like understanding the
+basic concepts and basic principles. When I ask you some concepts, you can explain it
+in your own words. You don't need to memorize it. However, if I ask you something that you
+absolutely don't understand what it is or it's the first time you see the words, that
+That would be the problem, right?
+As long as you know something about that, you can just try to expand, press your own
+thing.
+Because in this AI time, it does not want you to give the precise description of something.
+As that was shown in the lecture notes. So you just show that in your own understanding that that's it.
+And also some fundamental techniques, advantages, disadvantages of different techniques and also solutions for some specific real-world problems.
+So, usually we will give you some real-world problem scenarios and then you can propose
+solutions using your learned knowledge.
+So, in total there will be five questions.
+And so, usually half of the questions will be these kind of short questions or no-brainer
+questions.
+show when they ask you something like you know no SQL databases what are the
+four types of no SQL databases and you can answer them and try to introduce
+what these databases are suitable for different types of data that you can answer that
+That's it. Bye.
+And these are kind of short questions.
+And also there will be another 50% of the practical uses.
+For example, design something for real-world scenario question
+and analyze something to do a little bit of the calculation,
+to do a little bit of the programming.
+So these are all based on the lecture notes, all the homework assignments and also the tutorials.
+So that's the homework questions.
+Then later on, we will have an office hour via Zoom.
+So roughly one beep before the final exam.
+That's the most important time for you to ask questions.
+Right now it's not a good idea for you to ask questions because you did not try to review the course yet.
+So then you actually just have some general nonsense questions right now.
+So just maybe a few days before the exam, so then I think you may delve into the reviewing process.
+Then you may have quite a lot of questions that you may go to this office hour to ask questions.
+So that's the final exam related question. So any questions regarding the final exam?
+So you are well prepared for this.
+Then let's go to this group project presentation.
+So for group project presentation, actually we have, it's in next week, next week, Tuesday.
+And then the time slot has already been assigned to you.
+So, we'll see that later.
+So the lectures next week, tutorials next week, and also tutorials this week will be all allocated
+to this group project presentation.
+so there will be no lectures next week, no tutorials next week, no tutorials today.
+And the location will be in the Libratoryum C or Libratoryum D, depending on which location,
+which time slot you register for yourself. So when I see the register sheet, I think almost
+all of the groups have been registered. So if you have not done so, maybe you need to hurry up to
+reserve a time slot. And so the presentation will be 15 minutes for every group, including 10 minutes
+presentation and also another five minutes Q&A. And be sure that all group members are being
+present at the scene. So if you have really really special circumstances, so you can write an email
+to ask for leave and also to let your team members on behalf of you to present in the presentation scene.
+So just try trying to see that you don't have, you are agreeing with everything that your team member presents and also your team member can on behalf of you in this group project.
+So then that's the group project presentation details.
+And then for the evaluation of the group project, so it will be based on the overall work quality and quantity, novelty, innovation, organization, logic of the overall and the written presentations, your contribution to the group project, etc.
+So for all of these perspectives, we will evaluate your performance in this group project.
+And also it is important to see that, because right now we encourage you to use AI tools, ChatGPT, DeepSeek, whatever tools you have, you developed, etc.
+we encourage you to use these kind of AI tools in your group project because that's the trend.
+So it's it is absolutely no sense for us to you know to be in the obstacle to this trend. So we
+encourage you to use AI tools. However, you need to claim clearly what kind of AI tools you are
+using and how you use that for which part right so and trying to also show your own contribution
+in addition to the ai so otherwise if you say okay we just feed the problem to the ai then they
+generate all the codes they generate all the reports for us we did nothing but that's terrible
+right so then just trying to claim which part of their own contribution which part is your
+human beings contributions yeah so that's very important uh so that's the something you may need
+to pay attention to and also uh regarding the final submissions uh you need to submit the
+card slides as well as the final report so for the car slides you also need uh need to
+submit a percentage of contribution page so then i will show that to you later
+and for the final report so it might contain up to six pages of main content so uh and uh if you
+have multiple other things to solve you can use appendices or references and unlimited number of
+pages you can use 100 pages or whatever you want there all your results your codes or whatever
+and however your main content need to be six pages so uh and also you need to uh
+have the uh also there's a timeline a deadline for you so for the presentation slides that's the
+presentation day, November 24th, by the end of the day. And the final report that will be November 30th.
+Let me see, what's November 30th?
+So, just November 30th.
+November 30th is the end of November, actually.
+So, the next Monday.
+So, you will roughly have another one week to publish your report
+resolve the questions raised by the final presentation etc so then so then
+that's the project so I will show you a little bit of that or project so so here
+for this is the group project slide you need to submit your presentation slides before
+November 24th so this is the time and also in the meantime you need to submit this percentage of
+contribution inside your group. So you need to the group member, your project title, and your group
+members name, university.
+ID description of the contribution of each of your group member and also the percentage of contribution and also you need to sign for your group members.
+So you need to sign. So then that's a way to, because previous year, so some groups came to me to say, okay, so there are some free riders of the group members, etc.
+This is a kind of way to prevent rewriting.
+Then you may need to reach an agreement on this percentage of contributions.
+This is trying to protect yourself.
+You also need to turn this together with the presentation slides.
+So for this one.
+And also for the group project, you may need to submit on November 30th together with the
+project slide as well as the percentage of contribution form.
+Okay, so that's something related to the, let me see the presentation.
+So this is the time sheet for you.
+Okay, so I think you kind of have, all of you have registered.
+So you did not choose the first half hour.
+That's interesting.
+Then you just follow the group ordering.
+If you have any questions regarding the time slots, etc.,
+you can send an email to me or the TA that will try to solve your issues.
+uh and also uh for the laboratorium c and d do you know where it is no so it's in the library
+so it's in the library so it's something like this so you will this of the group will sit
+around the table and then some some students can present etc and so this is
+the location of the laboratory and see so it's in the second floor and I think
+so in the second floor or third floor I can I don't know exactly so because it's
+a little bit here oh it's the the the third floor the third floor just so you
+go to the library that I think this is the entrance right and the entrance then
+all the entrance you go that around here this is a little bit like the help desk
+this is the library library library or in C and this should be the library
+or empty but there are so this is the library or empty so this area just go
+inside and you will see that. And this is the staircase to the second floor. You go to the
+library then you go straight forward then you will go to this library. It's just inside the library.
+If you cannot find the location you may ask the librarian etc.
+Then this is the group project presentation.
+Any questions so far?
+You mean the office hours?
+Oh, group project presentation.
+So there will be three TAs for each session.
+So they will ask questions and also our students who participated in the group project presentation.
+So you can randomly or you can, as you like, so you can optionally go to any of the presentation
+scene as well.
+So just be sure that...
+At your own scene. You need to be presented at the scene. At your own time slot. And for other students' presentation, you can be there or you can leave, depending on your history. Yeah.
+You can be there listening to others' talks and also ask questions, etc. So it's just like a public speech and public talk. Yeah.
+Okay, so any more questions?
+No more questions?
+Okay.
+Can you first use our own laptop?
+You mean the presentation?
+Yes, can you use our laptop?
+Yeah, yeah, yeah.
+You can use your own laptop.
+I think there will also be computers in the classroom.
+You can also bring new data to the system.
+Yeah.
+Okay.
+So for the presentation slide and also the final report, there's one group member to submit on behalf of your group.
+That will be one. Other group members you need to submit.
+And also for the group project presentation, you can have each of you to present or one
+or many of you to present.
+That depends on your team.
+So if you have maybe one or two students to represent your team to present and others
+will be there and answer the questions.
+That will be fine.
+You can have all your team members to present.
+That will also be fine.
+Depending on your team.
+Okay, any more questions?
+No?
+Okay, so if there are no more questions,
+then, okay, so I think there will be
+only like 15 minutes left and I will be here to answer if you have any more
+questions you can come to me to for individual questions etc so then we'll
+just stop here and okay so thank you everybody for

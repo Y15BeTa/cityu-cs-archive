@@ -1,0 +1,180 @@
+The tasks, the tasks, etc. And that's the different prompts. And we can also have like automatic prompts searching, like discrete prompts and also continuous prompts, which directly embeds in the invariant space. So not necessarily mapping to some specific tokens.
+Then we have the large language models for data pre-processing.
+We can use large language models to do data cleaning, to handle, for example, to clean
+the data and also to create the pipeline for data pre-processing.
+So you can re-generate, you can re-use the large language models to do two things.
+One thing is to help you organize your ideas, like architectural design, to help you design
+some systems or to design the basic structure.
+And the other is to help you to generate the code or the tools to realize such kind of
+pre-processing.
+and to realize the pre-processing pipeline.
+Then also large language models can be used to augment the data.
+When you like to train whatever AI models,
+you usually face the difficulty of data shortage.
+Then you can use large language models to generate data or augment the data.
+Currently we know that many of the large language model companies, what they're doing is that
+they just use other large language models to augment the data, which is a little bit like
+data generation or distillation.
+then they're using such kind of data augmentation techniques.
+So they would like to distill data from other large language models,
+and then they use that model to enhance their own model's knowledge
+or their own model's ability.
+Okay, so then we also have the data collection process for innovation to data distillation
+we also use some self-instruct to use the instruction and fine tuning to make sure that
+the large language models can both track in by itself iteratively.
+this is a general self-instruct structure so which is a little bit like you sample some tools from
+the uh the task pool uh sample some tasks from the taskbook and then to do instruction generation
+and then to do classifications to indicate whether different types of output output first of
+input first to do some instance generation first you generate the
+instruction then you generate the instance namely you you you make up the
+whole thing like when you have the instruction you need to have that
+I'm sure all you need to have the data and then you do some filtering that you
+to add to the task force.
+So currently we have something called RSI, right?
+So it's a little bit like some self-instruction framework.
+Okay, so then later on, we can use large language models
+for text analysis to analyze, to do data extraction,
+to do sentiment analysis, text summarization, etc.
+So that is what we do using large language models for different data engineering tasks.
+And later on, we can also utilize different abilities or capabilities of large language models
+to perform data-based systems or data querying tasks, etc.
+For example, we can use semantic understanding capabilities, or we can use reasoning abilities,
+and also planning abilities of large language models, and also the multi-domain knowledge,
+open-world knowledge, etc., these kinds of abilities of large language models, too.
+And then we can improve the data management. For example, we can do structured information extraction to extract data and then to create the table, et cetera. And we can also manually write the code to instruct large language models by coded program.
+And we can also do the natural language model to use the large language models to automatically
+write down the query, sample query or some database query.
+And we can also further design the data agent to use the automatic system to automatically
+do the data pre-processing and also data engineering tasks.
+So among different stages of large language models, like pre-training, for-intuning, post-training,
+and also prompting, rag, agent, these kind of usage steps and the basic training steps,
+we can all use large language models too.
+In different steps of large language models, data engineering is always useful.
+So, usually for example, we need to do data mix for the pre-training, which means that
+we need to make sure that when we have different sources of data, their percentage or their
+the sequence of we feed the data into the system for training is efficient and is appropriate.
+And we also do data synthesis or data augmentation and also filter the data,
+the duplication selection, etc. So these are all data engineering tasks or data related tasks.
+when we would like to do pre-training fine-tuning instead.
+Okay, so let's lecture 5 and lecture 6 is about the data engineering and large-scale models.
+Then in lecture 7 and lecture 8 we have the storage part, data storage part.
+we talked about two topics one is data indexing so how we index the data to
+make sure that the data querying can be more efficient and the other topic is data querying
+so how we curate the data so for data indexing we talk about some basic
+knowledge of the file system and also we talk about the indexing techniques
+especially we talked about the tree structure like the B tree, B plus tree.
+So, usually for data we have the relational databases to store the data.
+Traditionally, which we can consider relational databases are like a group of tables.
+And in parallel, we also have NoSQL databases, which we store the non-relational database.
+So we already have these four types of NoSQL databases, like column family, graph database, document, key value chain, etc.
+So for data indexing, it is actually a data structure that is like an actual data structure
+that can help us to retrieve the data more efficiently.
+So usually we build up the indexes by using different, like using the hashing techniques
+And one particular idea that we further improve the data indexing is that we make sure that it's dynamic and we can dynamically change the hierarchical structure of that.
+Then finally we have these kind of tree structure.
+So we talked about the B tree and the B plus tree.
+So especially the B plus tree that I used quite a lot in the industry.
+and for B+ tree, so really we need to have different rules like the half full and also we
+remove all the data pointers to the leaf nodes and need to be balanced etc etc.
+It has different schemas or it has different rules to make sure that a tree satisfies the B-tree structure.
+And you also have some homework to do the B-tree.
+In lecture 8, we have the data querying part.
+So for data querying part, we mainly talk about the relational data base, how we use relational algebra, and also SQL querying to do the data querying process, as well as some no SQL querying techniques.
+So data querying usually just means the retrieval of the data from the database.
+And usually you need to have some curing to get the requested data.
+And for relational databases, usually the underlying principle or underlying theory
+is relational algebra.
+So for relational algebra, we have six basic operators, so these six different operators.
+And also there are some additional operators.
+And then we show that the SQL query are just using a system or using a language to realize
+such kind of relational algebra.
+And also there are some SQL how to write the SQL language you have different.
+Select from, where, group, having, etc.
+For NoSQL query, let's just take the document databases as an example.
+You may have MongoDB, so if you are doing AI projects, etc., you may use MongoDB.
+And install the script web pages to install the document.
+So then the query is just using some functions, so we have some encapsulated functions to
+find some specific domain and type of the data itself.
+In lecture 9 and lecture 10, we talked about the data-driven application.
+So for data-driven applications, we have the, I think we talked about four of the applications
+examples.
+So the first two are information retrieval and recommendation, these kinds of information
+filtering techniques.
+The last two we talked about, like social network analysis and anomaly detection.
+So for information retrieval, usually we have the query, and then we have some documents
+indexed.
+And then we would like to do some similarity search or matching to find the necessary and
+ranked document.
+So that is the information retrieval.
+And a key idea is how we evaluate the similarity of the searching criteria, which we have different
+techniques by similarity, by keyword matching, and also which is generalized approach, page
+rank, and also learning to rank.
+And for recommender system, we have the information filtering system that suggests items or it
+can recommend items that are of interest to a particular person.
+And the basic idea for that is to use collaborative filtering to do such kind of thing.
+And also for collaborative filtering, you have item or user-based filtering techniques
+or matrix factorization based, latent space filtering techniques.
+So we choose you use a latent vector to represent the user and the item, then later on you can
+calculate based on the product itself to calculate the interest score or preference score.
+For social networks, we actually use the graph theory to represent that. So for graph theory, we need to have nodes and edges. And for the graph theory, we utilize social networks, then we have the sociograms, and there are lots of social network properties or social network features.
+we need to care about the centrality, plastering, or some link prediction, etc.
+So we have different social network analysis, like propagation, centrality, coherency, etc.
+so the last example we talked about is this anomaly detection so for anomaly detection
+it tries to identify a rare items event or observation that may of great importance so the
+The idea is that the amount may be rare, but the importance is high.
+So you may want to explore some great interest from these rare items.
+And for anomaly detection, we have point anomalies.
+You solely use the features and also some contextual anomalies.
+You use some contextual information like time, location.
+and also you have collective anomalies which is that you put a lot of data together in order to
+test the anomaly based on the data labels for anomaly detection we have supervised
+semi-supervised or unsupervised anomaly detection so for these two types
+So for supervised users need to do data augmentation.
+And for semi-supervised, you can use one class classification to learn the normal pattern.
+And for unsupervised, you may have different rules.
+To do clustering, to do some neighborhood-based method, distance-based method, etc.
+to solve this unsupervised anomaly detection.
+Okay, so this is the last lecture,
+which is the data management.
+So previous lectures talked about
+like from processing pipeline,
+from the data storage,
+from different perspectives.
+However, for data management, it is kind of across all the stages, across all the data
+life cycle.
+So then we care about data quality, security, privacy, as well as some other governance
+perspective, architecture database, software, hardware, etc.
+We are pretty careful about the whole data life cycle.
+And then we have six dimensions for data quality.
+So we have accuracy, completeness, consistency, validity, uniqueness, and timeliness to measure
+the data quality, different data quality.
+So generally we, for all these six dimensions that are important.
+And essentially we need to improve the data quality.
+How can we do that?
+We can monitor that and for example for accuracy, completeness, etc.
+We need to do something like data cleaning or data pre-processing to make sure that they
+are of high quality to be used by the AI models or subsequent applications.
+And for data security, that actually wants to deal with the system security, the information
+security, so also throughout the entire data lifecycle.
+And also it deals with data masking, encryption, reduction of sensitive information, etc.
+So trying to make sure also it controls the access and administration.
+of the data. So there are many of the data security risks like the phishing attack, malware, ransomware, etc. And here is one example of the techniques we're dealing with data security issues like the data masking. We mask several of the key information or sensitive information.
+Last one, we talk about the data privacy, which is of great importance in our days, like AI model training, how the big companies can utilize our data.
+So then we have many of the data privacy regulation laws, like the GDPR and also some other laws as well.
+And for this data privacy, they're giving the data owner or individuals rights to control their data, to control their name, location, contact information, or some online behavior, etc.
+So whether I gave the right of the data to be used by some other big platforms, etc.
+etc so then for data privacy preserving techniques we have like data perturbation so you perturb the
+the true data a little bit by adding some noises so generally the noise can be like gaoxing etc
+okay so and also we have like random responses and also some federated learning etc for
+data private pre-zoning.
+These are actually the courses
+we talked about.
+Then we have around
+this is our first half of the lecture.
+Let's do this first.
+Then we have around 10 minutes to
+to finish this LOQ, so the evaluation learning outcome questionnaire of this course.
+So I would appreciate if you can either log on to this one or go to the Canvas to perform
+this learning outcome questionnaire.
+So we'll have 10 minutes to finish that, and you can start now.
+So I'll send you an email.

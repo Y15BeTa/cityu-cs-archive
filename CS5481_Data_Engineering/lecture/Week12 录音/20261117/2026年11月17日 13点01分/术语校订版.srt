@@ -1,0 +1,1051 @@
+1
+00:00:00,000 --> 00:00:22,140
+Team-based learning. So, which is the idea that we would like you to prepare for your group project, final report, presentation, as well as when you are preparing for the final exam.
+
+2
+00:00:22,140 --> 00:00:35,640
+Then we have adopted this team-based learning technique, which we kind of developed a small AI tool for you.
+
+3
+00:00:35,640 --> 00:00:42,640
+If you're interested, then you can use this team-based learning tool to enhance your team learning.
+
+4
+00:00:42,640 --> 00:00:51,140
+Or you can also use this by yourself to try to learn this course, try to ask questions, etc.
+
+5
+00:00:51,140 --> 00:01:07,140
+So, and then we actually will give you some website and send you some instructions and announcements, etc.
+
+6
+00:01:07,140 --> 00:01:14,140
+Now let's invite our InBest Learning coordinator,
+
+7
+00:01:14,140 --> 00:01:22,800
+Pey, the PD from our lab, to introduce this course assistant
+
+8
+00:01:22,800 --> 00:01:23,800
+tool.
+
+9
+00:01:23,800 --> 00:01:25,800
+Let me see.
+
+10
+00:01:25,800 --> 00:01:26,300
+So.
+
+11
+00:01:26,300 --> 00:01:39,300
+Okay, so then, uh, I will introduce this, uh, InBase learning tool to you.
+
+12
+00:01:39,300 --> 00:01:44,300
+So, we'll introduce that and you can also use that later.
+
+13
+00:01:44,300 --> 00:01:50,300
+Okay, uh, I will share this, uh, website to you guys.
+
+14
+00:01:50,300 --> 00:02:00,400
+This web lab is supposed to help you with learning with the artificial intelligence.
+
+15
+00:02:00,400 --> 00:02:09,900
+This is the panel for admin, so you wouldn't see this when you create your account.
+
+16
+00:02:09,900 --> 00:02:16,300
+You will see a different page which in the overview, in the course, it will be blank.
+
+17
+00:02:16,300 --> 00:02:24,300
+But don't worry about it, once everybody is registered, we will assign you to the course.
+
+18
+00:02:24,300 --> 00:02:29,300
+And here the purpose is just to demonstrate how the thing works.
+
+19
+00:02:29,300 --> 00:02:35,300
+And the main function or the key function here will be the chat here.
+
+20
+00:02:35,300 --> 00:02:45,300
+And the chat is the AI agent we do for you to help you develop your understanding of the course with artificial intelligence.
+
+21
+00:02:45,300 --> 00:02:56,120
+you can ask questions here. Say for example you can ask AI like how to how to
+
+22
+00:02:56,120 --> 00:03:04,380
+one plus one just an example. And it will give you the answer also you can ask AI
+
+23
+00:03:04,380 --> 00:03:16,080
+like why also this is integrated with this course we put upload the course
+
+24
+00:03:16,080 --> 00:03:22,980
+file in this back end so then when you ask question about this course they will
+
+25
+00:03:22,980 --> 00:03:29,100
+have clear instruction and they will have all the knowledge it requires and
+
+26
+00:03:29,100 --> 00:03:37,500
+And also, let me give you an example of one of the course, which is not this one.
+
+27
+00:03:37,500 --> 00:03:42,500
+You will be assigned to different groups.
+
+28
+00:03:42,500 --> 00:03:49,300
+And then in groups, you can set up a learning goal for yourself.
+
+29
+00:03:49,300 --> 00:03:53,300
+So then, what kind of goals you want to achieve.
+
+30
+00:03:53,300 --> 00:04:02,340
+You can track it and see if you make it before the final exam or before the end of the deal.
+
+31
+00:04:02,340 --> 00:04:06,980
+So you can see every day that I finish my assignment, that I finish my presentations.
+
+32
+00:04:09,460 --> 00:04:16,260
+And professor, we will analyze at the back end, like which question you guys...
+
+33
+00:04:23,300 --> 00:04:32,480
+So in the analysis page, the professor will eventually see which question everyone asks
+
+34
+00:04:32,480 --> 00:04:43,960
+the most and he, Professor will give more clear like, qualifications on that question.
+
+35
+00:04:43,960 --> 00:04:52,060
+But I strongly encourage everyone to register in this and then using the chat here to help
+
+36
+00:04:52,060 --> 00:04:57,060
+if he was assignment or everything in this course.
+
+37
+00:04:58,400 --> 00:04:59,240
+Yeah.
+
+38
+00:05:00,000 --> 00:05:29,980
+Okay, so, what you can do with this course, we call Course Claw, which is my course agent system. So, we have all the course materials here. Later on, we will register your email. Do they need to register or we just help them to create?
+
+39
+00:05:30,000 --> 00:05:35,000
+I think so I can sign up.
+
+40
+00:05:35,000 --> 00:05:37,000
+Here there is a create account.
+
+41
+00:05:37,000 --> 00:05:42,000
+Once you create the account, or preferably they can create
+
+42
+00:05:42,000 --> 00:05:45,000
+themselves, but we can also have a list and then create the
+
+43
+00:05:45,000 --> 00:05:46,000
+account for them.
+
+44
+00:05:46,000 --> 00:05:54,000
+Yeah, so we can also impart the account from the
+
+45
+00:05:54,000 --> 00:06:00,640
+from the canvas right from the system directly to to to this one so that you
+
+46
+00:06:00,640 --> 00:06:08,400
+you don't need to create your account and then we will set some default
+
+47
+00:06:08,400 --> 00:06:16,240
+password for you and you can also create the account by yourself and after you
+
+48
+00:06:16,240 --> 00:06:23,240
+you're done with this, then you can use the Course Claw.
+
+49
+00:06:23,240 --> 00:06:25,240
+You can go to the web page.
+
+50
+00:06:25,240 --> 00:06:30,240
+And so the main idea is for you to...
+
+51
+00:06:30,240 --> 00:06:52,240
+The main idea for you is to use the corresponding clause, this one, 5481, and then you can ask
+
+52
+00:06:52,240 --> 00:07:04,240
+or you can discuss something like for example what's the can you guess what what will be the final exam problems etc.
+
+53
+00:07:04,240 --> 00:07:15,240
+So via this website and if you're not familiar with some parts you can also use this website to help you get familiar with the content
+
+54
+00:07:15,240 --> 00:07:20,240
+So if you have questions, you can also ask here, etc.
+
+55
+00:07:20,240 --> 00:07:29,240
+Does it have some prepared material already for when to ask questions?
+
+56
+00:07:29,240 --> 00:07:31,240
+What do you mean by prepared material?
+
+57
+00:07:31,240 --> 00:07:34,240
+Like some pass quiz?
+
+58
+00:07:34,240 --> 00:07:39,240
+Yeah, we have something in the system already.
+
+59
+00:07:39,240 --> 00:07:43,240
+Yeah, so the vector slide is there.
+
+60
+00:07:43,240 --> 00:07:50,240
+It says on the right corner it has a reference check, I assume it has a React module.
+
+61
+00:07:50,240 --> 00:07:53,240
+Is it possible for us to review the reference?
+
+62
+00:07:53,240 --> 00:07:58,240
+Can they view the reference? I think so.
+
+63
+00:07:58,240 --> 00:08:04,240
+What do you mean my reference? I don't think you guys can see it.
+
+64
+00:08:04,240 --> 00:08:11,240
+It's in the back end, I don't think it will be shared, but it will be really similar to what it has in the account, right?
+
+65
+00:08:11,240 --> 00:08:20,120
+yeah yeah yeah yeah I think it just that's a good point so I think we can see the reference
+
+66
+00:08:20,120 --> 00:08:30,680
+yeah yeah yeah and also we maybe maybe you can show something here
+
+67
+00:08:30,680 --> 00:08:34,680
+that you ask some questions.
+
+68
+00:08:34,680 --> 00:08:38,680
+For example, you would like to introduce
+
+69
+00:08:38,680 --> 00:08:42,680
+the data querying techniques
+
+70
+00:08:42,680 --> 00:08:46,680
+for NoSQL
+
+71
+00:08:46,680 --> 00:08:50,680
+database.
+
+72
+00:08:50,680 --> 00:08:54,680
+NoSQL.
+
+73
+00:08:54,680 --> 00:08:56,680
+Let me try.
+
+74
+00:08:56,680 --> 00:09:09,960
+OK, so introduce data querying techniques for, no?
+
+75
+00:09:09,960 --> 00:09:10,800
+That's easy.
+
+76
+00:09:26,680 --> 00:09:36,680
+As you can see, there are some references here.
+
+77
+00:09:36,680 --> 00:09:42,680
+Like this one.
+
+78
+00:09:42,680 --> 00:09:49,680
+Key value stores, document databases, wide-column stores, etc.
+
+79
+00:09:49,680 --> 00:09:55,680
+Then they will try to graph databases, etc.
+
+80
+00:09:55,680 --> 00:10:00,680
+And then if you have other questions you can also answer.
+
+81
+00:10:00,000 --> 00:10:19,000
+Ask them to get some points. So this is the course system. Do we allow them to build up their own course system? No.
+
+82
+00:10:19,000 --> 00:10:26,000
+I strongly recommend it.
+
+83
+00:10:26,000 --> 00:10:31,000
+It's not a student yet, but we could do that.
+
+84
+00:10:31,000 --> 00:10:39,000
+Okay, if you want to test that function, because we did not test that part yet.
+
+85
+00:10:39,000 --> 00:10:52,000
+If you are interested in your Google project, he can help you to build up for your own group use.
+
+86
+00:10:52,000 --> 00:11:03,000
+Later on, we will send you an announcement regarding how to use this and the contact person page.
+
+87
+00:11:03,000 --> 00:11:07,000
+and how you would like to use that.
+
+88
+00:11:07,000 --> 00:11:11,000
+Okay, so thank you, Paige.
+
+89
+00:11:11,000 --> 00:11:19,000
+Okay, so that's the
+
+90
+00:11:19,000 --> 00:11:23,000
+team-based learning part.
+
+91
+00:11:23,000 --> 00:11:27,000
+Later on,
+
+92
+00:11:27,000 --> 00:11:31,000
+in the end, let's cover a little bit of the
+
+93
+00:11:31,000 --> 00:11:40,260
+group project and also the final exam arrangement. So as you can see, so this is
+
+94
+00:11:40,260 --> 00:11:47,260
+the assessment pattern. So we have continuous assessment for 60% and final
+
+95
+00:11:47,260 --> 00:11:56,920
+exam for 40%. So the reason why we have a slightly larger portion of this
+
+96
+00:11:56,920 --> 00:12:04,520
+continuous assessment because we would like to reduce the workload right so and so and also we
+
+97
+00:12:04,520 --> 00:12:12,920
+evaluate your continuous contribution to this class and so we have two individual homework assignments
+
+98
+00:12:12,920 --> 00:12:21,480
+is bearing 50 of the total score and you i guess you already submitted this homework assignment
+
+99
+00:12:21,480 --> 00:12:26,360
+individual homework assignments so generally this individual homework assignment will be
+
+100
+00:12:28,040 --> 00:12:34,760
+so i guess for most of you it will not be a problem so unless you did not submit it or you
+
+101
+00:12:34,760 --> 00:12:45,160
+submit something wrong exactly uh and for the group project presentation that's also another 30
+
+102
+00:12:45,160 --> 00:12:55,460
+30% and for this one I will introduce shortly and then we have the final exam 40% for this
+
+103
+00:12:55,460 --> 00:13:03,920
+final exam so I shortly introduce this a little bit so it will be a closed book exam so no
+
+104
+00:13:03,920 --> 00:13:11,220
+materials or electronics are allowed so this is good for you because you can in this AI
+
+105
+00:13:11,220 --> 00:13:20,720
+AI area so I think in this AI time so I think maybe it's important for you to just come down
+
+106
+00:13:20,720 --> 00:13:28,140
+and read the paper but based materials a little bit try to write down something instead of relying
+
+107
+00:13:28,140 --> 00:13:40,620
+on the AI for everything so then we use the close book exam and then the 10 13 time will be December
+
+108
+00:13:40,620 --> 00:13:52,860
+9 in the evening so you may check this time again to confirm that and also so
+
+109
+00:13:52,860 --> 00:13:59,580
+the scope of the exam will cover the lectures tutorials homework assignments
+
+110
+00:13:59,580 --> 00:14:05,780
+so let's focus will be put on memorization so just try to get the whole
+
+111
+00:14:05,780 --> 00:14:15,400
+outline of this lecture and put on the key focus. You can put on like understanding the
+
+112
+00:14:15,400 --> 00:14:21,820
+basic concepts and basic principles. When I ask you some concepts, you can explain it
+
+113
+00:14:21,820 --> 00:14:27,780
+in your own words. You don't need to memorize it. However, if I ask you something that you
+
+114
+00:14:27,780 --> 00:14:34,780
+absolutely don't understand what it is or it's the first time you see the words, that
+
+115
+00:14:34,780 --> 00:14:36,780
+That would be the problem, right?
+
+116
+00:14:36,780 --> 00:14:44,780
+As long as you know something about that, you can just try to expand, press your own
+
+117
+00:14:44,780 --> 00:14:45,780
+thing.
+
+118
+00:14:45,780 --> 00:14:59,780
+Because in this AI time, it does not want you to give the precise description of something.
+
+119
+00:15:00,000 --> 00:15:08,000
+As that was shown in the lecture notes. So you just show that in your own understanding that that's it.
+
+120
+00:15:08,000 --> 00:15:21,000
+And also some fundamental techniques, advantages, disadvantages of different techniques and also solutions for some specific real-world problems.
+
+121
+00:15:21,000 --> 00:15:27,500
+So, usually we will give you some real-world problem scenarios and then you can propose
+
+122
+00:15:27,500 --> 00:15:31,000
+solutions using your learned knowledge.
+
+123
+00:15:31,000 --> 00:15:35,760
+So, in total there will be five questions.
+
+124
+00:15:35,760 --> 00:15:43,120
+And so, usually half of the questions will be these kind of short questions or no-brainer
+
+125
+00:15:43,120 --> 00:15:44,120
+questions.
+
+126
+00:15:44,120 --> 00:15:53,840
+show when they ask you something like you know no SQL databases what are the
+
+127
+00:15:53,840 --> 00:16:00,880
+four types of no SQL databases and you can answer them and try to introduce
+
+128
+00:16:00,880 --> 00:16:06,620
+what these databases are suitable for different types of data that you can answer that
+
+129
+00:16:06,620 --> 00:16:08,620
+That's it. Bye.
+
+130
+00:16:08,620 --> 00:16:14,620
+And these are kind of short questions.
+
+131
+00:16:14,620 --> 00:16:19,620
+And also there will be another 50% of the practical uses.
+
+132
+00:16:19,620 --> 00:16:25,620
+For example, design something for real-world scenario question
+
+133
+00:16:25,620 --> 00:16:29,620
+and analyze something to do a little bit of the calculation,
+
+134
+00:16:29,620 --> 00:16:32,620
+to do a little bit of the programming.
+
+135
+00:16:32,620 --> 00:16:44,620
+So these are all based on the lecture notes, all the homework assignments and also the tutorials.
+
+136
+00:16:44,620 --> 00:16:48,620
+So that's the homework questions.
+
+137
+00:16:48,620 --> 00:16:53,620
+Then later on, we will have an office hour via Zoom.
+
+138
+00:16:53,620 --> 00:16:58,900
+So roughly one beep before the final exam.
+
+139
+00:16:58,900 --> 00:17:03,460
+That's the most important time for you to ask questions.
+
+140
+00:17:03,460 --> 00:17:11,080
+Right now it's not a good idea for you to ask questions because you did not try to review the course yet.
+
+141
+00:17:11,080 --> 00:17:18,820
+So then you actually just have some general nonsense questions right now.
+
+142
+00:17:18,820 --> 00:17:28,820
+So just maybe a few days before the exam, so then I think you may delve into the reviewing process.
+
+143
+00:17:28,820 --> 00:17:35,820
+Then you may have quite a lot of questions that you may go to this office hour to ask questions.
+
+144
+00:17:35,820 --> 00:17:43,820
+So that's the final exam related question. So any questions regarding the final exam?
+
+145
+00:17:43,820 --> 00:17:50,820
+So you are well prepared for this.
+
+146
+00:17:50,820 --> 00:18:00,220
+Then let's go to this group project presentation.
+
+147
+00:18:00,220 --> 00:18:10,200
+So for group project presentation, actually we have, it's in next week, next week, Tuesday.
+
+148
+00:18:10,200 --> 00:18:17,200
+And then the time slot has already been assigned to you.
+
+149
+00:18:17,200 --> 00:18:26,020
+So, we'll see that later.
+
+150
+00:18:26,020 --> 00:18:35,000
+So the lectures next week, tutorials next week, and also tutorials this week will be all allocated
+
+151
+00:18:35,000 --> 00:18:37,980
+to this group project presentation.
+
+152
+00:18:37,980 --> 00:18:44,780
+so there will be no lectures next week, no tutorials next week, no tutorials today.
+
+153
+00:18:47,500 --> 00:18:56,060
+And the location will be in the Libratoryum C or Libratoryum D, depending on which location,
+
+154
+00:18:56,060 --> 00:19:07,340
+which time slot you register for yourself. So when I see the register sheet, I think almost
+
+155
+00:19:07,340 --> 00:19:16,140
+all of the groups have been registered. So if you have not done so, maybe you need to hurry up to
+
+156
+00:19:16,140 --> 00:19:26,540
+reserve a time slot. And so the presentation will be 15 minutes for every group, including 10 minutes
+
+157
+00:19:26,540 --> 00:19:35,980
+presentation and also another five minutes Q&A. And be sure that all group members are being
+
+158
+00:19:35,980 --> 00:19:45,020
+present at the scene. So if you have really really special circumstances, so you can write an email
+
+159
+00:19:45,020 --> 00:19:59,340
+to ask for leave and also to let your team members on behalf of you to present in the presentation scene.
+
+160
+00:20:00,000 --> 00:20:17,760
+So just try trying to see that you don't have, you are agreeing with everything that your team member presents and also your team member can on behalf of you in this group project.
+
+161
+00:20:17,760 --> 00:20:25,440
+So then that's the group project presentation details.
+
+162
+00:20:25,440 --> 00:20:47,920
+And then for the evaluation of the group project, so it will be based on the overall work quality and quantity, novelty, innovation, organization, logic of the overall and the written presentations, your contribution to the group project, etc.
+
+163
+00:20:47,920 --> 00:20:56,920
+So for all of these perspectives, we will evaluate your performance in this group project.
+
+164
+00:20:56,920 --> 00:21:13,920
+And also it is important to see that, because right now we encourage you to use AI tools, ChatGPT, DeepSeek, whatever tools you have, you developed, etc.
+
+165
+00:21:13,920 --> 00:21:20,160
+we encourage you to use these kind of AI tools in your group project because that's the trend.
+
+166
+00:21:20,160 --> 00:21:28,720
+So it's it is absolutely no sense for us to you know to be in the obstacle to this trend. So we
+
+167
+00:21:28,720 --> 00:21:36,880
+encourage you to use AI tools. However, you need to claim clearly what kind of AI tools you are
+
+168
+00:21:36,880 --> 00:21:44,560
+using and how you use that for which part right so and trying to also show your own contribution
+
+169
+00:21:44,560 --> 00:21:52,160
+in addition to the ai so otherwise if you say okay we just feed the problem to the ai then they
+
+170
+00:21:52,160 --> 00:21:59,920
+generate all the codes they generate all the reports for us we did nothing but that's terrible
+
+171
+00:21:59,920 --> 00:22:06,400
+right so then just trying to claim which part of their own contribution which part is your
+
+172
+00:22:06,400 --> 00:22:13,520
+human beings contributions yeah so that's very important uh so that's the something you may need
+
+173
+00:22:13,520 --> 00:22:22,240
+to pay attention to and also uh regarding the final submissions uh you need to submit the
+
+174
+00:22:22,240 --> 00:22:31,280
+card slides as well as the final report so for the car slides you also need uh need to
+
+175
+00:22:31,280 --> 00:22:37,680
+submit a percentage of contribution page so then i will show that to you later
+
+176
+00:22:38,880 --> 00:22:48,640
+and for the final report so it might contain up to six pages of main content so uh and uh if you
+
+177
+00:22:48,640 --> 00:22:57,040
+have multiple other things to solve you can use appendices or references and unlimited number of
+
+178
+00:22:57,040 --> 00:23:04,240
+pages you can use 100 pages or whatever you want there all your results your codes or whatever
+
+179
+00:23:05,680 --> 00:23:14,320
+and however your main content need to be six pages so uh and also you need to uh
+
+180
+00:23:15,840 --> 00:23:24,720
+have the uh also there's a timeline a deadline for you so for the presentation slides that's the
+
+181
+00:23:24,720 --> 00:23:34,720
+presentation day, November 24th, by the end of the day. And the final report that will be November 30th.
+
+182
+00:23:34,720 --> 00:23:40,720
+Let me see, what's November 30th?
+
+183
+00:23:40,720 --> 00:23:47,720
+So, just November 30th.
+
+184
+00:23:47,720 --> 00:23:56,720
+November 30th is the end of November, actually.
+
+185
+00:23:56,720 --> 00:24:00,720
+So, the next Monday.
+
+186
+00:24:00,720 --> 00:24:05,720
+So, you will roughly have another one week to publish your report
+
+187
+00:24:05,720 --> 00:24:14,540
+resolve the questions raised by the final presentation etc so then so then
+
+188
+00:24:14,540 --> 00:24:26,540
+that's the project so I will show you a little bit of that or project so so here
+
+189
+00:24:26,540 --> 00:24:38,120
+for this is the group project slide you need to submit your presentation slides before
+
+190
+00:24:38,120 --> 00:24:50,000
+November 24th so this is the time and also in the meantime you need to submit this percentage of
+
+191
+00:24:50,000 --> 00:24:57,920
+contribution inside your group. So you need to the group member, your project title, and your group
+
+192
+00:24:57,920 --> 00:24:59,920
+members name, university.
+
+193
+00:25:00,000 --> 00:25:13,000
+ID description of the contribution of each of your group member and also the percentage of contribution and also you need to sign for your group members.
+
+194
+00:25:13,000 --> 00:25:29,000
+So you need to sign. So then that's a way to, because previous year, so some groups came to me to say, okay, so there are some free riders of the group members, etc.
+
+195
+00:25:29,000 --> 00:25:33,000
+This is a kind of way to prevent rewriting.
+
+196
+00:25:33,000 --> 00:25:41,000
+Then you may need to reach an agreement on this percentage of contributions.
+
+197
+00:25:41,000 --> 00:25:47,000
+This is trying to protect yourself.
+
+198
+00:25:47,000 --> 00:25:55,000
+You also need to turn this together with the presentation slides.
+
+199
+00:25:55,000 --> 00:25:58,400
+So for this one.
+
+200
+00:25:58,400 --> 00:26:12,560
+And also for the group project, you may need to submit on November 30th together with the
+
+201
+00:26:12,560 --> 00:26:19,360
+project slide as well as the percentage of contribution form.
+
+202
+00:26:19,360 --> 00:26:28,960
+Okay, so that's something related to the, let me see the presentation.
+
+203
+00:26:28,960 --> 00:26:33,360
+So this is the time sheet for you.
+
+204
+00:26:33,360 --> 00:26:44,360
+Okay, so I think you kind of have, all of you have registered.
+
+205
+00:26:44,360 --> 00:26:51,360
+So you did not choose the first half hour.
+
+206
+00:26:51,360 --> 00:26:54,360
+That's interesting.
+
+207
+00:26:54,360 --> 00:27:01,360
+Then you just follow the group ordering.
+
+208
+00:27:01,360 --> 00:27:06,360
+If you have any questions regarding the time slots, etc.,
+
+209
+00:27:06,360 --> 00:27:13,360
+you can send an email to me or the TA that will try to solve your issues.
+
+210
+00:27:13,360 --> 00:27:25,440
+uh and also uh for the laboratorium c and d do you know where it is no so it's in the library
+
+211
+00:27:27,760 --> 00:27:34,880
+so it's in the library so it's something like this so you will this of the group will sit
+
+212
+00:27:34,880 --> 00:27:42,920
+around the table and then some some students can present etc and so this is
+
+213
+00:27:42,920 --> 00:27:53,640
+the location of the laboratory and see so it's in the second floor and I think
+
+214
+00:27:53,640 --> 00:28:03,680
+so in the second floor or third floor I can I don't know exactly so because it's
+
+215
+00:28:03,680 --> 00:28:10,760
+a little bit here oh it's the the the third floor the third floor just so you
+
+216
+00:28:10,760 --> 00:28:19,440
+go to the library that I think this is the entrance right and the entrance then
+
+217
+00:28:19,440 --> 00:28:27,440
+all the entrance you go that around here this is a little bit like the help desk
+
+218
+00:28:27,440 --> 00:28:36,500
+this is the library library library or in C and this should be the library
+
+219
+00:28:36,500 --> 00:28:47,840
+or empty but there are so this is the library or empty so this area just go
+
+220
+00:28:47,840 --> 00:28:58,800
+inside and you will see that. And this is the staircase to the second floor. You go to the
+
+221
+00:28:58,800 --> 00:29:06,800
+library then you go straight forward then you will go to this library. It's just inside the library.
+
+222
+00:29:07,440 --> 00:29:13,760
+If you cannot find the location you may ask the librarian etc.
+
+223
+00:29:13,760 --> 00:29:23,000
+Then this is the group project presentation.
+
+224
+00:29:23,000 --> 00:29:26,000
+Any questions so far?
+
+225
+00:29:26,000 --> 00:29:33,000
+You mean the office hours?
+
+226
+00:29:33,000 --> 00:29:35,140
+Oh, group project presentation.
+
+227
+00:29:35,140 --> 00:29:39,080
+So there will be three TAs for each session.
+
+228
+00:29:39,080 --> 00:29:47,320
+So they will ask questions and also our students who participated in the group project presentation.
+
+229
+00:29:47,320 --> 00:29:56,200
+So you can randomly or you can, as you like, so you can optionally go to any of the presentation
+
+230
+00:29:56,200 --> 00:29:57,840
+scene as well.
+
+231
+00:29:57,840 --> 00:29:59,960
+So just be sure that...
+
+232
+00:30:00,000 --> 00:30:14,200
+At your own scene. You need to be presented at the scene. At your own time slot. And for other students' presentation, you can be there or you can leave, depending on your history. Yeah.
+
+233
+00:30:16,000 --> 00:30:27,200
+You can be there listening to others' talks and also ask questions, etc. So it's just like a public speech and public talk. Yeah.
+
+234
+00:30:30,000 --> 00:30:37,000
+Okay, so any more questions?
+
+235
+00:30:37,000 --> 00:30:42,000
+No more questions?
+
+236
+00:30:42,000 --> 00:30:43,000
+Okay.
+
+237
+00:30:43,000 --> 00:30:48,000
+Can you first use our own laptop?
+
+238
+00:30:48,000 --> 00:30:51,000
+You mean the presentation?
+
+239
+00:30:51,000 --> 00:30:53,000
+Yes, can you use our laptop?
+
+240
+00:30:53,000 --> 00:30:54,000
+Yeah, yeah, yeah.
+
+241
+00:30:54,000 --> 00:30:56,000
+You can use your own laptop.
+
+242
+00:30:56,000 --> 00:31:03,000
+I think there will also be computers in the classroom.
+
+243
+00:31:03,000 --> 00:31:10,000
+You can also bring new data to the system.
+
+244
+00:31:10,000 --> 00:31:15,000
+Yeah.
+
+245
+00:31:15,000 --> 00:31:24,000
+Okay.
+
+246
+00:31:24,000 --> 00:31:36,000
+So for the presentation slide and also the final report, there's one group member to submit on behalf of your group.
+
+247
+00:31:36,000 --> 00:31:40,000
+That will be one. Other group members you need to submit.
+
+248
+00:31:40,000 --> 00:31:52,000
+And also for the group project presentation, you can have each of you to present or one
+
+249
+00:31:52,000 --> 00:31:54,000
+or many of you to present.
+
+250
+00:31:54,000 --> 00:31:56,000
+That depends on your team.
+
+251
+00:31:56,000 --> 00:32:03,000
+So if you have maybe one or two students to represent your team to present and others
+
+252
+00:32:03,000 --> 00:32:07,000
+will be there and answer the questions.
+
+253
+00:32:07,000 --> 00:32:09,000
+That will be fine.
+
+254
+00:32:09,000 --> 00:32:13,000
+You can have all your team members to present.
+
+255
+00:32:13,000 --> 00:32:15,000
+That will also be fine.
+
+256
+00:32:15,000 --> 00:32:17,000
+Depending on your team.
+
+257
+00:32:19,000 --> 00:32:21,000
+Okay, any more questions?
+
+258
+00:32:25,000 --> 00:32:26,000
+No?
+
+259
+00:32:26,000 --> 00:32:29,000
+Okay, so if there are no more questions,
+
+260
+00:32:29,000 --> 00:32:34,000
+then, okay, so I think there will be
+
+261
+00:32:34,000 --> 00:32:43,280
+only like 15 minutes left and I will be here to answer if you have any more
+
+262
+00:32:43,280 --> 00:32:49,640
+questions you can come to me to for individual questions etc so then we'll
+
+263
+00:32:49,640 --> 00:32:55,765
+just stop here and okay so thank you everybody for
