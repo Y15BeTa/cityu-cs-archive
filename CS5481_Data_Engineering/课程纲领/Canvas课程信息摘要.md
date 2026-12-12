@@ -3,7 +3,7 @@
 > 抓取日期：2026-11-17。来源：Canvas API（course id 70584，`202609CS5481`）＋课程页面＋官方大纲文件。
 > Canvas 课程对象的 `syllabus_body` 本次为空；本文件不是照抄空壳页，而是把 Canvas 上实际存在的作业、页面与官方大纲整理成文。
 
-评分与政策来自教师 `CS5481_2026Fall.pdf`（Canvas 文件），并经本学期官方课件 [`L1_Introduction.pdf`](../lecture/L1_Introduction.pdf) 第 7 页 "Assessment" 佐证（60% continuous + 40% final，构成与 syllabus 一致）；作业截止来自 Canvas 作业组。
+评分与政策来自教师 `CS5481_2026Fall.pdf`（Canvas 文件），并经本学期官方课件 [`L1_Introduction.pdf`](../Lecture/L1_Introduction.pdf) 第 7 页 "Assessment" 佐证（60% continuous + 40% final，构成与 syllabus 一致）；作业截止来自 Canvas 作业组。
 
 ## 基本信息
 
