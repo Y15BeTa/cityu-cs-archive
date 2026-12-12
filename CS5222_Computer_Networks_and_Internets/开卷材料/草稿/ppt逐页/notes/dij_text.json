@@ -1,0 +1,58 @@
+[
+ {
+  "n": 1,
+  "text": "Dijkstra’s algorithm",
+  "pics": 0,
+  "tables": 0,
+  "chars": 20,
+  "visual": false
+ },
+ {
+  "n": 2,
+  "text": "Network Layer\n5-2\nDijsktra’s Algorithm\n1  Initialization: \n2    N' = {u} \n3    for all nodes v \n4      if v adjacent to u \n5          then D(v) = c(u,v) \n6      else D(v) = ∞ \n7 \n8   Loop \n9     find w not in N' such that D(w) is a minimum \n10    add w to N' \n11    update D(v) for all v adjacent to w and not in N' : \n12       D(v) = min( D(v), D(w) + c(w,v) ) \n13    /* new cost to v is either old cost to v or known \n14     shortest path cost to w plus cost from w to v */ \n15  until all nodes in N'",
+  "pics": 1,
+  "tables": 0,
+  "chars": 502,
+  "visual": false
+ },
+ {
+  "n": 3,
+  "text": "Network Layer\n5-3\nDijsktra’s Algorithm\n1  Initialization: \n2    N' = {u} \n3    for all nodes v \n4      if v adjacent to u \n5          then D(v) = c(u,v) \n6      else D(v) = ∞ \n7 \n8   Loop \n9     find n* not in N' such that D(n*) is a minimum \n10    add n* to N' \n11    update D(v) for all v adjacent to n* and not in N' : \n12       D(v) = min( D(v), D(n*) + c(n*,v) ) \n13    /* new cost to v is either old cost to v or known \n14     shortest path cost to n* plus cost from n* to v */ \n15  until all nodes in N'",
+  "pics": 1,
+  "tables": 0,
+  "chars": 510,
+  "visual": false
+ },
+ {
+  "n": 4,
+  "text": "",
+  "pics": 2,
+  "tables": 0,
+  "chars": 0,
+  "visual": true
+ },
+ {
+  "n": 5,
+  "text": "u\n2,\n5,\n1,\n∞\n∞\nu\nu\nu",
+  "pics": 2,
+  "tables": 0,
+  "chars": 20,
+  "visual": true
+ },
+ {
+  "n": 6,
+  "text": "u\n2, u\n5, u\n1, u\n∞\n∞\nu, x\nn*=x\nD(n*)=1\n∞\nmin{2,1+2}\n=2\n, x\nmin{5,1+3}\n=4\n, x\n, u\n1+1\n=2",
+  "pics": 2,
+  "tables": 0,
+  "chars": 87,
+  "visual": true
+ },
+ {
+  "n": 7,
+  "text": "u\n2, u\n5, u\n1, u\n∞\n∞\nu,x\nn*=y\n∞\nmin{2,1+2}\n=2\n, x\nmin{5,1+3}\n=4\n, x\n, u\n1+1\n=2\nu,x,y",
+  "pics": 2,
+  "tables": 0,
+  "chars": 84,
+  "visual": true
+ }
+]

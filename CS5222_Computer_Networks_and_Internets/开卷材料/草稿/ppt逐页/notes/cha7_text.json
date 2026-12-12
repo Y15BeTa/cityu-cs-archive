@@ -1,0 +1,394 @@
+[
+ {
+  "n": 1,
+  "text": "Computer Networking: A Top Down Approach\nA note on the use of these Powerpoint slides:\nWe’re making these slides freely available to all (faculty, students, readers). They’re in PowerPoint form so you see the animations; and can add, modify, and delete slides  (including this one) and slide content to suit your needs. They obviously represent a lot of work on our part. In return for use, we only ask the following:\nIf you use these slides (e.g., in a class) that you mention their source (after all, we’d like people to use our book!)\nIf you post any slides on a www site, that you note that they are adapted from (or perhaps identical to) our slides, and note our copyright of this material.\nThanks and enjoy!  JFK/KWR\n     All material copyright 1996-2016\n     J.F Kurose and K.W. Ross, All Rights Reserved\n7th Edition, Global Edition \u000bJim Kurose, Keith Ross\u000bPearson\u000bApril 2016\nChapter 7\u000bWireless and\nMobile Networks\n7-1\nWireless and Mobile Networks\nModified by Man Hon Cheung",
+  "pics": 3,
+  "tables": 0,
+  "chars": 981,
+  "visual": false
+ },
+ {
+  "n": 2,
+  "text": "Ch. 7: Wireless and Mobile Networks\nBackground: \n# wireless (mobile) phone subscribers now exceeds # wired phone subscribers (5-to-1)!\n# wireless Internet-connected devices equals # wireline Internet-connected devices\nlaptops, Internet-enabled phones promise anytime untethered Internet access\ntwo important (but different) challenges\nwireless: communication over wireless link\nmobility: handling the mobile user who changes point of attachment to network\n7-2\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 488,
+  "visual": false
+ },
+ {
+  "n": 3,
+  "text": "Chapter 7 outline\n7.1 Introduction \nWireless\n7.2 Wireless links, characteristics\nCDMA\n6.73 IEEE 802.11 wireless LANs (“Wi-Fi”)\n67.4 Cellular Internet Access\narchitecture\nstandards (e.g., 3G, LTE)\nMobility\n7.5 Principles: addressing and routing to mobile users\n7.6 Mobile IP\n7.7 Handling mobility in cellular networks\n7.8 Mobility and higher-layer protocols\n7-3\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 389,
+  "visual": false
+ },
+ {
+  "n": 4,
+  "text": "Elements of a wireless network\n7-4\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 63,
+  "visual": true
+ },
+ {
+  "n": 5,
+  "text": "wireless hosts\nlaptop, smartphone\nrun applications\nmay be stationary (non-mobile) or mobile\nwireless does not always mean mobility\nElements of a wireless network\n7-5\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 194,
+  "visual": true
+ },
+ {
+  "n": 6,
+  "text": "wireless link\ntypically used to connect mobile(s) to base station\nalso used as backbone link \nmultiple access protocol coordinates link access \nvarious data rates, transmission distance\nElements of a wireless network\n7-6\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 249,
+  "visual": false
+ },
+ {
+  "n": 7,
+  "text": "Characteristics of selected wireless links\nIndoor\n10-30m\nOutdoor\n50-200m\nMid-range\noutdoor\n200m – 4 Km\nLong-range\noutdoor\n5Km – 20 Km\n.056\n.384\n1\n4\n5-11\n54\n2G: IS-95, CDMA, GSM\n2.5G: UMTS/WCDMA, CDMA2000\n802.15\n802.11b\n802.11a,g\n3G: UMTS/WCDMA-HSPDA, CDMA2000-1xEVDO\n4G: LTWE WIMAX\n802.11a,g point-to-point\n450\n802.11n\nData rate (Mbps)\n7-7\nWireless and Mobile Networks\n1300\n802.11 ac",
+  "pics": 1,
+  "tables": 0,
+  "chars": 383,
+  "visual": false
+ },
+ {
+  "n": 8,
+  "text": "base station\ne.g., cell towers in cellular networks and access points in 802.11 wireless LANs\ntypically connected to wired network\nrelay - responsible for sending packets between wired network and wireless host(s) in its “area”\nElements of a wireless network\n7-8\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 291,
+  "visual": false
+ },
+ {
+  "n": 9,
+  "text": "Elements of a wireless network\n7-9\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 63,
+  "visual": true
+ },
+ {
+  "n": 10,
+  "text": "ad hoc mode\nno base stations\nnodes can only transmit to other nodes within link coverage\nnodes organize themselves into a network: route among themselves\nElements of a wireless network\n7-10\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 218,
+  "visual": true
+ },
+ {
+  "n": 11,
+  "text": "Wireless network taxonomy\nsingle hop\nmultiple hops\ninfrastructure\n(e.g., APs)\nno\ninfrastructure\nhost connects to \nbase station (WiFi,\nWiMAX, cellular) \nwhich connects to \nlarger Internet\nno base station, no\nconnection to larger \nInternet (Bluetooth, \nad hoc nets)\nhost may have to\nrelay through several\nwireless nodes to \nconnect to larger \nInternet: wireless sensor network\nno base station, no\nconnection to larger \nInternet. May have to\nrelay to reach other \na given wireless node\nMANET,  VANET\n7-11\nWireless and Mobile Networks\nmobile ad hoc networks (MANET)\nvehicular ad hoc network (VANET)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 594,
+  "visual": false
+ },
+ {
+  "n": 12,
+  "text": "Chapter 7 outline\n7.1 Introduction \nWireless\n7.2 Wireless links, characteristics\nCDMA\n7.3 IEEE 802.11 wireless LANs (“Wi-Fi”)\n7.4 Cellular Internet Access\narchitecture\nstandards (e.g., 3G, LTE)\nMobility\n7.5 Principles: addressing and routing to mobile users\n7.6 Mobile IP\n7.7 Handling mobility in cellular networks\n7.8 Mobility and higher-layer protocols\n7-12\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 388,
+  "visual": false
+ },
+ {
+  "n": 13,
+  "text": "Wireless Link Characteristics\nimportant differences from wired link:\ndecreased signal strength: radio signal attenuates as it propagates through matter (path loss)\ninterference from other sources: standardized wireless network frequencies (e.g., 2.4 GHz) shared by other devices (e.g., phone); devices (motors) interfere as well\nmultipath propagation: radio signal reflects off objects ground, arriving ad destination at slightly different times\n…. make communication across (even a point to point) wireless link much more “difficult”\n7-13\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 568,
+  "visual": false
+ },
+ {
+  "n": 14,
+  "text": "Wireless network characteristics\nMultiple wireless senders and receivers create additional problems (beyond multiple access):\nA\nB\nC\nHidden terminal problem\nB, A hear each other\nB, C hear each other\nA, C can not hear each other => A, C unaware of their interference at B\nA\nB\nC\nA’s signal\nstrength\nspace\nC’s signal\nstrength\nSignal attenuation:\nB, A hear each other\nB, C hear each other\nA, C can not hear each other interfering at B\n7-14\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 463,
+  "visual": false
+ },
+ {
+  "n": 15,
+  "text": "Chapter 7 outline\n7.1 Introduction \nWireless\n7.2 Wireless links, characteristics\nCDMA\n7.3 IEEE 802.11 wireless LANs (“Wi-Fi”)\n7.4 Cellular Internet Access\narchitecture\nstandards (e.g., 3G, LTE)\nMobility\n7.5 Principles: addressing and routing to mobile users\n7.6 Mobile IP\n7.7 Handling mobility in cellular networks\n7.8 Mobility and higher-layer protocols\n7-15\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 388,
+  "visual": false
+ },
+ {
+  "n": 16,
+  "text": "IEEE 802.11 Wireless LAN\nSource: https://en.wikipedia.org/wiki/IEEE_802.11\n7-16\nWireless and Mobile Networks",
+  "pics": 2,
+  "tables": 0,
+  "chars": 108,
+  "visual": true
+ },
+ {
+  "n": 17,
+  "text": "802.11 LAN architecture\nBasic Service Set (BSS) (aka “cell”) in infrastructure mode contains:\nwireless hosts\naccess point (AP): base station\nBSS 1\nBSS 2\nhub, switch\nor router\n7-17\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 208,
+  "visual": true
+ },
+ {
+  "n": 18,
+  "text": "802.11: Channels\nSpectrum is divided into multiple channels at different frequencies\nAP admin chooses frequency for AP\ninterference possible: channel can be same as that chosen by neighboring AP!\n7-18\nWireless and Mobile Networks",
+  "pics": 2,
+  "tables": 0,
+  "chars": 229,
+  "visual": false
+ },
+ {
+  "n": 19,
+  "text": "802.11: Association\nWiFi jungle: Physical location where a wireless station receives a sufficiently strong signal from two or more APs.\nQs:\nHow does your wireless device know which APs are available in the jungle?\nHow does your wireless device associate with a particular AP?\n7-19\nWireless and Mobile Networks",
+  "pics": 2,
+  "tables": 0,
+  "chars": 309,
+  "visual": false
+ },
+ {
+  "n": 20,
+  "text": "802.11: Association\n802.11 standard requires that an AP periodically send beacon frames, each of which includes the AP’s service set identifier (SSID) and MAC address.\nhost must associate with an AP\nscans channels, listening for beacon frames\nselects AP to associate with\nwireless device sends an association request frame to the AP\nthe AP responds with an association response frame\nmay perform authentication [Chapter 8]\nsend a DHCP discovery message into the subnet via the AP in order to obtain an IP address on the subnet.\n7-20\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 561,
+  "visual": false
+ },
+ {
+  "n": 21,
+  "text": "802.11: passive/active scanning\nAP 2\nAP 1\nH1\nBBS 2\nBBS 1\npassive scanning: \nbeacon frames sent from APs\nAssociation Request frame sent: H1 to selected AP \nAssociation Response frame sent: selected AP to H1\nAP 2\nAP 1\nH1\nBBS 2\nBBS 1\nactive scanning: \nProbe Request frame broadcast from H1\nProbe Response frames sent from APs\nAssociation Request frame sent: H1 to selected AP \nAssociation Response frame sent: selected AP to H1\n7-21\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 458,
+  "visual": false
+ },
+ {
+  "n": 22,
+  "text": "IEEE 802.11 MAC Protocol: CSMA/CA\nCSMA - sense before transmitting and refrain from transmitting when the channel is sensed busy\ndon’t collide with ongoing transmission by other node\nNo collision detection!\ndifficult to receive (sense collisions) when transmitting due to weak received signals (fading)\ncan’t sense all collisions in any case: hidden terminal, fading\ngoal: avoid collisions: CSMA/C(ollision)A(voidance)\nspace\n7-22\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 458,
+  "visual": false
+ },
+ {
+  "n": 23,
+  "text": "CSMA/CA\n802.11 sender\n1 if sense channel idle for Distributed Inter-frame Space (DIFS) then \ntransmit entire frame (no CD)\n2 if sense channel busy then \nstart random backoff time\ntimer counts down while channel idle\ntransmit entire frame when timer expires \n3 \nIf ACK & has another frame to send, repeat above\nif no ACK, increase random backoff interval, reenter backoff phase in step 2\n802.11 receiver\nif frame received OK\n   return ACK after Short Inter-frame Spacing (SIFS) (ACK needed due to hidden terminal problem)\nsender\nreceiver\n7-23\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 570,
+  "visual": false
+ },
+ {
+  "n": 24,
+  "text": "Avoiding collisions (more)\nidea:  allow sender to “reserve” channel rather than random access of data frames \n=> avoid collisions of long data frames\n1) sender first transmits short request-to-send (RTS) control frame to BS using CSMA\nRTSs may still collide with each other (but they’re short)\n2) BS broadcasts short clear-to-send (CTS) control frame in response to RTS\n3) CTS heard by all nodes\nsender transmits data frame\nother stations defer transmissions\navoid data frame collisions completely \nusing small reservation packets!\n7-24\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 565,
+  "visual": false
+ },
+ {
+  "n": 25,
+  "text": "Collision Avoidance: RTS-CTS exchange\nAP\nA\nB\ntime\n7-25\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 83,
+  "visual": true
+ },
+ {
+  "n": 26,
+  "text": "Chapter 7 outline\n7.1 Introduction \nWireless\n7.2 Wireless links, characteristics\nCDMA\n7.3 IEEE 802.11 wireless LANs (“Wi-Fi”)\n7.4 Cellular Internet access\narchitecture\nstandards (e.g., 3G, LTE)\nMobility\n7.5 Principles: addressing and routing to mobile users\n7.6 Mobile IP\n7.7 Handling mobility in cellular networks\n7.8 Mobility and higher-layer protocols\n7-26\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 388,
+  "visual": false
+ },
+ {
+  "n": 27,
+  "text": "Public telephone\nnetwork\nComponents of cellular network architecture\n7-27\nWireless and Mobile Networks",
+  "pics": 7,
+  "tables": 0,
+  "chars": 102,
+  "visual": true
+ },
+ {
+  "n": 28,
+  "text": "Cellular networks: the first hop\nTwo techniques for sharing mobile-to-BS radio spectrum:\ncombined FDMA/TDMA:\ndivide spectrum in frequency channels\ndivide each channel into time slots\nCDMA: code division multiple access\n7-28\nWireless and Mobile Networks",
+  "pics": 3,
+  "tables": 0,
+  "chars": 252,
+  "visual": false
+ },
+ {
+  "n": 29,
+  "text": "BSC\nBTS\nBase transceiver station (BTS)\nBase station controller (BSC)\nMobile Switching Center (MSC)\nMobile subscribers\nBase station system (BSS)\nLegend\n2G (voice) network architecture\nMSC\nPublic \ntelephone\nnetwork\nGateway\nMSC\nG\n7-29\nWireless and Mobile Networks",
+  "pics": 4,
+  "tables": 0,
+  "chars": 260,
+  "visual": false
+ },
+ {
+  "n": 30,
+  "text": "3G (voice+data) network architecture\nradio\nnetwork \ncontroller\nMSC\nSGSN\nPublic \ntelephone\nnetwork\nGateway\nMSC\nG\nServing GPRS Support Node (SGSN)\nGateway GPRS Support Node (GGSN)\nPublic \nInternet\nGGSN\nG\nKey insight: new cellular data\nnetwork operates in parallel \n(except at edge) with existing \ncellular voice network\n voice network unchanged in core\n data network operates in parallel\n7-30\nWireless and Mobile Networks",
+  "pics": 3,
+  "tables": 0,
+  "chars": 419,
+  "visual": false
+ },
+ {
+  "n": 31,
+  "text": "radio\nnetwork \ncontroller\nMSC\nSGSN\nPublic \ntelephone\nnetwork\nGateway\nMSC\nG\nPublic \nInternet\nG\n3G versus 4G LTE network architecture\nGGSN\nPublic \nInternet\nP-GW\nG\nS-GW\nG\n3G\n4G-LTE\n7-31\nWireless and Mobile Networks",
+  "pics": 5,
+  "tables": 0,
+  "chars": 211,
+  "visual": true
+ },
+ {
+  "n": 32,
+  "text": "4G: differences from 3G\nall-IP core: IP packets tunneled (through core IP network) from base station to gateway\n=> no separation between voice and data\nPublic \nInternet\nP-GW\nG\nS-GW\nG\nUE\n(user element)\neNodeB\n(base station)\nPacket data \nnetwork\n Gateway\n (P-GW)\nServing \nGateway\n (S-GW)\ndata\n7-32\nWireless and Mobile Networks",
+  "pics": 3,
+  "tables": 0,
+  "chars": 324,
+  "visual": false
+ },
+ {
+  "n": 33,
+  "text": "Chapter 7 outline\n7.1 Introduction \nWireless\n7.2 Wireless links, characteristics\nCDMA\n7.3 IEEE 802.11 wireless LANs (“Wi-Fi”)\n7.4 Cellular Internet Access\narchitecture\nstandards (e.g., 3G, LTE)\nMobility\n7.5 Principles: addressing and routing to mobile users\n7.6 Mobile IP\n7.7 Handling mobility in cellular networks\n7.8 Mobility and higher-layer protocols\n7-33\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 388,
+  "visual": false
+ },
+ {
+  "n": 34,
+  "text": "What is mobility?\nspectrum of mobility, from the network perspective:\nmobile wireless user, \nusing same access \npoint\nmobile user, passing through multiple access points while maintaining ongoing connections (like cell phone)\nmobile user, connecting/ disconnecting from network using DHCP.\n7-34\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 323,
+  "visual": false
+ },
+ {
+  "n": 35,
+  "text": "Mobility: vocabulary\nhome network: permanent “home” of mobile\n(e.g., 128.119.40/24)\npermanent address: address in home network, can always be used to reach mobile\ne.g., 128.119.40.186\nhome agent: entity that will perform mobility functions on behalf of mobile, when mobile is remote\n7-35\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 316,
+  "visual": false
+ },
+ {
+  "n": 36,
+  "text": "Mobility: more vocabulary\nwide area network\ncare-of-address: address  in visited network.\n(e.g., 79,129.13.2)\nforeign (or visited) network: network in which mobile currently resides (e.g., 79.129.13/24)\npermanent address: remains constant (e.g., 128.119.40.186)\nforeign agent: entity in visited network that performs mobility functions on behalf of mobile.\ncorrespondent: wants to communicate with mobile\n7-36\nWireless and Mobile Networks",
+  "pics": 4,
+  "tables": 0,
+  "chars": 438,
+  "visual": false
+ },
+ {
+  "n": 37,
+  "text": "Mobility management\nWhen a mobile node is resident in a foreign network, all traffic addressed to the node’s permanent address now needs to be routed to the foreign network. \nHow can this be done?\n7-37\nWireless and Mobile Networks",
+  "pics": 2,
+  "tables": 0,
+  "chars": 230,
+  "visual": false
+ },
+ {
+  "n": 38,
+  "text": "Mobility: Approach 1\nlet routing handle it: routers advertise permanent address of mobile-nodes-in-residence via usual routing table exchange.\nrouting tables indicate where each mobile located\nno changes to end-systems\nDrawback: Not scalable!\nRouters have to maintain forwarding table entries for potentially millions of mobile nodes, and update these entries as nodes move.\n7-38\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 408,
+  "visual": false
+ },
+ {
+  "n": 39,
+  "text": "Mobility: Approach 2\nlet end-systems handle it: \nindirect routing: communication from correspondent to mobile goes through home agent, then forwarded to mobile\ndirect routing: correspondent gets care-of address of mobile, sends directly to mobile\n7-39\nWireless and Mobile Networks",
+  "pics": 2,
+  "tables": 0,
+  "chars": 280,
+  "visual": false
+ },
+ {
+  "n": 40,
+  "text": "wide area network\nMobility: registration\nEnd results:\nforeign agent knows about mobile\nhome agent knows location of mobile\nhome network\nvisited network\n7-40\nWireless and Mobile Networks",
+  "pics": 3,
+  "tables": 0,
+  "chars": 185,
+  "visual": true
+ },
+ {
+  "n": 41,
+  "text": "Mobility via indirect routing\nwide area network\nhome\nnetwork\nvisited\nnetwork\n7-41\nWireless and Mobile Networks",
+  "pics": 4,
+  "tables": 0,
+  "chars": 110,
+  "visual": true
+ },
+ {
+  "n": 42,
+  "text": "Indirect Routing: comments\nmobile uses two addresses:\npermanent address: used by correspondent (hence mobile location is transparent to correspondent)\ncare-of-address: used by home agent to forward datagrams to mobile\nforeign agent functions may be done by mobile itself\ntriangle routing: correspondent-home-network-mobile\ninefficient when \ncorrespondent & mobile \nare in same network\n7-42\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 418,
+  "visual": false
+ },
+ {
+  "n": 43,
+  "text": "Indirect routing: moving between networks\nsuppose mobile user moves to another network\nregisters with new foreign agent\nnew foreign agent registers with home agent\nhome agent update care-of-address for mobile\npackets continue to be forwarded to mobile (but with new care-of-address)\nmobility, changing foreign networks transparent: on going connections can be maintained!\n7-43\nWireless and Mobile Networks",
+  "pics": 2,
+  "tables": 0,
+  "chars": 405,
+  "visual": false
+ },
+ {
+  "n": 44,
+  "text": "2\n3\n4\nMobility via direct routing\nhome\nnetwork\nvisited\nnetwork\ncorrespondent requests, receives foreign address of mobile\ncorrespondent forwards to foreign agent\n7-44\nWireless and Mobile Networks",
+  "pics": 4,
+  "tables": 0,
+  "chars": 195,
+  "visual": true
+ },
+ {
+  "n": 45,
+  "text": "Mobility via direct routing: comments\novercome triangle routing problem\nnon-transparent to correspondent: correspondent must get care-of-address from home agent\nwhat if mobile changes visited network?\n7-45\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 234,
+  "visual": false
+ },
+ {
+  "n": 46,
+  "text": "Accommodating mobility with direct routing\nanchor foreign agent (FA): FA in first visited network\ndata always routed first to anchor FA\nwhen mobile moves:\nMobile node registers with the new foreign agent \nNew FA provides the anchor FA with mobile’s new COA\nAnchor FA forward datagram to mobile using new COA\n7-46\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 341,
+  "visual": false
+ },
+ {
+  "n": 47,
+  "text": "Chapter 7 outline\n7.1 Introduction \nWireless\n7.2 Wireless links, characteristics\nCDMA\n7.3 IEEE 802.11 wireless LANs (“Wi-Fi”)\n7.4 Cellular Internet Access\narchitecture\nstandards (e.g., 3G, LTE)\nMobility\n7.5 Principles: addressing and routing to mobile users\n7.6 Mobile IP\n7.7 Handling mobility in cellular networks\n7.8 Mobility and higher-layer protocols\n7-47\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 388,
+  "visual": false
+ },
+ {
+  "n": 48,
+  "text": "Wireless, mobility: impact on higher layer protocols\nlogically, impact should be minimal …\nbest effort service model of network layer remains unchanged \nTCP and UDP can (and do) run over wireless\n… but performance-wise:\npacket loss/delay due to bit-errors (discarded packets, delays for link-layer retransmissions), and handoff\nTCP interprets loss as congestion, will decrease congestion window un-necessarily\n7-48\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 443,
+  "visual": false
+ },
+ {
+  "n": 49,
+  "text": "Chapter 7 summary\nWireless\nwireless links:\ncapacity, distance\nchannel impairments\nCDMA\nIEEE 802.11 (“Wi-Fi”)\nCSMA/CA reflects wireless channel characteristics\ncellular access\narchitecture\nstandards (e.g., 3G, 4G LTE)\nMobility\nprinciples: addressing, routing to mobile users\nhome, visited networks\ndirect, indirect routing\ncare-of-addresses\ncase studies\nmobile IP\nmobility in GSM, LTE\nimpact on higher-layer protocols\n7-49\nWireless and Mobile Networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 450,
+  "visual": false
+ }
+]

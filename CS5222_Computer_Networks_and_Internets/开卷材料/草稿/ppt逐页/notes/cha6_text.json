@@ -1,0 +1,650 @@
+[
+ {
+  "n": 1,
+  "text": "Chapter 6\u000bLink Layer\nA note on the use of these ppt slides:\nWe’re making these slides freely available to all (faculty, students, readers). They’re in PowerPoint form so you see the animations; and can add, modify, and delete slides  (including this one) and slide content to suit your needs. They obviously represent a lot of work on our part. In return for use, we only ask the following:\nIf you use these slides (e.g., in a class) that you mention their source (after all, we’d like people to use our book!)\nIf you post any slides on a www site, that you note that they are adapted from (or perhaps identical to) our slides, and note our copyright of this material.\nThanks and enjoy!  JFK/KWR\n     All material copyright 1996-2012\n     J.F Kurose and K.W. Ross, All Rights Reserved\nLink Layer\n6-1\nModified by Man Hon Cheung",
+  "pics": 2,
+  "tables": 0,
+  "chars": 826,
+  "visual": false
+ },
+ {
+  "n": 2,
+  "text": "Link Layer\n6-2\nChapter 6: Link layer\nour goals: \nunderstand principles behind link layer services:\nerror detection, correction\nsharing a broadcast channel: multiple access\nlink layer addressing\nlocal area networks: Ethernet, VLANs\ninstantiation, implementation of various link layer technologies",
+  "pics": 1,
+  "tables": 0,
+  "chars": 295,
+  "visual": false
+ },
+ {
+  "n": 3,
+  "text": "Link Layer\n6-3\nLink layer, LANs: outline\n6.1 introduction, services\n6.2 error detection, correction \n6.3 multiple access protocols\n6.4 LANs\naddressing, ARP\nEthernet\nswitches\nVLANS\n6.5 link virtualization: MPLS\n6.6 data center networking\n6.7 a day in the life of a web request",
+  "pics": 1,
+  "tables": 0,
+  "chars": 275,
+  "visual": false
+ },
+ {
+  "n": 4,
+  "text": "Link Layer\n6-4\nLink layer: introduction\nterminology:\nhosts and routers: nodes\ncommunication channels that connect adjacent nodes along communication path: links\nwired links\nwireless links\nLANs\nlayer-2 packet: frame, encapsulates datagram\ndata-link layer has responsibility of \ntransferring datagram from one node \nto physically adjacent node over a link\nglobal ISP",
+  "pics": 12,
+  "tables": 0,
+  "chars": 364,
+  "visual": false
+ },
+ {
+  "n": 5,
+  "text": "Link Layer\n6-5\nLink layer: context\ndatagram transferred by different link protocols over different links:\ne.g., Ethernet on first link, frame relay on intermediate links, 802.11 on last link\neach link protocol provides different services\ne.g., may or may not provide rdt over link\ntransportation analogy:\ntrip from Princeton to Lausanne\nlimo: Princeton to JFK\nplane: JFK to Geneva\ntrain: Geneva to Lausanne\ntourist = datagram\ntravel agent = routing algorithm\ntrip segment = communication link\ntransportation mode = link layer protocol",
+  "pics": 1,
+  "tables": 0,
+  "chars": 534,
+  "visual": false
+ },
+ {
+  "n": 6,
+  "text": "Link Layer\n6-6\nLink layer services\nframing:\nencapsulate datagram into frame, adding header, trailer\nlink access: \nchannel access in shared medium\n“MAC” addresses used in frame headers to identify source, dest  \ndifferent from IP address!\nreliable delivery between adjacent nodes:\nwe learned how to do this already (chapter 3)!\nseldom used on low bit-error link (fiber, some twisted pair)\nwireless links: high error rates",
+  "pics": 1,
+  "tables": 0,
+  "chars": 420,
+  "visual": false
+ },
+ {
+  "n": 7,
+  "text": "Link Layer\n6-7\nflow control: \npacing between adjacent sending and receiving nodes\nerror detection: \nerrors caused by signal attenuation, noise. \nreceiver detects presence of errors: \nsignals sender for retransmission or drops frame \nerror correction: \nreceiver identifies and corrects bit error(s) without resorting to retransmission\nhalf-duplex and full-duplex\nwith half duplex, nodes at both ends of link can transmit, but not at same time\nLink layer services (more)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 468,
+  "visual": false
+ },
+ {
+  "n": 8,
+  "text": "Link Layer\n6-8\nWhere is the link layer implemented?\nin each and every host\nlink layer implemented in “adaptor” (aka network interface card NIC) or on a chip\nEthernet card, 802.11 card; Ethernet chipset\nimplements link, physical layer\nattaches into host’s system buses\ncombination of hardware, software, firmware\ncontroller\nphysical\ntransmission\ncpu\nmemory\nhost \nbus \n(e.g., PCI)\nnetwork adapter\ncard",
+  "pics": 3,
+  "tables": 0,
+  "chars": 399,
+  "visual": false
+ },
+ {
+  "n": 9,
+  "text": "Link Layer\n6-9\nAdaptors communicating\nsending side:\nencapsulates datagram in frame\nadds error checking bits, rdt, flow control, etc.\nreceiving side\nlooks for errors, rdt, flow control, etc\nextracts datagram, passes to upper layer at receiving side\ncontroller\ncontroller\nsending host\nreceiving host\ndatagram\ndatagram\ndatagram\nframe",
+  "pics": 1,
+  "tables": 0,
+  "chars": 330,
+  "visual": false
+ },
+ {
+  "n": 10,
+  "text": "Link Layer\n6-10\nLink layer, LANs: outline\n6.1 introduction, services\n6.2 error detection, correction \n6.3 multiple access protocols\n6.4 LANs\naddressing, ARP\nEthernet\nswitches\nVLANS\n6.5 link virtualization: MPLS\n6.6 data center networking\n6.7 a day in the life of a web request",
+  "pics": 1,
+  "tables": 0,
+  "chars": 276,
+  "visual": false
+ },
+ {
+  "n": 11,
+  "text": "Link Layer\n6-11\nError detection\nD    = Data protected by error checking, may include header fields\nEDC= Error Detection and Correction bits (redundancy)\n Error detection not 100% reliable!\n protocol may miss some errors, but rarely\n larger EDC field yields better detection and correction\notherwise",
+  "pics": 2,
+  "tables": 0,
+  "chars": 298,
+  "visual": false
+ },
+ {
+  "n": 12,
+  "text": "Link Layer\n6-12\nParity checking\nsingle bit parity: \ndetect single bit errors\ntwo-dimensional bit parity:\n detect and correct single bit errors\n0\n0",
+  "pics": 4,
+  "tables": 0,
+  "chars": 146,
+  "visual": true
+ },
+ {
+  "n": 13,
+  "text": "Link Layer\n6-13\nInternet checksum (review)\nsender:\ntreat segment contents as sequence of 16-bit integers\nchecksum: addition (1’s complement sum) of segment contents\nsender puts checksum value into UDP checksum field\nreceiver:\ncompute checksum of received segment\ncheck if computed checksum equals checksum field value:\nNO - error detected\nYES - no error detected. But maybe errors nonetheless?\ngoal: detect “errors” (e.g., flipped bits) in transmitted packet (note: used at transport layer only)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 495,
+  "visual": false
+ },
+ {
+  "n": 14,
+  "text": "Link Layer\n6-14\nCyclic redundancy check (CRC)\nmore powerful error-detection coding\nview data bits, D, as a binary number\nchoose a bit pattern (generator) G with r+1bits\ngoal: choose r CRC bits, R, such that\n <D,R> exactly divisible by G (modulo 2) \nreceiver knows G, divides <D,R> by G.  If non-zero remainder: error detected!\ncan detect all burst errors less than r+1 bits (i.e., all consecutive bit errors of r bits or fewer will be detected)\nwidely used in practice (Ethernet, 802.11 Wi-Fi, ATM)",
+  "pics": 2,
+  "tables": 0,
+  "chars": 498,
+  "visual": false
+ },
+ {
+  "n": 15,
+  "text": "Link Layer\n6-15\nCRC example (Encoding)\nCRC Configuration\nGiven G=1001\n=> # of check bits r=3 \nEncoding\nData D=101110\nRemainder R= 011 (check bits)\nTransmit\n{D,R}: 101110011\nD\nR\n0 xor 1 = 1\nr padding bits",
+  "pics": 2,
+  "tables": 0,
+  "chars": 203,
+  "visual": true
+ },
+ {
+  "n": 16,
+  "text": "Link Layer\n6-16\nCRC example (Decoding)\n0   1   1\n0   1\n0   0   1\n0   0   0\nCRC Configuration\nr=3 bits (# of check bits)\nG=1001\nDecoding\n{D,R}=101110011\nRemainder\nR= 000 → (very likely) no error\nR≠ 0 → error detected\nExample: CRC-32 for Ethernet\nG= 100000100110000010001110110110111",
+  "pics": 2,
+  "tables": 0,
+  "chars": 281,
+  "visual": false
+ },
+ {
+  "n": 17,
+  "text": "Link Layer\n6-17\nLink layer, LANs: outline\n6.1 introduction, services\n6.2 error detection, correction \n6.3 multiple access protocols\n6.4 LANs\naddressing, ARP\nEthernet\nswitches\nVLANS\n6.5 link virtualization: MPLS\n6.6 data center networking\n6.7 a day in the life of a web request",
+  "pics": 1,
+  "tables": 0,
+  "chars": 276,
+  "visual": false
+ },
+ {
+  "n": 18,
+  "text": "Link Layer\n6-18\nMultiple access links, protocols\ntwo types of “links”:\npoint-to-point\nPPP for dial-up access\npoint-to-point link between Ethernet switch, host\nbroadcast (shared wire or medium)\nold-fashioned Ethernet\nupstream HFC\n802.11 wireless LAN\nshared wire (e.g., \ncabled Ethernet)\nshared RF\n (e.g., 802.11 Wi-Fi)\nshared RF\n(satellite)\nhumans at a\ncocktail party \n(shared air, acoustical)",
+  "pics": 3,
+  "tables": 0,
+  "chars": 392,
+  "visual": false
+ },
+ {
+  "n": 19,
+  "text": "Link Layer\n6-19\nMultiple access protocols\nsingle shared broadcast channel \ntwo or more simultaneous transmissions by nodes:\ncollision if node receives two or more signals at the same time\nmultiple access protocol\ndistributed algorithm that determines how nodes share channel, i.e., determine when node can transmit\ncommunication about channel sharing must use channel itself! \nno out-of-band channel for coordination",
+  "pics": 1,
+  "tables": 0,
+  "chars": 416,
+  "visual": false
+ },
+ {
+  "n": 20,
+  "text": "Link Layer\n6-20\nAn ideal multiple access protocol\ngiven: broadcast channel of rate R bps\nDesirable characteristics:\n1. when one node wants to transmit, it can send at rate R.\n2. when M nodes want to transmit, each can send at average rate R/M\n3. fully decentralized:\nno special node to coordinate transmissions\nno synchronization of clocks, slots\n4. simple",
+  "pics": 1,
+  "tables": 0,
+  "chars": 356,
+  "visual": false
+ },
+ {
+  "n": 21,
+  "text": "Link Layer\n6-21\nMAC protocols: taxonomy\nthree broad classes:\nchannel partitioning\ndivide channel into smaller “pieces” (time slots, frequency, code)\nallocate piece to node for exclusive use\nrandom access\nchannel not divided, allow collisions\n“recover” from collisions\n“taking turns”\nnodes take turns, but nodes with more to send can take longer turns",
+  "pics": 1,
+  "tables": 0,
+  "chars": 350,
+  "visual": false
+ },
+ {
+  "n": 22,
+  "text": "Link Layer\n6-22\nChannel partitioning MAC protocols: TDMA\nTDMA: time division multiple access \naccess to channel in \"rounds\" \neach station gets fixed length slot (length = pkt trans time) in each round \nunused slots go idle \nexample: 6-station LAN, 1,3,4 have pkt, slots 2,5,6 idle\n1\n3\n4\n1\n3\n4\n6-slot\nframe\n6-slot\nframe",
+  "pics": 1,
+  "tables": 0,
+  "chars": 318,
+  "visual": false
+ },
+ {
+  "n": 23,
+  "text": "Link Layer\n6-23\nFDMA: frequency division multiple access \nchannel spectrum divided into frequency bands\neach station assigned fixed frequency band\nunused transmission time in frequency bands go idle \nexample: 6-station LAN, 1,3,4 have pkt, frequency bands 2,5,6 idle\nfrequency bands\ntime\nFDM cable\nChannel partitioning MAC protocols: FDMA",
+  "pics": 1,
+  "tables": 0,
+  "chars": 338,
+  "visual": false
+ },
+ {
+  "n": 24,
+  "text": "Link Layer\n6-24\nRandom access protocols\nwhen node has packet to send\ntransmit at full channel data rate R.\nno a priori coordination among nodes\ntwo or more transmitting nodes ➜ “collision”\nrandom access MAC protocol specifies: \nhow to detect collisions\nhow to recover from collisions (e.g., via delayed retransmissions)\nexamples of random access MAC protocols:\nslotted ALOHA\nALOHA\nCSMA, CSMA/CD, CSMA/CA",
+  "pics": 1,
+  "tables": 0,
+  "chars": 403,
+  "visual": false
+ },
+ {
+  "n": 25,
+  "text": "Link Layer\n6-25\nSlotted ALOHA\nassumptions:\nall frames same size\ntime divided into equal size slots (time to transmit 1 frame)\nnodes start to transmit only slot beginning \nnodes are synchronized\nif 2 or more nodes transmit in slot, all nodes detect collision\noperation:\nwhen node obtains fresh frame, transmits in next slot\nif no collision: node can send new frame in next slot\nif collision: node retransmits frame in each subsequent slot with probability p until success",
+  "pics": 1,
+  "tables": 0,
+  "chars": 470,
+  "visual": false
+ },
+ {
+  "n": 26,
+  "text": "Link Layer\n6-26\nPros:\nsingle active node can continuously transmit at full rate of channel\nhighly decentralized: only slots in nodes need to be in sync\nsimple\nCons:\ncollisions, wasting slots\nidle slots\nclock synchronization\nSlotted ALOHA",
+  "pics": 1,
+  "tables": 0,
+  "chars": 237,
+  "visual": false
+ },
+ {
+  "n": 27,
+  "text": "Link Layer\n6-27\nsuppose: N nodes with many frames to send, each transmits in slot with probability p\nprob that given node has success in a slot  \n    = p(1-p)N-1\nprob that any one of the N nodes has a success = Np(1-p)N-1\nmax efficiency: find p* that maximizes \u000bNp(1-p)N-1\nfor many nodes, take limit of Np*(1-p*)N-1 as N goes to infinity, gives:\n    max efficiency = 1/e = .37\nefficiency: long-run \u000bfraction of successful slots \u000b(many nodes, all with many frames to send)\nat best: channel\nused for useful \ntransmissions 37%\nof time!\n!\nSlotted ALOHA: efficiency",
+  "pics": 1,
+  "tables": 0,
+  "chars": 560,
+  "visual": false
+ },
+ {
+  "n": 28,
+  "text": "Link Layer\n6-28\nPure (unslotted) ALOHA\nunslotted Aloha: simpler, no synchronization\nwhen frame first arrives\n transmit immediately \ncollision probability increases:\nframe sent at t0 collides with other frames sent in [t0-1,t0+1]",
+  "pics": 2,
+  "tables": 0,
+  "chars": 228,
+  "visual": false
+ },
+ {
+  "n": 29,
+  "text": "Link Layer\n6-29\nPure ALOHA efficiency\nP(success by given node) = P(node transmits) .\n                                              P(no other nodes transmit in [t0-1,t0]) .\n                                              P(no other nodes transmit in [t0,t0+1]) \n                                      = p . (1-p)N-1 . (1-p)N-1  \n                                                         = p . (1-p)2(N-1) \n                              … choosing optimum p and then letting N \n                                                 = 1/(2e) = .18\neven worse than slotted Aloha!",
+  "pics": 1,
+  "tables": 0,
+  "chars": 567,
+  "visual": false
+ },
+ {
+  "n": 30,
+  "text": "Link Layer\n6-30\nCSMA (carrier sense multiple access)\nCSMA: listen before transmit:\nif channel sensed idle: transmit entire frame\nif channel sensed busy, defer transmission \u000b\u000b\nhuman analogy: don’t interrupt others!",
+  "pics": 1,
+  "tables": 0,
+  "chars": 213,
+  "visual": true
+ },
+ {
+  "n": 31,
+  "text": "Link Layer\n6-31\nCSMA collisions\ncollisions can still occur: propagation delay means  two nodes may not hear each other’s transmission\nCollision -> entire packet transmission time wasted\ndistance & propagation delay play role in in determining collision probability\nspatial layout of nodes",
+  "pics": 2,
+  "tables": 0,
+  "chars": 288,
+  "visual": false
+ },
+ {
+  "n": 32,
+  "text": "Link Layer\n6-32\nCSMA/CD (collision detection)\nCSMA/CD:\ncarrier sensing, deferral as in CSMA\ncollisions detected within short time\n→ colliding transmissions aborted, reducing channel wastage \ncollision detection in wired vs wireless LANs: \neasy in wired LANs: measure signal strengths, compare transmitted, received signals\ndifficult in wireless LANs: received signal strength overwhelmed by local transmission strength \nhuman analogy: the polite conversationalist \nListen before speaking.\nIf someone else begins talking at the same time, stop talking.",
+  "pics": 1,
+  "tables": 0,
+  "chars": 551,
+  "visual": false
+ },
+ {
+  "n": 33,
+  "text": "Link Layer\n6-33\nCSMA/CD (collision detection)\nspatial layout of nodes",
+  "pics": 2,
+  "tables": 0,
+  "chars": 69,
+  "visual": true
+ },
+ {
+  "n": 34,
+  "text": "Link Layer\n6-34\nEthernet CSMA/CD algorithm\n1. NIC receives datagram from network layer, creates frame\n2. (a) If NIC senses channel idle, starts frame transmission. \n\t(b) If NIC senses channel busy, waits until channel idle, then transmits.\n3. While transmitting, NIC monitors for the presence of signal energy\n\tcoming from other NICs in broadcast channel.\n4. (a) If NIC transmits entire frame without detecting another transmission, NIC is done with frame!\t\n\t(b) If NIC detects another transmission while transmitting, aborts transmission. \n\tWaits a random amount of time (based on binary exponential backoff algorithm) and then returns to step 2.",
+  "pics": 1,
+  "tables": 0,
+  "chars": 647,
+  "visual": false
+ },
+ {
+  "n": 35,
+  "text": "Link Layer\n6-35\nHow long should the NIC wait?\nBinary exponential backoff algorithm: \nafter mth collision, NIC chooses K at random from {0,1,2, …, 2m-1}. \nEthernet: NIC waits K·512 bit times (i.e., K times the amount of time needed to send 512 bits into the Ethernet)\nlonger backoff interval with more collisions",
+  "pics": 1,
+  "tables": 0,
+  "chars": 311,
+  "visual": false
+ },
+ {
+  "n": 36,
+  "text": "Link Layer\n6-36\nCSMA/CD efficiency\ntprop = max prop delay between 2 nodes in LAN\nttrans = time to transmit max-size frame\nefficiency goes to 1 \nas tprop goes to 0\nas ttrans goes to infinity\nbetter performance than ALOHA and simple, cheap, decentralized!",
+  "pics": 1,
+  "tables": 0,
+  "chars": 253,
+  "visual": false
+ },
+ {
+  "n": 37,
+  "text": "Link Layer\n6-37\n“Taking turns” MAC protocols\nchannel partitioning MAC protocols:\nshare channel efficiently and fairly at high load\ninefficient at low load: delay in channel access, 1/N bandwidth allocated even if only 1 active node! \nrandom access MAC protocols\nefficient at low load: single node can fully utilize channel\nhigh load: collision overhead\n“taking turns” protocols\nlook for best of both worlds!",
+  "pics": 1,
+  "tables": 0,
+  "chars": 407,
+  "visual": false
+ },
+ {
+  "n": 38,
+  "text": "Link Layer\n6-38\npolling: \nmaster node “invites” slave nodes to transmit in turn\ntypically used with “dumb” slave devices\nconcerns:\npolling overhead \nlatency\nsingle point of failure (master)\nmaster\nslaves\n“Taking turns” MAC protocols",
+  "pics": 1,
+  "tables": 0,
+  "chars": 232,
+  "visual": false
+ },
+ {
+  "n": 39,
+  "text": "Link Layer\n6-39\ntoken passing:\ncontrol token passed from one node to next sequentially.\ntoken message\nconcerns:\ntoken overhead \nlatency\nsingle point of failure (token)\nT\ndata\n(nothing\nto send)\nT\n“Taking turns” MAC protocols",
+  "pics": 1,
+  "tables": 0,
+  "chars": 223,
+  "visual": false
+ },
+ {
+  "n": 40,
+  "text": "cable head end\nCMTS\ncable modem\ntermination system (CMTS)\nmultiple 40 Mbps downstream (broadcast) channels\nsingle CMTS transmits into channels\nmultiple 30 Mbps upstream channels\nmultiple access: all users contend for certain upstream channel time slots (others assigned)\nCable access network:  A case study",
+  "pics": 2,
+  "tables": 0,
+  "chars": 306,
+  "visual": false
+ },
+ {
+  "n": 41,
+  "text": "Link Layer\n6-41\nData-Over-Cable Service Interface Specifications (DOCSIS): data-over-cable service interface spec \nFDM over upstream, downstream frequency channels\nTDM upstream: some slots assigned, some have contention\ndownstream MAP frame: assigns upstream slots\nrequest for upstream slots (and data) transmitted random access (binary backoff) in selected slots\nCable access network",
+  "pics": 1,
+  "tables": 0,
+  "chars": 384,
+  "visual": false
+ },
+ {
+  "n": 42,
+  "text": "Link Layer\n6-42\nSummary of MAC protocols\nchannel partitioning, by time, frequency or code\nTime Division, Frequency Division\nrandom access (dynamic), \nALOHA, S-ALOHA, CSMA, CSMA/CD\nCSMA/CD used in Ethernet\nCSMA/CA used in Wi-Fi (IEEE 802.11)\ntaking turns\npolling from central site, token passing\nBluetooth, fiber distributed data interface (FDDI),  token ring",
+  "pics": 1,
+  "tables": 0,
+  "chars": 358,
+  "visual": false
+ },
+ {
+  "n": 43,
+  "text": "Link Layer\n6-43\nLink layer, LANs: outline\n6.1 introduction, services\n6.2 error detection, correction \n6.3 multiple access protocols\n6.4 LANs\naddressing, ARP\nEthernet\nswitches\nVLANS\n6.5 link virtualization: MPLS\n6.6 data center networking\n6.7 a day in the life of a web request",
+  "pics": 1,
+  "tables": 0,
+  "chars": 276,
+  "visual": false
+ },
+ {
+  "n": 44,
+  "text": "Link Layer\n6-44\nMAC addresses\n32-bit IP address: \nnetwork-layer address for interface\nused for layer 3 (network layer) forwarding\nMAC (or LAN or physical or Ethernet) address: \nfunction: used ‘locally” to get frame from one interface to another physically-connected interface (same network, in IP-addressing sense)\n48 bit MAC address (for most LANs) burned in NIC ROM, also sometimes software settable\ne.g.: 1A-2F-BB-76-09-AD\nhexadecimal (base 16) notation\n(each “number” represents 4 bits)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 490,
+  "visual": false
+ },
+ {
+  "n": 45,
+  "text": "Link Layer\n6-45\nMAC addresses\neach adapter (i.e., NIC) on LAN has unique MAC address (i.e., no two adapters have the same address)\nadapter\n1A-2F-BB-76-09-AD\n58-23-D7-FA-20-B0\n0C-C4-11-6F-E3-98\n71-66-F7-2B-08-53\nLAN\n(wired or\nwireless)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 234,
+  "visual": false
+ },
+ {
+  "n": 46,
+  "text": "Link Layer\n6-46\nMAC addresses (more)\nMAC address allocation administered by IEEE\nmanufacturer buys portion of MAC address space (to assure uniqueness)\nMAC flat address  ➜ portability \ncan move LAN card from one LAN to another\nIP hierarchical address not portable\n address depends on IP subnet to which node is attached",
+  "pics": 1,
+  "tables": 0,
+  "chars": 318,
+  "visual": false
+ },
+ {
+  "n": 47,
+  "text": "Link Layer\n6-47\nARP: address resolution protocol\n1A-2F-BB-76-09-AD\n58-23-D7-FA-20-B0\n0C-C4-11-6F-E3-98\n71-66-F7-2B-08-53\nLAN\n137.196.7.23\n137.196.7.78\n137.196.7.14\n137.196.7.88\nA wants to send datagram to B\nProblem: B’s MAC address not in A’s ARP table.\nA broadcasts ARP query packet, containing B's IP address \ndest MAC address = FF-FF-FF-FF-FF-FF (broadcast address)\nall nodes on LAN receive ARP query \nB receives ARP packet, replies to A with its (B's) MAC address\nframe sent to A’s MAC address (unicast)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 507,
+  "visual": false
+ },
+ {
+  "n": 48,
+  "text": "Link Layer\n6-48\nARP protocol: same LAN\nA caches (saves) IP-to-MAC address pair in its ARP table until information becomes old (times out) \nsoft state: information that times out (goes away) unless refreshed\nARP is “plug-and-play”:\nnodes create their ARP tables without intervention from net administrator\nARP table: each IP node (host, router) on LAN has table\nIP/MAC address mappings for some LAN nodes:\n          < IP address; MAC address; TTL>\nTTL (Time To Live): time after which address mapping will be forgotten (typically 20 min)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 536,
+  "visual": false
+ },
+ {
+  "n": 49,
+  "text": "Link Layer\n6-49\nwalkthrough: send datagram from A to B via R\n focus on addressing – at IP (datagram) and MAC layer (frame)\n assume A knows B’s IP address\n assume A knows IP address of first hop router, R (how?)\n assume A knows R’s MAC address (how?)\nAddressing: routing to another LAN",
+  "pics": 1,
+  "tables": 0,
+  "chars": 284,
+  "visual": false
+ },
+ {
+  "n": 50,
+  "text": "Link Layer\n6-50\nAddressing: routing to another LAN\nA creates IP datagram with IP source A, destination B\nA creates link-layer frame with R's MAC address as dest, frame contains A-to-B IP datagram",
+  "pics": 1,
+  "tables": 0,
+  "chars": 195,
+  "visual": true
+ },
+ {
+  "n": 51,
+  "text": "Link Layer\n6-51\nAddressing: routing to another LAN\nframe sent from A to R\nframe received at R, datagram removed, passed up to IP",
+  "pics": 1,
+  "tables": 0,
+  "chars": 128,
+  "visual": true
+ },
+ {
+  "n": 52,
+  "text": "Link Layer\n6-52\nAddressing: routing to another LAN\nR forwards datagram with IP source A, destination B\nR creates link-layer frame with B's MAC address as dest, frame contains A-to-B IP datagram",
+  "pics": 1,
+  "tables": 0,
+  "chars": 193,
+  "visual": true
+ },
+ {
+  "n": 53,
+  "text": "Link Layer\n6-53\nAddressing: routing to another LAN\nR forwards datagram with IP source A, destination B\nR creates link-layer frame with B's MAC address as dest, frame contains A-to-B IP datagram",
+  "pics": 1,
+  "tables": 0,
+  "chars": 193,
+  "visual": true
+ },
+ {
+  "n": 54,
+  "text": "R\n1A-23-F9-CD-06-9B\n222.222.222.220\nCC-49-DE-D0-AB-7D\n111.111.111.112\n111.111.111.111\n74-29-9C-E8-FF-55\nA\n222.222.222.221\n88-B2-2F-54-1A-0F\nB\nLink Layer\n6-54\nAddressing: routing to another LAN\nR forwards datagram with IP source A, destination B\nR creates link-layer frame with B's MAC address as dest, frame contains A-to-B IP datagram",
+  "pics": 1,
+  "tables": 0,
+  "chars": 335,
+  "visual": false
+ },
+ {
+  "n": 55,
+  "text": "Link Layer\n6-55\nLink layer, LANs: outline\n6.1 introduction, services\n6.2 error detection, correction \n6.3 multiple access protocols\n6.4 LANs\naddressing, ARP\nEthernet\nswitches\nVLANS\n6.5 link virtualization: MPLS\n6.6 data center networking\n6.7 a day in the life of a web request",
+  "pics": 1,
+  "tables": 0,
+  "chars": 276,
+  "visual": false
+ },
+ {
+  "n": 56,
+  "text": "Link Layer\n6-56\nEthernet\n“dominant” wired LAN technology: \ncheap $20 for NIC\nfirst widely used LAN technology\nsimpler, cheaper than token LANs and ATM\nkept up with speed race: 10 Mbps – 10 Gbps\nMetcalfe’s Ethernet sketch",
+  "pics": 2,
+  "tables": 0,
+  "chars": 220,
+  "visual": false
+ },
+ {
+  "n": 57,
+  "text": "Link Layer\n6-57\nEthernet: physical topology\nbus: popular through mid 90s\nall nodes in same collision domain (can collide with each other)\nstar: prevails today\nactive switch in center\nnodes do not collide with each other\nswitch\nbus: coaxial cable\nstar",
+  "pics": 2,
+  "tables": 0,
+  "chars": 250,
+  "visual": false
+ },
+ {
+  "n": 58,
+  "text": "Link Layer\n6-58\nEthernet frame structure\nsending adapter encapsulates IP datagram (or other network layer protocol packet) in Ethernet frame\npreamble: \n8 bytes:\n7 bytes with pattern 10101010 \nfollowed by one byte with pattern 10101011\n used to synchronize receiver and sender clock rates",
+  "pics": 1,
+  "tables": 0,
+  "chars": 287,
+  "visual": false
+ },
+ {
+  "n": 59,
+  "text": "Link Layer\n6-59\nEthernet frame structure (more)\naddresses: 6 byte source, destination MAC addresses\nif adapter receives frame with matching destination address, or with broadcast address (e.g. ARP packet), it passes data in frame to network layer protocol\notherwise, adapter discards frame\ntype: indicates higher layer protocol (mostly IP but others possible, e.g., Novell IPX, AppleTalk)\nCRC: cyclic redundancy check at receiver\nerror detected: frame is dropped",
+  "pics": 1,
+  "tables": 0,
+  "chars": 462,
+  "visual": false
+ },
+ {
+  "n": 60,
+  "text": "Link Layer\n6-60\nEthernet: unreliable, connectionless\nconnectionless: no handshaking between sending and receiving NICs \nunreliable: receiving NIC doesn’t send acks or nacks to sending NIC\ndata in dropped frames recovered only if initial sender uses higher layer rdt (e.g., TCP), otherwise dropped data lost\nEthernet’s MAC protocol: unslotted CSMA/CD with binary backoff",
+  "pics": 1,
+  "tables": 0,
+  "chars": 369,
+  "visual": false
+ },
+ {
+  "n": 61,
+  "text": "Link Layer\n6-61\n802.3 Ethernet standards: link & physical layers\nmany different Ethernet standards\ncommon MAC protocol and frame format\ndifferent speeds: 2 Mbps, 10 Mbps, 100 Mbps, 1Gbps, 10G bps\ndifferent physical layer media: fiber, cable\nMAC protocol\nand frame format\n100BASE-TX\n100BASE-T4\n100BASE-FX\n100BASE-T2\n100BASE-SX\n100BASE-BX",
+  "pics": 1,
+  "tables": 0,
+  "chars": 336,
+  "visual": false
+ },
+ {
+  "n": 62,
+  "text": "Link Layer\n6-62\nLink layer, LANs: outline\n6.1 introduction, services\n6.2 error detection, correction \n6.3 multiple access protocols\n6.4 LANs\naddressing, ARP\nEthernet\nswitches\nVLANS\n6.5 link virtualization: MPLS\n6.6 data center networking\n6.7 a day in the life of a web request",
+  "pics": 1,
+  "tables": 0,
+  "chars": 276,
+  "visual": false
+ },
+ {
+  "n": 63,
+  "text": "Link Layer\n6-63\nEthernet switch\nlink-layer device: takes an active role\nstore, forward Ethernet frames\nexamine incoming frame’s MAC address, selectively forward  frame to one-or-more outgoing links when frame is to be forwarded on segment, uses CSMA/CD to access segment\ntransparent\nhosts are unaware of presence of switches\nplug-and-play, self-learning\nswitches do not need to be configured",
+  "pics": 1,
+  "tables": 0,
+  "chars": 391,
+  "visual": false
+ },
+ {
+  "n": 64,
+  "text": "Link Layer\n6-64\nSwitch: multiple simultaneous transmissions\nhosts have dedicated, direct connection to switch\nswitches buffer packets\nEthernet protocol used on each incoming link, but no collisions\neach link is its own collision domain\nFull duplex: Any switch interface can send & receive at the same time\nswitching: A-to-A’ and B-to-B’ can transmit simultaneously, without collisions",
+  "pics": 1,
+  "tables": 0,
+  "chars": 384,
+  "visual": false
+ },
+ {
+  "n": 65,
+  "text": "Link Layer\n6-65\nSwitch forwarding table\nQ: how does switch know A’ reachable via interface 4, B’ reachable via interface 5?\nA:  each switch has a switch table, each entry:\n(MAC address of host, interface to reach host, time stamp)\nlooks like a routing table!\nQ: how are entries created, maintained in switch table? \nsomething like a routing protocol?",
+  "pics": 1,
+  "tables": 0,
+  "chars": 350,
+  "visual": false
+ },
+ {
+  "n": 66,
+  "text": "Link Layer\n6-66\nSwitch: self-learning\nswitch learns which hosts can be reached through which interfaces\nwhen frame received, switch “learns”  location of sender: incoming LAN segment\nrecords sender/location pair in switch table\nSwitch table \n(initially empty)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 259,
+  "visual": false
+ },
+ {
+  "n": 67,
+  "text": "Link Layer\n6-67\nSelf-learning, forwarding: example\nswitch table \n(initially empty)\nframe destination, A’, location unknown:\nflood\ndestination A location known:\nselectively send \non just one link",
+  "pics": 1,
+  "tables": 0,
+  "chars": 194,
+  "visual": true
+ },
+ {
+  "n": 68,
+  "text": "Link Layer\n6-68\nSwitch: frame filtering/forwarding\nwhen  frame received at switch:\u000b\n1. record incoming link, MAC address of sending host\n2. index switch table using MAC destination address\n3. if entry found for destination\u000b  then {\n     if destination on segment from which frame arrived\u000b       then drop frame\n           else forward frame on interface indicated by entry\n       }   \n      else flood  /* forward on all interfaces except arriving\n                          interface */",
+  "pics": 1,
+  "tables": 0,
+  "chars": 486,
+  "visual": false
+ },
+ {
+  "n": 69,
+  "text": "Link Layer\n6-69\nInterconnecting switches\nswitches can be connected together\nQ: -sending from A to G \n-how does S1 know to forward frame destined to G via S4 and S3?\nA: self-learning! (works exactly the same as in single-switch case!)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 233,
+  "visual": false
+ },
+ {
+  "n": 70,
+  "text": "Link Layer\n6-70\nSelf-learning multi-switch example\nSuppose A sends frame to G, G responds to A\nQ: show switch tables and packet forwarding in S1, S2, S3, S4",
+  "pics": 1,
+  "tables": 0,
+  "chars": 156,
+  "visual": true
+ },
+ {
+  "n": 71,
+  "text": "Link Layer\n6-71\nLink layer, LANs: outline\n6.1 introduction, services\n6.2 error detection, correction \n6.3 multiple access protocols\n6.4 LANs\naddressing, ARP\nEthernet\nswitches\nVLANS\n6.5 link virtualization: MPLS\n6.6 data center networking\n6.7 a day in the life of a web request",
+  "pics": 1,
+  "tables": 0,
+  "chars": 276,
+  "visual": false
+ },
+ {
+  "n": 72,
+  "text": "Link Layer\n6-72\nSynthesis: a day in the life of a web request\njourney down protocol stack complete!\napplication, transport, network, link\nputting-it-all-together: synthesis!\ngoal: identify, review, understand protocols (at all layers) involved in seemingly simple scenario: requesting www page\nscenario: student attaches laptop to campus network, requests/receives www.google.com",
+  "pics": 1,
+  "tables": 0,
+  "chars": 379,
+  "visual": false
+ },
+ {
+  "n": 73,
+  "text": "Link Layer\n6-73\nA day in the life: scenario\nComcast network \n68.80.0.0/13\nGoogle’s network \n64.233.160.0/19\n64.233.169.105\nweb server\nDNS server\nschool network \n68.80.2.0/24\nweb page",
+  "pics": 3,
+  "tables": 0,
+  "chars": 182,
+  "visual": true
+ },
+ {
+  "n": 74,
+  "text": "Link Layer\n6-74\nA day in the life… connecting to the Internet\nconnecting laptop needs to get its own IP address, addr of first-hop router, addr of DNS server: use DHCP\nDHCP request encapsulated in UDP, encapsulated in IP, encapsulated in 802.3 Ethernet\nEthernet frame broadcast (dest: FFFFFFFFFFFF) on LAN, received at router running DHCP server\nEthernet demuxed to IP demuxed, UDP demuxed to DHCP",
+  "pics": 1,
+  "tables": 0,
+  "chars": 397,
+  "visual": false
+ },
+ {
+  "n": 75,
+  "text": "Link Layer\n6-75\nDHCP server formulates DHCP ACK containing client’s IP address, IP address of first-hop router for client, name & IP address of DNS server\nencapsulation at DHCP server, frame forwarded (switch learning) through LAN, demultiplexing at client\nClient now has IP address, \nknows name & addr of DNS server,  \nIP address of its first-hop router\nDHCP client receives DHCP ACK reply\nA day in the life… connecting to the Internet",
+  "pics": 1,
+  "tables": 0,
+  "chars": 436,
+  "visual": false
+ },
+ {
+  "n": 76,
+  "text": "Link Layer\n6-76\nA day in the life… ARP (before DNS, before HTTP)\nbefore sending HTTP request, need IP address of www.google.com:  DNS\nDNS query created, encapsulated in UDP, encapsulated in IP, encapsulated in Eth.  To send frame to router, need MAC address of router interface: ARP\nARP query broadcast, received by router, which replies with ARP reply giving MAC address of router interface\nclient now knows MAC address of first hop router, so can now send frame containing DNS query",
+  "pics": 1,
+  "tables": 0,
+  "chars": 484,
+  "visual": false
+ },
+ {
+  "n": 77,
+  "text": "Link Layer\n6-77\nIP datagram containing DNS query forwarded via LAN switch from client to 1st hop router\nIP datagram forwarded from campus network into Comcast network, routed (tables created by RIP, OSPF, IS-IS and/or BGP routing protocols) to DNS server\ndemux’ed to DNS server\nDNS server replies to client with IP address of www.google.com\nComcast network \n68.80.0.0/13\nDNS server\nA day in the life… using DNS",
+  "pics": 1,
+  "tables": 0,
+  "chars": 410,
+  "visual": false
+ },
+ {
+  "n": 78,
+  "text": "Link Layer\n6-78\nA day in the life…TCP connection carrying HTTP\nto send HTTP request, client first opens TCP socket to web server\nTCP SYN segment (step 1 in 3-way handshake) inter-domain routed to web server\nTCP connection established!\n64.233.169.105\nweb server\nweb server responds with TCP SYNACK (step 2 in 3-way handshake)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 324,
+  "visual": false
+ },
+ {
+  "n": 79,
+  "text": "Link Layer\n6-79\nA day in the life… HTTP request/reply\nHTTP request sent into TCP socket\nIP datagram containing HTTP request routed to www.google.com\nIP datagram containing HTTP reply routed back to client\n64.233.169.105\nweb server\nweb server responds with HTTP reply (containing web page)\nweb page finally (!!!) displayed",
+  "pics": 2,
+  "tables": 0,
+  "chars": 321,
+  "visual": false
+ },
+ {
+  "n": 80,
+  "text": "Link Layer\n6-80\nChapter 6: Summary\nprinciples behind data link layer services:\nerror detection, correction\nsharing a broadcast channel: multiple access\nlink layer addressing\ninstantiation and implementation of various link layer technologies\nEthernet\nswitched LANS, VLANs\nvirtualized networks as a link layer: MPLS\nsynthesis: a day in the life of a web request",
+  "pics": 1,
+  "tables": 0,
+  "chars": 360,
+  "visual": false
+ },
+ {
+  "n": 81,
+  "text": "Link Layer\n6-81\nChapter 6: let’s take a breath\njourney down protocol stack complete (except PHY)\nsolid understanding of networking principles, practice\n….. could stop here …. but lots of interesting topics!\nwireless\nmultimedia\nsecurity \nnetwork management",
+  "pics": 1,
+  "tables": 0,
+  "chars": 255,
+  "visual": false
+ }
+]

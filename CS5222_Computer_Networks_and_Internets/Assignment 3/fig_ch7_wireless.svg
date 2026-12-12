@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="300" fill="#ffffff"/>
+  <ellipse cx="340" cy="150" rx="232" ry="104" fill="#3b7dd8" fill-opacity="0.07" stroke="#3b7dd8" stroke-width="2" stroke-dasharray="7 5"/>
+  <ellipse cx="560" cy="150" rx="232" ry="104" fill="#d8833b" fill-opacity="0.07" stroke="#d8833b" stroke-width="2" stroke-dasharray="7 5"/>
+  <ellipse cx="230" cy="150" rx="142" ry="82" fill="#2f9e5f" fill-opacity="0.09" stroke="#2f9e5f" stroke-width="2" stroke-dasharray="7 5"/>
+  <ellipse cx="670" cy="150" rx="142" ry="82" fill="#9b4fbf" fill-opacity="0.09" stroke="#9b4fbf" stroke-width="2" stroke-dasharray="7 5"/>
+  <line x1="120" y1="150" x2="780" y2="150" stroke="#9aa4ad" stroke-width="3" stroke-dasharray="2 7"/>
+  <g>
+    <circle cx="120" cy="150" r="28" fill="#ffffff" stroke="#333333" stroke-width="2.6"/>
+    <text x="120" y="160" font-size="26" font-weight="700" text-anchor="middle" fill="#1f1f1f">A</text>
+    <circle cx="340" cy="150" r="28" fill="#ffffff" stroke="#333333" stroke-width="2.6"/>
+    <text x="340" y="160" font-size="26" font-weight="700" text-anchor="middle" fill="#1f1f1f">B</text>
+    <circle cx="560" cy="150" r="28" fill="#ffffff" stroke="#333333" stroke-width="2.6"/>
+    <text x="560" y="160" font-size="26" font-weight="700" text-anchor="middle" fill="#1f1f1f">C</text>
+    <circle cx="780" cy="150" r="28" fill="#ffffff" stroke="#333333" stroke-width="2.6"/>
+    <text x="780" y="160" font-size="26" font-weight="700" text-anchor="middle" fill="#1f1f1f">D</text>
+  </g>
+  <text x="230" y="276" font-size="19" text-anchor="middle" fill="#2f7a4c">A → {B}</text>
+  <text x="340" y="32" font-size="19" text-anchor="middle" fill="#2f5fa8">B → {A, C}</text>
+  <text x="560" y="32" font-size="19" text-anchor="middle" fill="#a35f1e">C → {B, D}</text>
+  <text x="670" y="276" font-size="19" text-anchor="middle" fill="#7a3f96">D → {C}</text>
+</svg>

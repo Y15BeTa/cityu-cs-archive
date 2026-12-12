@@ -1,0 +1,48 @@
+CS5222 Q&A
+(Chapter 4 & 5)
+• Consider classful routing. Suppose a host in the organization has an IP
+address 219.100.8.32. What is the total number of host IP addresses that
+we can allocate?
+• A) 254
+• B) 256
+• C) 65534
+• D) 65536
+• Suppose afteer running the Dijkstra’s algorithm, we obtain the following
+predecessor node information: p(v) = u, p(x) = v; p(w) = u; p(y) = x; p(z) =
+w. If we want to send a packet from node u to node z, which output
+interface in node u should the packet be forwarded to?
+• A) a
+• B) b
+• C) c
+v
+w
+a
+b
+• D) No suitable interface u
+c
+z
+x
+y
+• Which of the following statement(s) about DHCP is/are true?
+• A) Its transport layer is based on TCP
+• B) A newly arriving client obtains the IP address of the DHCP server
+through DNS.
+• C) When a client sends a “DHCP request” message, the destination IP
+address is a DHCP server’s IP address.
+• D) A newly arriving client can obtain an IP address and the network
+mask through DHCP.
+• Which of the following statement(s) about IPv6 is/are true?
+• A) By choosing the IP protocol version number to be 6 in an IPv4
+datagram, we will obtain an IPv6 datagram.
+• B) Thee checksum is enhanced for betteer security.
+• C) Fragmentation is not allowed for higher processing speed.
+• D) Thee adoption of IPv6 is close to 90% today.
+• Which of the following statement(s) about the practical approach of
+Internet routing is/are true?
+• A) Thee forwarding table in a router is jointly determined by both the intra-AS
+and inter-AS routing algorithms.
+• B) Performance is always the key concern.
+• C) e-BGP can be used to propagate reachability information to all routers
+within an AS.
+• D) When choosing among gateway routers in hot potato routing, we only care
+about the intra-domain cost.

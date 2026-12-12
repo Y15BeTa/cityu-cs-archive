@@ -1,0 +1,58 @@
+[
+ {
+  "n": 1,
+  "text": "CS5222 Q&A (Chapter 2)",
+  "pics": 0,
+  "tables": 0,
+  "chars": 22,
+  "visual": false
+ },
+ {
+  "n": 2,
+  "text": "Which of the following service(s) should use UDP as the transport layer protocol?\u000bA) File transfer\u000bB) Video streaming\u000bC) Email\u000bD) Online games",
+  "pics": 0,
+  "tables": 0,
+  "chars": 142,
+  "visual": false
+ },
+ {
+  "n": 3,
+  "text": "Suppose our browser retrieves a HTML file which references 2 very small jpeg objects on the same server using non-persistent HTTP, what is the total response time?\nA) 2 RTT\nB) 3 RTT\nC) 6 RTT\nD) 8 RTT",
+  "pics": 0,
+  "tables": 0,
+  "chars": 199,
+  "visual": false
+ },
+ {
+  "n": 4,
+  "text": "Suppose a client process wants to communicate with the mail server process of abc.com, which of the following addressing information of the mail server process does it need:\nA) IP address, which is usually obtained through DNS\nB) IP address, which the client process usually knows itself\nC) Port number, which is usually obtained through DNS\nD) Port number, which is 25",
+  "pics": 0,
+  "tables": 0,
+  "chars": 369,
+  "visual": false
+ },
+ {
+  "n": 5,
+  "text": "In DNS, which type of resource records would enable the load balancing services?\nA) A\nB) NS\nC) CNAME\nD) MX",
+  "pics": 0,
+  "tables": 0,
+  "chars": 106,
+  "visual": false
+ },
+ {
+  "n": 6,
+  "text": "Which of the following statement(s) about BitTorrent is/are true?\nA) It is based on the client-server architecture.\nB) A user needs to obtain the IP addresses of her peers for file sharing.\nC) A user should request for missing chunks from her peer with the largest size first.\nD) A user always connect with the same peers in the whole file sharing process.",
+  "pics": 0,
+  "tables": 0,
+  "chars": 356,
+  "visual": false
+ },
+ {
+  "n": 7,
+  "text": "Which of the following statement(s) about socket programming is/are true?\nA) With TCP, all bytes sent from one side are not only guaranteed to arrive at the other side but also guaranteed arrive in order.\nB) In UDP socket, handshaking is needed before sending data.\nC) In UDP socket, the sender needs to explicitly attaches IP destination address and port number to each packet.\nD) With socket programming, we can select the network layer protocol.",
+  "pics": 0,
+  "tables": 0,
+  "chars": 448,
+  "visual": false
+ }
+]

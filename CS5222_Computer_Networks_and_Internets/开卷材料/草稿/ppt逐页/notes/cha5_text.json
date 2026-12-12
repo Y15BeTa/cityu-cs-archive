@@ -1,0 +1,442 @@
+[
+ {
+  "n": 1,
+  "text": "Computer Networking: A Top Down Approach\nA note on the use of these Powerpoint slides:\nWe’re making these slides freely available to all (faculty, students, readers). They’re in PowerPoint form so you see the animations; and can add, modify, and delete slides  (including this one) and slide content to suit your needs. They obviously represent a lot of work on our part. In return for use, we only ask the following:\nIf you use these slides (e.g., in a class) that you mention their source (after all, we’d like people to use our book!)\nIf you post any slides on a www site, that you note that they are adapted from (or perhaps identical to) our slides, and note our copyright of this material.\nThanks and enjoy!  JFK/KWR\n     All material copyright 1996-2016\n     J.F Kurose and K.W. Ross, All Rights Reserved\n7th Edition, Global Edition \u000bJim Kurose, Keith Ross\u000bPearson\u000bApril 2016\nChapter 5\u000bNetwork Layer:\nThe Control Plane\n5-1\nNetwork Layer: Control Plane\nModified by Man Hon Cheung",
+  "pics": 3,
+  "tables": 0,
+  "chars": 985,
+  "visual": false
+ },
+ {
+  "n": 2,
+  "text": "Chapter 5: network layer control plane\nchapter goals:  understand principles behind network control plane\ntraditional routing algorithms\nSDN controlllers\nInternet Control Message Protocol\nnetwork management\nand their instantiation, implementation in the Internet:\nOSPF, BGP, OpenFlow, ODL and ONOS controllers, ICMP, SNMP\n5-2\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 354,
+  "visual": false
+ },
+ {
+  "n": 3,
+  "text": "5.1 introduction\n5.2 routing protocols\nlink state\ndistance vector\n5.3 intra-AS routing in the Internet: OSPF\n5.4 routing among the ISPs: BGP\n5.5 The SDN control plane\n5.6 ICMP: The Internet Control Message Protocol \n5.7 Network management and SNMP\nChapter 5: outline\n5-3\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 299,
+  "visual": false
+ },
+ {
+  "n": 4,
+  "text": "Network-layer functions\nforwarding: move packets from router’s input to appropriate router output\ndata plane\ncontrol plane\nTwo approaches to structuring network control plane:\nper-router control (traditional)\nlogically centralized control (software defined networking)\nRecall: two network-layer functions:\n5-4\nNetwork Layer: Control Plane\nrouting: determine route taken by packets from source to destination",
+  "pics": 1,
+  "tables": 0,
+  "chars": 407,
+  "visual": false
+ },
+ {
+  "n": 5,
+  "text": "Per-router control plane\nIndividual routing algorithm components in each and every router interact with each other in control plane to compute forwarding tables\n5-5\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 193,
+  "visual": true
+ },
+ {
+  "n": 6,
+  "text": "Logically centralized control plane\nA distinct (typically remote) controller interacts with local control agents (CAs) in routers to compute forwarding tables\n5-6\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 191,
+  "visual": true
+ },
+ {
+  "n": 7,
+  "text": "5.1 introduction\n5.2 routing protocols\nlink state\ndistance vector\n5.3 intra-AS routing in the Internet: OSPF\n5.4 routing among the ISPs: BGP\n5.5 The SDN control plane\n5.6 ICMP: The Internet Control Message Protocol \n5.7 Network management and SNMP\nChapter 5: outline\n5-7\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 299,
+  "visual": false
+ },
+ {
+  "n": 8,
+  "text": "Network Layer\n5-8\nIP destination address in \narriving packet’s header\nrouting algorithm\nlocal forwarding table\ndest address\noutput  link\naddress-range 1\naddress-range 2\naddress-range 3\naddress-range 4\n3\n2\n2\n1\nInterplay between routing, forwarding",
+  "pics": 1,
+  "tables": 0,
+  "chars": 246,
+  "visual": false
+ },
+ {
+  "n": 9,
+  "text": "Network Layer\n5-9\ngraph: G = (N,E)\nN = set of routers = { u, v, w, x, y, z }\nE = set of links ={ (u,v), (u,x), (v,x), (v,w), (x,w), (x,y), (w,y), (w,z), (y,z) , (u,w)}\nGraph abstraction\naside: graph abstraction is useful in other network contexts, e.g., \nP2P, where N is set of peers and E is set of TCP connections",
+  "pics": 1,
+  "tables": 0,
+  "chars": 315,
+  "visual": false
+ },
+ {
+  "n": 10,
+  "text": "Network Layer\n5-10\nGraph abstraction: costs\nc(x,x’) = cost of link (x,x’)\n      e.g., c(w,z) = 5\ncost could always be 1, or \ninversely related to bandwidth,\nor inversely related to \ncongestion\ncost of path (x1, x2, x3,…, xp) = c(x1,x2) + c(x2,x3) + … + c(xp-1,xp)\nkey question: what is the least-cost path between u and z ?\nSolution: Routing algorithm that finds that least cost path",
+  "pics": 1,
+  "tables": 0,
+  "chars": 383,
+  "visual": false
+ },
+ {
+  "n": 11,
+  "text": "Network Layer\n5-11\nRouting algorithm classification\nQ: Centralized or decentralized?\ncentralized:\nall routers have complete topology, link cost info\n“link state” algorithms\ndecentralized: \nrouter knows physically-connected neighbors, link costs to neighbors\niterative process of computation, exchange of info with neighbors\n“distance vector” algorithms\nQ: static or dynamic?\nstatic: \nroutes change slowly over time\ndynamic: \nroutes change more quickly\nperiodic update\nin response to link cost changes",
+  "pics": 1,
+  "tables": 0,
+  "chars": 500,
+  "visual": false
+ },
+ {
+  "n": 12,
+  "text": "5.1 introduction\n5.2 routing protocols\nlink state\ndistance vector\n5.3 intra-AS routing in the Internet: OSPF\n5.4 routing among the ISPs: BGP\n5.5 The SDN control plane\n5.6 ICMP: The Internet Control Message Protocol \n5.7 Network management and SNMP\nChapter 5: outline\n5-12\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 300,
+  "visual": false
+ },
+ {
+  "n": 13,
+  "text": "Network Layer\n5-13\nA Link-State Routing Algorithm\nDijkstra’s algorithm\nnetwork topology & link costs known to all nodes\naccomplished via “link state broadcast” \nall nodes have same info\ncomputes least cost paths from one node (‘source”) to all other nodes\ngives forwarding table for that node\niterative: after k iterations, know least cost path to k dest.’s\nnotation:\nc(x,y): link cost from node x to y;  = ∞ if not direct neighbors\nD(v): current value of cost of path from source to dest. v\np(v): predecessor node along path from source to v\nN': set of nodes whose least cost path definitively known",
+  "pics": 1,
+  "tables": 0,
+  "chars": 600,
+  "visual": false
+ },
+ {
+  "n": 14,
+  "text": "Network Layer\n5-14\nDijsktra’s Algorithm\n1  Initialization: \n2    N' = {u} \n3    for all nodes v \n4      if v adjacent to u \n5          then D(v) = c(u,v) \n6      else D(v) = ∞ \n7 \n8   Loop \n9     find w not in N' such that D(w) is a minimum \n10    add w to N' \n11    update D(v) for all v adjacent to w and not in N' : \n12       D(v) = min( D(v), D(w) + c(w,v) ) \n13    /* new cost to v is either old cost to v or known \n14     shortest path cost to w plus cost from w to v */ \n15  until all nodes in N'",
+  "pics": 1,
+  "tables": 0,
+  "chars": 503,
+  "visual": false
+ },
+ {
+  "n": 15,
+  "text": "Network Layer\n5-15\nDijkstra’s algorithm: example\nStep\n0\n1\n2\n3\n4\n5\nN'\nu\nux\nuxy\nuxyv\nuxyvw\nuxyvwz\nD(v),p(v)\n2,u\n2,u\n2,u\nD(w),p(w)\n5,u\n4,x\n3,y\n3,y\nD(x),p(x)\n1,u\nD(y),p(y)\n∞\n2,x\nD(z),p(z)\n∞ \n∞ \n4,y\n4,y\n4,y",
+  "pics": 1,
+  "tables": 0,
+  "chars": 201,
+  "visual": true
+ },
+ {
+  "n": 16,
+  "text": "Network Layer\n5-16\nDijkstra’s algorithm: example\nresulting shortest-path tree from u:\nresulting forwarding table in u:",
+  "pics": 1,
+  "tables": 0,
+  "chars": 118,
+  "visual": true
+ },
+ {
+  "n": 17,
+  "text": "Network Layer\n5-17\nDijkstra’s algorithm, discussion\nalgorithm complexity: n nodes\neach iteration: need to check all nodes, w, not in N\nn(n+1)/2 comparisons: O(n2)\nmore efficient implementations possible: O(nlogn)\noscillations possible:\ne.g., Congestion-sensitive routing: suppose link cost equals amount of carried traffic\n1\n1+e\ne\n0\ne\n1\n1\n0\n0\ninitially",
+  "pics": 1,
+  "tables": 0,
+  "chars": 352,
+  "visual": false
+ },
+ {
+  "n": 18,
+  "text": "5.1 introduction\n5.2 routing protocols\nlink state\ndistance vector\n5.3 intra-AS routing in the Internet: OSPF\n5.4 routing among the ISPs: BGP\n5.5 The SDN control plane\n5.6 ICMP: The Internet Control Message Protocol \n5.7 Network management and SNMP\nChapter 5: outline\n5-18\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 300,
+  "visual": false
+ },
+ {
+  "n": 19,
+  "text": "Network Layer\n5-19\nDistance vector algorithm\nBellman-Ford equation (dynamic programming)\nlet\n   dx(y) := cost of least-cost path from x to y\nthen\n   dx(y) = min {c(x,v) + dv(y) }\nv\ncost to neighbor v\nmin taken over all neighbors v of x\ncost from neighbor v to destination y",
+  "pics": 1,
+  "tables": 0,
+  "chars": 273,
+  "visual": false
+ },
+ {
+  "n": 20,
+  "text": "Network Layer\n5-20\nBellman-Ford example\nGiven dv(z) = 5, dx(z) = 3, dw(z) = 3\ndu(z) = min { c(u,v) + dv(z),\n                    c(u,x) + dx(z),\n                    c(u,w) + dw(z) }\n         = min {2 + 5,\n                    1 + 3,\n                    5 + 3}  = 4\nnode achieving minimum is next\nhop in shortest path, used in forwarding table\nB-F equation says:",
+  "pics": 1,
+  "tables": 0,
+  "chars": 359,
+  "visual": false
+ },
+ {
+  "n": 21,
+  "text": "Network Layer\n5-21\nDistance vector algorithm\nDx(y) = estimate of least cost from x to y\nx maintains distance vector Dx = [Dx(y): y є N ]\nnode x:\nknows cost to each neighbor v: c(x,v)\nmaintains its neighbors’ distance vectors. For each neighbor v, x maintains \u000bDv = [Dv(y): y є N ]",
+  "pics": 1,
+  "tables": 0,
+  "chars": 280,
+  "visual": false
+ },
+ {
+  "n": 22,
+  "text": "Network Layer\n5-22\nkey idea: \nfrom time-to-time, each node sends its own distance vector estimate to neighbors\nwhen x receives new DV estimate from neighbor, it updates its own DV using B-F equation:\nDx(y) ← minv{c(x,v) + Dv(y)}  for each node y ∊ N\nunder minor, natural conditions, the estimate Dx(y) converge to the actual least cost dx(y)\nDistance vector algorithm",
+  "pics": 1,
+  "tables": 0,
+  "chars": 367,
+  "visual": false
+ },
+ {
+  "n": 23,
+  "text": "Network Layer\n5-23\niterative, asynchronous: each local iteration caused by: \nlocal link cost change \nDV update message from neighbor\ndistributed:\neach node notifies neighbors only when its DV changes\nneighbors then notify their neighbors if necessary\nwait for (change in local link cost or msg from neighbor)\nrecompute estimates\nif DV to any dest has changed, notify neighbors\neach node:\nDistance vector algorithm",
+  "pics": 1,
+  "tables": 0,
+  "chars": 413,
+  "visual": false
+ },
+ {
+  "n": 24,
+  "text": "Network Layer\n5-24\nx   y   z\nx\ny\nz\n0  2   7\n∞\n∞\n∞\n∞\n∞\n∞\nfrom\ncost to\nfrom\nfrom\nx   y   z\nx\ny\nz\n0\nx   y   z\nx\ny\nz\n∞\n∞\n∞\n∞\n∞\ncost to\nx   y   z\nx\ny\nz\n∞\n∞\n∞\n7\n1\n0\ncost to\n∞\n2   0   1\n∞ ∞  ∞\n2   0   1\n7   1   0\ntime\nnode x\ntable\nDx(y) = min{c(x,y) + Dy(y), c(x,z) + Dz(y)} \u000b             = min{2+0 , 7+1} = 2\nDx(z) = min{c(x,y) + \u000b      Dy(z), c(x,z) + Dz(z)} \n= min{2+1 , 7+0} = 3\n3\n2\nnode y\ntable\nnode z\ntable\ncost to\nfrom",
+  "pics": 0,
+  "tables": 0,
+  "chars": 418,
+  "visual": false
+ },
+ {
+  "n": 25,
+  "text": "Network Layer\n5-25\nx   y   z\nx\ny\nz\n0  2   3\nfrom\ncost to\nx   y   z\nx\ny\nz\n0  2   7\nfrom\ncost to\nx   y   z\nx\ny\nz\n0  2   3\nfrom\ncost to\nx   y   z\nx\ny\nz\n0  2   3\nfrom\ncost to\nx   y   z\nx\ny\nz\n0  2   7\nfrom\ncost to\n2  0   1\n7   1   0\n2  0   1\n3  1   0\n2   0   1\n3  1   0\n2  0   1\n3  1   0\n2  0   1\n3  1   0\ntime\nx   y   z\nx\ny\nz\n0  2   7\n∞\n∞\n∞\n∞\n∞\n∞\nfrom\ncost to\nfrom\nfrom\nx   y   z\nx\ny\nz\n0\nx   y   z\nx\ny\nz\n∞\n∞\n∞\n∞\n∞\ncost to\nx   y   z\nx\ny\nz\n∞\n∞\n∞\n7\n1\n0\ncost to\n∞\n2   0   1\n∞ ∞  ∞\n2   0   1\n7   1   0\ntime\nnode x\ntable\nDx(y) = min{c(x,y) + Dy(y), c(x,z) + Dz(y)} \u000b             = min{2+0 , 7+1} = 2\nDx(z) = min{c(x,y) + \u000b      Dy(z), c(x,z) + Dz(z)} \n= min{2+1 , 7+0} = 3\n3\n2\nnode y\ntable\nnode z\ntable\ncost to\nfrom",
+  "pics": 0,
+  "tables": 0,
+  "chars": 705,
+  "visual": false
+ },
+ {
+  "n": 26,
+  "text": "Network Layer\n5-26\nDistance vector: link cost changes\nlink cost changes:\nnode detects local link cost change \nupdates routing info, recalculates \u000bdistance vector\nif DV changes, notify neighbors\n“good\nnews \ntravels\nfast”\nt0 : y detects link-cost change, updates its DV, informs its neighbors.\nt1 : z receives update from y, updates its table, computes new least cost to x , sends its neighbors its DV.\nt2 : y receives z’s update, updates its distance table.  y’s least costs do not change, so y  does not send a message to z.",
+  "pics": 1,
+  "tables": 0,
+  "chars": 524,
+  "visual": false
+ },
+ {
+  "n": 27,
+  "text": "Network Layer\n5-27\nDistance vector: link cost changes\nlink cost changes:\nnode detects local link cost change \nbad news travels slow - “count to infinity” problem!\n44 iterations before algorithm stabilizes: see text",
+  "pics": 1,
+  "tables": 0,
+  "chars": 214,
+  "visual": true
+ },
+ {
+  "n": 28,
+  "text": "Network Layer\n5-28\nComparison of LS and DV algorithms\nmessage complexity\nLS: with n nodes, E links, O(nE) msgs sent  \nDV: exchange between neighbors only\nconvergence time varies\nspeed of convergence\nLS: O(n2) algorithm requires O(nE) msgs\nmay have oscillations\nDV: convergence time varies\nmay be routing loops\ncount-to-infinity problem\nrobustness: what happens if router malfunctions?\nLS: \nnode can advertise incorrect link cost\neach node computes only its own table\nDV:\nDV node can advertise incorrect path cost\neach node’s table used by others \nerror propagate thru network",
+  "pics": 1,
+  "tables": 0,
+  "chars": 575,
+  "visual": false
+ },
+ {
+  "n": 29,
+  "text": "5.1 introduction\n5.2 routing protocols\nlink state\ndistance vector\n5.3 intra-AS routing in the Internet: OSPF\n5.4 routing among the ISPs: BGP\n5.5 The SDN control plane\n5.6 ICMP: The Internet Control Message Protocol \n5.7 Network management and SNMP\nChapter 5: outline\n5-29\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 300,
+  "visual": false
+ },
+ {
+  "n": 30,
+  "text": "Network Layer\n5-30\nHierarchical routing\nscale: with 600 million destinations:\ncan’t store all dest’s in routing tables!\nrouting table exchange would swamp links!\nadministrative autonomy\ninternet = network of networks\neach network admin may want to control routing in its own network\nour routing study thus far - idealization \nall routers identical\nnetwork “flat”\n… not true in practice",
+  "pics": 1,
+  "tables": 0,
+  "chars": 385,
+  "visual": false
+ },
+ {
+  "n": 31,
+  "text": "aggregate routers into regions known as “autonomous systems” (AS) (a.k.a. “domains”)\ninter-AS routing\nrouting among AS’es\ngateways perform inter-domain routing (as well as intra-domain routing)\nInternet approach to scalable routing\nintra-AS routing\nrouting among hosts, routers in same AS (“network”)\nall routers in AS must run same intra-domain protocol\nrouters in different AS can run different intra-domain routing protocol\ngateway router: at “edge” of its own AS, has link(s) to router(s) in other AS’es\n5-31\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 541,
+  "visual": false
+ },
+ {
+  "n": 32,
+  "text": "Network Layer\n5-32\nInterconnected ASes\nforwarding table  configured by both intra- and inter-AS routing algorithm\nintra-AS sets entries for internal dests\ninter-AS & intra-AS sets entries for external dests",
+  "pics": 1,
+  "tables": 0,
+  "chars": 206,
+  "visual": true
+ },
+ {
+  "n": 33,
+  "text": "Network Layer\n5-33\nIntra-AS Routing\nalso known as interior gateway protocols (IGP)\nmost common intra-AS routing protocols:\nRIP: Routing Information Protocol\nOSPF: Open Shortest Path First\nIGRP: Interior Gateway Routing Protocol (Cisco proprietary)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 247,
+  "visual": false
+ },
+ {
+  "n": 34,
+  "text": "Network Layer\n5-34\nOSPF (Open Shortest Path First)\n“open”: publicly available\nuses link state algorithm: \nFloods link state information\nConstructs a complete topology map of the entire AS\nRuns Dijkstra’s algorithm to determine a shortest-path tree to all subnets, with itself as the root node\nadvertisements flooded to entire AS\ncarried in OSPF messages directly over IP (rather than TCP or UDP",
+  "pics": 1,
+  "tables": 0,
+  "chars": 394,
+  "visual": false
+ },
+ {
+  "n": 35,
+  "text": "Network Layer\n5-35\ntwo-level hierarchy:\nmultiple local areas, one backbone.\nlink-state advertisements only within an area \neach nodes has detailed area topology; only know direction (shortest path) to networks in other areas.\nArea Border Routers (ABR): \n“summarize” distances  to networks in own area, advertise to other Area Border routers.\nAutonomous System Border Router (ASBR):\nconnect to other routing domain (e.g., RIP, BGP) and/or AS.\nBackbone routers: \nRun OSPF routing limited to backbone.\nHierarchical OSPF",
+  "pics": 1,
+  "tables": 0,
+  "chars": 516,
+  "visual": false
+ },
+ {
+  "n": 36,
+  "text": "Network Layer\n5-36\nHierarchical OSPF\nAutonomous System Border Router\nbackbone router\narea 1\narea 2\narea 3\nbackbone\nArea\nBorder\nRouters\ninternal\nrouters\nTo other routing domains",
+  "pics": 1,
+  "tables": 0,
+  "chars": 176,
+  "visual": true
+ },
+ {
+  "n": 37,
+  "text": "5.1 introduction\n5.2 routing protocols\nlink state\ndistance vector\n5.3 intra-AS routing in the Internet: OSPF\n5.4 routing among the ISPs: BGP\n5.5 The SDN control plane\n5.6 ICMP: The Internet Control Message Protocol \n5.7 Network management and SNMP\nChapter 5: outline\n5-37\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 300,
+  "visual": false
+ },
+ {
+  "n": 38,
+  "text": "Network Layer\n5-38\nInter-AS tasks\nsuppose router in AS1 receives datagram destined outside of AS1:\nQ: router should forward packet to gateway router, but which one?\nAS1 must:\nlearn which dests are reachable through AS2, which through AS3\npropagate this reachability info to all routers in AS1\njob of inter-AS routing!\nAS3\nAS2\nother\nnetworks\nother\nnetworks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 355,
+  "visual": false
+ },
+ {
+  "n": 39,
+  "text": "Network Layer\n5-39\nInternet inter-AS routing: BGP\nBGP (Border Gateway Protocol): the de facto inter-domain routing protocol\n“glue that holds the Internet together”\nBGP provides each AS a means to:\nExternal BGP (eBGP): obtain subnet reachability information from neighboring ASs.\nInternal BGP (iBGP): propagate reachability information to all AS-internal routers.\ndetermine “good” routes to other networks based on reachability information and policy.\nallows subnet to advertise its existence to rest of Internet: “I am here”",
+  "pics": 1,
+  "tables": 0,
+  "chars": 524,
+  "visual": false
+ },
+ {
+  "n": 40,
+  "text": "eBGP, iBGP connections\nAS 2\nAS 3\nAS 1\n5-40\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 71,
+  "visual": true
+ },
+ {
+  "n": 41,
+  "text": "BGP basics\nE.g. when AS3 gateway router 3a advertises path AS3,X to AS2 gateway router 2c:\nAS3 promises to AS2 it will forward datagrams towards X\nBGP session: two BGP routers (“peers”) exchange BGP messages over semi-permanent TCP connection:\nadvertising paths to different destination network prefixes (BGP  is a “path vector” protocol)\nAS 2\nAS 3\nAS 1\n5-41\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 387,
+  "visual": false
+ },
+ {
+  "n": 42,
+  "text": "Path attributes and BGP routes\nadvertised prefix includes BGP attributes \nprefix + attributes = “route”\ntwo important attributes:\nAS-PATH: list of ASes through which prefix advertisement has passed\nNEXT-HOP: IP address of the router interface that begins the AS PATH\nPolicy-based routing:\ngateway receiving route advertisement uses import policy to accept/decline path (e.g., never route through AS Y).\nAS policy also determines whether to advertise path to other neighboring ASes\n5-42\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 514,
+  "visual": false
+ },
+ {
+  "n": 43,
+  "text": "BGP messages\nBGP messages exchanged between peers over TCP connection\nBGP messages:\nOPEN: opens TCP connection to remote BGP peer and authenticates sending BGP peer\nUPDATE: advertises new path (or withdraws old)\nKEEPALIVE: keeps connection alive in absence of UPDATES; also ACKs OPEN request\nNOTIFICATION: reports errors in previous msg; also used to close connection\n5-43\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 401,
+  "visual": false
+ },
+ {
+  "n": 44,
+  "text": "BGP path advertisement\nBased on AS2 policy, AS2 router 2c accepts path AS3,X, propagates (via iBGP) to all AS2 routers\nAS2\nAS3\nAS1\nAS2 router 2c receives path advertisement AS3,X (via eBGP) from AS3 router 3a\nBased on AS2 policy,  AS2 router 2a advertises (via eBGP)  path AS2, AS3, X   to AS1 router 1c\n5-44\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 337,
+  "visual": false
+ },
+ {
+  "n": 45,
+  "text": "BGP path advertisement\nAS1 gateway router 1c learns path AS2,AS3,X from 2a\nAS2\nAS3\nAS1\ngateway router may learn about multiple paths to destination:\nAS1 gateway router 1c learns path AS3,X from 3a\nWhich path should a router choose?\n5-45\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 265,
+  "visual": false
+ },
+ {
+  "n": 46,
+  "text": "BGP route selection\nrouter may learn about more than one route to destination AS, selects route based on:\nlocal preference value attribute: policy decision\nshortest AS-PATH \nclosest NEXT-HOP router: hot potato routing\nadditional criteria\n5-46\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 271,
+  "visual": false
+ },
+ {
+  "n": 47,
+  "text": "Hot Potato Routing\n2d learns (via iBGP) it can route to X via 2a or 2c\nhot potato routing: choose local gateway that has least intra-domain cost (e.g., 2d chooses 2a, even though more AS hops to X): don’t worry about inter-domain cost!\nAS2\nAS3\nAS1\nOSPF link weights\n201\n152\n112\n263\n5-47\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 315,
+  "visual": false
+ },
+ {
+  "n": 48,
+  "text": "Network Layer\n5-48\nWhy different Intra-, Inter-AS routing?\npolicy: \ninter-AS: admin wants control over how its traffic routed, who routes through its net. \nintra-AS: single admin, so no policy decisions needed\nscale:\nhierarchical routing saves table size, reduced update traffic\nperformance: \ninter-AS: policy may dominate over performance\nintra-AS: can focus on performance",
+  "pics": 1,
+  "tables": 0,
+  "chars": 374,
+  "visual": false
+ },
+ {
+  "n": 49,
+  "text": "5.1 introduction\n5.2 routing protocols\nlink state\ndistance vector\n5.3 intra-AS routing in the Internet: OSPF\n5.4 routing among the ISPs: BGP\n5.5 The SDN control plane\n5.6 ICMP: The Internet Control Message Protocol\nChapter 5: outline\n5-49\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 267,
+  "visual": false
+ },
+ {
+  "n": 50,
+  "text": "Network Layer\n5-50\nICMP: internet control message protocol\nused by hosts & routers to communicate network-level information\nerror reporting: unreachable host, network, port, protocol\necho request/reply (used by ping)\nnetwork-layer “above” IP:\nICMP msgs carried in IP datagrams\nICMP message: type, code plus first 8 bytes of IP datagram causing error\nType  Code  description\n0        0         echo reply (ping)\n3        0         dest. network unreachable\n3        1         dest host unreachable\n3        2         dest protocol unreachable\n3        3         dest port unreachable\n3        6         dest network unknown\n3        7         dest host unknown\n4        0         source quench (congestion\n                     control - not used)\n8        0         echo request (ping)\n9        0         route advertisement\n10      0         router discovery\n11      0         TTL expired\n12      0         bad IP header",
+  "pics": 1,
+  "tables": 0,
+  "chars": 920,
+  "visual": false
+ },
+ {
+  "n": 51,
+  "text": "Introduction\nTraceroute and ICMP\ntraceroute program: provides delay measurement from source to router along end-end Internet path towards destination.  For all i:\nsends three packets that will reach router i on path towards destination\nrouter i will return packets to sender\nsender times interval between transmission and reply.\n3 probes\n3 probes\n3 probes\n1-51",
+  "pics": 1,
+  "tables": 0,
+  "chars": 360,
+  "visual": false
+ },
+ {
+  "n": 52,
+  "text": "Introduction\nTraceroute and ICMP\n1  cs-gw (128.119.240.254)  1 ms  1 ms  2 ms\n2  border1-rt-fa5-1-0.gw.umass.edu (128.119.3.145)  1 ms  1 ms  2 ms\n3  cht-vbns.gw.umass.edu (128.119.3.130)  6 ms 5 ms 5 ms\n4  jn1-at1-0-0-19.wor.vbns.net (204.147.132.129)  16 ms 11 ms 13 ms \n5  jn1-so7-0-0-0.wae.vbns.net (204.147.136.136)  21 ms 18 ms 18 ms \n6  abilene-vbns.abilene.ucaid.edu (198.32.11.9)  22 ms  18 ms  22 ms\n7  nycm-wash.abilene.ucaid.edu (198.32.8.46)  22 ms  22 ms  22 ms\n8  62.40.103.253 (62.40.103.253)  104 ms 109 ms 106 ms\n9  de2-1.de1.de.geant.net (62.40.96.129)  109 ms 102 ms 104 ms\n10  de.fr1.fr.geant.net (62.40.96.50)  113 ms 121 ms 114 ms\n11  renater-gw.fr1.fr.geant.net (62.40.103.54)  112 ms  114 ms  112 ms\n12  nio-n2.cssi.renater.fr (193.51.206.13)  111 ms  114 ms  116 ms\n13  nice.cssi.renater.fr (195.220.98.102)  123 ms  125 ms  124 ms\n14  r3t2-nice.cssi.renater.fr (195.220.98.110)  126 ms  126 ms  124 ms\n15  eurecom-valbonne.r3t2.ft.net (193.48.50.54)  135 ms  128 ms  133 ms\n16  194.214.211.25 (194.214.211.25)  126 ms  128 ms  126 ms\n17  * * *\n18  * * *\n19  fantasia.eurecom.fr (193.55.113.142)  132 ms  128 ms  136 ms\ntraceroute: gaia.cs.umass.edu to www.eurecom.fr\n3 delay measurements from \ngaia.cs.umass.edu to cs-gw.cs.umass.edu\n* means no response (probe lost, router not replying)\ntrans-oceanic\nlink\n1-52\nQ: How to design Traceroute program based on ICMP?",
+  "pics": 1,
+  "tables": 0,
+  "chars": 1389,
+  "visual": false
+ },
+ {
+  "n": 53,
+  "text": "Network Layer\n5-53\nTraceroute and ICMP\nsource sends series of UDP segments to dest\nfirst set has TTL =1\nsecond set has TTL=2, etc.\nunlikely port number\nwhen nth set of datagrams  arrives to nth router:\nrouter discards datagrams\nand sends source ICMP messages (type 11, code 0)\nICMP messages includes name of router & IP address\nwhen ICMP messages arrives, source records RTTs\nstopping criteria:\nUDP segment eventually arrives at destination host\ndestination returns ICMP “port unreachable” message (type 3, code 3)\nsource stops",
+  "pics": 1,
+  "tables": 0,
+  "chars": 527,
+  "visual": false
+ },
+ {
+  "n": 54,
+  "text": "Network Layer\n4-54\nThe Internet network layer\nhost, router network layer functions:\nrouting protocols\n path selection\n RIP, OSPF, BGP\nICMP protocol\n error reporting\n router “signaling”\ntransport layer: TCP, UDP\nlink layer\nphysical layer\nnetwork\nlayer",
+  "pics": 1,
+  "tables": 0,
+  "chars": 250,
+  "visual": false
+ },
+ {
+  "n": 55,
+  "text": "Chapter 5: summary\nwe’ve learned a lot!\napproaches to network control plane\nper-router control (traditional)\nlogically centralized control (software defined networking)\ntraditional routing algorithms\nimplementation in Internet: OSPF, BGP\nSDN controllers\nimplementation in practice: ODL, ONOS\nInternet Control Message Protocol\nnext stop:  link layer!\n5-55\nNetwork Layer: Control Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 383,
+  "visual": false
+ }
+]

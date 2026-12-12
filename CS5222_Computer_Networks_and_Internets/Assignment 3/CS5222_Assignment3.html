@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CS5222 Assignment 3</title>
+<style>
+    @page { size: A4; margin: 15mm 24mm 15mm 24mm; }
+    * { box-sizing: border-box; }
+    body { color: #111827; font-family: Arial, Helvetica, sans-serif; font-size: 10.6pt; line-height: 1.43; margin: 0; }
+    h1 { border-bottom: 1.5pt solid #1f4e79; color: #17365d; font-size: 19pt; margin: 0 0 8pt; padding-bottom: 5pt; }
+    h2 { color: #17365d; font-size: 14.5pt; margin: 16pt 0 6pt; break-after: avoid; page-break-after: avoid; }
+    h3 { color: #1f4e79; font-size: 12pt; margin: 9pt 0 3pt; break-after: avoid; page-break-after: avoid; }
+    h4 { color: #1f4e79; font-size: 11pt; margin: 10pt 0 4pt; }
+    p { margin: 0 0 6pt; text-align: justify; }
+    strong { color: #0f2c47; }
+    ol, ul { margin: 0 0 9pt; padding-left: 18pt; }
+    li { margin: 0 0 4pt; }
+    figure { margin: 8pt 0 12pt; page-break-inside: avoid; }
+    figure img { display: block; width: 100%; height: auto; margin: 0 auto; }
+    figcaption { color: #4b5563; font-size: 9.5pt; font-style: italic; margin-top: 4pt; text-align: center; }
+    table { border-collapse: collapse; margin: 3pt 0 6pt; width: 100%; page-break-inside: avoid; font-size: 9.3pt; }
+    th, td { border: 0.75pt solid #7f8c9a; padding: 2.8pt 6pt; text-align: left; vertical-align: top; }
+    th { background: #dbeaf7; color: #17365d; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #f7fafd; }
+    blockquote { background: #f4f7fa; border-left: 3pt solid #4f81bd; margin: 8pt 0 12pt; padding: 6pt 10pt; }
+    blockquote p { margin: 0; }
+    code { font-family: "Courier New", monospace; font-size: 9.6pt; background: #f2f4f7; padding: 0 1.5pt; }
+    pre { background: #f4f7fa; border-left: 3pt solid #4f81bd; font-family: "Courier New", monospace; font-size: 9.4pt; margin: 7pt 0 11pt; padding: 7pt 10pt; white-space: pre-wrap; }
+    .page-break { page-break-before: always; }
+    .keep { break-inside: avoid; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+<h1>CS5222 Assignment 3 — Chapters 6 and 7</h1>
+<p><strong>Course:</strong> CS5222 Computer Networks &amp; Internets (2026/27 Semester A)</p>
+<p><strong>Name:</strong> YU XXXX</p>
+<p><strong>Student ID:</strong> XXXX</p>
+<p><strong>Date:</strong> 19 November 2026</p>
+<h2>Chapter 6</h2>
+<h3>The network used in P15</h3>
+<p>The question starts from Figure 5.33 and asks us to (i) replace the router between Subnets 1 and 2 by a switch S1, and (ii) call the router between Subnets 2 and 3 R1. Figure 1 shows the resulting network, with the subnet switches named Sw1, Sw2 and Sw3 so that they can be referred to individually.</p>
+<figure><img src="fig_ch6_topology.svg" alt="Figure 1. The modified Figure 5.33: S1 is a switch, R1 is the only router."><figcaption>Figure 1. The modified Figure 5.33: S1 is a switch, R1 is the only router.</figcaption></figure>
+<p>Three consequences of the replacement drive all three parts of P15:</p>
+<ol>
+<li>A switch is a link-layer device. It forwards a frame according to the destination MAC address, it learns the source MAC address of every frame it receives, and it does <strong>not</strong> separate broadcast domains. Replacing the router between Subnets 1 and 2 by S1 therefore merges the two former subnets into <strong>one LAN — one broadcast domain</strong>. Sharing a single IP prefix is the configuration the question assumes: a switch changes neither IP addresses nor subnet masks.</li>
+<li>R1 is the only router left. It is the default gateway both for the hosts on the merged LAN (A, B, C, D) and for the hosts in Subnet 3 (E, F). It has one interface on the merged LAN and one interface in Subnet 3.</li>
+<li>"On-link" therefore means {A, B, C, D} for each other, and {E, F} for each other. Any A/B/C/D ↔ E/F pair is off-link and must be routed by R1.</li>
+</ol>
+<table>
+<thead><tr>
+<th>Host</th>
+<th>IP subnet it belongs to</th>
+<th>First-hop router</th>
+</tr></thead><tbody>
+<tr><td>A, B, C, D</td><td>merged Subnet 1 + Subnet 2</td><td>R1 (interface on the merged LAN)</td></tr>
+<tr><td>E, F</td><td>Subnet 3</td><td>R1 (interface in Subnet 3)</td></tr>
+</tbody></table>
+<h3>P15. (a) E sends an IP datagram to F</h3>
+<p><strong>No — E will not ask router R1 to help forward the datagram.</strong> E compares the network prefix of F's IP address with its own prefix and subnet mask. Both hosts sit in Subnet 3, so the prefixes are identical and F is on-link. A host sends directly to any destination on its own subnet and only uses its default router for destinations that are off-link; therefore E does not hand the datagram to R1. Instead E resolves F's MAC address (an ARP query, unless the address is already in E's ARP cache) and puts the frame straight on the Subnet 3 link. Once Sw3 has learned F's MAC address, it forwards the frame only out of the port that leads to F; in any case R1 does not process the frame, because its destination MAC address is F's, not R1's.</p>
+<p>The Ethernet frame that E sends on the Subnet 3 link contains:</p>
+<table>
+<thead><tr>
+<th>Field</th>
+<th>Value</th>
+</tr></thead><tbody>
+<tr><td>Source IP address</td><td>E's IP address</td></tr>
+<tr><td>Destination IP address</td><td>F's IP address</td></tr>
+<tr><td>Source MAC address</td><td>E's MAC address</td></tr>
+<tr><td>Destination MAC address</td><td>F's MAC address</td></tr>
+</tbody></table>
+<h3>P15. (b) E sends an IP datagram to B, and E's ARP cache has no entry for B</h3>
+<p><strong>No — E will not perform an ARP query for B.</strong> B belongs to the merged Subnet 1 + Subnet 2 prefix, which differs from E's Subnet 3 prefix, so B is off-link: E's next hop is R1, and the only MAC address E needs is that of R1's interface in Subnet 3. Asking for B's MAC address would be useless anyway, because an ARP broadcast never crosses R1 into the merged LAN. E knows the gateway's IP address (it is E's default gateway, supplied by DHCP or by static configuration); if that address is not already cached, E broadcasts an ARP request for the <em>gateway's</em> IP address, not for B's.</p>
+<p>In the Ethernet frame that E sends and that is delivered to R1:</p>
+<table>
+<thead><tr>
+<th>Field</th>
+<th>Value</th>
+</tr></thead><tbody>
+<tr><td>Source IP address</td><td>E's IP address</td></tr>
+<tr><td>Destination IP address</td><td>B's IP address (the IP destination does not change end to end)</td></tr>
+<tr><td>Source MAC address</td><td>E's MAC address</td></tr>
+<tr><td>Destination MAC address</td><td>The MAC address of R1's interface in Subnet 3</td></tr>
+</tbody></table>
+<p>R1 then removes the Ethernet frame, looks up B's prefix in its forwarding table, and sends the datagram out of its merged-LAN interface in a <strong>new</strong> frame whose source MAC is R1's merged-LAN interface and whose destination MAC is B's (obtained by ARP on the merged LAN if necessary). The IP source and destination addresses remain E and B throughout.</p>
+<h3>P15. (c) A sends an IP datagram to B; neither ARP cache has the other's MAC; S1 knows only B and R1</h3>
+<p>A broadcasts an ARP request: the Ethernet destination MAC is "ff:ff:ff:ff:ff:ff" (broadcast), and inside the ARP message the target protocol address — the IP address being resolved — is B's IP address. The ARP sender fields carry A's own IP address and MAC address; an ARP request travels directly in an Ethernet frame, with no IP header. The events are then:</p>
+<ol>
+<li><strong>Sw1 (the switch in former Subnet 1)</strong> floods the broadcast out of every port except the port on which the request arrived, so B and S1 both receive it.</li>
+<li><strong>S1</strong> looks up the destination MAC "ff:ff:ff:ff:ff:ff". A broadcast must be flooded, so S1 sends the frame out of all of its other ports — towards Sw2 — and it learns from the request that A is reachable through the port that faces former Subnet 1. This is how A gets added to S1's forwarding table, which until then held only B and R1.</li>
+<li><strong>Sw2</strong> floods the request to C, D and R1.</li>
+<li><strong>Router R1 receives the ARP request</strong> on its merged-LAN interface, but it does <strong>not</strong> forward it to Subnet 3. An ARP request is a link-layer broadcast inside a single IP subnet; a router does not relay link-layer broadcasts from one subnet to another (no proxy ARP is configured here). The hosts in Subnet 3, E and F, therefore never see the request. R1 may, however, record A's IP-to-MAC binding in its own ARP cache.</li>
+<li><strong>B recognises its own IP address</strong> in the target protocol address field, stores A's IP-to-MAC binding from the sender fields, and answers with a <strong>unicast</strong> ARP response addressed to A's MAC address.</li>
+<li><strong>B does not send an ARP query for A.</strong> A's MAC address was delivered inside A's own request, which is precisely why an ARP request carries the sender's hardware address as well as the sender's IP address. B therefore already has the binding it needs.</li>
+<li><strong>S1 does not receive B's ARP response.</strong> The response is unicast and Sw1 has just learned that A is on the port facing A, so Sw1 forwards the frame only out of that port and the reply goes B → Sw1 → A. It never travels on the link between Sw1 and S1, so neither S1, nor Sw2, nor C, D or R1 sees it.</li>
+</ol>
+<h3>P18. CSMA/CD on a 10 Mbps channel, propagation delay of 325 bit times</h3>
+<p><strong>Yes. A can finish transmitting before it detects that B has transmitted</strong>, and it will then wrongly conclude that its frame was sent without a collision.</p>
+<p>The minimum-sized frame is 512 + 64 = 576 bit times (512 bits of frame plus 64 bits of preamble/header), so A's transmission occupies the channel from t = 0 to t = 576 bit times. The propagation delay between the two nodes is τ = 325 bit times.</p>
+<table>
+<thead><tr>
+<th>Time (bit times)</th>
+<th>Event</th>
+</tr></thead><tbody>
+<tr><td>0</td><td>A begins transmitting</td></tr>
+<tr><td>324</td><td>Worst case: B begins transmitting, just before A's carrier reaches it, so carrier sense has not yet made B defer</td></tr>
+<tr><td>325</td><td>A's first bit arrives at B</td></tr>
+<tr><td>576</td><td>A finishes transmitting</td></tr>
+<tr><td>649</td><td>B's first bit arrives back at A (324 + 325)</td></tr>
+</tbody></table>
+<p>Because 649 &gt; 576, A stops transmitting 73 bit times before the collision signal reaches it. A never sees B's transmission while it is still sending, so its collision-detection hardware reports a successful transmission and A does not retransmit; the frame is lost without anyone noticing.</p>
+<p>Let tB be the bit time at which B starts. A collision is detected only if B's first bit arrives before A finishes, i.e. tB + 325 &lt; 576, or tB &lt; 251 bit times. B may start at any time up to t = 324 (the last moment before it senses A's carrier), so every start in the interval 251 ≤ tB ≤ 324 escapes detection. This is exactly why Ethernet requires the frame transmission time to be at least one round-trip time, 2τ: here 2τ = 650 bit times, which is larger than the 576-bit minimum frame, so this particular network violates the rule (τ = 325 &gt; 256 bit times, the value assumed by the 512-bit minimum frame) and such collisions can go undetected.</p>
+<h3>P31. All protocol steps from power-on to downloading a Web page</h3>
+<p>The PC starts with only its burned-in MAC address: no IP address, no subnet mask, no gateway, no DNS server, and no cached mappings. The sequence is as follows.</p>
+<ol>
+<li><strong>DHCP DISCOVER (finding an IP address).</strong> The PC builds a DHCP DISCOVER message, encapsulates it in UDP (source port 68, destination port 67), then in an IP datagram with source address 0.0.0.0 and destination address 255.255.255.255, and finally in an Ethernet frame with destination MAC "ff:ff:ff:ff:ff:ff". Because it has no IP address yet, it must broadcast.</li>
+<li><strong>DHCP OFFER.</strong> A DHCP server on the LAN (very often the gateway router itself) answers with an offered IP address together with its lease time, the <strong>subnet mask</strong>, the IP address of the <strong>default gateway</strong> (the first-hop router), and the IP address(es) of the <strong>local DNS server</strong>.</li>
+<li><strong>DHCP REQUEST and DHCP ACK.</strong> The PC requests the offered configuration and the server acknowledges it, which commits the lease.</li>
+<li><strong>ARP for the gateway (this is how the gateway's MAC address is obtained).</strong> The PC now knows the gateway's <em>IP</em> address but needs its <em>MAC</em> address to build Ethernet frames. It broadcasts an ARP request ("who has &lt;gateway IP&gt;? tell &lt;my IP&gt;"); the gateway replies with its MAC address, which the PC caches. (The gateway's IP address came from DHCP; its MAC address comes from ARP.)</li>
+<li><strong>DNS (this is how the Web server's IP address is obtained).</strong> The browser needs the IP address of the Web server's host name. The PC sends a UDP DNS query for an A record to the local DNS server's IP address, destination port 53. If that server is off-link, the IP destination is the DNS server while the Ethernet destination is the gateway's MAC address, so the query is routed by the gateway. The local DNS server resolves the name (recursively, or iteratively with the root, top-level and authoritative servers) and returns the server's IP address.</li>
+<li><strong>TCP connection setup.</strong> The PC opens a TCP connection to the Web server: SYN, then SYN/ACK from the server, then ACK. The IP destination is now the Web server's IP address; the Ethernet destination is again the gateway's MAC address, because the server is off-link. The gateway forwards each datagram hop by hop, re-encapsulating it in a new link-layer frame at every hop.</li>
+<li><strong>HTTP request and response.</strong> The PC sends "GET /index.html HTTP/1.1" (plus headers) in a TCP segment; the server returns the response, e.g. "200 OK" with the HTML. The browser parses the page and issues further requests for the embedded objects, either on the same persistent connection or on new TCP connections.</li>
+<li><strong>Connection release.</strong> When the transfer is done, TCP closes the connection with FIN/ACK exchanges in both directions (or the connection is kept alive for reuse).</li>
+</ol>
+<p>At every step the data is encapsulated downwards — HTTP message → TCP segment → IP datagram → Ethernet frame — and decapsulated and re-encapsulated at each router.</p>
+<table>
+<thead><tr>
+<th>What the PC needs</th>
+<th>How it is obtained</th>
+</tr></thead><tbody>
+<tr><td>Its own IP address, subnet mask, the <strong>gateway's IP</strong> and the DNS server's IP</td><td>DHCP (steps 1–3)</td></tr>
+<tr><td>MAC address of the gateway router</td><td>ARP request/reply (step 4)</td></tr>
+<tr><td>IP address of the Web server</td><td>DNS query to the local DNS server (step 5)</td></tr>
+<tr><td>MAC address of the Web server</td><td>Never needed: the server is off-link, so every frame is addressed to the gateway's MAC (step 6)</td></tr>
+</tbody></table>
+<h2>Chapter 7</h2>
+<h3>P8. Four wireless nodes on one frequency</h3>
+<p>A, B, C and D form the chain of Figure 2. The radio coverage is A → {B}, B → {A, C}, C → {B, D} and D → {C}; all four nodes share one frequency, and in each slot a node may do exactly one of three things: send a message, receive a message, or stay silent. Two simultaneous transmissions that reach the same node collide and both are lost. One message takes exactly one slot, so all rates below are measured in <em>messages per slot</em>.</p>
+<figure><img src="fig_ch7_wireless.svg" alt="Figure 2. Four wireless nodes in a chain, with the radio coverage of each node."><figcaption>Figure 2. Four wireless nodes in a chain, with the radio coverage of each node.</figcaption></figure>
+<h3>P8. (a) Maximum rate from C to A, no other traffic</h3>
+<p><strong>Answer: 1/2 message per slot (one message every two slots).</strong></p>
+<p>A message from C to A must be relayed by B, and B cannot receive C's message and transmit to A in the same slot, because a node performs only one of send/receive/silent per slot.</p>
+<table>
+<thead><tr>
+<th>Slot</th>
+<th>Transmission</th>
+<th>Received by</th>
+<th>Why it is collision-free</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>C → B</td><td>B</td><td>C's range is {B, D}; D is silent, so B hears only C</td></tr>
+<tr><td>2</td><td>B → A</td><td>A</td><td>B's range is {A, C}; C is silent, so A hears only B</td></tr>
+<tr><td>3</td><td>C → B (next message)</td><td>B</td><td>as slot 1</td></tr>
+<tr><td>4</td><td>B → A (next message)</td><td>A</td><td>as slot 2</td></tr>
+</tbody></table>
+<p>Pipelining does not help: if C transmitted the next message while B was forwarding the previous one, B would have to receive and transmit at the same time, which it cannot do. The bottleneck is the relay at B, which needs two exclusive slots per message, so the rate is 1/2 message per slot.</p>
+<h3>P8. (b) Maximum combined rate for A → B and D → C</h3>
+<div class="keep"><p><strong>Answer: 2 messages per slot (1 message per slot in each direction).</strong></p><table>
+<thead><tr>
+<th>Slot</th>
+<th>Transmissions</th>
+<th>Received by</th>
+<th>Why it is collision-free</th>
+</tr></thead><tbody>
+<tr><td>Every slot</td><td>A → B, D → C</td><td>B, C</td><td>A's range is {B}, D's is {C}: disjoint receivers, neither is transmitting</td></tr>
+</tbody></table></div>
+<p>Both flows are one hop long and do not interfere, so neither has to wait for the other. Each flow achieves 1 message per slot and the combined rate is 2 messages per slot.</p>
+<h3>P8. (c) Maximum combined rate for A → B and C → D</h3>
+<p><strong>Answer: 1 message per slot in total (1/2 message per slot per flow).</strong></p>
+<p>A and C cannot both succeed in the same slot. If both transmit, B lies in the range of both and hears two simultaneous transmissions, so <strong>A's message is destroyed at B</strong>. C's message is not affected: D is outside A's range and hears only C. At most one of the two flows can complete in any slot, so the combined rate is at most 1, and alternating the two flows achieves exactly 1 (1/2 each).</p>
+<table>
+<thead><tr>
+<th>Slot</th>
+<th>Transmission</th>
+<th>Received by</th>
+<th>Why it is collision-free</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>A → B</td><td>B</td><td>C and D are silent, so B hears only A</td></tr>
+<tr><td>2</td><td>C → D</td><td>D</td><td>A and B are silent, so D hears only C</td></tr>
+<tr><td>3</td><td>A → B (next message)</td><td>B</td><td>as slot 1</td></tr>
+<tr><td>4</td><td>C → D (next message)</td><td>D</td><td>as slot 2</td></tr>
+</tbody></table>
+<p>Only one of the two messages can be delivered in any slot — a concurrent transmission by A destroys only A's own message — so the combined rate is 1 message per slot.</p>
+<h3>P8. (d) The same three questions with wired links</h3>
+<p>With wired links every link is a separate point-to-point, full-duplex link, so there is no shared medium and no collision domain: two transmissions never destroy each other, and a node can transmit on one link while receiving on another at the same time.</p>
+<p><strong>(i) C to A: 1 message per slot.</strong> The path is C → B → A. B can receive the next message from C while it transmits the current message to A, because the two links are independent and full duplex. The first message needs two slots, but after that the pipeline delivers one message per slot:</p>
+<table>
+<thead><tr>
+<th>Slot</th>
+<th>On link C–B</th>
+<th>On link B–A</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>message 1</td><td>idle</td></tr>
+<tr><td>2</td><td>message 2</td><td>message 1</td></tr>
+<tr><td>3</td><td>message 3</td><td>message 2</td></tr>
+</tbody></table>
+<p><strong>(ii) A → B and D → C: 2 messages per slot.</strong> Both flows are one hop long and use different links (A–B and D–C), so each runs at 1 message per slot; combined, 2 messages per slot.</p>
+<p><strong>(iii) A → B and C → D: 2 messages per slot.</strong> Again both flows are one hop long and use different links (A–B and C–D). There is no shared medium and hence no interference, so each flow runs at 1 message per slot; combined, 2 messages per slot.</p>
+<h3>P8. (e) The wireless scenario with one-slot ACKs</h3>
+<p>Now every data message must be acknowledged, and an ACK also occupies one slot, so each node has more work to do and the achievable rates drop.</p>
+<p><strong>(i) C to A: 1 message per 4 slots (1/4 message per slot).</strong> B is the bottleneck. Per message it must perform four actions, and it can do only one per slot:</p>
+<table>
+<thead><tr>
+<th>Slot</th>
+<th>Transmission</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>C → B</td><td>data forwarded towards A</td></tr>
+<tr><td>2</td><td>B → A</td><td>data delivered to A</td></tr>
+<tr><td>3</td><td>A → B</td><td>ACK of the data</td></tr>
+<tr><td>4</td><td>B → C</td><td>ACK forwarded back to C</td></tr>
+</tbody></table>
+<p><strong>(ii) A → B and D → C: 2 messages per 3 slots.</strong> One cycle carries one message in each direction:</p>
+<table>
+<thead><tr>
+<th>Slot</th>
+<th>Transmissions</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>A → B and D → C</td><td>both data messages travel simultaneously (their ranges are {B} and {C})</td></tr>
+<tr><td>2</td><td>B → A</td><td>ACK for A's message</td></tr>
+<tr><td>3</td><td>C → D</td><td>ACK for D's message</td></tr>
+</tbody></table>
+<p>The two data messages can share a slot, but the two ACKs cannot: B and C are within range of each other, and under this problem's slot model a node that can hear an ongoing transmission stays silent. Two messages are therefore delivered every three slots, i.e. 2/3 message per slot.</p>
+<p><strong>(iii) A → B and C → D: 2 messages per 3 slots.</strong> The two data messages cannot share a slot, because B hears both A and C and the messages would collide. An ACK can, however, share a slot with the other flow's data message:</p>
+<table>
+<thead><tr>
+<th>Slot</th>
+<th>Transmissions</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>C → D</td><td>C's data message (A is silent)</td></tr>
+<tr><td>2</td><td>D → C and A → B</td><td>C's ACK, and A's data message (D is heard only by C, A only by B)</td></tr>
+<tr><td>3</td><td>B → A</td><td>ACK for A's message</td></tr>
+</tbody></table>
+<p>Two messages are delivered every three slots, i.e. 2/3 message per slot. The step from slot 2 to slot 3 follows the same convention as (ii): B's ACK for A cannot go out in the slot in which C sends the next data message.</p>
+</body>
+</html>

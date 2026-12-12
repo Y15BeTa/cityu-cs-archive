@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CS5222 · Chapter 4 Part 1 · 说人话版</title>
+<style>
+  :root{
+    --bg:#fbfaf7; --fg:#1f2328; --muted:#6b7280; --card:#ffffff;
+    --line:#e6e2d9; --accent:#c2410c; --accent2:#0f766e; --warn:#b45309;
+    --ok:#15803d; --bad:#b91c1c; --code:#f3f1ea;
+  }
+  html[data-theme="dark"]{
+    --bg:#14161a; --fg:#e7e5e0; --muted:#9aa0a6; --card:#1c1f24;
+    --line:#2b3036; --accent:#fb923c; --accent2:#2dd4bf; --warn:#fbbf24;
+    --ok:#4ade80; --bad:#f87171; --code:#22262c;
+  }
+  *{box-sizing:border-box}
+  html,body{max-width:100%; overflow-x:hidden}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:var(--fs,17px); line-height:1.78; letter-spacing:.01em;
+  }
+  .wrap{max-width:720px; width:100%; margin:0 auto; padding:0 18px 120px}
+  #bar{position:fixed; top:0; left:0; height:3px; background:var(--accent); width:0; z-index:99}
+  .top{
+    position:sticky; top:0; z-index:50; backdrop-filter:saturate(160%) blur(10px);
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    border-bottom:1px solid var(--line);
+    display:flex; gap:8px; align-items:center; padding:8px 14px;
+    font-size:13px; color:var(--muted);
+  }
+  .top .grow{flex:1}
+  .btn{
+    border:1px solid var(--line); background:var(--card); color:var(--fg);
+    border-radius:999px; padding:4px 11px; font-size:13px; cursor:pointer;
+  }
+  .btn:active{transform:scale(.97)}
+  h1{font-size:1.62rem; line-height:1.35; margin:26px 0 6px}
+  h1 small{display:block; font-size:.55em; color:var(--muted); font-weight:400; margin-top:6px}
+  h2{font-size:1.22rem; margin:44px 0 10px; padding-top:14px; border-top:1px solid var(--line)}
+  h2 .tag{font-size:.55em; color:var(--accent); border:1px solid var(--accent); border-radius:6px; padding:1px 6px; margin-left:8px; vertical-align:middle}
+  h3{font-size:1.02rem; margin:22px 0 8px; color:var(--accent2)}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0; padding-left:1.3em}
+  li{margin:6px 0}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:14px 0}
+  .lead{border-left:3px solid var(--accent); padding-left:12px; color:var(--fg)}
+  .muted{color:var(--muted)}
+  .star{color:var(--accent); letter-spacing:1px}
+  code{background:var(--code); border-radius:5px; padding:1px 5px; font-size:.9em;
+       font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  pre{max-width:100%; background:var(--code); border:1px solid var(--line); border-radius:10px; padding:12px 14px;
+      overflow-x:auto; font-size:.82rem; line-height:1.65;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  pre b{color:var(--accent)}
+  table{width:100%; border-collapse:collapse; margin:12px 0; font-size:.88rem}
+  th,td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top}
+  th{background:var(--code); font-weight:600}
+  .kbd{font-family:ui-monospace,monospace; background:var(--code); border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:0 5px; font-size:.85em}
+  details{border:1px dashed var(--line); border-radius:10px; padding:8px 12px; margin:12px 0}
+  summary{cursor:pointer; color:var(--accent2); font-weight:600}
+  .guess{background:color-mix(in srgb, var(--accent2) 8%, var(--card)); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:14px 0}
+  .guess button{margin-top:10px}
+  .answer{display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line)}
+  .answer.on{display:block}
+  .flag{display:inline-block; font-size:.75rem; padding:1px 7px; border-radius:999px; border:1px solid var(--warn); color:var(--warn); margin-right:6px}
+  .q{border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:16px 0; background:var(--card)}
+  .q .opt{display:block; width:100%; text-align:left; margin:7px 0; padding:10px 12px; border-radius:10px;
+          border:1px solid var(--line); background:transparent; color:var(--fg); font-size:.95em; cursor:pointer}
+  .q .opt:hover{border-color:var(--accent)}
+  .q .opt.sel{border-color:var(--accent); background:color-mix(in srgb, var(--accent) 8%, transparent)}
+  .q .opt.right{border-color:var(--ok); background:color-mix(in srgb, var(--ok) 12%, transparent)}
+  .q .opt.wrong{border-color:var(--bad); background:color-mix(in srgb, var(--bad) 12%, transparent)}
+  .q .fb{font-size:.88rem; margin-top:10px; display:none}
+  .q .fb.on{display:block}
+  .calc{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .calc label{font-size:.82rem; color:var(--muted); display:block; margin-bottom:3px}
+  .calc input{width:100%; padding:9px 10px; border-radius:9px; border:1px solid var(--line);
+              background:var(--bg); color:var(--fg); font-size:1rem; font-family:ui-monospace,monospace}
+  .out{margin-top:12px; font-family:ui-monospace,monospace; font-size:.85rem; white-space:pre-wrap}
+  .score{position:sticky; bottom:8px; margin:20px 0 0; text-align:center; font-size:.85rem; color:var(--muted); padding:6px 0; background:linear-gradient(to top, var(--bg) 55%, transparent)}
+  .pill{display:inline-block; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px 12px}
+  footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--line); font-size:.82rem; color:var(--muted)}
+  .toc a{color:var(--fg); text-decoration:none; border-bottom:1px dotted var(--line)}
+  .toc li{margin:7px 0}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  @media (max-width:520px){ .grid2,.calc{grid-template-columns:1fr} }
+  mark{background:color-mix(in srgb, var(--warn) 28%, transparent); color:inherit; padding:0 2px; border-radius:3px}
+  .diagram{overflow-x:auto; font-size:.8rem}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<div class="top">
+  <span id="toc-toggle" class="btn">目录</span>
+  <span class="grow"></span>
+  <span class="btn" id="fs-btn">A+</span>
+  <span class="btn" id="theme-btn">🌙</span>
+</div>
+
+<div class="wrap">
+
+<h1>Chapter 4 Part 1 · 网络层（数据平面）
+  <small>CS5222 Sem A 2026 · 说人话版 · 原讲义 40 页 · 离线可用 · 读完约 25 分钟</small>
+</h1>
+
+<div class="card toc" id="toc" style="display:none">
+  <b>目录</b>
+  <ol>
+    <li><a href="#s0">3 分钟速览（赶时间只看这里）</a></li>
+    <li><a href="#s1">网络层到底负责什么（p4–p11）</a></li>
+    <li><a href="#s2">拆开一个路由器（p12–p20）</a></li>
+    <li><a href="#s3">查表：最长前缀匹配（p15–p16）</a></li>
+    <li><a href="#s4">排队：HOL 与缓冲区（p18–p21）</a></li>
+    <li><a href="#s5">先发谁：四种调度（p22–p27）</a></li>
+    <li><a href="#s6">IP 报头：40 字节过路费（p29）</a></li>
+    <li><a href="#s7">分片：算一遍就会（p30–p32）</a></li>
+    <li><a href="#s8">地址：从分类到 CIDR（p33–p40）</a></li>
+    <li><a href="#quiz">自测 6 题（打分）</a></li>
+  </ol>
+</div>
+
+<h2 id="s0">0 · 3 分钟速览 <span class="tag">赶时间只看这里</span></h2>
+
+<div class="card">
+  <p class="lead"><b>一句话：</b>Chapter 3 讲「两端怎么保证可靠」，Chapter 4 讲「中间的路由器里面到底发生了什么」。</p>
+  <ol>
+    <li><b>两个平面</b>：数据平面 = 每个包查表转发（硬件、纳秒）；控制平面 = 算出那张表（软件、秒级）。</li>
+    <li><b>路由器四件套</b>：输入口（查表）→ 交换结构（搬）→ 输出口（排队+发）；路由处理器只算表、不碰包。</li>
+    <li><b>查表叫最长前缀匹配</b>：多行都匹配时，选匹配位数最多的那一行。</li>
+    <li><b>排队会发生两次</b>：入口（交换结构不够快 → HOL 阻塞）和出口（多个入口抢同一个出口）。</li>
+    <li><b>先发谁</b>：FIFO 按到；Priority 永远先高优先级（会饿死低的）；RR 轮流；WFQ 按权重分。</li>
+    <li><b>IP 头 20 字节 + TCP 头 20 字节 = 40 字节过路费</b>，小包效率极低。</li>
+    <li><b>分片</b>：受 MTU 限制；offset 单位是 <mark>8 字节</mark>；最后一片 MF=0；只在目的主机重组。</li>
+    <li><b>地址</b>：classful 掩码靠猜 → 太浪费 → CIDR 用 /n 显式写，再靠「聚合」把表变小。</li>
+  </ol>
+  <p class="muted">下面每个小节能单独看，不需要连着读。车上一次看 1~2 节刚好。</p>
+</div>
+
+<h2 id="s1">1 · 网络层到底负责什么 <span class="tag">p4–p11</span> <span class="star">★★★★</span></h2>
+
+<p>先接上一章：TCP 已经帮你把「不丢、不乱、不重复」做完了。<b>那路由器还需要做什么？</b></p>
+
+<p>答案是——<b>只做一件事：把这个包送到下一站。</b>它不看内容、不懂 TCP、不保证送达。</p>
+
+<div class="guess">
+  <b>🤔 猜一猜：</b>一台路由器里，协议栈有几层？
+  <p class="muted">（主机里是五层）</p>
+  <button class="btn" onclick="rev(this)">看答案</button>
+  <div class="answer">只有<b>下三层</b>：网络 / 链路 / 物理。<br>
+  路由器<b>没有 TCP、没有应用层</b>——这正是「互联网把复杂留在两端」的代价与红利。</div>
+</div>
+
+<h3>1.1 两个必须分清的词</h3>
+
+<table>
+  <tr><th></th><th>forwarding（转发）</th><th>routing（路由）</th></tr>
+  <tr><td>范围</td><td><b>一个路由器内部</b>：包从入口搬到哪个出口</td><td><b>整张网</b>：从源到目的走哪条路</td></tr>
+  <tr><td>频率</td><td>每个包一次（纳秒）</td><td>表变了才重算（秒~分钟）</td></tr>
+  <tr><td>类比</td><td>过<b>一个立交桥</b>选哪个匝道</td><td>出发前<b>规划整趟行程</b></td></tr>
+</table>
+
+<h3>1.2 两个平面</h3>
+
+<pre>数据平面 data plane    = 每个路由器<b>本地</b>的事：「这个包去哪」→ 查表
+控制平面 control plane = <b>全网</b>的事：「这张表怎么填」→ 算路</pre>
+
+<p>两种填表的做法：<b>传统</b>（每个路由器自己跑路由算法，彼此交换信息）和 <b>SDN</b>（一个远端控制器算好，把表下发）。这部分第 5 章细讲，这里只要知道「有两条路」。</p>
+
+<h3>1.3 互联网只承诺一件事：尽力而为</h3>
+
+<table>
+  <tr><th></th><th>带宽</th><th>丢包</th><th>顺序</th><th>时延</th></tr>
+  <tr><td><b>Internet</b>（best effort）</td><td>不保证</td><td>不保证</td><td>不保证</td><td>不保证</td></tr>
+  <tr><td>ATM CBR（对比）</td><td>恒定</td><td>保证</td><td>保证</td><td>保证</td></tr>
+</table>
+
+<p class="muted">为什么敢这样？因为「什么都不保证」= 网络最简单 = 最便宜、最好扩展。可靠性交给两端的 TCP。</p>
+
+<h2 id="s2">2 · 拆开一个路由器 <span class="tag">p12–p20</span> <span class="star">★★★★★</span></h2>
+
+<div class="diagram"><pre>
+  1 ──▶┌──────────┐                      ┌──────────┐──▶ 1
+  2 ──▶│ 输入口    │   ┌──────────────┐  │ 输出口    │──▶ 2
+  3 ──▶│ ① 拆壳    │──▶│ ② 交换结构    │─▶│ ③ 排队    │──▶ 3
+  4 ──▶│ ② 查表    │   │  （传送带）   │  │ ④ 发送    │──▶ 4
+       └──────────┘   └──────────────┘  └──────────┘
+             ▲                                │
+             │      ┌─────────────────┐       │
+             └──────│ 路由处理器        │       │
+                    │ 算表，不碰包      │◀──────┘
+                    └─────────────────┘
+</pre></div>
+
+<table>
+  <tr><th>部件</th><th>在干什么</th></tr>
+  <tr><td><b>输入口</b></td><td>拆链路层外壳 → <b>拿目的 IP 查表</b> → 决定去哪个口 → 排队</td></tr>
+  <tr><td><b>交换结构</b></td><td>把包从入口<b>搬到</b>出口。三种实现：内存 / 总线 / 交叉开关</td></tr>
+  <tr><td><b>输出口</b></td><td><b>排队</b>等链路空闲 → 换上新外壳 → 发出去</td></tr>
+  <tr><td><b>路由处理器</b></td><td>算路由表、下发到输入口。<b>包本身不经过它</b></td></tr>
+</table>
+
+<div class="guess">
+  <b>🎁 反直觉：</b>一个包穿过路由器时，路由器改了它哪些地方？
+  <button class="btn" onclick="rev(this)">看答案</button>
+  <div class="answer">只改三处：<b>TTL − 1</b>、<b>重新计算头部校验和</b>、<b>换一个新的 MAC 地址</b>。<br>
+  源 IP、目的 IP、TCP 段、你的数据——<b>一个 bit 都不动</b>。<br>
+  <span class="muted">所以准确说法是：<b>换信封，不换信。</b></span></div>
+</div>
+
+<p><span class="flag">易错</span>「路由器把包重新封装成新包」是错的。<b>IP 数据报本身不变</b>，变的只是外面那层链路帧。</p>
+
+<h2 id="s3">3 · 查表：最长前缀匹配 <span class="tag">p15–p16</span> <span class="star">★★★★★</span></h2>
+
+<p>转发表不是「一个地址一个出口」，而是「<b>一段地址</b> → 一个出口」。所以一个目的地址可能<b>同时匹配好几行</b>。</p>
+
+<pre>规则：<b>选匹配位数最多的那一行</b>（谁更具体，听谁的）</pre>
+
+<table>
+  <tr><th>目的地址段</th><th>出口</th><th>匹配位数</th></tr>
+  <tr><td>00010*** *********</td><td>0</td><td>5</td></tr>
+  <tr><td>00011000 *********</td><td>1</td><td><b>8</b></td></tr>
+  <tr><td>00011*** *********</td><td>2</td><td>5</td></tr>
+  <tr><td>otherwise</td><td>3</td><td>0（默认路由）</td></tr>
+</table>
+
+<div class="q" data-q="lpm" data-good="8 位前缀比 5 位更具体 —— 同时命中两行时取更长的。" data-bad="`00011000` 正好命中第二行（8 位）；它也命中 `00011***`（5 位）。两行都匹配 → 取位数最多的那条。">
+  <b>练一下：</b>目的地址 <code>00011000 10101010</code> 走哪个出口？
+  <button class="opt" data-ok="0">0 号</button>
+  <button class="opt" data-ok="1">1 号</button>
+  <button class="opt" data-ok="0">2 号</button>
+  <div class="fb"></div>
+</div>
+
+<div class="q" data-q="lpm2" data-good="`00010110` 的前 5 位是 `00010`，只有第一行匹配。" data-bad="`00010110` 不满足 `00011***`（第 4 位是 0 不是 1），也不满足 `00011000`，所以只剩第一行。">
+  <b>再练：</b>目的地址 <code>00010110 10100001</code> 走哪个？
+  <button class="opt" data-ok="1">0 号</button>
+  <button class="opt" data-ok="0">1 号</button>
+  <button class="opt" data-ok="0">2 号</button>
+  <div class="fb"></div>
+</div>
+
+<p><span class="flag">为什么需要</span>因为地址是按「块」分配的，块之间必然套着（/8 里套 /16）——所以才需要「最长」来消除歧义。默认路由 <code>0.0.0.0/0</code> 永远匹配，但它位数是 0，只有在没有更精确表项时才用。</p>
+
+<h2 id="s4">4 · 排队：HOL 与缓冲区 <span class="tag">p18–p21</span> <span class="star">★★★★</span></h2>
+
+<h3>4.1 HOL 阻塞（队头阻塞）</h3>
+
+<pre>
+  1 ──[🟥红]──┐              1 🟩 空闲！
+  2 ──[🟦蓝]──┤  传送带       2 🟩 空闲！
+  3 ──[🟩绿]──┘  很慢         3 🟥 忙
+                             4 🟦 忙
+红包要去 3 号口（正忙）→ 排在它后面的绿包想去 2 号口（空着）→ <b>动不了</b>
+</pre>
+
+<p><b>一句话：</b>队伍最前面那个包卡住，<b>后面的包即使能走别的空闲口也走不了</b>，因为队列是先进先出。</p>
+
+<p class="muted">名字你见过一次：HTTP pipelining 也有「队头阻塞」，但那是应用层请求顺序的问题，这里是硬件队列的问题，别搞混。</p>
+
+<h3>4.2 缓冲区该多大</h3>
+
+<pre>老规矩（RFC 3439）：buffer ≈ RTT × C
+   例：10 Gbps × 250 ms = <b>2.5 Gbit</b>
+
+新建议（N 条 TCP 流共享一条链路）：
+   buffer ≈ (RTT × C) / √N      ← 分母是「根号 N」</pre>
+
+<p>为什么后来改小？缓冲太大 → <b>排队延迟大</b>（bufferbloat），实时业务很难受；多条流本来就会自己错开。</p>
+
+<h2 id="s5">5 · 先发谁：四种调度 <span class="tag">p22–p27</span> <span class="star">★★★★</span></h2>
+
+<table>
+  <tr><th>策略</th><th>规则</th><th>特点 / 代价</th></tr>
+  <tr><td><b>FIFO</b></td><td>按到达顺序发</td><td>公平但对紧急的包不公平（一个慢包堵所有人）</td></tr>
+  <tr><td><b>Priority</b></td><td>永远先取高优先级队列</td><td>低优先级可能<b>被饿死</b>（starvation）</td></tr>
+  <tr><td><b>Round Robin</b></td><td>轮流给每个类发<b>一个完整的包</b></td><td>不饿死，但不区分轻重</td></tr>
+  <tr><td><b>WFQ</b></td><td>按<b>权重</b>分配服务量（3:2:1）</td><td>既能保比例又不饿死</td></tr>
+</table>
+
+<div class="guess">
+  <b>🤔 猜一猜：</b>讲义里 Priority 和 Round Robin 两张图，<b>服务顺序都是 1,3,2,4,5</b>。为什么？
+  <button class="btn" onclick="rev(this)">看答案</button>
+  <div class="answer">因为<b>规则不同，结果碰巧一样</b>：<br>
+  · Priority：3 是<b>高优先级</b>，所以插到 2 前面；<br>
+  · RR：1、2、4 属 A 类，3、5 属 B 类，轮到 B 类就发 3。<br>
+  <span class="muted">所以别背图，要会用规则推——换个到达时间答案就变了。</span></div>
+</div>
+
+<h3>队列满了怎么办（丢弃策略）</h3>
+<ul>
+  <li><b>tail drop</b>：丢新来的（最常用）</li>
+  <li><b>priority</b>：按优先级丢</li>
+  <li><b>random</b>：随机丢（RED 一类）</li>
+</ul>
+
+<h2 id="s6">6 · IP 报头：40 字节过路费 <span class="tag">p29</span> <span class="star">★★★★★</span></h2>
+
+<table>
+  <tr><th>字段</th><th>位</th><th>人话</th></tr>
+  <tr><td>ver</td><td>4</td><td>版本，IPv4 = 4</td></tr>
+  <tr><td>header length</td><td>4</td><td>头多长（单位 4 字节，通常 5 → 20 B）</td></tr>
+  <tr><td>type of service</td><td>8</td><td>「我是什么类型的流量」</td></tr>
+  <tr><td>total length</td><td>16</td><td>头 + 数据一共多少字节</td></tr>
+  <tr><td>identifier</td><td>16</td><td>同一个包切出来的所有碎片<b>共用</b>这个号</td></tr>
+  <tr><td>flags</td><td>3</td><td>还有没有后续碎片（MF）、允不允许分片（DF）</td></tr>
+  <tr><td>fragment offset</td><td>13</td><td>这片数据在原始包里的位置 <b>÷ 8</b></td></tr>
+  <tr><td>TTL</td><td>8</td><td>还能过几跳，每跳 −1，到 0 丢弃</td></tr>
+  <tr><td>upper layer</td><td>8</td><td>里面装的是 TCP(6) 还是 UDP(17)</td></tr>
+  <tr><td>header checksum</td><td>16</td><td><b>只校验头</b>，不校验数据</td></tr>
+  <tr><td>src / dst IP</td><td>32+32</td><td>地址</td></tr>
+</table>
+
+<div class="guess">
+  <b>💰 算一笔：</b>你要发 100 字节的数据，实际在线路上跑多少字节？开销占几成？
+  <button class="btn" onclick="rev(this)">看答案</button>
+  <div class="answer"><code>100 + 20(TCP) + 20(IP) = 140 字节</code> → <b>开销 40/140 ≈ 29%</b>。<br>
+  <span class="muted">这就是为什么小包效率极低：每个包都要交 40 字节过路费。</span></div>
+</div>
+
+<p><span class="flag">彩蛋</span>header checksum <b>只校验头</b>——因为每过一个路由器 TTL 都会变、校验和都要重算；如果连数据一起校验，路由器就得把整个包读一遍，太慢。</p>
+
+<h2 id="s7">7 · 分片：算一遍就会 <span class="tag">p30–p32</span> <span class="star">★★★★★</span></h2>
+
+<p>每种链路能过的最大帧不一样（<b>MTU</b>，以太网是 1500 字节）。包太大就只能切成几片。</p>
+
+<ul>
+  <li>分片可以发生在<b>路上任何一跳</b>（发现下一跳 MTU 太小就切）</li>
+  <li>重组<b>只在最终目的主机</b>做——路由器不重组（要快）</li>
+</ul>
+
+<pre>口诀：
+① 数据量 = 总长 − 20
+② 每片最多装 = MTU − 20
+③ offset = 该片数据起点 ÷ <b>8</b>
+④ 最后一片 MF = 0，其余 = 1</pre>
+
+<h3>计算器：自己填数字试</h3>
+<div class="card">
+  <div class="calc">
+    <div><label>IP 总长度（字节）</label><input id="frag-total" type="number" value="4000"></div>
+    <div><label>MTU（字节）</label><input id="frag-mtu" type="number" value="1500"></div>
+  </div>
+  <div class="out" id="frag-out"></div>
+</div>
+
+<h3>标准例题（讲义 p31）</h3>
+
+<pre>4000 字节的包，MTU = 1500：
+
+数据部分 = 4000 − 20 = <b>3980</b>
+每片能装 = 1500 − 20 = <b>1480</b>
+3980 ÷ 1480 = 2.69 → 需要 <b>3 片</b>
+
+片1：数据 1480 → 总长 1500 → offset 0     → MF 1
+片2：数据 1480 → 总长 1500 → offset <b>185</b>   → MF 1
+片3：数据 1020 → 总长 1040 → offset <b>370</b>   → MF 0
+                        （1480÷8=185，2960÷8=370）</pre>
+
+<div class="guess">
+  <b>🎁 反直觉：</b>切完之后，三个片加起来是多少字节？和原来的 4000 比呢？
+  <button class="btn" onclick="rev(this)">看答案</button>
+  <div class="answer"><code>1500 + 1500 + 1040 = 4040</code>，<b>比原来多了 40 字节</b>。<br>
+  因为<b>每一片都要重新带一个 20 字节的 IP 头</b>。分片不是免费的。</div>
+</div>
+
+<p><span class="flag">两个高频坑</span>① offset 单位是 <b>8 字节</b>（1480 要写 185，不是 1480）；② 每一片都带完整 20 字节头。</p>
+
+<h2 id="s8">8 · 地址：从分类到 CIDR <span class="tag">p33–p40</span> <span class="star">★★★★★</span></h2>
+
+<h3>8.1 老办法：classful（靠首字节猜）</h3>
+
+<table>
+  <tr><th>类</th><th>开头</th><th>首字节</th><th>网络位</th><th>可用主机</th></tr>
+  <tr><td>A</td><td><code>0</code></td><td>1–126</td><td>/8</td><td>约 1677 万</td></tr>
+  <tr><td>B</td><td><code>10</code></td><td>128–191</td><td>/16</td><td>65,534</td></tr>
+  <tr><td>C</td><td><code>110</code></td><td>192–223</td><td>/24</td><td>254</td></tr>
+  <tr><td>D</td><td><code>1110</code></td><td>224–239</td><td>—</td><td>组播</td></tr>
+  <tr><td>E</td><td><code>1111</code></td><td>240–255</td><td>—</td><td>研究保留</td></tr>
+</table>
+
+<p><b>三个致命问题：</b>① C 类太小（254）、B 类太大（6.5 万）；② 一个公司要 300 个地址也只能拿一整个 B 类，<b>99.5% 浪费</b>；③ 分配完全不灵活。</p>
+
+<h3>8.2 子网掩码就是一把刀</h3>
+
+<pre>137.189.11.73      10001001 10111101 00001011 01001001
+255.255.0.0 (/16)  11111111 11111111 00000000 00000000
+------------------------------------------------------ 按位 AND
+网络地址            10001001 10111101 00000000 00000000
+                  = <b>137.189.0.0</b>
+广播地址（主机位全 1）= <b>137.189.255.255</b></pre>
+
+<pre>两条铁律：
+网络地址 = 主机位全 <b>0</b>（代表网络本身，不能给主机）
+广播地址 = 主机位全 <b>1</b>（发给全网，不能给主机）
+可用主机 = 2^(主机位数) − 2</pre>
+
+<h3>计算器：输入地址和前缀</h3>
+<div class="card">
+  <div class="calc">
+    <div><label>IP 地址</label><input id="ip-in" type="text" value="137.189.178.73"></div>
+    <div><label>前缀长度 /n</label><input id="pfx-in" type="number" value="17" min="0" max="32"></div>
+  </div>
+  <div class="out" id="ip-out"></div>
+</div>
+
+<h3>8.3 CIDR：网络位长度写在地址后面</h3>
+
+<pre>137.189.178.73 <b>/17</b>   ← 前 17 位是网络，后 15 位是主机
+掩码 = 255.255.128.0
+178 = 1011 0010，与 1000 0000 相与 → 1000 0000 = <b>128</b>
+网络地址   = 137.189.<b>128</b>.0
+广播地址   = 137.189.255.255
+可用主机   = 2^15 − 2 = <b>32,766</b></pre>
+
+<p><b>classful vs CIDR 的根本差别：</b>classful 的掩码<b>靠猜</b>（看首字节）；CIDR 的掩码<b>必须告诉别人</b>（路由表里要带 /17）。</p>
+
+<p><span class="flag">串起来</span>正因为 CIDR 能切任意大小，一个地址会同时落在 /8、/17、/24 好几个块里 → <b>才必须靠「最长前缀匹配」来决定听谁的</b>。这两块知识是同一件事的两半。</p>
+
+<h2 id="quiz">自测 6 题 <span class="tag">不算分，但很好玩</span></h2>
+<p class="muted">点了立刻有反馈。答错别灰心，错的地方才是你今天真正赚到的。</p>
+
+<div class="q" data-q="q1" data-good="源 IP 是端到端的身份，路由器从头到尾都不改它。" data-bad="TTL 每跳减 1、校验和要重算、MAC 换新；只有源 IP 一个 bit 都不动。">
+  <b>1. 一个包穿过路由器，下列哪一项 <u>不会</u> 被改？</b>
+  <button class="opt" data-ok="0">TTL</button>
+  <button class="opt" data-ok="0">头部校验和</button>
+  <button class="opt" data-ok="1">源 IP 地址</button>
+  <button class="opt" data-ok="0">链路层 MAC 地址</button>
+  <div class="fb"></div>
+</div>
+
+<div class="q" data-q="q2" data-good="交换结构比输入口总速率慢 → 入口堆积；而 FIFO 让队头挡住了后面的包。" data-bad="要同时满足两件事：① 交换结构比输入总速率慢（所以才会在入口堆）；② 队列是先进先出（所以后面能走的也走不了）。">
+  <b>2. 入口队列发生 HOL 阻塞，最根本的原因是？</b>
+  <button class="opt" data-ok="0">出口链路太慢</button>
+  <button class="opt" data-ok="1">交换结构比输入口总速率慢，而队列又是先进先出</button>
+  <button class="opt" data-ok="0">路由表太大</button>
+  <div class="fb"></div>
+</div>
+
+<div class="q" data-q="q3" data-good="数据 1980 B，每片最多 880 B（900−20），1980/880 = 2.25 → 3 片。" data-bad="先算数据 = 2000−20 = 1980；每片 = MTU−20 = 880；向上取整 = 3 片，offset = 0 / 110 / 220。">
+  <b>3. MTU = 900，一个 2000 字节的 IP 包要切几片？</b>
+  <button class="opt" data-ok="0">2 片</button>
+  <button class="opt" data-ok="1">3 片</button>
+  <button class="opt" data-ok="0">4 片</button>
+  <div class="fb"></div>
+</div>
+
+<div class="q" data-q="q4" data-good="/25 覆盖 192.168.1.128–255，140 在里面，而且位数最长。" data-bad="/25 的块是 .128–.255，140 落在其中；/24 和 /16 也匹配，但 25 位最长。">
+  <b>4. 目的地址 192.168.1.140 同时匹配 /16、/24、/25，走哪条？</b>
+  <button class="opt" data-ok="0">/16</button>
+  <button class="opt" data-ok="0">/24</button>
+  <button class="opt" data-ok="1">/25（最具体）</button>
+  <div class="fb"></div>
+</div>
+
+<div class="q" data-q="q5" data-good="17 位 → 第三字节只保留最高 1 位：178(1011 0010) & 1000 0000 = 128。" data-bad="用掩码 255.255.128.0 去 AND：第三字节 178 & 128 = 128 → 137.189.128.0。">
+  <b>5. 137.189.178.73/17 的网络地址是？</b>
+  <button class="opt" data-ok="0">137.189.0.0</button>
+  <button class="opt" data-ok="1">137.189.128.0</button>
+  <button class="opt" data-ok="0">137.189.178.0</button>
+  <div class="fb"></div>
+</div>
+
+<div class="q" data-q="q6" data-good="严格优先级下，高优先级源源不断，低优先级永远排不上（starvation）。" data-bad="RR 和 WFQ 都会轮到每个类，所以不会饿死；只有严格优先级会。">
+  <b>6. 哪种调度可能让某个类「永远排不上」？</b>
+  <button class="opt" data-ok="0">FIFO</button>
+  <button class="opt" data-ok="1">Priority（严格优先级）</button>
+  <button class="opt" data-ok="0">Round Robin</button>
+  <button class="opt" data-ok="0">WFQ</button>
+  <div class="fb"></div>
+</div>
+
+<div class="score"><span class="pill" id="score-pill">已答 0 / 6 · 正确 0</span></div>
+
+<footer>
+  <p><b>来源</b>：<code>CS5222/Lecture/cs5222_cha4_2026_student_part1.pptx</code>（40 页，Kurose &amp; Ross 7e，Man Hon Cheung 修改）</p>
+  <p><b>页码对照</b>：p4–11 概述 · p13–20 路由器 · p15–16 LPM · p18–21 排队与缓冲 · p22–27 调度 · p29 IP 头 · p30–32 分片 · p34–40 地址</p>
+  <p><b>用法建议</b>：车上一次看 1~2 节；看到「猜一猜」先自己想 10 秒再点开；到站前做一遍自测。</p>
+  <p class="muted">本页为个人复习用讲解，不是官方材料；公式与数字已对照原讲义核对。</p>
+</footer>
+
+</div>
+
+<script>
+/* ---------- 主题 / 字号 ---------- */
+(function(){
+  var root=document.documentElement;
+  var saved=localStorage.getItem('c4-theme');
+  if(saved) root.setAttribute('data-theme',saved);
+  document.getElementById('theme-btn').onclick=function(){
+    var now=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',now); localStorage.setItem('c4-theme',now);
+  };
+  var fs=parseInt(localStorage.getItem('c4-fs')||'17',10);
+  root.style.setProperty('--fs',fs+'px');
+  document.getElementById('fs-btn').onclick=function(){
+    fs = fs>=20 ? 15 : fs+1;
+    root.style.setProperty('--fs',fs+'px'); localStorage.setItem('c4-fs',fs);
+    this.textContent = fs>=20 ? 'A-' : 'A+';
+  };
+})();
+
+/* ---------- 目录 ---------- */
+document.getElementById('toc-toggle').onclick=function(){
+  var t=document.getElementById('toc');
+  t.style.display = t.style.display==='none'?'block':'none';
+};
+
+/* ---------- 阅读进度条 ---------- */
+window.addEventListener('scroll',function(){
+  var h=document.documentElement;
+  var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100;
+  document.getElementById('bar').style.width=Math.min(100,Math.max(0,p))+'%';
+},{passive:true});
+
+/* ---------- 猜一猜 ---------- */
+function rev(btn){
+  var a=btn.nextElementSibling;
+  a.classList.toggle('on');
+  btn.textContent = a.classList.contains('on') ? '收起来' : '看答案';
+}
+
+/* ---------- 选择题 ---------- */
+(function(){
+  var answered={}, correct=0;
+  var total=document.querySelectorAll('.q').length;
+  var pill=document.getElementById('score-pill');
+  function upd(){
+    var n=Object.keys(answered).length;
+    pill.textContent='已答 '+n+' / '+total+' · 正确 '+correct;
+  }
+  document.querySelectorAll('.q').forEach(function(q){
+    var fb=q.querySelector('.fb');
+    q.querySelectorAll('.opt').forEach(function(btn){
+      btn.onclick=function(){
+        if(answered[q.dataset.q]) return;
+        answered[q.dataset.q]=1;
+        var ok=btn.dataset.ok==='1';
+        btn.classList.add(ok?'right':'wrong');
+        var good = q.dataset.good || '';
+        var bad  = q.dataset.bad  || '';
+        if(ok){ correct++; fb.innerHTML='<b style="color:var(--ok)">✅ 对！</b> '+good; }
+        else{
+          q.querySelectorAll('.opt').forEach(function(b){ if(b.dataset.ok==='1') b.classList.add('right'); });
+          fb.innerHTML='<b style="color:var(--bad)">❌ 不对。</b> '+bad+' <span class="muted">（正确答案已标绿）</span>';
+        }
+        fb.classList.add('on'); upd();
+      };
+    });
+  });
+})();
+
+/* ---------- 分片计算器 ---------- */
+(function(){
+  var t=document.getElementById('frag-total'), m=document.getElementById('frag-mtu'), out=document.getElementById('frag-out');
+  function calc(){
+    var total=parseInt(t.value,10)||0, mtu=parseInt(m.value,10)||0;
+    if(total<21||mtu<28||mtu>65535){ out.textContent='请输入合理数值（总长 ≥ 21，MTU ≥ 28）'; return; }
+    var H=20;
+    var capRaw=mtu-H, cap=Math.floor(capRaw/8)*8;   // 必须 8 的倍数
+    var data=total-H;
+    if(data<=cap){ out.textContent='数据 '+data+' B ≤ 每片上限 '+cap+' B → 不需要分片。'; return; }
+    var n=Math.ceil(data/cap), lines=[], left=data, off=0;
+    for(var i=0;i<n;i++){
+      var d=Math.min(cap,left);
+      var mf=(i<n-1)?1:0;
+      lines.push('片'+(i+1)+'：数据 '+d+' B → 总长 '+(d+H)+' B → offset '+ (off/8) +' → MF '+mf);
+      off+=d; left-=d;
+    }
+    out.textContent='总数据 '+data+' B，每片最多 '+cap+' B（MTU−20，向下取 8 的倍数）\n'+lines.join('\n');
+  }
+  t.oninput=calc; m.oninput=calc; calc();
+})();
+
+/* ---------- 子网计算器 ---------- */
+(function(){
+  var ipEl=document.getElementById('ip-in'), pEl=document.getElementById('pfx-in'), out=document.getElementById('ip-out');
+  function parse(s){
+    var p=s.trim().split('.');
+    if(p.length!==4) return null;
+    var v=0;
+    for(var i=0;i<4;i++){ var x=parseInt(p[i],10); if(isNaN(x)||x<0||x>255) return null; v=v*256+x; }
+    return v;
+  }
+  function fmt(v){ return [ (v>>>24)&255, (v>>>16)&255, (v>>>8)&255, v&255 ].join('.'); }
+  function calc(){
+    var ip=parse(ipEl.value), n=parseInt(pEl.value,10);
+    if(ip===null||isNaN(n)||n<0||n>32){ out.textContent='请输入合法的 IPv4 和 /0–/32'; return; }
+    var mask = n===0 ? 0 : (0xFFFFFFFF << (32-n)) >>> 0;
+    var net = (ip & mask) >>> 0;
+    var bcast = (net | (~mask >>> 0)) >>> 0;
+    var hosts = Math.pow(2, 32-n) - 2;
+    var first = n>=31 ? net : (net+1)>>>0;
+    var last  = n>=31 ? bcast : (bcast-1)>>>0;
+    out.textContent =
+      '掩码        ' + fmt(mask) +
+      '\n网络地址    ' + fmt(net) +
+      '\n广播地址    ' + fmt(bcast) +
+      '\n可用范围    ' + (n>=31 ? '（/31、/32 特殊，无常规可用主机）' : fmt(first)+' ~ '+fmt(last)) +
+      '\n可用主机数  ' + (n>=31 ? 0 : hosts.toLocaleString()) +
+      '\n主机位      ' + (32-n) + ' 位';
+  }
+  ipEl.oninput=calc; pEl.oninput=calc; calc();
+})();
+</script>
+</body>
+</html>

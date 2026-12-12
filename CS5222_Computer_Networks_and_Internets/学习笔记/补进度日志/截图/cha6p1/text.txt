@@ -1,0 +1,562 @@
+Chapter 6
+Link Layer
+A note on the use of these ppt slides:
+We’re making these slides freely available to all (faculty, students, readers).
+They’re in PowerPoint form so you see the animations; and can add, modify,
+and delete slides (including this one) and slide content to suit your needs.
+They obviously represent a lot of work on our part. In return for use, we only
+ask the following:
+ If you use these slides (e.g., in a class) that you mention their source
+(after all, we’d like people to use our book!)
+ If you post any slides on a www site, that you note that they are adapted
+from (or perhaps identical to) our slides, and note our copyright of this
+material.
+Thanks and enjoy! JFK/KWR
+All material copyright 1996-2012
+J.F Kurose and K.W. Ross, All Rights Reserved
+Modified by Man Hon Cheung
+Link Layer 6-1
+Chapter 6: Link layer
+our goals:
+ understand principles behind link layer
+services:
+ error detection, correction
+ sharing a broadcast channel: multiple access
+ link layer addressing
+ local area networks: Ethernet, VLANs
+ instantiation, implementation of various link
+layer technologies
+Link Layer 6-2
+Link layer, LANs: outline
+6.1 introduction, services
+6.2 error detection,
+correction
+6.3 multiple access
+protocols
+6.4 LANs
+ addressing, ARP
+ Ethernet
+ switches
+ VLANS
+6.5 link virtualization:
+MPLS
+6.6 data center
+networking
+6.7 a day in the life of a
+web request
+Link Layer 6-3
+Link layer: introduction
+terminology:
+ hosts and routers: nodes
+ communication channels that
+connect adjacent nodes along
+communication path: links
+ wired links
+ wireless links
+ LANs
+ layer-2 packet: frame,
+encapsulates datagram
+data-link layer has responsibility of
+transferring datagram from one node
+to physically adjacent node over a
+link
+global ISP
+Link Layer 6-4
+Link layer: context
+ datagram transferred by
+diffeerent link protocols over
+diffeerent links:
+ e.g., Ethernet on firrst
+link, frame relay on
+intermediate links, 802.11
+on last link
+ each link protocol provides
+diffeerent services
+ e.g., may or may not
+provide rdt over link
+transportation analogy:
+ trip from Princeton to Lausanne
+ limo: Princeton to JFK
+ plane: JFK to Geneva
+ train: Geneva to Lausanne
+ tourist = datagram
+ travel agent = routing
+algorithm
+ trip segment =
+communication link
+ transportation mode = link
+layer protocol
+Link Layer 6-5
+Link layer services
+ framing:
+ encapsulate datagram into frame, adding header,
+trailer
+ link access:
+ channel access in shared medium
+ “MAC” addresses used in frame headers to identify source, dest
+• diffeerent from IP address!
+ reliable delivery between adjacent nodes:
+ we learned how to do this already (chapter 3)!
+ seldom used on low bit-error link (firber, some twisted
+pair)
+ wireless links: high error rates
+Link Layer 6-6
+Link layer services (more)
+ floow control:
+ pacing between adjacent sending and receiving nodes
+ error detection:
+ errors caused by signal atteenuation, noise.
+ receiver detects presence of errors:
+• signals sender for retransmission or drops frame
+ error correction:
+ receiver identifiees and corrects bit error(s) without resorting to
+retransmission
+ half-duplex and full-duplex
+ with half duplex, nodes at both ends of link can transmit, but not
+at same time
+Link Layer 6-7
+Where is the link layer implemented?
+ in each and every host
+ link layer implemented in
+“adaptor” (aka network
+interface card NIC) or on a
+chip
+ Ethernet card, 802.11
+card; Ethernet chipset
+ implements link,
+physical layer
+ attaaches into host’s system
+buses
+ combination of hardware,
+softwware, firrmware
+applicatio
+n
+transport
+network
+link
+cpu memory
+controller
+host
+bus
+(e.g., PCI)
+link
+physical
+physical
+transmission
+network adapter
+card
+Link Layer 6-8
+Adaptors communicating
+datagram datagram
+controller controller
+sending host receiving host
+datagram
+frame
+ sending side:
+ encapsulates datagram
+in frame
+ adds error checking bits,
+rdt, floow control, etc.
+ receiving side
+ looks for errors, rdt, floow
+control, etc
+ extracts datagram, passes
+to upper layer at
+receiving side
+Link Layer 6-9
+Link layer, LANs: outline
+6.1 introduction, services
+6.2 error detection,
+correction
+6.3 multiple access
+protocols
+6.4 LANs
+ addressing, ARP
+ Ethernet
+ switches
+ VLANS
+6.5 link virtualization:
+MPLS
+6.6 data center
+networking
+6.7 a day in the life of a
+web request
+Link Layer 6-10
+Error detection
+D = Data protected by error checking, may include header fields
+EDC= Error Detection and Correction bits (redundancy)
+• Error detection not 100% reliable!
+• protocol may miss some errors, but rarely
+• larger EDC field yields better detection and correction
+otherwise
+Link Layer 6-11
+Parity checking
+single bit parity:
+ detect single bit
+errors
+two-dimensional bit parity:
+ detect and correct single bit
+errors
+0 0
+Link Layer 6-12
+Internet checksum (review)
+goal: detect “errors” (e.g., floipped bits) in transmittaed packet
+(note: used at transport layer only)
+sender:
+receiver:
+ treat segment contents as sequence of 16-bit
+ compute checksum of received segment
+integers
+ checksum: addition (1’s
+complement sum) of
+ check if computed checksum equals checksum fireld value:
+segment contents
+ NO - error detected
+ sender puts checksum value into UDP
+ YES - no error detected.
+checksum fireld
+But maybe errors nonetheless?
+Link Layer 6-13
+Cyclic redundancy check (CRC)
+ more powerful error-detection coding
+ view data bits, D, as a binary number
+ choose a bit pattaern (generator) G with r+1bits
+ goal: choose r CRC bits, R, such that
+ <D,R> exactly divisible by G (modulo 2)
+ receiver knows G, divides <D,R> by G. If non-zero remainder:
+error detected!
+ can detect all burst errors less than r+1 bits (i.e., all consecutive
+bit errors of r bits or fewer will be detected)
+ widely used in practice (Ethernet, 802.11 Wi-Fi, ATM)
+Link Layer 6-14
+CRC example (Encoding)
+ CRC Configguration
+ Given G=1001
+ => # of check bits r=3
+ Encoding
+ Data D=101110
+ Remainder R= 011 (check
+bits)
+ Transmit
+ {D,R}: 101110011
+D R
+r padding
+bits
+0 xor 1 = 1
+Link Layer 6-15
+CRC example (Decoding)
+ CRC Configguration
+ r=3 bits (# of check bits)
+ G=1001
+ Decoding
+ {D,R}=101110011
+ Remainder
+• R= 000 → (very likely) no error
+• R≠ 0 → error detected
+ Example: CRC-32 for Ethernet
+ G= 10000001000101000000010000010110011001100111
+0 1 1
+0
+1
+0 0 1
+0 0 0
+Link Layer 6-16
+Link layer, LANs: outline
+6.1 introduction, services
+6.2 error detection,
+correction
+6.3 multiple access
+protocols
+6.4 LANs
+ addressing, ARP
+ Ethernet
+ switches
+ VLANS
+6.5 link virtualization:
+MPLS
+6.6 data center
+networking
+6.7 a day in the life of a
+web request
+Link Layer 6-17
+Multiple access links, protocols
+two types of “links”:
+ point-to-point
+ PPP for dial-up access
+ point-to-point link between Ethernet switch, host
+ broadcast (shared wire or medium)
+ old-fashioned Ethernet
+ upstream HFC
+ 802.11 wireless LAN
+shared wire (e.g.,
+cabled Ethernet)
+shared RF
+(e.g., 802.11 Wi-Fi)
+shared
+RF
+(satellite)
+humans at a
+cocktail party
+(shared air, acoustical)
+Link Layer 6-18
+Multiple access protocols
+ single shared broadcast channel
+ two or more simultaneous transmissions by nodes:
+ collision if node receives two or more signals at the same
+time
+multiple access protocol
+ distributed algorithm that determines how nodes share
+channel, i.e., determine when node can transmit
+ communication about channel sharing must use channel itself!
+ no out-of-band channel for coordination
+Link Layer 6-19
+An ideal multiple access protocol
+given: broadcast channel of rate R bps
+Desirable characteristics:
+1. when one node wants to transmit, it can send at rate R.
+2. when M nodes want to transmit, each can send at average
+rate R/M
+3. fully decentralized:
+• no special node to coordinate transmissions
+• no synchronization of clocks, slots
+4. simple
+Link Layer 6-20
+MAC protocols: taxonomy
+three broad classes:
+ channel partitioning
+ divide channel into smaller “pieces” (time slots, frequency, code)
+ allocate piece to node for exclusive use
+ random access
+ channel not divided, allow collisions
+ “recover” from collisions
+ “taking turns”
+ nodes take turns, but nodes with more to send can take longer
+turns
+Link Layer 6-21
+Channel partitioning MAC protocols: TDMA
+TDMA: time division multiple access
+ access to channel in "rounds"
+ each station gets figxed length slot (length = pkt trans time) in each round
+ unused slots go idle
+ example: 6-station LAN, 1,3,4 have pkt, slots 2,5,6 idle
+6-slot
+frame
+6-slot
+frame
+1 3 4 1 3 4
+Link Layer 6-22
+Channel partitioning MAC protocols: FDMA
+FDMA: frequency division multiple access
+ channel spectrum divided into frequency bands
+ each station assigned firxed frequency band
+ unused transmission time in frequency bands go idle
+ example: 6-station LAN, 1,3,4 have pkt, frequency bands 2,5,6
+idle
+time
+FDM cable
+frequency bands
+Link Layer 6-23
+Random access protocols
+ when node has packet to send
+ transmit at full channel data rate R.
+ no a priori coordination among nodes
+ two or more transmittiing nodes ➜ “collision”
+ random access MAC protocol specifiges:
+ how to detect collisions
+ how to recover from collisions (e.g., via delayed retransmissions)
+ examples of random access MAC protocols:
+ slottaed ALOHA
+ ALOHA
+ CSMA, CSMA/CD, CSMA/CA
+Link Layer 6-24
+Slotteed ALOHA
+assumptions:
+ all frames same size
+ time divided into equal size
+slots (time to transmit 1
+frame)
+ nodes start to transmit only
+slot beginning
+ nodes are synchronized
+ if 2 or more nodes transmit
+in slot, all nodes detect
+collision
+operation:
+ when node obtains fresh
+frame, transmits in next slot
+ if no collision: node can
+send new frame in next
+slot
+ if collision: node
+retransmits frame in each
+subsequent slot with
+probability p until success
+Link Layer 6-25
+Slotteed ALOHA
+node 1
+node 2
+node 3
+1 1 1 1
+2 2
+2
+3
+Pros:
+ single active node can
+continuously transmit at
+full rate of channel
+ highly decentralized: only
+slots in nodes need to be
+in sync
+ simple
+3 3
+C C C
+E E E
+S S S
+Cons:
+ collisions, wasting slots
+ idle slots
+ clock synchronization
+Link Layer 6-26
+Slotteed ALOHA: efficciency
+efficciency: long-run
+fraction of successful slots
+(many nodes, all with
+many frames to send)
+ suppose: N nodes with
+many frames to send,
+each transmits in slot
+with probability p
+ prob that given node has
+success in a slot
+= p(1-p)N-1
+ prob that any one of the N
+nodes has a success =
+Np(1-p)N-1
+ max efficciency: firnd p*
+that maximizes
+Np(1-p)N-1
+ for many nodes, take limit
+of Np*(1-p*)N-1 as N goes
+to infirnity, gives:
+max efficciency = 1/e = .37
+at best: channel
+used for useful
+transmissions 37%
+of time! !
+Link Layer 6-27
+Pure (unslotteed) ALOHA
+ unslottaed Aloha: simpler, no synchronization
+ when frame firrst arrives
+ transmit immediately
+ collision probability increases:
+ frame sent at t0 collides with other frames sent in [t0-
+1,t0+1]
+Link Layer 6-28
+Pure ALOHA efficciency
+P(success by given node) = P(node transmits) .
+P(no other nodes transmit in [t0-1,t0]) .
+P(no other nodes transmit in [t0,t0+1])
+= p . (1-p)N-1
+. (1-p)N-1
+= p . (1-p)2(N-1)
+… choosing optimum p and then lettiing N
+= 1/(2e) = .18
+even worse than slottied
+Aloha!
+Link Layer 6-29
+CSMA (carrier sense multiple access)
+CSMA: listen before transmit:
+ if channel sensed idle: transmit entire frame
+ if channel sensed busy, defer transmission
+ human analogy: don’t interrupt others!
+Link Layer 6-30
+CSMA collisions
+spatial layout of nodes
+ collisions can still occur:
+propagation delay
+means two nodes may
+not hear each other’s
+transmission
+ Collision -> entire
+packet transmission
+time wasted
+ distance & propagation
+delay play role in in
+determining collision
+probability
+Link Layer 6-31
+CSMA/CD (collision detection)
+CSMA/CD:
+ carrier sensing, deferral as in CSMA
+ collisions detected within short time
+→ colliding transmissions aborted, reducing channel
+wastage
+ collision detection in wired vs wireless LANs:
+ easy in wired LANs: measure signal strengths, compare
+transmittaed, received signals
+ difficcult in wireless LANs: received signal strength
+overwhelmed by local transmission strength
+ human analogy: the polite conversationalist
+ Listen before speaking.
+ If someone else begins talking at the same time, stop
+talking.
+Link Layer 6-32
+CSMA/CD (collision detection)
+spatial layout of nodes
+Link Layer 6-33
+Ethernet CSMA/CD algorithm
+1. NIC receives datagram
+from network layer,
+creates frame
+2. (a) If NIC senses channel
+idle, starts frame
+transmission.
+(b) If NIC senses channel
+busy, waits until channel
+idle, then transmits.
+3. While transmittiing, NIC
+monitors for the presence
+of signal energy
+coming from other NICs
+in broadcast channel.
+4. (a) If NIC transmits
+entire frame without
+detecting another
+transmission, NIC is
+done with frame!
+(b) If NIC detects another
+transmission while
+transmittiing, aborts
+transmission.
+Waits a random amount
+of time (based on binary
+exponential backoff
+algorithm) and then
+returns to step 2.
+Link Layer 6-34
+How long should the NIC wait?
+Binary exponential backoff algorithm:
+ afteer mth collision, NIC chooses K at random from
+{0,1,2, …, 2m-1}.
+ Ethernet: NIC waits K·512 bit times (i.e., K times the
+amount of time needed to send 512 bits into the
+Ethernet)
+• longer backoff interval with more collisions
+Link Layer 6-35
+CSMA/CD efficciency
+ tprop = max prop delay between 2 nodes in LAN
+ ttrans = time to transmit max-size frame
+1
+
+efficiency 5
+1
+
+t
+prop /t
+trans
+ efficciency goes to 1
+ as tprop goes to 0
+ as ttrans goes to infirnity
+ bettaer performance than ALOHA and simple, cheap,
+decentralized!
+Link Layer 6-36

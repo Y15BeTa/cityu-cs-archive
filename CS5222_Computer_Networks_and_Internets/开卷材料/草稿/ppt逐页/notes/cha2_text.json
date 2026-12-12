@@ -1,0 +1,858 @@
+[
+ {
+  "n": 1,
+  "text": "Application Layer\n2-1\nChapter 2\u000bApplication Layer\nA note on the use of these ppt slides:\nWe’re making these slides freely available to all (faculty, students, readers). They’re in PowerPoint form so you see the animations; and can add, modify, and delete slides  (including this one) and slide content to suit your needs. They obviously represent a lot of work on our part. In return for use, we only ask the following:\nIf you use these slides (e.g., in a class) that you mention their source (after all, we’d like people to use our book!)\nIf you post any slides on a www site, that you note that they are adapted from (or perhaps identical to) our slides, and note our copyright of this material.\nThanks and enjoy!  JFK/KWR\n     All material copyright 1996-2012\n     J.F Kurose and K.W. Ross, All Rights Reserved\nModified by Man Hon Cheung",
+  "pics": 2,
+  "tables": 0,
+  "chars": 840,
+  "visual": false
+ },
+ {
+  "n": 2,
+  "text": "Application Layer\n2-2\nChapter 2: application layer\nour goals: \nconceptual, implementation aspects of network application protocols\ntransport-layer service models\nclient-server paradigm\npeer-to-peer paradigm\nlearn about protocols by examining popular application-level protocols\nHTTP\nSMTP / POP3 / IMAP\nDNS\nApplications\nP2P\nVideo streaming & content distribution networks\ncreating network applications\nsocket API",
+  "pics": 1,
+  "tables": 0,
+  "chars": 411,
+  "visual": false
+ },
+ {
+  "n": 3,
+  "text": "Application Layer\n2-3\nSome network apps\ne-mail\nweb\ntext messaging\nremote login\nP2P file sharing\nmulti-user network games\nstreaming stored video (YouTube, Hulu, Netflix)\nvoice over IP (e.g., Skype)\nreal-time video conferencing\nsocial networking\nsearch\n…\n…",
+  "pics": 1,
+  "tables": 0,
+  "chars": 254,
+  "visual": false
+ },
+ {
+  "n": 4,
+  "text": "Application Layer\n2-4\nCreating a network app\nwrite programs that:\nrun on (different) end systems\ncommunicate over network\ne.g., web server software communicates with browser software\nno need to write software for network-core devices\nnetwork-core devices do not run user applications \napplications on end systems  allows for rapid app development, propagation",
+  "pics": 1,
+  "tables": 0,
+  "chars": 359,
+  "visual": false
+ },
+ {
+  "n": 5,
+  "text": "Application Layer\n2-5\nApplication architectures\npossible structure of applications:\nclient-server\npeer-to-peer (P2P)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 116,
+  "visual": true
+ },
+ {
+  "n": 6,
+  "text": "Application Layer\n2-6\nClient-server architecture\nserver: \nalways-on host\npermanent IP address\ndata centers for scaling\nclients:\ncommunicate with server\nmay be intermittently connected\nmay have dynamic IP addresses\ndo not communicate directly with each other\nclient/server",
+  "pics": 1,
+  "tables": 0,
+  "chars": 271,
+  "visual": false
+ },
+ {
+  "n": 7,
+  "text": "Application Layer\n2-7\nP2P architecture\nno always-on server\narbitrary end systems directly communicate\npeers request service from other peers, provide service in return to other peers\nself scalability – new peers bring new service capacity, as well as new service demands\npeers are intermittently connected and change IP addresses\ncomplex management\npeer-peer",
+  "pics": 1,
+  "tables": 0,
+  "chars": 358,
+  "visual": false
+ },
+ {
+  "n": 8,
+  "text": "Application Layer\n2-8\nProcesses communicating\nprocess: program running within a host\nProcess communications:\nwithin same host, two processes communicate using  inter-process communication defined by operating system\nprocesses in different hosts communicate by exchanging messages (focus of this course)\nclient process: process that initiates communication\nserver process: process that waits to be contacted\nEven applications with P2P architectures have client processes & server processes",
+  "pics": 1,
+  "tables": 0,
+  "chars": 488,
+  "visual": false
+ },
+ {
+  "n": 9,
+  "text": "Application Layer\n2-9\nSockets\nA socket is a software interface through which a process sends/receives messages to/from the network.\nsocket analogous to door\nsending process shoves message out door\nsending process relies on transport infrastructure on other side of door to deliver message to socket at receiving process\nInternet\ncontrolled\nby OS\ncontrolled by\napp developer\ntransport\napplication\nphysical\nlink\nnetwork\nprocess\ntransport\napplication\nphysical\nlink\nnetwork\nprocess\nsocket",
+  "pics": 1,
+  "tables": 0,
+  "chars": 484,
+  "visual": false
+ },
+ {
+  "n": 10,
+  "text": "Application Layer\n2-10\nSockets\nAccessing transport services via sockets API:\nHTTP\nTCP\nApplication\n(e.g., web browser)\nOperating System\nNetwork Application Programming Interface (API) (e.g., Sockets)\n// Prepare address structures //\nTCP_PeerAddr         = new sockaddr_in;\nmemset (TCP_PeerAddr, 0, sizeof(struct sockaddr_in));\nTCP_PeerAddr->sin_family \t\t= AF_INET;\nTCP_PeerAddr->sin_port   \t\t= htons(0x4747);\nTCP_PeerAddr->sin_addr.s_addr   \t= inet_addr(“137.189.97.120”);\n// Create a socket and accept for incoming connection //\nSOCKET Sockfd = socket(AF_INET, SOCK_STREAM, 0);\nint retval = connect(Sockfd, (struct sockaddr *)TCP_PeerAddr, \n\t      sizeof(struct sockaddr_in));\nif (retval == SOCKET_ERROR)\n   // connect error\nelse // (retval == 0)\n   // connect successful ...",
+  "pics": 1,
+  "tables": 0,
+  "chars": 775,
+  "visual": false
+ },
+ {
+  "n": 11,
+  "text": "Application Layer\n2-11\nAddressing processes\nIn order for a process running on one host to send packets to a process running on another host, the receiving process needs to have an address.\nTo identify the receiving process, we need to specify two info: (1) the address of the host: unique 32-bit IP address.\n(2) an identifier that specifies the receiving process in the destination host: port number\nExample port numbers:\nHTTP server: 80\nmail server: 25\nE.g., to send HTTP message to gaia.cs.umass.edu web server:\nIP address: 128.119.245.12\nport number: 80\nQ: does  IP address of host on which process runs suffice for identifying the process?\nA: no, many processes can be running on same host",
+  "pics": 1,
+  "tables": 0,
+  "chars": 693,
+  "visual": false
+ },
+ {
+  "n": 12,
+  "text": "Application Layer\n2-12\nApp-layer protocol defines\ntypes of messages exchanged, \ne.g., request, response \nmessage syntax:\nwhat fields in messages & how fields are delineated\nmessage semantics \nmeaning of information in fields\nrules for when and how processes send & respond to messages\nTwo main types of app-layer protocols:\nopen protocols:\ndefined in RFCs\nallows for interoperability\ne.g., HTTP, SMTP\nproprietary protocols:\nNot defined in RFCs or elsewhere\nA single development team has complete control over what goes in the code\ne.g., Skype",
+  "pics": 1,
+  "tables": 0,
+  "chars": 542,
+  "visual": false
+ },
+ {
+  "n": 13,
+  "text": "Application Layer\n2-13\nWhat transport service does an app need?\ndata integrity\nsome apps (e.g., file transfer, web transactions) require 100% reliable data transfer \nother apps (e.g., audio) can tolerate some loss\ntiming\nsome apps (e.g., Internet telephony, interactive games) require low delay to be “effective”\nthroughput\nsome apps (e.g., multimedia) require minimum amount of throughput to be “effective”\nother apps (“elastic apps”) make use of whatever throughput they get\nsecurity\nencryption, data integrity, …",
+  "pics": 1,
+  "tables": 0,
+  "chars": 515,
+  "visual": false
+ },
+ {
+  "n": 14,
+  "text": "Application Layer\n2-14\nTransport service requirements: common apps\napplication\nfile transfer\ne-mail\nWeb documents\nreal-time audio/video\nstored audio/video\ninteractive games\ntext messaging\ndata loss\nno loss\nno loss\nno loss\nloss-tolerant\nloss-tolerant\nloss-tolerant\nno loss\nthroughput\nelastic\nelastic\nelastic\naudio: 5kbps-1Mbps\nvideo:10kbps-5Mbps\nsame as above \nfew kbps up\nelastic\ntime sensitive\nno\nno\nno\nyes, 100’s msec\nyes, few secs\nyes, 100’s msec\nyes and no",
+  "pics": 1,
+  "tables": 0,
+  "chars": 460,
+  "visual": false
+ },
+ {
+  "n": 15,
+  "text": "Application Layer\n2-15\nInternet transport protocols services\nTCP service:\nreliable transport between sending and receiving process\nflow control: sender won’t overwhelm receiver \ncongestion control: throttle sender when network overloaded\ndoes not provide: timing, minimum throughput guarantee, security\nconnection-oriented: setup required between client and server processes\nUDP service:\nunreliable data transfer between sending and receiving process\ndoes not provide: reliability, flow control, congestion control, timing, throughput guarantee, security, or connection setup, \nQ: why bother?  Why is there a UDP?",
+  "pics": 1,
+  "tables": 0,
+  "chars": 613,
+  "visual": false
+ },
+ {
+  "n": 16,
+  "text": "Application Layer\n2-16\nInternet apps:  application, transport protocols\napplication\ne-mail\nremote terminal access\nWeb \nfile transfer\nstreaming multimedia\nInternet telephony\napplication\nlayer protocol\nSMTP [RFC 2821]\nTelnet [RFC 854]\nHTTP [RFC 2616]\nFTP [RFC 959]\nHTTP (e.g., YouTube), \u000bRTP [RFC 1889]\nSIP, RTP, proprietary\n(e.g., Skype)\nunderlying\ntransport protocol\nTCP\nTCP\nTCP\nTCP\nTCP or UDP\nTCP or UDP",
+  "pics": 1,
+  "tables": 0,
+  "chars": 404,
+  "visual": false
+ },
+ {
+  "n": 17,
+  "text": "Securing TCP\nProblem of TCP & UDP: no encryption\ncleartext passwords sent into socket traverse Internet  in cleartext\nSolution: Secure Sockets Layer (SSL)\nprovides encrypted TCP connection\ndata integrity\nend-point authentication\nSSL is at app layer\nApps use SSL libraries, which “talk” to TCP\nSSL socket API\ncleartext passwords sent into socket traverse Internet  encrypted \nSee Chapter 8\nApplication Layer\n2-17",
+  "pics": 1,
+  "tables": 0,
+  "chars": 411,
+  "visual": false
+ },
+ {
+  "n": 18,
+  "text": "Application Layer\n2-18\nChapter 2: outline\n2.1 principles of network applications\napp architectures\napp requirements\n2.2 Web and HTTP\n2.3 FTP \n2.4 electronic mail\nSMTP, POP3, IMAP\n2.5 DNS\n2.6 P2P applications\n2.7 Socket programming with UDP and TCP",
+  "pics": 1,
+  "tables": 0,
+  "chars": 247,
+  "visual": false
+ },
+ {
+  "n": 19,
+  "text": "Application Layer\n2-19\nWeb and HTTP\nFirst, a review…\nweb page consists of base HTML-file which includes several referenced objects\nobject can be HTML file, JPEG image, Java applet, audio file,…\neach object is addressable by a URL, e.g.,",
+  "pics": 1,
+  "tables": 0,
+  "chars": 236,
+  "visual": false
+ },
+ {
+  "n": 20,
+  "text": "Application Layer\n2-20\nHTTP overview\nHTTP: hypertext transfer protocol\nWeb’s application layer protocol\nclient/server model\nclient: browser that requests, receives, (using HTTP protocol) and “displays” Web objects \nserver: Web server sends (using HTTP protocol) objects in response to requests\nPC running\nFirefox browser\nserver \nrunning\nApache Web\nserver\niPhone running\nSafari browser",
+  "pics": 2,
+  "tables": 0,
+  "chars": 384,
+  "visual": false
+ },
+ {
+  "n": 21,
+  "text": "Application Layer\n2-21\nHTTP overview (continued)\nuses TCP:\nclient initiates TCP connection (creates socket) to server,  port 80\nserver accepts TCP connection from client\nHTTP messages (application-layer protocol messages) exchanged between browser (HTTP client) and Web server (HTTP server)\nTCP connection closed\ninitiate TCP\nconnection\nRTT\nrequest\nfile\nRTT\nfile\nreceived\ntime\ntime",
+  "pics": 1,
+  "tables": 0,
+  "chars": 381,
+  "visual": false
+ },
+ {
+  "n": 22,
+  "text": "Application Layer\n2-22\nHTTP overview (continued)\nHTTP is “stateless”\nserver maintains no information about past client requests\nprotocols that maintain “state” are complex!\npast history (state) must be maintained\nif server/client crashes, their views of “state” may be inconsistent, must be reconciled\naside",
+  "pics": 1,
+  "tables": 0,
+  "chars": 307,
+  "visual": false
+ },
+ {
+  "n": 23,
+  "text": "Application Layer\n2-23\nHTTP connections\nnon-persistent HTTP\nat most one object sent over single TCP connection\nconnection then closed\n=> downloading multiple objects required multiple connections\npersistent HTTP\nmultiple objects can be sent over single TCP connection between client, server\nQuestion: should each request/response pair be sent over a separate or the same TCP connection?",
+  "pics": 1,
+  "tables": 0,
+  "chars": 386,
+  "visual": false
+ },
+ {
+  "n": 24,
+  "text": "Application Layer\n2-24\nNon-persistent HTTP\nsuppose user enters URL:\n1a. HTTP client initiates TCP connection to HTTP server (process) at www.someSchool.edu on port 80\n2. HTTP client sends HTTP request message (containing URL) into TCP connection socket. Message indicates that client wants object someDepartment/home.index\n1b. HTTP server at host www.someSchool.edu waiting for TCP connection at port 80.  “accepts” connection, notifying client\n3. HTTP server receives request message, forms response message containing requested object, and sends message into its socket\ntime\n(contains text, \nreferences to 10 \njpeg images)\nwww.someSchool.edu/someDepartment/home.index",
+  "pics": 1,
+  "tables": 0,
+  "chars": 669,
+  "visual": false
+ },
+ {
+  "n": 25,
+  "text": "Application Layer\n2-25\nNon-persistent HTTP (cont.)\n5. HTTP client receives response message containing html file, displays html.  Parsing html file, finds 10 referenced jpeg  objects\n6. Steps 1-5 repeated for each of 10 jpeg objects\n4. HTTP server closes TCP connection.\ntime",
+  "pics": 1,
+  "tables": 0,
+  "chars": 275,
+  "visual": false
+ },
+ {
+  "n": 26,
+  "text": "Application Layer\n2-26\nNon-persistent HTTP: response time\nRound-trip time (RTT): time for a small packet to travel from client to server and back\nHTTP response time:\none RTT to initiate TCP connection\none RTT for HTTP request and first few bytes of HTTP response to return\nfile transmission time\n(Overall) non-persistent HTTP response time =   \t\n   2RTT+ file transmission  time\ntime to \ntransmit \nfile\ninitiate TCP\nconnection\nRTT\nrequest\nfile\nRTT\nfile\nreceived\ntime\ntime",
+  "pics": 1,
+  "tables": 0,
+  "chars": 471,
+  "visual": false
+ },
+ {
+  "n": 27,
+  "text": "Application Layer\n2-27\nPersistent HTTP: response time\nFirst request is same as non-persistent HTTP\nSubsequent HTTP response time:\none RTT for HTTP request and first few bytes of HTTP response to return\nfile transmission time\ntime to \ntransmit \nfile 1\ninitiate TCP\nconnection\nRTT\nrequest\nfile 1\nRTT\nfile 1 received\ntime\ntime\ntime to \ntransmit \nfile 2\nRTT\nfile 2 received\nrequest\nfile 2",
+  "pics": 1,
+  "tables": 0,
+  "chars": 384,
+  "visual": false
+ },
+ {
+  "n": 28,
+  "text": "Application Layer\n2-28\nNon-Persistent & Persistent HTTP\nnon-persistent HTTP issues:\nrequires 2 RTTs per object\nOS overhead for each TCP connection\nbrowsers often open parallel TCP connections to fetch referenced objects\npersistent  HTTP:\nserver leaves connection open after sending response\nsubsequent HTTP messages  between same client/server sent over open connection\nclient sends requests as soon as it encounters a referenced object",
+  "pics": 1,
+  "tables": 0,
+  "chars": 436,
+  "visual": false
+ },
+ {
+  "n": 29,
+  "text": "Application Layer\n2-29\nConcurrent HTTP\nWhat?\nNot part of the HTTP specification\nImplemented by almost all web browsers\nAfter the initial HTTP connection which retrieves the HTML body, initiate multiple (4~6) HTTP sessions (per domain) to retrieve multiple objects (e.g., images) in parallel.\nWhy?\nReduce delay in waiting for previous HTTP response to complete transfer (aka head-of-line blocking)\nPotentially overlaps the server-side processing time of multiple HTTP requests\nEffectively multiplies the TCP congestion window size by the number of TCP connections, resulting in higher aggregate throughput\nShortcomings:\nUse up more resources at server\nUnfairness to competing data flows",
+  "pics": 1,
+  "tables": 0,
+  "chars": 685,
+  "visual": false
+ },
+ {
+  "n": 30,
+  "text": "Application Layer\n2-30\nHTTP request message\ntwo types of HTTP messages: request, response\nHTTP request message:\nASCII (human-readable format)\nrequest line\n(GET, POST, \nHEAD commands)\nheader\n lines\ncarriage return, \nline feed at start\nof line indicates\nend of header lines\nGET /index.html HTTP/1.1\\r\\n\nHost: www-net.cs.umass.edu\\r\\n\nUser-Agent: Firefox/3.6.10\\r\\n\nAccept: text/html,application/xhtml+xml\\r\\n\nAccept-Language: en-us,en;q=0.5\\r\\n\nAccept-Encoding: gzip,deflate\\r\\n\nAccept-Charset: ISO-8859-1,utf-8;q=0.7\\r\\n\nKeep-Alive: 115\\r\\n\nConnection: keep-alive\\r\\n\n\\r\\n\ncarriage return character\nline-feed character\n* Check out the online interactive exercises for more examples: http://gaia.cs.umass.edu/kurose_ross/interactive/",
+  "pics": 1,
+  "tables": 0,
+  "chars": 731,
+  "visual": false
+ },
+ {
+  "n": 31,
+  "text": "Application Layer\n2-31\nHTTP request message: general format\nrequest\nline\nheader\nlines\nbody\nmethod\nsp\nsp\ncr\nlf\nversion\nURL\nentity body",
+  "pics": 1,
+  "tables": 0,
+  "chars": 133,
+  "visual": true
+ },
+ {
+  "n": 32,
+  "text": "Application Layer\n2-32\nUser-server state: cookies\nQ: As HTTP server is stateless, how can a Web site  identify users?\nA: Cookies, defined in [RFC 6265], allow sites to keep\ntrack of users.\nexample:\nSusan always access Internet from PC\nvisits specific e-commerce site for first time\nwhen initial HTTP requests arrives at site, site creates: \nunique ID\nentry in backend database for ID",
+  "pics": 1,
+  "tables": 0,
+  "chars": 383,
+  "visual": false
+ },
+ {
+  "n": 33,
+  "text": "Application Layer\n2-33\nCookies (continued)\nwhat cookies can be used for:\nauthorization\nshopping carts\nrecommendations\nuser session state (Web e-mail)\ncookies and privacy:\ncookies permit sites to learn a lot about you\nyou may supply name and e-mail to sites\naside\nhow to keep “state”:\nprotocol endpoints: maintain state at sender/receiver over multiple transactions\ncookies: http messages carry state",
+  "pics": 1,
+  "tables": 0,
+  "chars": 399,
+  "visual": false
+ },
+ {
+  "n": 34,
+  "text": "Application Layer\n2-34\nCookies: keeping “state” (cont.)\nclient\nserver\ncookie file\none week later:\nbackend\ndatabase",
+  "pics": 1,
+  "tables": 0,
+  "chars": 114,
+  "visual": true
+ },
+ {
+  "n": 35,
+  "text": "Application Layer\n2-35\nUser-server state: cookies\nmany Web sites use cookies\nfour components:\n1) cookie header line of HTTP response message\n2) cookie file kept on user’s host, managed by user’s browser\n3) backend database at Web site\n4) cookie header line in next HTTP request message",
+  "pics": 1,
+  "tables": 0,
+  "chars": 285,
+  "visual": false
+ },
+ {
+  "n": 36,
+  "text": "Application Layer\n2-36\nWeb caches (proxy server)\nuser sets browser: Web accesses via cache (i.e., proxy server)\nbrowser sends all HTTP requests to cache\nobject in cache: cache returns object \nelse cache requests object from origin server, then returns object to client\ngoal: satisfy client request without involving origin server\nclient\nproxy\nserver\nclient\norigin \nserver\norigin \nserver",
+  "pics": 3,
+  "tables": 0,
+  "chars": 386,
+  "visual": false
+ },
+ {
+  "n": 37,
+  "text": "Application Layer\n2-37\nMore about Web caching\ncache acts as both client and server\nserver for original requesting client\nclient to origin server\ntypically cache is installed by ISP (university, company, residential ISP)\nwhy Web caching?\nreduce response time for client request\nreduce traffic on an institution’s access link\nInternet dense with caches: enables “poor” content providers to effectively deliver content (so too does P2P file sharing)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 446,
+  "visual": false
+ },
+ {
+  "n": 38,
+  "text": "Application Layer\n2-38\nChapter 2: outline\n2.1 principles of network applications\napp architectures\napp requirements\n2.2 Web and HTTP\n2.3 FTP \n2.4 electronic mail\nSMTP, POP3, IMAP\n2.5 DNS\n2.6 P2P applications\n2.7 Socket programming with UDP and TCP",
+  "pics": 1,
+  "tables": 0,
+  "chars": 247,
+  "visual": false
+ },
+ {
+  "n": 39,
+  "text": "Application Layer\n2-39\nElectronic mail\nThree major components: \nuser agents \nmail servers \nsimple mail transfer protocol: SMTP\nUser Agent\na.k.a. “mail reader”\ncomposing, editing, reading mail messages\ne.g., Outlook, Thunderbird, iPhone mail client",
+  "pics": 1,
+  "tables": 0,
+  "chars": 247,
+  "visual": false
+ },
+ {
+  "n": 40,
+  "text": "Application Layer\n2-40\nElectronic mail: mail servers\nmail servers:\nmailbox contains incoming messages for user\nmessage queue of outgoing (to be sent) mail messages\nSMTP protocol between mail servers to send email messages\nclient: sending-mail server\n“server”: receiving-mail server",
+  "pics": 1,
+  "tables": 0,
+  "chars": 281,
+  "visual": false
+ },
+ {
+  "n": 41,
+  "text": "Application Layer\n2-41\nElectronic Mail: SMTP [RFC 2821]\nuses TCP to reliably transfer email message from client to server, port 25\ndirect transfer: sending server to receiving server\nthree phases of transfer\nhandshaking (greeting)\ntransfer of messages\nclosure\ncommand/response interaction (like HTTP, FTP)\ncommands: ASCII text\nresponse: status code and phrase\nmessages must be in 7-bit ASCII",
+  "pics": 1,
+  "tables": 0,
+  "chars": 391,
+  "visual": false
+ },
+ {
+  "n": 42,
+  "text": "Application Layer\n2-42\nSample SMTP interaction\nS: 220 hamburger.edu (server's host name) \n     C: HELO crepes.fr \t  (client's host name) \n     S: 250  Hello crepes.fr, pleased to meet you \n     C: MAIL FROM: <alice@crepes.fr> (beginning of message) \n     S: 250 alice@crepes.fr... Sender ok \n     C: RCPT TO: <bob@hamburger.edu> \n     S: 250 bob@hamburger.edu ... Recipient ok \n     C: DATA \n     S: 354 Enter mail, end with \".\" on a line by itself \n     C: Do you like ketchup? \t\t(two-line message) \n     C: How about pickles? \n     C: . \t\t\t\t\t (end of message) \n     S: 250 Message accepted for delivery \n     C: QUIT \t\t (all messages have been sent) \n     S: 221 hamburger.edu closing connection",
+  "pics": 1,
+  "tables": 0,
+  "chars": 697,
+  "visual": false
+ },
+ {
+  "n": 43,
+  "text": "Application Layer\n2-43\nScenario: Alice sends message to Bob\n1) Alice uses UA to compose message “to” bob@someschool.edu\n2) Alice’s UA sends message to her mail server; message placed in message queue\n3) client side of SMTP opens TCP connection with Bob’s mail server\n4) SMTP client sends Alice’s message over the TCP connection\n5) Bob’s mail server places the message in Bob’s mailbox\n6) Bob invokes his user agent to read message\n1\n2\n3\n4\n5\n6\nAlice’s mail server\nBob’s mail server",
+  "pics": 3,
+  "tables": 0,
+  "chars": 480,
+  "visual": false
+ },
+ {
+  "n": 44,
+  "text": "Application Layer\n2-44\nSMTP: final words\nSMTP uses persistent connections: If the sending mail server has several messages to send to the same receiving mail server, it can send all of the messages over the same TCP connection.\ncomparison with HTTP:\nHTTP: pull protocol (pull the information from the server)\n\tSMTP: push protocol (sending mail server pushes the file to the receiving mail server)\nBoth have ASCII command/response interaction, status codes",
+  "pics": 1,
+  "tables": 0,
+  "chars": 455,
+  "visual": false
+ },
+ {
+  "n": 45,
+  "text": "Application Layer\n2-45\nMail message format\nSMTP: protocol for exchanging email msgs\nRFC 822: standard for text message format:\nheader lines, e.g.,\nTo:\nFrom:\nSubject:\nBody: the “message” \nASCII characters only\nheader\nbody\nblank\nline",
+  "pics": 1,
+  "tables": 0,
+  "chars": 231,
+  "visual": false
+ },
+ {
+  "n": 46,
+  "text": "Application Layer\n2-46\nMail access protocols\nSMTP: delivery/storage to receiver’s server\nmail access protocol: retrieval from server\nPOP: Post Office Protocol [RFC 1939]: authorization, download \nIMAP: Internet Mail Access Protocol [RFC 1730]: more features, including manipulation of stored msgs on server\nHTTP: gmail, Hotmail, Yahoo! Mail, etc.\nSMTP\nSMTP\nmail access\nprotocol\nreceiver’s mail \nserver\n(e.g., POP, \n         IMAP)",
+  "pics": 3,
+  "tables": 0,
+  "chars": 429,
+  "visual": false
+ },
+ {
+  "n": 47,
+  "text": "Application Layer\n2-47\nPOP3 protocol\nPOP3 is an extremely simple mail access protocol\nits functionality is rather limited. \nPOP3 begins when the user agent (the client) opens a TCP connection to the mail server (the server) on port 110.\nWith the TCP connection established, POP3 progresses through three phases: \nAuthorization\nTransaction\nUpdate",
+  "pics": 1,
+  "tables": 0,
+  "chars": 345,
+  "visual": false
+ },
+ {
+  "n": 48,
+  "text": "Application Layer\n2-48\nPOP3 protocol\nauthorization phase\nclient commands: \nuser: declare username\npass: password\nserver responses\n+OK\n-ERR\ntransaction phase, client:\nlist: list the size of each of the stored messages \nretr: retrieve message (indexed by number) from server\ndele: delete message from server\nquit\nC: list \n     S: 1 498 \n     S: 2 912 \n     S: . \n     C: retr 1 \n     S: <message 1 contents>\n     S: . \n     C: dele 1 \n     C: retr 2 \n     S: <message 2 contents>\n     S: . \n     C: dele 2 \n     C: quit \n     S: +OK POP3 server signing off\nS: +OK POP3 server ready \nC: user bob \nS: +OK \nC: pass hungry \nS: +OK user successfully logged on",
+  "pics": 1,
+  "tables": 0,
+  "chars": 652,
+  "visual": false
+ },
+ {
+  "n": 49,
+  "text": "Application Layer\n2-49\nPOP3 protocol\nUpdate phase: Two modes of operations:\n“download and delete”: the user agent deletes the messages on the mail server after downloading them\n“download and keep”: the user agent leaves the messages on the mail server after downloading them\nPOP3 is stateless across sessions.",
+  "pics": 1,
+  "tables": 0,
+  "chars": 309,
+  "visual": false
+ },
+ {
+  "n": 50,
+  "text": "Application Layer\n2-50\nIMAP protocol\nkeeps all messages in one place: at server\nallows user to organize messages in folders\nkeeps user state across sessions:\nE.g., names of folders and mappings between message IDs and folder name",
+  "pics": 1,
+  "tables": 0,
+  "chars": 229,
+  "visual": false
+ },
+ {
+  "n": 51,
+  "text": "Application Layer\n2-51\nWeb-Based E-mail\nUser agent: Web browser\nUser communicates with remote mailbox via HTTP:\nSend e-mail: e-mail message is sent from browser to mail server over HTTP (not SMTP)\nMail server message exchange: Still using SMTP\nAccess message in mailbox: e-mail message is sent from mail server to browser using the HTTP (not POP3 or IMAP)\nHTTP\nSMTP\nHTTP\nreceiver’s mail \nserver",
+  "pics": 3,
+  "tables": 0,
+  "chars": 394,
+  "visual": false
+ },
+ {
+  "n": 52,
+  "text": "Application Layer\n2-52\nChapter 2: outline\n2.1 principles of network applications\napp architectures\napp requirements\n2.2 Web and HTTP\n2.3 FTP \n2.4 electronic mail\nSMTP, POP3, IMAP\n2.5 DNS\n2.6 P2P applications\n2.7 Socket programming with UDP and TCP",
+  "pics": 1,
+  "tables": 0,
+  "chars": 247,
+  "visual": false
+ },
+ {
+  "n": 53,
+  "text": "Application Layer\n2-53\nDNS: domain name system\npeople: many identifiers:\nSSN, name, passport #\nInternet hosts, routers:\nIP address (32 bit) - used for addressing datagrams\n“name”, e.g., www.yahoo.com - used by humans\nQ: how to map between IP address and “name”, and vice versa ?\nDomain Name System (DNS):\ndistributed database implemented in hierarchy of many name servers\napplication-layer protocol: hosts, name servers communicate to resolve names (address/name translation)\nnote: core Internet function, implemented as application-layer protocol\ncomplexity at network’s “edge”",
+  "pics": 1,
+  "tables": 0,
+  "chars": 578,
+  "visual": false
+ },
+ {
+  "n": 54,
+  "text": "Application Layer\n2-54\nDNS: services\nhostname to IP address translation\nHostname: mnemonic identifier for a host\nE.g., www.yahoo.com\nhost aliasing\nE.g., canonical hostname: relay1.west-coast.enterprise.com\nTwo alias: enterprise.com and www.enterprise.com (more mnemonic)\nmail server aliasing\nE.g., E-mail address: bob@hotmail.com\nAlias hostname: hotmail.com\nCanonical hostname: relay1.west-coast.hotmail.com\nNote: a company’s mail server and Web server can have identical (aliased) hostnames, e.g., enterprise.com.\nload distribution\nreplicated Web servers: many IP addresses correspond to one name",
+  "pics": 1,
+  "tables": 0,
+  "chars": 597,
+  "visual": false
+ },
+ {
+  "n": 55,
+  "text": "Application Layer\n2-55\nDNS structure\nwhy not centralize DNS?\nsingle point of failure\ntraffic volume\ndistant centralized database\nmaintenance\nA: doesn’t scale!",
+  "pics": 1,
+  "tables": 0,
+  "chars": 158,
+  "visual": true
+ },
+ {
+  "n": 56,
+  "text": "Application Layer\n2-56\nDNS: a distributed, hierarchical database\nPrinciple\nparent server has IP-name records for children\nTo resolve IP for www.amazon.com; 1st approx:\nqueries root server to find .com DNS server\nclient queries .com DNS server to get amazon.com DNS server\nclient queries amazon.com DNS server to get  IP address for www.amazon.com\n…\n…\nTop-Level Domains (TLD)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 374,
+  "visual": false
+ },
+ {
+  "n": 57,
+  "text": "Application Layer\n2-57\nDNS: root name servers\ncontacted by local name server that cannot resolve name\nroot name server:\ncontacts authoritative name server if name mapping not known\n→ gets mapping\n→ returns mapping to local name server\n400 root name “servers” worldwide\na. Verisign, Los Angeles CA\n    (5 other sites)\nb. USC-ISI Marina del Rey, CA\nl. ICANN Los Angeles, CA\n   (41 other sites)\ne. NASA Mt View, CA\nf. Internet Software C.\nPalo Alto, CA (and 48 other   sites)\ni. Netnod, Stockholm (37 other sites)\nk. RIPE London (17 other sites)\nm. WIDE Tokyo\n(5 other sites)\nc. Cogent, Herndon, VA (5 other sites)\nd. U Maryland College Park, MD\nh. ARL Aberdeen, MD\nj. Verisign, Dulles VA (69 other sites )\ng. US DoD Columbus, OH (5 other sites)",
+  "pics": 2,
+  "tables": 0,
+  "chars": 742,
+  "visual": false
+ },
+ {
+  "n": 58,
+  "text": "Application Layer\n2-58\nTLD, authoritative servers\nTop-level domain (TLD) servers:\nresponsible for com, org, net, edu, aero, jobs, museums, and all top-level country domains, e.g.: uk, fr, ca, jp\nfurther delegates query to authoritative DNS servers\nAuthoritative DNS servers: \norganization’s own DNS server(s), providing authoritative hostname to IP mappings for organization’s named hosts (e.g., *.cityu.edu.hk), known as a DNS zone\ncan be maintained by organization or service provider\ncan further sub-divide into smaller DNS zones each with their own authoritative DNS server (e.g., *.cs.cityu.edu.hk)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 603,
+  "visual": false
+ },
+ {
+  "n": 59,
+  "text": "Application Layer\n2-59\nLocal DNS name server\ndoes not strictly belong to hierarchy\neach ISP (residential ISP, company, university) has one\nalso called “default name server”\nwhen host makes DNS query, query is sent to its local DNS server\nhas local cache of recent name-to-address translation pairs (but may be out of date!)\nacts as proxy, forwards query into hierarchy\nC:\\>ipconfig /all\nEthernet adapter Ethernet:\n   Connection-specific DNS Suffix  . :\n   Description . . . . . . . . . . . : Intel(R) Ethernet Connection I217-LM\n   Physical Address. . . . . . . . . : 64-00-6A-5F-70-A3\n   DHCP Enabled. . . . . . . . . . . : No\n   Autoconfiguration Enabled . . . . : Yes\n   IPv4 Address. . . . . . . . . . . : 137.189.96.206(Preferred)\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 137.189.96.254\n   DHCPv6 IAID . . . . . . . . . . . : 56885354\n   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-1D-96-3D-F9-64-00-6A-5F-70-A3\n   DNS Servers . . . . . . . . . . . : 137.189.99.1\n                                       137.189.96.50",
+  "pics": 2,
+  "tables": 0,
+  "chars": 1076,
+  "visual": false
+ },
+ {
+  "n": 60,
+  "text": "Application Layer\n2-60\nrequesting host\ncis.poly.edu\ngaia.cs.umass.edu\nroot DNS server\n1\n2\n3\n4\n5\n6\nauthoritative DNS server\ndns.cs.umass.edu\n7\n8\nTLD DNS server\nDNS name \u000bresolution example\nExample: host at cis.poly.edu wants IP address for gaia.cs.umass.edu\nRecursive query:\nputs burden of name resolution on contacted name server\nE.g., (1,8)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 341,
+  "visual": false
+ },
+ {
+  "n": 61,
+  "text": "Application Layer\n2-61\nrequesting host\ncis.poly.edu\ngaia.cs.umass.edu\nroot DNS server\n1\n2\n3\n4\n5\n6\nauthoritative DNS server\ndns.cs.umass.edu\n7\n8\nTLD DNS server\nDNS name \u000bresolution example\nIterative query:\ncontacted server replies with name of server to contact\n“I don’t know this name, but ask this server”\nE.g., (2,3), (4,5), (6,7)\nTypical query pattern: \nquery from the requesting host to the local DNS server is recursive\nremaining queries are iterative.",
+  "pics": 1,
+  "tables": 0,
+  "chars": 457,
+  "visual": false
+ },
+ {
+  "n": 62,
+  "text": "Application Layer\n2-62\n4\n5\n6\n3\nAnother possible query pattern:  All the queries are recursive\nheavy load at upper levels of hierarchy\nrequesting host\ncis.poly.edu\ngaia.cs.umass.edu\nroot DNS server\n1\n2\n7\nauthoritative DNS server\ndns.cs.umass.edu\n8\nDNS name \u000bresolution example\nTLD DNS \nserver",
+  "pics": 1,
+  "tables": 0,
+  "chars": 291,
+  "visual": false
+ },
+ {
+  "n": 63,
+  "text": "Application Layer\n2-63\nDNS caching\nonce (any) name server learns mapping, it caches it\nQuery for same hostname: DNS server can provide desired IP address, even if it is not authoritative\n=> improve delay performance and to reduce the number of DNS messages ricocheting around\ncached entries may be out-of-date (best effort name-to-address translation!)\ncache entries removed after time to live (TTL)\nif name host changes IP address, may not be known Internet-wide until all TTLs expire\nupdate/notify mechanisms proposed IETF standard\nRFC 2136",
+  "pics": 1,
+  "tables": 0,
+  "chars": 542,
+  "visual": false
+ },
+ {
+  "n": 64,
+  "text": "Application Layer\n2-64\nDNS records\nDNS: distributed database storing resource records (RR)\nRR format: (name, value, type, ttl)\ntype=A\nname is hostname (e.g., relay1.bar.foo.com)\nvalue is IP address\ntype=NS\nname is domain (e.g., foo.com)\nvalue is hostname of authoritative name server for this domain (e.g., dns.foo.com)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 319,
+  "visual": false
+ },
+ {
+  "n": 65,
+  "text": "Application Layer\n2-65\nDNS records (cont’d)\nRR format: (name, value, type, ttl)\ntype=CNAME\nname is alias name\nvalue is canonical (the real) name\nE.g., (foo.com, relay1.bar.foo.com, CNAME, ttl) \ntype=MX\nvalue is name of mail server associated with name\nE.g., (foo.com, mail.bar.foo.com, MX, ttl)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 294,
+  "visual": false
+ },
+ {
+  "n": 66,
+  "text": "Application Layer\n2-66\nDNS protocol, messages\nquery and reply messages, both with same message format\nmsg header\nidentification: 16 bit # for query, reply to query uses same #\nflags:\nquery or reply\nrecursion desired by client (if DNS server does not have the record) or not\nrecursion supported or not\nDNS server is an authoritative server for a queried name",
+  "pics": 1,
+  "tables": 0,
+  "chars": 357,
+  "visual": false
+ },
+ {
+  "n": 67,
+  "text": "Application Layer\n2-67\nname, type fields\n for a query\nRRs in response\nto query\nrecords of other\nauthoritative servers\nadditional “helpful”\ninfo that may be used\nDNS protocol, messages",
+  "pics": 1,
+  "tables": 0,
+  "chars": 183,
+  "visual": true
+ },
+ {
+  "n": 68,
+  "text": "Application Layer\n2-68\nInserting records into DNS\nexample: new startup “Network Utopia”\nregister name networkuptopia.com at DNS registrar (e.g., Network Solutions)\nprovide names, IP addresses of authoritative server (primary and secondary)\nregistrar inserts two RRs into .com TLD server:\u000b(networkutopia.com, dns1.networkutopia.com, NS, ttl)\n  (dns1.networkutopia.com, 212.212.212.1, A, ttl)\ncreate RRs at your authoritative server \ntype A record for Web server www.networkuptopia.com\n(networkutopia.com, 212.212.212.10, A, ttl)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 527,
+  "visual": false
+ },
+ {
+  "n": 69,
+  "text": "Attacking DNS\nDDoS attacks\nBombard root servers with traffic\nNot successful to date\nTraffic Filtering\nLocal DNS servers cache IPs of TLD servers, allowing root server bypass\nBombard TLD servers\nPotentially more dangerous\nRedirect attacks\nMan-in-middle\nIntercept queries\nDNS poisoning\nSend bogus relies to DNS server, which caches\nExploit DNS for DDoS\nSend queries with spoofed source address: target IP\nRequires amplification\nApplication Layer\n2-69",
+  "pics": 1,
+  "tables": 0,
+  "chars": 448,
+  "visual": false
+ },
+ {
+  "n": 70,
+  "text": "Application Layer\n2-70\nChapter 2: outline\n2.1 principles of network applications\napp architectures\napp requirements\n2.2 Web and HTTP\n2.3 FTP \n2.4 electronic mail\nSMTP, POP3, IMAP\n2.5 DNS\n2.6 P2P applications\n2.7 Socket programming with UDP and TCP",
+  "pics": 1,
+  "tables": 0,
+  "chars": 247,
+  "visual": false
+ },
+ {
+  "n": 71,
+  "text": "Application Layer\n2-71\nPure P2P architecture\nno always-on server\narbitrary end systems directly communicate\npeers are intermittently connected and change IP addresses\nexamples:\nfile distribution (BitTorrent)\nStreaming (KanKan)\nVoIP (Skype)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 239,
+  "visual": false
+ },
+ {
+  "n": 72,
+  "text": "Application Layer\n2-72\nFile distribution: client-server vs P2P\nQuestion: how much time to distribute file (size F) from one server to N peers?\npeer upload/download capacity is limited resource\nus\nuN\ndN\nserver\nnetwork (with abundant\n bandwidth)\nfile, size F\nus: server upload capacity\nui: peer i upload capacity\ndi: peer i download capacity\ndi\nui",
+  "pics": 1,
+  "tables": 0,
+  "chars": 345,
+  "visual": false
+ },
+ {
+  "n": 73,
+  "text": "Application Layer\n2-73\nFile distribution time: client-server\nServer upload: must sequentially send (upload) N file copies:\ntime to send one copy: F/us \ntime to send N copies: NF/us\nincreases linearly in N\ntime to  distribute F \nto N clients using \nclient-server approach\nDc-s ≥ max{NF/us,,F/dmin}\nClient download: each client must download file copy\ndmin = min client download rate\nmax client download time: F/dmin",
+  "pics": 2,
+  "tables": 0,
+  "chars": 414,
+  "visual": false
+ },
+ {
+  "n": 74,
+  "text": "Application Layer\n2-74\nFile distribution time: P2P\nServer upload: must upload at least one copy\ntime to send one copy: F/us\ntime to  distribute F \nto N clients using \nP2P approach\nus\nnetwork\ndi\nui\nF\nDP2P ≥ max{F/us,,F/dmin,,NF/(us + Sui)}\nClient download: each client must download file copy\nmax client download time: F/dmin\nClients upload: as aggregate must upload NF bits\nmax upload rate is us + Sui\n… but so does this, as each peer brings service capacity\nincreases linearly in N …",
+  "pics": 1,
+  "tables": 0,
+  "chars": 484,
+  "visual": false
+ },
+ {
+  "n": 75,
+  "text": "Application Layer\n2-75\nClient-server vs. P2P: example\nclient upload rate = u,  F/u = 1 hour,  us = 10u,  dmin ≥ us\nMinimal distribution time of P2P architecture is always less than that of the client-server architecture.\nScalability: Peers serve as redistributors as well as consumers of bits.",
+  "pics": 1,
+  "tables": 0,
+  "chars": 293,
+  "visual": false
+ },
+ {
+  "n": 76,
+  "text": "Application Layer\n2-76\nP2P file distribution: BitTorrent\ntracker: tracks peers \nparticipating in torrent\ntorrent: group of peers exchanging  chunks of a file\nAlice arrives  …\nfile divided into 256Kb chunks\npeers in torrent send/receive file chunks\n… obtains list\nof peers from tracker\n… and begins exchanging \nfile chunks with peers in torrent",
+  "pics": 2,
+  "tables": 0,
+  "chars": 343,
+  "visual": false
+ },
+ {
+  "n": 77,
+  "text": "Application Layer\n2-77\npeer joining torrent: \nhas no chunks, but will accumulate chunks over time from other peers\nregisters with tracker to get list of peers, connects to subset of peers (“neighbors”)\nP2P file distribution: BitTorrent\nwhile downloading, peer uploads chunks to other peers\npeer may change peers with whom it exchanges chunks\nchurn: peers may come and go\nonce peer has entire file, it may (selfishly) leave or (altruistically) remain in torrent",
+  "pics": 2,
+  "tables": 0,
+  "chars": 460,
+  "visual": false
+ },
+ {
+  "n": 78,
+  "text": "Application Layer\n2-78\nBitTorrent: requesting file chunks\nrequesting chunks:\nat any given time, different peers have different subsets of file chunks\nperiodically, Alice asks each peer for list of chunks that they have\nAlice requests missing chunks from peers, rarest first\n=> rarest chunks get more quickly redistributed\n=> (roughly) equalize the numbers of copies of each chunk in the torrent",
+  "pics": 1,
+  "tables": 0,
+  "chars": 394,
+  "visual": false
+ },
+ {
+  "n": 79,
+  "text": "Application Layer\n2-79\nBitTorrent: sending file chunks\nsending chunks:\n(tit-for-tat) Alice sends chunks to those four peers currently sending her chunks at highest rate \nother peers are choked by Alice (do not receive chunks from her)\nre-evaluate top 4 every10 secs\n(randomization) every 30 secs: randomly select another peer, starts sending chunks\n“optimistically unchoke” this peer\nnewly chosen peer may join top 4",
+  "pics": 1,
+  "tables": 0,
+  "chars": 416,
+  "visual": false
+ },
+ {
+  "n": 80,
+  "text": "Application Layer\n2-80\nBitTorrent: tit-for-tat\n(1) Alice “optimistically unchokes” Bob\n(2) Alice becomes one of Bob’s top-four providers; Bob reciprocates\n(3) Bob becomes one of Alice’s top-four providers\nhigher upload rate, find better trading partners, get file faster !",
+  "pics": 3,
+  "tables": 0,
+  "chars": 272,
+  "visual": false
+ },
+ {
+  "n": 81,
+  "text": "Application Layer\n2-81\nChapter 2: outline\n2.1 principles of network applications\n2.2 Web and HTTP\n2.3 electronic mail\nSMTP, POP3, IMAP\n2.4 DNS\n2.5 P2P applications\n2.6 video streaming and content distribution networks (CDNs)\n2.7 socket programming with UDP and TCP",
+  "pics": 1,
+  "tables": 0,
+  "chars": 264,
+  "visual": false
+ },
+ {
+  "n": 82,
+  "text": "Application Layer\n2-82\nVideo Streaming and CDNs: context\nNetflix, YouTube: 37%, 16% of downstream residential ISP traffic\n~1B YouTube users, ~75M Netflix users\nchallenge:  \nScale: - how to reach ~1B users?\nsingle mega-video server won’t work (why?)\nHeterogeneity: different users have different capabilities (e.g., wired versus mobile; bandwidth rich versus bandwidth poor)\nsolution: distributed, application-level infrastructure\nvideo traffic: major consumer of Internet bandwidth",
+  "pics": 6,
+  "tables": 0,
+  "chars": 481,
+  "visual": false
+ },
+ {
+  "n": 83,
+  "text": "digital image: array of pixels\neach pixel represented by bits\nvideo: sequence of images displayed at constant rate\ne.g., 24 images/sec\ncoding: use redundancy within and between images to decrease # bits used to encode image\nspatial (within image)\ntemporal (from one image to next)\nMultimedia: video\nframe i\nframe i+1\ntemporal coding example: instead of sending complete frame at i+1, send only differences from frame i\nApplication Layer\n2-83",
+  "pics": 3,
+  "tables": 0,
+  "chars": 441,
+  "visual": false
+ },
+ {
+  "n": 84,
+  "text": "Multimedia: video\nWe can also use compression to create multiple versions of the same video, each at a different quality level. \nE.g. three versions of the same video, at rates of 300 kbps, 1 Mbps, and 3 Mbps. \nUsers can then decide which version they want to watch as a function of their current available bandwidth. \nE.g., High-speed Internet connections: 3 Mbps version.\nE.g., 3G with a smartphone: 300 kbps version.\nApplication Layer\n2-84",
+  "pics": 1,
+  "tables": 0,
+  "chars": 442,
+  "visual": false
+ },
+ {
+  "n": 85,
+  "text": "HTTP Streaming\nIn HTTP streaming, the video is simply stored at an HTTP server as an ordinary file with a specific URL.\nWhen a user wants to see the video, the client establishes a TCP connection with the server and issues an HTTP GET request for that URL. \nThe server then sends the video file, within an HTTP response message.\nHas been extensively deployed in practice (for example, by YouTube since its inception.\nApplication Layer\n2-85",
+  "pics": 1,
+  "tables": 0,
+  "chars": 439,
+  "visual": false
+ },
+ {
+  "n": 86,
+  "text": "HTTP Streaming\nsimple scenario:\nvideo server\n(stored video)\nclient\nInternet\nApplication Layer\n2-86\nShortcoming: All clients receive the same encoding of the video, \ndespite the large variations in the amount of bandwidth available to a client,\nboth across different clients and also over time for the same client.",
+  "pics": 1,
+  "tables": 0,
+  "chars": 313,
+  "visual": false
+ },
+ {
+  "n": 87,
+  "text": "Streaming multimedia: DASH\nDASH: Dynamic, Adaptive Streaming over HTTP\nserver:\ndivides video file into multiple chunks\neach chunk stored, encoded at different rates \nmanifest file: provides URLs for different chunks\nApplication Layer\n2-87",
+  "pics": 1,
+  "tables": 0,
+  "chars": 238,
+  "visual": false
+ },
+ {
+  "n": 88,
+  "text": "Streaming multimedia: DASH\nclient:\nperiodically measures server-to-client bandwidth\nconsulting manifest, requests one chunk at a time \nchooses maximum coding rate sustainable given current bandwidth\ncan choose different coding rates at different points in time (depending on available bandwidth at time)\n“intelligence” at client: client determines\nwhen to request chunk (so that buffer starvation, or overflow does not occur)\nwhat encoding rate to request (higher quality when more bandwidth available) \nwhere to request chunk (can request from URL server that is “close” to client or has high available bandwidth)\nApplication Layer\n2-88",
+  "pics": 1,
+  "tables": 0,
+  "chars": 637,
+  "visual": false
+ },
+ {
+  "n": 89,
+  "text": "Content distribution networks\nchallenge: how to stream content (selected from millions of videos) to hundreds of thousands of simultaneous users?\noption 1: single, large “mega-server”\nsingle point of failure\npoint of network congestion\nlong path to distant clients\nmultiple copies of video sent over outgoing link\n….quite simply: this solution doesn’t scale\nApplication Layer\n2-89",
+  "pics": 1,
+  "tables": 0,
+  "chars": 380,
+  "visual": false
+ },
+ {
+  "n": 90,
+  "text": "Content distribution networks\noption 2: store/serve multiple copies of videos at multiple geographically distributed sites\nCDN typically adopts one of two different server placement philosophies:\nenter deep: push CDN servers deep into many access networks \nclose to users\nused by Akamai, 1700 locations\nbring home: smaller number (10’s) of larger clusters in Internet Exchange Points (IXPs) near (but not within) access networks\nused by Limelight\nApplication Layer\n2-90",
+  "pics": 1,
+  "tables": 0,
+  "chars": 469,
+  "visual": false
+ },
+ {
+  "n": 91,
+  "text": "Internet structure: network of networks",
+  "pics": 1,
+  "tables": 0,
+  "chars": 39,
+  "visual": true
+ },
+ {
+  "n": 92,
+  "text": "Content Distribution Networks (CDNs)\nsubscriber requests content from CDN\nCDN: stores copies of content at CDN nodes \ne.g. Netflix stores copies of MadMen\ndirected to nearby copy, retrieves content\nmay choose different copy if network path congested\nApplication Layer\n2-92",
+  "pics": 1,
+  "tables": 0,
+  "chars": 272,
+  "visual": false
+ },
+ {
+  "n": 93,
+  "text": "Application Layer\n2-93\nChapter 2: outline\n2.1 principles of network applications\n2.2 Web and HTTP\n2.3 electronic mail\nSMTP, POP3, IMAP\n2.4 DNS\n2.5 P2P applications\n2.6 video streaming and content distribution networks\n2.7 socket programming with UDP and TCP",
+  "pics": 1,
+  "tables": 0,
+  "chars": 257,
+  "visual": false
+ },
+ {
+  "n": 94,
+  "text": "Application Layer\n2-94\nSocket programming\ngoal: learn how to build client/server applications that communicate using sockets\nsocket: door between application process and end-end-transport protocol",
+  "pics": 1,
+  "tables": 0,
+  "chars": 196,
+  "visual": true
+ },
+ {
+  "n": 95,
+  "text": "Application Layer\n2-95\nSocket programming\nTwo socket types for two transport services:\nUDP: unreliable datagram\nTCP: reliable, byte stream-oriented\nApplication Example:\nClient reads a line of characters (data) from its keyboard and sends the data to the server.\nThe server receives the data and converts characters to uppercase.\nThe server sends the modified data to the client.\nThe client receives the modified data and displays the line on its screen.",
+  "pics": 1,
+  "tables": 0,
+  "chars": 453,
+  "visual": false
+ },
+ {
+  "n": 96,
+  "text": "Application Layer\n2-96\nSocket programming with UDP\nUDP: no “connection” between client & server\nno handshaking before sending data\nsender explicitly attaches IP destination address and port # to each packet\nreceiver extracts sender IP address and port # from received packet\nUDP: transmitted data may be lost or received out-of-order\nApplication viewpoint:\nUDP provides unreliable transfer of groups of bytes (“datagrams”)  between client and server",
+  "pics": 1,
+  "tables": 0,
+  "chars": 449,
+  "visual": false
+ },
+ {
+  "n": 97,
+  "text": "Client/server socket interaction: UDP\ncreate socket, port= x:\nserverSocket =\nsocket(AF_INET,SOCK_DGRAM)\nApplication  2-97\nserver (running on serverIP)\nclient",
+  "pics": 1,
+  "tables": 0,
+  "chars": 157,
+  "visual": true
+ },
+ {
+  "n": 98,
+  "text": "Application Layer\n2-98\nExample app: UDP client\nfrom socket import *\nserverName = ‘hostname’\nserverPort = 12000\nclientSocket = socket(socket.AF_INET, \n                                   socket.SOCK_DGRAM)\nmessage = raw_input(’Input lowercase sentence:’)\nclientSocket.sendto(message,(serverName, serverPort))\nmodifiedMessage, serverAddress = \n                                   clientSocket.recvfrom(2048)\nprint modifiedMessage\nclientSocket.close()\nPython UDPClient",
+  "pics": 1,
+  "tables": 0,
+  "chars": 463,
+  "visual": false
+ },
+ {
+  "n": 99,
+  "text": "Application Layer\n2-99\nExample app: UDP client (cont’d)\nserverName = ‘hostname’\na string containing either:\nServer’s IP address or \nServer’s hostname → DNS lookup will automatically be  performed to get the IP address. \nclientSocket = socket(socket.AF_INET, socket.SOCK_DGRAM) \nAF_INET: IPv4\nSOCK_DGRAM: UDP socket",
+  "pics": 1,
+  "tables": 0,
+  "chars": 314,
+  "visual": false
+ },
+ {
+  "n": 100,
+  "text": "Application Layer\n2-100\nExample app: UDP client (cont’d)\nmodifiedMessage, serverAddress = clientSocket.recvfrom(2048) \nmodifiedMessage: packet’s data\nserverAddress: packet’s source address \nbuffer size = 2048",
+  "pics": 1,
+  "tables": 0,
+  "chars": 208,
+  "visual": true
+ },
+ {
+  "n": 101,
+  "text": "Application Layer\n2-101\nExample app: UDP server\nfrom socket import *\nserverPort = 12000\nserverSocket = socket(AF_INET, SOCK_DGRAM)\nserverSocket.bind(('', serverPort))\nprint “The server is ready to receive”\nwhile 1:\n    message, clientAddress = serverSocket.recvfrom(2048)\n    modifiedMessage = message.upper()\n    serverSocket.sendto(modifiedMessage, clientAddress)\nPython UDPServer",
+  "pics": 1,
+  "tables": 0,
+  "chars": 382,
+  "visual": false
+ },
+ {
+  "n": 102,
+  "text": "Application Layer\n2-102\nSocket programming with TCP\nclient must contact server\nserver process must first be running\nserver must have created socket (Welcoming socket) that welcomes client’s contact\nclient contacts server by:\nCreating TCP socket, specifying IP address, port number of server process\nwhen client creates socket (Client socket): client TCP establishes connection to server TCP\nwhen contacted by client, server TCP creates new socket (Connection socket) for server process to communicate with that particular client\nallows server to talk with multiple clients\nsource port numbers used to distinguish clients",
+  "pics": 2,
+  "tables": 0,
+  "chars": 620,
+  "visual": false
+ },
+ {
+  "n": 103,
+  "text": "Application Layer\n2-103\nClient/server socket interaction: TCP\nserver (running on hostid)\nclient",
+  "pics": 1,
+  "tables": 0,
+  "chars": 95,
+  "visual": true
+ },
+ {
+  "n": 104,
+  "text": "Application Layer\n2-104\nExample  app: TCP client\nfrom socket import *\nserverName = ’servername’\nserverPort = 12000\nclientSocket = socket(AF_INET, SOCK_STREAM)\nclientSocket.connect((serverName,serverPort))\nsentence = raw_input(‘Input lowercase sentence:’)\nclientSocket.send(sentence)\nmodifiedSentence = clientSocket.recv(1024)\nprint ‘From Server:’, modifiedSentence\nclientSocket.close()\nPython TCPClient\nTCP connection is established between the client and server",
+  "pics": 1,
+  "tables": 0,
+  "chars": 462,
+  "visual": false
+ },
+ {
+  "n": 105,
+  "text": "Application Layer\n2-105\nExample app: TCP server\nfrom socket import *\nserverPort = 12000\nserverSocket = socket(AF_INET,SOCK_STREAM)\nserverSocket.bind((‘’,serverPort))\nserverSocket.listen(1)\nprint ‘The server is ready to receive’\nwhile 1:\n     connectionSocket, addr = serverSocket.accept()\n     sentence = connectionSocket.recv(1024)\n     capitalizedSentence = sentence.upper()\n     connectionSocket.send(capitalizedSentence)\n     connectionSocket.close()\nPython TCPServer",
+  "pics": 1,
+  "tables": 0,
+  "chars": 471,
+  "visual": false
+ },
+ {
+  "n": 106,
+  "text": "Application Layer\n2-106\nChapter 2: summary\napplication architectures\nclient-server\nP2P\napplication service requirements:\nreliability, bandwidth, delay\nInternet transport service model\nconnection-oriented, reliable: TCP\nunreliable, datagrams: UDP\nour study of network apps now complete!\nspecific protocols:\nHTTP\nSMTP, POP, IMAP\nDNS\nP2P: BitTorrent\nDASH\nsocket programming: TCP, UDP sockets",
+  "pics": 1,
+  "tables": 0,
+  "chars": 388,
+  "visual": false
+ },
+ {
+  "n": 107,
+  "text": "Application Layer\n2-107\ntypical request/reply message exchange:\nclient requests info or service\nserver responds with data, status code\nmessage formats:\nheaders: fields giving info about data\ndata: info being communicated\nimportant themes: \ncontrol vs. data msgs\nin-band, out-of-band\ncentralized vs. decentralized \nstateless vs. stateful\nreliable vs. unreliable msg transfer \n“complexity at network edge”\nChapter 2: summary\nmost importantly: learned about protocols!",
+  "pics": 1,
+  "tables": 0,
+  "chars": 465,
+  "visual": false
+ }
+]

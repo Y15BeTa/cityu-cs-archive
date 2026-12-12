@@ -1,0 +1,71 @@
+<div class="page">
+<h1>（四）· 高频对比、判断陷阱与考场流程</h1>
+<p class="meta">这一页用来「一眼定答案」：对比题照抄一句，判断题先定真假再补一句纠正，画图题照清单标全。全部为课程内的标准结论，例句可直接改写。</p>
+<div class="cols">
+
+<h2>§X1 六组高频对比（一句一组）</h2>
+<div class="lst">
+<p><b>电路 vs 分组</b> <span class="en">Circuit switching reserves a fixed rate for the whole call, while packet switching shares links and may queue, so it suits bursty traffic better.</span></p>
+<p><b>TCP vs UDP</b> <span class="en">TCP offers reliable, in-order delivery with flow and congestion control; UDP offers a minimal, unreliable datagram service with no handshake.</span></p>
+<p><b>LS vs DV</b> <span class="en">Link-state floods the whole topology and runs Dijkstra; distance-vector exchanges only neighbour estimates and may count to infinity.</span></p>
+<p><b>CSMA/CD vs CA</b> <span class="en">Ethernet detects collisions after they happen; 802.11 avoids them by reserving the channel with RTS/CTS and acknowledging every frame.</span></p>
+<p><b>hub vs switch</b> <span class="en">A hub repeats bits to all ports in one collision domain; a switch forwards frames by MAC address and gives each port its own collision domain.</span></p>
+<p><b>persistent vs not</b> <span class="en">Non-persistent HTTP opens a new TCP connection per object (2 RTTs each); persistent reuses one connection (2 + N RTTs, or 3 with pipelining).</span></p>
+</div>
+<p><span class="lab">用法</span>题干出现 compare / difference / advantage，就挑对应一组，整句抄下再补题目条件。</p>
+
+<h2>§X2a 判断陷阱（1–5）</h2>
+<div class="lst">
+<p><b>1</b> <span class="en">TCP guarantees delivery.</span> False: it retransmits until acknowledged, but data is lost if the connection breaks.</p>
+<p><b>2</b> <span class="en">A switch needs IP addresses to forward.</span> False: it forwards by MAC address; IP is for routing between subnets.</p>
+<p><b>3</b> <span class="en">Routers forward ARP requests.</span> False: the ARP broadcast stays inside the subnet.</p>
+<p><b>4</b> <span class="en">The checksum catches every error.</span> False: errors that cancel in the sum can pass.</p>
+<p><b>5</b> <span class="en">CRC corrects errors.</span> False: it only detects them.</p>
+</div>
+
+<h2>§X2b 判断陷阱（6–10）</h2>
+<div class="lst">
+<p><b>6</b> <span class="en">Slotted ALOHA reaches 1/e.</span> True, about 0.37; pure ALOHA is 1/(2e), about 0.18.</p>
+<p><b>7</b> <span class="en">NAT gives every host a public address.</span> False: many hosts share one address through port mapping.</p>
+<p><b>8</b> <span class="en">Routers reassemble fragments.</span> False: only the destination reassembles.</p>
+<p><b>9</b> <span class="en">IPv6 routers fragment large packets.</span> False: they drop them and return ICMPv6 Packet Too Big.</p>
+<p><b>10</b> <span class="en">Flow control and congestion control are the same.</span> False: the first protects the receiver, the second protects the network.</p>
+</div>
+
+<h2>§X3 画图与标注清单</h2>
+<p><span class="lab">树</span>标根；每个节点连到 p(v)；边上写代价；不画环。</p>
+<p><span class="lab">时序</span>两条竖线（client / server）；箭头写报文名（SYN、ACK、GET）；右侧标 RTT 段。</p>
+<p><span class="lab">FSM</span>状态画圈，箭头标「事件 / 动作」，起始状态用无源箭头。</p>
+<p><span class="lab">拓扑</span>标 host / router / switch；子网写 /x；接口写编号。</p>
+<p><span class="lab">表</span>表头照抄，单位写在右上角，行列对齐。</p>
+
+<h2>§X4 考场流程（2 小时）</h2>
+<p><b>前 5 分钟</b>：通读 8 题，在题号旁标「算 / 写 / 没把握」，先做会算的。</p>
+<p><b>每题 15 分钟</b>：先写结论句，再补理由；计算题四件套；表格先画格子。</p>
+<p><b>最后 10 分钟</b>：查单位、查 Yes/No、查表格行数、查题号是否漏小问。</p>
+<p><b>卡住时</b>：写定义、写公式、写方向，拿步骤分；不要空题。</p>
+
+<h2>§X5 本卡使用顺序</h2>
+<p><b>现在 → 考前</b>：先过 §0 三句式与 §P9 一句话，再遮住例句自测 5 题（C1、C4、P3、P5、G1）。</p>
+<p><b>考前 1 小时</b>：只看 §X1 六组对比、§X2 陷阱、§E8 清单。</p>
+<p><b>考场</b>：先翻 §X 索引找题型，再翻对应小节抄骨架。</p>
+
+<h2>§X6 术语英解（define 题直接用）</h2>
+<div class="lst">
+<p><b>encapsulation</b> <span class="en">each layer adds its own header to the data from the layer above.</span></p>
+<p><b>multiplexing</b> <span class="en">many sockets share one link, each identified by port numbers.</span></p>
+<p><b>flow control</b> <span class="en">the receiver advertises a window so the sender does not overflow it.</span></p>
+<p><b>congestion control</b> <span class="en">the sender adapts its rate to the network, not to the receiver.</span></p>
+<p><b>collision domain</b> <span class="en">the set of nodes whose frames can collide with each other.</span></p>
+<p><b>broadcast domain</b> <span class="en">the set of nodes reached by one broadcast frame; routers bound it.</span></p>
+<p><b>vulnerable period</b> <span class="en">the time in which another transmission would collide with this frame.</span></p>
+<p><b>NAV</b> <span class="en">a timer set from RTS/CTS that tells other stations to stay silent.</span></p>
+<p><b>autonomous system</b> <span class="en">a network under one administrative control, routed by one IGP.</span></p>
+<p><b>longest prefix match</b> <span class="en">the router picks the most specific matching prefix.</span></p>
+<p><b>socket</b> <span class="en">an IP address plus a port number that identifies an endpoint.</span></p>
+<p><b>handoff</b> <span class="en">a mobile node changes its serving base station or network.</span></p>
+</div>
+
+</div>
+<div class="foot"><span>CS5222 · 英文作答句型卡（黑白·横版）</span><span>4 / 4</span></div>
+</div>

@@ -1,0 +1,50 @@
+[
+ {
+  "n": 1,
+  "text": "CS5222 Q&A \u000b(Chapter 4 & 5)",
+  "pics": 0,
+  "tables": 0,
+  "chars": 27,
+  "visual": false
+ },
+ {
+  "n": 2,
+  "text": "Consider classful routing. Suppose a host in the organization has an IP address 219.100.8.32. What is the total number of host IP addresses that we can allocate?\nA) 254\nB) 256\nC) 65534\nD) 65536",
+  "pics": 0,
+  "tables": 0,
+  "chars": 193,
+  "visual": false
+ },
+ {
+  "n": 3,
+  "text": "Suppose after running the Dijkstra’s algorithm, we obtain the following predecessor node information: p(v) = u, p(x) = v; p(w) = u; p(y) = x; p(z) = w. If we want to send a packet from node u to node z, which output interface in node u should the packet be forwarded to?\nA) a\nB) b\nC) c\nD) No suitable interface",
+  "pics": 0,
+  "tables": 0,
+  "chars": 310,
+  "visual": false
+ },
+ {
+  "n": 4,
+  "text": "Which of the following statement(s) about DHCP is/are true?\nA) Its transport layer is based on TCP\nB) A newly arriving client obtains the IP address of the DHCP server through DNS.\nC) When a client sends a “DHCP request” message, the destination IP address is a DHCP server’s IP address.\nD) A newly arriving client can obtain an IP address and the network mask through DHCP.",
+  "pics": 0,
+  "tables": 0,
+  "chars": 374,
+  "visual": false
+ },
+ {
+  "n": 5,
+  "text": "Which of the following statement(s) about IPv6 is/are true?\nA) By choosing the IP protocol version number to be 6 in an IPv4 datagram, we will obtain an IPv6 datagram.\nB) The checksum is enhanced for better security.\nC) Fragmentation is not allowed for higher processing speed.\nD) The adoption of IPv6 is close to 90% today.",
+  "pics": 1,
+  "tables": 0,
+  "chars": 324,
+  "visual": false
+ },
+ {
+  "n": 6,
+  "text": "Which of the following statement(s) about the practical approach of Internet routing is/are true?\nA) The forwarding table in a router is jointly determined by both the intra-AS and inter-AS routing algorithms.\nB) Performance is always the key concern.\nC) e-BGP can be used to propagate reachability information to all routers within an AS.\nD) When choosing among gateway routers in hot potato routing, we only care about the intra-domain cost.",
+  "pics": 0,
+  "tables": 0,
+  "chars": 443,
+  "visual": false
+ }
+]

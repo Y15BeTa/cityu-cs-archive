@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<title>CS5222 PPT 逐页精讲 · 封面</title><style>
+@page { size: A4 landscape; margin: 6mm 6mm 9mm 6mm; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Heiti SC", "Songti SC", sans-serif;
+       color:#000; background:#fff; font-size: 6.9pt; line-height: 1.32; }
+.cover { break-after: page; padding: 2mm 1mm 0; }
+.cover .ct { font-size: 15.5pt; font-weight: 700; }
+.cover .cs { font-size: 9pt; margin-top: .9mm; border-bottom: 1.1pt solid #000; padding-bottom: 1.4mm; }
+.cover .cmeta { float: right; font-size: 8pt; font-weight: 400; }
+.cover .crow { display: flex; gap: 3.4mm; margin-top: 1.8mm; }
+.cover .cA { width: 25%; }
+.cover .cB { width: 30%; }
+.cover .cC { width: 45%; }
+.cover .csec { font-size: 7.6pt; font-weight: 700; border-bottom: .8pt solid #000; padding-bottom: .2mm; margin: 1.05mm 0 .6mm; }
+.cover ul.cbul { margin: 0; padding-left: 3.1mm; font-size: 6.5pt; line-height: 1.32; }
+.cover .cbul li { margin-bottom: .7mm; }
+.cover table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: 6.55pt; }
+.cover th { font-size: 6.6pt; border-bottom: .6pt solid #000; text-align: left; padding: .35mm .7mm; }
+.cover td { padding: .25mm .6mm; border-bottom: .18pt solid #000; vertical-align: top; line-height: 1.32; }
+.cover .cinfo div { display: flex; gap: 1.4mm; border-bottom: .2pt dotted #000; padding: .4mm 0; font-size: 6.7pt; line-height: 1.32; }
+.cover .cinfo b { flex: none; width: 7.6mm; }
+.cover .cinfo span { flex: 1; }
+.cover .ek .ew { margin-left: .9mm; }
+.cover .cflow { display: flex; gap: 2mm; }
+.cover .cflow div { flex: 1; border-left: 1.6pt solid #000; padding-left: 1.2mm; font-size: 6.3pt; line-height: 1.26; }
+.cover .cpair { columns: 2; column-gap: 5mm; font-size: 6.55pt; line-height: 1.3; }
+.cover .cpair div { break-inside: avoid; margin-bottom: 1mm; padding-left: 2.6mm; text-indent: -2.6mm; }
+.cover .cpair div { text-indent: 0; padding-left: 2.4mm; }
+.cover .cpair div::before { content: "▸ "; margin-left: -2.4mm; }
+.cover .ctoc td:nth-child(1), .cover .ctoc th:nth-child(1) { width: 7mm; font-weight: 700; }
+.cover .ctoc td:nth-child(3), .cover .ctoc th:nth-child(3) { width: 11mm; text-align: right; }
+.cover .ctoc td:nth-child(4), .cover .ctoc th:nth-child(4) { width: 10mm; text-align: right; }
+.cover .cexam { font-size: 6.3pt; }
+.cover .cexam th { padding: .3mm .6mm; }
+.cover .cexam td { padding: .25mm .6mm; line-height: 1.26; }
+.cover .cexam th:nth-child(2), .cover .cexam td:nth-child(2) { width: 16mm; text-align: left; white-space: nowrap; padding-left: 3.2mm; }
+.cover .cexam th:nth-child(3), .cover .cexam td:nth-child(3) { width: 43mm; text-align: left; white-space: nowrap; padding-left: 4.5mm; }
+.cover .clg { font-size: 5.9pt; line-height: 1.25; margin-top: .5mm; }
+.cover .ek .ew { font-size: 6.05pt; color: #111; }
+.cover .cq { display: flex; gap: 1.8mm; }
+.cover .cq div { flex: 1; border: .5pt solid #000; padding: .5mm .8mm; font-size: 6.5pt; line-height: 1.28; }
+.cover .cq div span { display: block; font-size: 6pt; }
+.cover .cpits { columns: 4; column-gap: 3mm; font-size: 6.25pt; line-height: 1.26; }
+.cover .cpits div { break-inside: avoid; margin-bottom: .45mm; }
+.cover .cpits div::before { content: "▸ "; }
+.cover .cflist { columns: 3; column-gap: 3.2mm; font-size: 6.25pt; line-height: 1.27; }
+.cover .cflist div { break-inside: avoid; margin-bottom: .5mm; }
+.book { }
+.cols { column-count: 3; column-gap: 4.5mm; column-rule: .35pt solid #000; column-fill: auto; }
+section.ch { break-before: page; }
+section.ch:first-of-type { break-before: auto; }
+.chhead { column-span: all; font-size: 9.6pt; font-weight: 700; border-top: 1.1pt solid #000; border-bottom: .5pt solid #000;
+          padding: 1.2mm 0 1.2mm; margin: 0 0 1.6mm; break-after: avoid; }
+.chhead .chk { display:inline-block; border:.8pt solid #000; padding:0 1.4mm; margin-right:2mm; font-size:8.6pt; }
+.chhead .chr { float:right; font-weight:400; font-size:7.6pt; }
+.e { break-inside: avoid; margin: 0 0 1.5mm; padding-bottom: 1.2mm; border-bottom: .3pt dotted #000; }
+.h { font-weight: 700; font-size: 7.2pt; margin-bottom: .5mm; }
+.h .n { display:inline-block; background:#000; color:#fff; padding:0 1mm; margin-right:1.2mm; font-size:7pt; }
+.e img { width: 100%; max-height: 48mm; object-fit: contain; display:block; border: .4pt solid #000; margin: .6mm 0 .8mm; }
+p { margin: 0 0 .5mm; }
+.src { font-size: 6.2pt; color:#000; }
+.zh { font-size: 7.1pt; }
+.ex { font-size: 7.0pt; }
+.ex b { display:inline-block; border:.6pt solid #000; padding:0 .8mm; margin-right:1mm; font-size:6.6pt; }
+.kw { font-size: 7pt; columns: 3; column-gap: 4.5mm; }
+p, .e { orphans: 2; widows: 2; }
+.kwi { break-inside: avoid; margin-bottom: .9mm; }
+.kwi b { display:inline-block; min-width: 26mm; }
+</style></head><body>
+
+<section class="cover">
+<div class="ct">CS5222 Computer Networks &amp; Internets</div>
+<div class="cs">PPT 逐页精讲 · 中英对照 · 黑白高对比打印版<span class="cmeta">43 页 · 双面约 22 张</span></div>
+<div class="crow">
+<div class="cA">
+<div class="csec">考试与携带</div>
+<div class="cinfo">
+<div><b>时间</b><span>12-11（五）18:30–20:30，2 小时</span></div>
+<div><b>地点</b><span>LT-5（YEUNG 楼），座位 0141</span></div>
+<div><b>可带</b><span>Canvas 资料纸质版（讲义 / Q&amp;A / Tutorial / Assignment 及答案）、自备纸质笔记、批准计算器</span></div>
+<div><b>禁带</b><span>教材及教材片段打印件、电脑 / 手机 / iPad</span></div>
+<div><b>不考</b><span>Socket programming、Wireshark assignment</span></div>
+</div>
+<div class="csec">怎么用</div>
+<ul class="cbul">
+<li><b>按 PPT 页码</b>：章标题右侧写起止页；条目左上黑块数字＝PPT 页码。</li>
+<li><b>每条三行</b>：原页摘录/原图 →「讲」→「考」；留空＝无考点。</li>
+<li><b>按术语</b>：末页 51 条关键词 →「章:页码」。</li>
+</ul>
+</div>
+<div class="cB">
+<div class="csec">本册结构（章 ⟶ PPT ⟶ 本册页）</div>
+<table class="ctoc">
+<tr><th>章</th><th>内容</th><th>PPT</th><th>本册</th></tr>
+<tr><td class="tc">1</td><td>Introduction 导论</td><td class="tr">1–78</td><td class="tr">p.2</td></tr><tr><td class="tc">2</td><td>Application Layer 应用层</td><td class="tr">1–107</td><td class="tr">p.7</td></tr><tr><td class="tc">3</td><td>Transport Layer 传输层</td><td class="tr">1–118</td><td class="tr">p.13</td></tr><tr><td class="tc">4</td><td>Network Layer: Data Plane 数据平面</td><td class="tr">1–79</td><td class="tr">p.20</td></tr><tr><td class="tc">5</td><td>Network Layer: Control Plane 控制平面</td><td class="tr">1–55</td><td class="tr">p.25</td></tr><tr><td class="tc">6</td><td>Link Layer 链路层</td><td class="tr">1–81</td><td class="tr">p.29</td></tr><tr><td class="tc">7</td><td>Wireless &amp; Mobile 无线与移动</td><td class="tr">1–49</td><td class="tr">p.34</td></tr><tr><td class="tc">Q1</td><td>第 1 章选择题</td><td class="tr">1–6</td><td class="tr">p.38</td></tr><tr><td class="tc">Q2</td><td>第 2 章选择题</td><td class="tr">1–7</td><td class="tr">p.39</td></tr><tr><td class="tc">Q3</td><td>第 3 章选择题</td><td class="tr">1–8</td><td class="tr">p.40</td></tr><tr><td class="tc">Q4-5</td><td>第 4、5 章选择题</td><td class="tr">1–6</td><td class="tr">p.41</td></tr><tr><td class="tc">算法</td><td>Dijkstra 手算过程</td><td class="tr">1–7</td><td class="tr">p.42</td></tr>
+</table>
+<div class="csec">和其他几份材料怎么配</div>
+<ul class="cbul">
+<li><b>本册</b>：按 PPT 页对照，看一页就知道讲什么、怎么考。</li>
+<li><b>知识点汇编</b>：定义与公式的成体系正文；<b>习题汇编</b>：75 卡练手。</li>
+<li><b>往年卷精解 / 词汇表 / 考场索引</b>：套卷、英文术语、翻页入口。</li>
+</ul>
+</div>
+<div class="cC">
+<div class="csec">考场高频考点（关键词 → 章/节 ＋ PPT 页码）</div>
+<table class="cexam">
+<tr><th>考点与关键词</th><th>章/节</th><th>PPT 页</th></tr>
+<tr><td class="ek"><b>四种时延与总延迟</b><span class="ew">· dtrans dprop queueing</span></td><td class="ec">1</td><td class="er">45, 46</td></tr><tr><td class="ek"><b>吞吐量与瓶颈链路</b><span class="ew">· throughput</span></td><td class="ec">1，2</td><td class="er">2, 3, 10, 20，13, 14, 15, 29</td></tr><tr><td class="ek"><b>分组交换 vs 电路交换</b><span class="ew">· circuit switching packet switching</span></td><td class="ec">1</td><td class="er">2, 3, 10, 20</td></tr><tr><td class="ek"><b>分层、封装与各层单元</b><span class="ew">· encapsulation layering</span></td><td class="ec">1，4</td><td class="er">63, 64，48</td></tr><tr><td class="ek"><b>HTTP 时延（持久/非持久）</b><span class="ew">· HTTP</span></td><td class="ec">1，2</td><td class="er">5, 61, 76，85, 86, 2, 10</td></tr><tr><td class="ek"><b>邮件协议链 SMTP/POP/IMAP</b><span class="ew">· SMTP</span></td><td class="ec">1，2</td><td class="er">61, 75，2, 12, 16, 18</td></tr><tr><td class="ek"><b>DNS 查询与资源记录</b><span class="ew">· DNS</span></td><td class="ec">1，2</td><td class="er">75，69, 2, 18, 38</td></tr><tr><td class="ek"><b>socket 与 UDP/TCP 服务</b><span class="ew">· socket</span></td><td class="ec">2，3</td><td class="er">97, 2, 9, 10，9, 10, 11, 12</td></tr><tr><td class="ek"><b>TCP 序号、ACK 与握手</b><span class="ew">· sequence number SYN</span></td><td class="ec">3</td><td class="er">34, 35, 47, 51</td></tr><tr><td class="ek"><b>checksum 计算</b><span class="ew">· checksum</span></td><td class="ec">3，4</td><td class="er">18, 19, 20, 29，66</td></tr><tr><td class="ek"><b>GBN 与 SR 窗口</b><span class="ew">· GBN SR</span></td><td class="ec">3，Q3</td><td class="er">52, 53, 54, 55，5</td></tr><tr><td class="ek"><b>慢启动与拥塞控制</b><span class="ew">· slow start congestion control</span></td><td class="ec">3</td><td class="er">105, 106, 107, 109</td></tr><tr><td class="ek"><b>IP 分片与 offset</b><span class="ew">· fragmentation</span></td><td class="ec">4，Q4-5</td><td class="er">2, 12, 28, 30，5</td></tr><tr><td class="ek"><b>子网/CIDR/最长前缀</b><span class="ew">· CIDR longest prefix</span></td><td class="ec">4</td><td class="er">39, 40</td></tr><tr><td class="ek"><b>DHCP 与 NAT</b><span class="ew">· DHCP NAT</span></td><td class="ec">2，4</td><td class="er">59，41, 42, 43, 44</td></tr><tr><td class="ek"><b>Dijkstra / 距离向量</b><span class="ew">· Dijkstra distance vector</span></td><td class="ec">5，Q4-5</td><td class="er">13, 15, 16, 17，3</td></tr><tr><td class="ek"><b>ARP / 以太网 / 交换机</b><span class="ew">· ARP Ethernet</span></td><td class="ec">6</td><td class="er">3, 10, 17, 43</td></tr><tr><td class="ek"><b>CSMA / ALOHA / 802.11</b><span class="ew">· ALOHA CSMA 802.11</span></td><td class="ec">6</td><td class="er">24, 25, 26, 27</td></tr><tr><td class="ek"><b>CRC 模二除法</b><span class="ew">· CRC</span></td><td class="ec">6</td><td class="er">14, 15, 16, 59</td></tr><tr><td class="ek"><b>安全：RSA / TLS</b><span class="ew">· RSA TLS</span></td><td class="ec">—</td><td class="er">—</td></tr>
+</table>
+<div class="clg">章/节多个时写成「1，2」，PPT 页按相同次序对应（前段属第一个章/节，后段属第二个）。Q3、Q4-5＝随堂 Q&amp;A。</div>
+</div>
+</div>
+<div class="csec">往年卷面结构（2021/22 Sem A：8 题 100 分，2–4 小问；仅参考，非今年承诺）</div>
+<div class="cq">
+<div><b>1</b> Delay 14′ <span>算哪种更快；Router A 排队</span></div>
+<div><b>2</b> Protocols 10′ <span>ARP/DHCP/TCP/CSMA-CD/SMTP</span></div>
+<div><b>3</b> P2P 11′ <span>分发时间；可扩展性；找 peer</span></div>
+<div><b>4</b> TCP 15′ <span>RTT 数、吞吐、Seq/ACK</span></div>
+<div><b>5</b> Forward 16′ <span>8 位地址最长前缀</span></div>
+<div><b>6</b> Dijkstra 14′ <span>填 D,p；画最短路径树</span></div>
+<div><b>7</b> ALOHA 8′ <span>效率；pure vs slotted</span></div>
+<div><b>8</b> Wireless MAC 12′ <span>hidden terminal；802.11</span></div>
+</div>
+<div class="csec">最容易踩的 8 个坑</div>
+<div class="cpits">
+<div>超时只说明「很可能丢」，不等于确定丢失</div>
+<div>d_trans=L/R 与 d_prop=d/s 别混，单位 bits/bytes</div>
+<div>GBN 单计时器、SR 每包一个计时器</div>
+<div>分片 offset 以 8 字节为单位，MF 末片为 0</div>
+<div>3 个重复 ACK 走快速恢复；超时 cwnd 才回 1</div>
+<div>子网可用主机要减 2（网络＋广播地址）</div>
+<div>TDM 每用户速率＝链路速率 ÷ 时隙数</div>
+<div>路由器处理到网络层，交换机只到链路层</div>
+</div>
+<div class="csec">公式与单位速查（可照抄，符号同课件）</div>
+<div class="cflist">
+<div><b>总时延</b> d_nodal = d_proc + d_queue + d_trans + d_prop</div>
+<div><b>传输/传播</b> d_trans = L/R；d_prop = d/s（s ≈ 2×10⁸ m/s）</div>
+<div><b>存储转发</b> P 个包经 N 条链路 ≈ (P+N−1)·L/R</div>
+<div><b>排队强度</b> La/R：→1 时延急升，&gt;1 队列无限增长</div>
+<div><b>吞吐</b> = min(Rs, Rc)；K 条共享 R 时 ≈ min(Rc, Rs, R/K)</div>
+<div><b>停等利用率</b> = (L/R) ÷ (L/R + RTT + L/R)</div>
+<div><b>窗口</b> GBN ≤ 2^k − 1；SR ≤ 2^(k−1)（k 为序号位数）</div>
+<div><b>时隙 ALOHA</b> Np(1−p)^(N−1)，max 1/e ≈ 0.37；纯 1/(2e) ≈ 0.18</div>
+<div><b>CSMA/CD 效率</b> = 1 ÷ (1 + 5·d_prop/d_trans)</div>
+<div><b>CRC</b> 余数 = (D·2^r) mod G（r=|G|−1）；<b>校验和</b> 反码求和再取反，接收端全 1 为对</div>
+<div><b>IP 分片</b> 每片数据 = 8·⌊(MTU−20)/8⌋；offset = 首字节 ÷ 8</div>
+<div><b>子网</b> 可用主机 = 2^h − 2；/n 块大小 = 2^(32−n)</div>
+<div><b>TCP 序号</b> 按字节；ACK = 期望收到的下一个字节号</div>
+<div><b>拥塞窗口</b> 超时 → cwnd=1；3 dup ACK → ssthresh=cwnd/2，cwnd=ssthresh+3</div>
+</div>
+<div class="csec">考场 120 分钟怎么走</div>
+<div class="cflow">
+<div><b>① 定位</b> 读题先抓术语（delay / fragmentation / GBN / longest prefix），翻末页索引找章:页码。</div>
+<div><b>② 套式</b> 计算题先抄公式区对应行，再代数；单位与 bits/bytes 当场标在卷上。</div>
+<div><b>③ 配速</b> 8 题 120 分钟，单题约 15 分钟；卡住先写能得分的两小问再跳。</div>
+<div><b>④ 收尾</b> 每问检查 offset 是否 ÷8、掩码是否减 2、ACK 是否 +1。</div>
+</div>
+<div class="csec">最容易混的五对概念（问的是哪一个，先分清）</div>
+<div class="cpair">
+<div><b>forwarding</b> 本地查表搬包 ↔ <b>routing</b> 全局算路径</div>
+<div><b>流量控制</b> 收发速率匹配 ↔ <b>拥塞控制</b> 网络整体过载</div>
+<div><b>d_trans=L/R</b> 看包长与带宽 ↔ <b>d_prop=d/s</b> 看距离与介质</div>
+<div><b>GBN</b> 单计时器、丢乱序 ↔ <b>SR</b> 每包计时器、缓存乱序</div>
+<div><b>电路交换</b> 先建链再独占 ↔ <b>分组交换</b> 共享、会排队</div>
+</div>
+</section>
+
+</body></html>

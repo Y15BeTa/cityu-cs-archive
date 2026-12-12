@@ -1,0 +1,66 @@
+[
+ {
+  "n": 1,
+  "text": "CS5222 Q&A \u000b(Chapter 3)",
+  "pics": 0,
+  "tables": 0,
+  "chars": 23,
+  "visual": false
+ },
+ {
+  "n": 2,
+  "text": "Suppose a sender sends a packet to the receiver. Which of the following mechanism can a receiver use to determine whether the packet has been corrupted? (Choose one)\nA) ACK\nB) Checksum\nC) Timeout\nD) None of the above",
+  "pics": 0,
+  "tables": 0,
+  "chars": 216,
+  "visual": false
+ },
+ {
+  "n": 3,
+  "text": "Suppose a sender sends a packet to the receiver. Which of the following mechanism can a sender use to determine whether the packet has been corrupted? (Choose one)\nA) ACK\nB) Checksum\nC) Timeout\nD) None of the above",
+  "pics": 0,
+  "tables": 0,
+  "chars": 214,
+  "visual": false
+ },
+ {
+  "n": 4,
+  "text": "Suppose a sender sends a packet to the receiver. Which of the following mechanism can a sender use to determine for sure whether the packet has been lost? (Choose one)\nA) ACK\nB) Checksum\nC) Timeout\nD) None of the above",
+  "pics": 0,
+  "tables": 0,
+  "chars": 218,
+  "visual": false
+ },
+ {
+  "n": 5,
+  "text": "Which of the following statement(s) about GBN is/are NOT true?\nA) It is a pipelined protocol.\nB) The sender needs one timer for its operation.\nC) The receiver needs one buffer to hold some out-of-order packet.\nD) When timeout, the sender just retransmits that unacked packet causing the timeout.",
+  "pics": 0,
+  "tables": 0,
+  "chars": 295,
+  "visual": false
+ },
+ {
+  "n": 6,
+  "text": "Which of the following statement(s) about SR is/are NOT true?\nA) It is a pipelined protocol.\nB) The sender needs one timer for its operation.\nC) The receiver needs one buffer to hold some out-of-order packet.\nD) When timeout, the sender just retransmits that unacked packet causing the timeout.",
+  "pics": 0,
+  "tables": 0,
+  "chars": 294,
+  "visual": false
+ },
+ {
+  "n": 7,
+  "text": "Consider TCP Reno. Suppose the sender observes three duplicated ACKs at around 15. What will be the congestion window size at around 16?\nA) 1\nB) 3\nC) 7\nD) 10",
+  "pics": 1,
+  "tables": 0,
+  "chars": 157,
+  "visual": true
+ },
+ {
+  "n": 8,
+  "text": "Consider TCP Reno. Suppose the sender experiences a timeout at around 15. What will be the congestion window size at around 16?\nA) 1\nB) 3\nC) 7\nD) 10",
+  "pics": 1,
+  "tables": 0,
+  "chars": 148,
+  "visual": true
+ }
+]

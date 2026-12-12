@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Receiver-side finite-state machine for rdt3.0</title>
+  <desc id="desc">Two states: waiting for packet 0 and waiting for packet 1. Correct expected packets are delivered and acknowledged. Corrupt or duplicate packets repeat the previous acknowledgement and preserve the state.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1080" fill="#ffffff"/>
+  <text x="800" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#111827">rdt3.0 receiver-side FSM</text>
+  <text x="800" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#374151">Each transition is labeled as: event / actions</text>
+
+  <rect x="120" y="250" width="470" height="160" rx="20" fill="#e0f2fe" stroke="#0369a1" stroke-width="4"/>
+  <text x="355" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#0c4a6e">Wait for 0</text>
+  <text x="355" y="362" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#0c4a6e">expect packet with seq = 0</text>
+
+  <rect x="1010" y="250" width="470" height="160" rx="20" fill="#dcfce7" stroke="#15803d" stroke-width="4"/>
+  <text x="1245" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#14532d">Wait for 1</text>
+  <text x="1245" y="362" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#14532d">expect packet with seq = 1</text>
+
+  <text x="62" y="304" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">start</text>
+  <path d="M 18 330 L 118 330" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <text x="800" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#111827">rdt_rcv(rcvpkt) &amp;&amp; notcorrupt(rcvpkt) &amp;&amp; has_seq0(rcvpkt)</text>
+  <text x="800" y="163" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#111827">/ extract(rcvpkt, data); deliver_data(data); sndpkt(ACK0)</text>
+  <path d="M 530 250 C 665 210, 935 210, 1070 250" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <text x="800" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#111827">rdt_rcv(rcvpkt) &amp;&amp; notcorrupt(rcvpkt) &amp;&amp; has_seq1(rcvpkt)</text>
+  <text x="800" y="603" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#111827">/ extract(rcvpkt, data); deliver_data(data); sndpkt(ACK1)</text>
+  <path d="M 1070 410 C 935 535, 665 535, 530 410" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <path d="M 245 410 C 25 500, 35 770, 250 770 C 455 770, 470 520, 355 410" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="260" y="830" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#111827">corrupt rcvpkt or has_seq1(rcvpkt)</text>
+  <text x="260" y="862" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#111827">/ sndpkt(ACK1)</text>
+
+  <path d="M 1360 410 C 1580 500, 1565 770, 1350 770 C 1145 770, 1130 520, 1245 410" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="1340" y="830" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#111827">corrupt rcvpkt or has_seq0(rcvpkt)</text>
+  <text x="1340" y="862" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#111827">/ sndpkt(ACK0)</text>
+
+  <text x="800" y="1005" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#374151">Correct expected packet: extract and deliver data, acknowledge it, then switch state.</text>
+  <text x="800" y="1040" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#374151">Corrupt or duplicate packet: resend the previous ACK and remain in the same state.</text>
+</svg>

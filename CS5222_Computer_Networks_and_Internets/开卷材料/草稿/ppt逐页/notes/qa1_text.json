@@ -1,0 +1,50 @@
+[
+ {
+  "n": 1,
+  "text": "CS5222 Q&A (Chapter 1)",
+  "pics": 0,
+  "tables": 0,
+  "chars": 22,
+  "visual": false
+ },
+ {
+  "n": 2,
+  "text": "Which of this is not a network edge device?\u000bA) PC\u000bB) Smartphones\u000bC) Servers\u000bD) Router",
+  "pics": 0,
+  "tables": 0,
+  "chars": 85,
+  "visual": false
+ },
+ {
+  "n": 3,
+  "text": "(Store-and-forward transmission) Ignore queuing, propagation delay, and processing delay. What will be the end-to-end delay for sending 3 packets each of length L across 2 links?\n3L/R\n4L/R\n5L/R\n6L/R",
+  "pics": 1,
+  "tables": 0,
+  "chars": 198,
+  "visual": true
+ },
+ {
+  "n": 4,
+  "text": "Which of the following packet delay(s) is/are affected by network congestion?\nA) nodal processing delay\nB) queueing delay\nC) transmission delay\nD) propagation delay",
+  "pics": 0,
+  "tables": 0,
+  "chars": 164,
+  "visual": false
+ },
+ {
+  "n": 5,
+  "text": "Suppose you are using a modem with speed 100 Mbps for your wireless router with speed 54 Mbps. They are connecting your smarthphone to the Internet. During contract renewal, PCCW offers to give you a new Wi-Fi router of 1 Gbps to replace the old one. What is the end-to-end throughput of your smartphone if you accept this offer?\nA) 100 Mbps \nB) 54 Mbps\nC) 154 Mbps \nD) 1 Gbps",
+  "pics": 1,
+  "tables": 0,
+  "chars": 376,
+  "visual": false
+ },
+ {
+  "n": 6,
+  "text": "What of the following statement(s) is/are true about the transport layer?\nA) It is always providing a reliable process-process data transfer.\nB) It is in Layer 4 of the Internet protocol stack.\nC) It is providing services for the network layer below.\nD) In the encapsulation, it adds a header to the segment and pass it to the application layer above.",
+  "pics": 0,
+  "tables": 0,
+  "chars": 351,
+  "visual": false
+ }
+]

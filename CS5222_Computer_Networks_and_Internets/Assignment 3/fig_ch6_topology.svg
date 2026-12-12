@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="430" fill="#ffffff"/>
+  <rect x="36" y="40" width="584" height="352" rx="22" fill="#eaf3fb" stroke="#7fa8c9" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <text x="58" y="80" font-size="24" font-weight="700" fill="#14507a">One LAN = one broadcast domain</text>
+  <text x="58" y="108" font-size="18" fill="#3b5a72">former Subnets 1 and 2, joined by switch S1</text>
+
+  <rect x="745" y="40" width="225" height="352" rx="22" fill="#fdf2e9" stroke="#d8a373" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <text x="765" y="80" font-size="24" font-weight="700" fill="#8a4b16">Subnet 3</text>
+  <text x="765" y="108" font-size="18" fill="#8a5a30">E, F, R1's right interface</text>
+
+  <g stroke="#4a4a4a" stroke-width="2.6" fill="none">
+    <polyline points="110,178 110,246 190,246"/>
+    <polyline points="110,292 110,246"/>
+    <line x1="274" y1="246" x2="312" y2="246"/>
+    <line x1="412" y1="246" x2="444" y2="246"/>
+    <line x1="528" y1="246" x2="658" y2="246"/>
+    <polyline points="528,246 560,246 560,178"/>
+    <polyline points="560,246 560,292"/>
+    <line x1="722" y1="246" x2="770" y2="246"/>
+    <polyline points="854,246 900,246 900,178"/>
+    <polyline points="900,246 900,292"/>
+  </g>
+
+  <g>
+    <circle cx="110" cy="150" r="28" fill="#dff0d8" stroke="#5d9c45" stroke-width="2.4"/>
+    <text x="110" y="160" font-size="26" font-weight="700" text-anchor="middle" fill="#2f5d24">A</text>
+    <circle cx="110" cy="320" r="28" fill="#dff0d8" stroke="#5d9c45" stroke-width="2.4"/>
+    <text x="110" y="330" font-size="26" font-weight="700" text-anchor="middle" fill="#2f5d24">B</text>
+    <circle cx="560" cy="150" r="28" fill="#dff0d8" stroke="#5d9c45" stroke-width="2.4"/>
+    <text x="560" y="160" font-size="26" font-weight="700" text-anchor="middle" fill="#2f5d24">C</text>
+    <circle cx="560" cy="320" r="28" fill="#dff0d8" stroke="#5d9c45" stroke-width="2.4"/>
+    <text x="560" y="330" font-size="26" font-weight="700" text-anchor="middle" fill="#2f5d24">D</text>
+    <circle cx="900" cy="150" r="28" fill="#dff0d8" stroke="#5d9c45" stroke-width="2.4"/>
+    <text x="900" y="160" font-size="26" font-weight="700" text-anchor="middle" fill="#2f5d24">E</text>
+    <circle cx="900" cy="320" r="28" fill="#dff0d8" stroke="#5d9c45" stroke-width="2.4"/>
+    <text x="900" y="330" font-size="26" font-weight="700" text-anchor="middle" fill="#2f5d24">F</text>
+  </g>
+
+  <g>
+    <rect x="190" y="220" width="84" height="52" rx="7" fill="#fde9d9" stroke="#c55a11" stroke-width="2.2"/>
+    <text x="232" y="254" font-size="21" font-weight="700" text-anchor="middle" fill="#8a3d0c">Sw1</text>
+    <rect x="312" y="220" width="100" height="52" rx="7" fill="#fff2cc" stroke="#bf9000" stroke-width="3"/>
+    <text x="362" y="254" font-size="23" font-weight="700" text-anchor="middle" fill="#7f5f00">S1</text>
+    <text x="362" y="300" font-size="18" font-style="italic" text-anchor="middle" fill="#7f6a2a">(switch)</text>
+    <rect x="444" y="220" width="84" height="52" rx="7" fill="#fde9d9" stroke="#c55a11" stroke-width="2.2"/>
+    <text x="486" y="254" font-size="21" font-weight="700" text-anchor="middle" fill="#8a3d0c">Sw2</text>
+    <rect x="770" y="220" width="84" height="52" rx="7" fill="#fde9d9" stroke="#c55a11" stroke-width="2.2"/>
+    <text x="812" y="254" font-size="21" font-weight="700" text-anchor="middle" fill="#8a3d0c">Sw3</text>
+  </g>
+
+  <circle cx="690" cy="246" r="32" fill="#e6e0f8" stroke="#5b43a0" stroke-width="2.6"/>
+  <text x="690" y="255" font-size="23" font-weight="700" text-anchor="middle" fill="#3d2b78">R1</text>
+  <text x="690" y="302" font-size="18" font-style="italic" text-anchor="middle" fill="#4a3f6b">(router)</text>
+
+  <text x="500" y="418" font-size="17" text-anchor="middle" fill="#555555">S1 is a switch: it does not separate broadcast domains, so A, B, C, D and R1's left interface form one LAN.</text>
+</svg>

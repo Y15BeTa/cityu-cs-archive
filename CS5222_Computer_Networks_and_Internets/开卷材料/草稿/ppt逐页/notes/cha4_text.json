@@ -1,0 +1,634 @@
+[
+ {
+  "n": 1,
+  "text": "Computer Networking: A Top Down Approach\nA note on the use of these Powerpoint slides:\nWe’re making these slides freely available to all (faculty, students, readers). They’re in PowerPoint form so you see the animations; and can add, modify, and delete slides  (including this one) and slide content to suit your needs. They obviously represent a lot of work on our part. In return for use, we only ask the following:\nIf you use these slides (e.g., in a class) that you mention their source (after all, we’d like people to use our book!)\nIf you post any slides on a www site, that you note that they are adapted from (or perhaps identical to) our slides, and note our copyright of this material.\nThanks and enjoy!  JFK/KWR\n     All material copyright 1996-2016\n     J.F Kurose and K.W. Ross, All Rights Reserved\n7th Edition, Global Edition \u000bJim Kurose, Keith Ross\u000bPearson\u000bApril 2016\nChapter 4\u000bNetwork Layer:\nThe Data Plane\n4-1\nNetwork Layer: Data Plane\nModified by Man Hon Cheung",
+  "pics": 3,
+  "tables": 0,
+  "chars": 979,
+  "visual": false
+ },
+ {
+  "n": 2,
+  "text": "4.1 Overview of Network layer\ndata plane\ncontrol plane\n4.2 What’s inside a router\n4.3 IP: Internet Protocol\ndatagram format\nfragmentation\nIPv4 addressing\nnetwork address translation\nIPv6\n4.4 Generalized Forward and SDN\nmatch\naction\nOpenFlow  examples of match-plus-action in action\nChapter 4: outline\n4-2\nNetwork Layer: Data Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 330,
+  "visual": false
+ },
+ {
+  "n": 3,
+  "text": "Chapter 4: network layer\nchapter goals: \nunderstand principles behind network layer services, focusing on data plane:\nnetwork layer service models\nforwarding versus routing\nhow a router works\ngeneralized forwarding\ninstantiation, implementation in the Internet\n4-3\nNetwork Layer: Data Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 290,
+  "visual": false
+ },
+ {
+  "n": 4,
+  "text": "Network Layer\n4-4\nNetwork layer\ntransport segment from sending to receiving host \non sending side encapsulates segments into datagrams\non receiving side, delivers segments to transport layer\nnetwork layer protocols in every host and router\nrouter examines header fields in all IP datagrams passing through it",
+  "pics": 2,
+  "tables": 0,
+  "chars": 308,
+  "visual": false
+ },
+ {
+  "n": 5,
+  "text": "Network Layer\n4-5\nTwo key network-layer functions\nforwarding: move packets from router’s input to appropriate router output\nrouting: determine route taken by packets from source to dest.\nanalogy:\nforwarding: process of getting through single interchange\nrouting: process of planning trip from source to dest",
+  "pics": 1,
+  "tables": 0,
+  "chars": 307,
+  "visual": false
+ },
+ {
+  "n": 6,
+  "text": "Network layer: data plane, control plane\nData plane\nlocal, per-router function\ndetermines how datagram arriving on router input port is forwarded to router output port\nforwarding function\nControl plane\nnetwork-wide logic\ndetermines how datagram is routed among routers along end-end path from source host to destination host\ntwo control-plane approaches:\ntraditional routing algorithms: implemented in routers\nsoftware-defined networking (SDN): implemented in (remote) servers\n4-6\nNetwork Layer: Data Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 506,
+  "visual": false
+ },
+ {
+  "n": 7,
+  "text": "Per-router control plane\nIndividual routing algorithm components in each and every router interact in the control plane\n5-7\nNetwork Layer: Control Plane\n1\n2\nvalues in arriving \npacket header\n3",
+  "pics": 1,
+  "tables": 0,
+  "chars": 192,
+  "visual": true
+ },
+ {
+  "n": 8,
+  "text": "Logically centralized control plane\nRemote controller computes and distributes the forwarding tables to be used by each and every router.\nRouting devices perform forwarding only.\n5-8\nNetwork Layer: Control Plane\nvalues in arriving \npacket header",
+  "pics": 1,
+  "tables": 0,
+  "chars": 245,
+  "visual": false
+ },
+ {
+  "n": 9,
+  "text": "Network Layer\n4-9\nNetwork service model\nQ: What service model for “channel” transporting datagrams from sender to receiver?\nexample services for individual datagrams:\nguaranteed delivery\nguaranteed delivery with less than 40 msec delay\nexample services for a flow of datagrams:\nin-order datagram delivery\nguaranteed minimum bandwidth to flow\nrestrictions on changes in inter-packet spacing",
+  "pics": 1,
+  "tables": 0,
+  "chars": 389,
+  "visual": false
+ },
+ {
+  "n": 10,
+  "text": "Network Layer\n4-10\nNetwork layer service models:\nNetwork\nArchitecture\nInternet\nATM\nATM\nService\nModel\nbest effort\nConstant bit rate (CBR)\nAvailable bit rate (ABR)\nBandwidth\nnone\nconstant\nrate\nguaranteed \nminimum\nLoss\nno\nyes\nno\nOrder\nno\nyes\nyes\nTiming\nno\nyes\nno\nCongestion\nfeedback\nno (inferred\nvia loss)\nno\ncongestion\nyes\nGuarantees ?",
+  "pics": 1,
+  "tables": 0,
+  "chars": 333,
+  "visual": false
+ },
+ {
+  "n": 11,
+  "text": "Network Layer\n4-11\nThe Internet network layer\nhost, router network layer functions:\nrouting protocols\n path selection\n RIP, OSPF, BGP\nICMP protocol\n error reporting\n router “signaling”\ntransport layer: TCP, UDP\nlink layer\nphysical layer\nnetwork\nlayer",
+  "pics": 1,
+  "tables": 0,
+  "chars": 250,
+  "visual": false
+ },
+ {
+  "n": 12,
+  "text": "4.1 Overview of Network layer\ndata plane\ncontrol plane\n4.2 What’s inside a router\n4.3 IP: Internet Protocol\ndatagram format\nfragmentation\nIPv4 addressing\nnetwork address translation\nIPv6\n4.4 Generalized Forward and SDN\nmatch\naction\nOpenFlow  examples of match-plus-action in action\nChapter 4: outline\n4-12\nNetwork Layer: Data Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 331,
+  "visual": false
+ },
+ {
+  "n": 13,
+  "text": "Network Layer\n4-13\nRouter architecture overview\ntwo key router functions: \nrun routing algorithms/protocol (RIP, OSPF, BGP)\nforward datagrams from incoming to outgoing link\nrouting \nprocessor\nrouter input ports\nrouter output ports\nforwarding data plane  (hardware)\nrouting, management\ncontrol plane (software)\nforwarding tables computed,\npushed to input ports",
+  "pics": 1,
+  "tables": 0,
+  "chars": 359,
+  "visual": false
+ },
+ {
+  "n": 14,
+  "text": "Network Layer\n4-14\nline\ntermination\nlink \nlayer \nprotocol\n(receive)\nlookup,\nforwarding\nqueueing\nInput port functions\ndecentralized switching: \ngiven datagram dest., lookup output port using forwarding table in input port memory (“match plus action”)\ndestination-based forwarding: forward based only on destination IP address (traditional)\ngeneralized forwarding: forward based on any set of header field values\nphysical layer:\nbit-level reception\ndata link layer:\ne.g., Ethernet\nsee chapter 6\nswitch\nfabric",
+  "pics": 1,
+  "tables": 0,
+  "chars": 506,
+  "visual": false
+ },
+ {
+  "n": 15,
+  "text": "Network Layer\n4-15\nDestination Address Range\n11001000 00010111 00010000 00000000\nthrough                                 \n11001000 00010111 00010111 11111111\n11001000 00010111 00011000 00000000\nthrough\n11001000 00010111 00011000 11111111  \n11001000 00010111 00011001 00000000\nthrough\n11001000 00010111 00011111 11111111  \notherwise\nLink Interface\n0\n1\n2\n3\nDatagram forwarding  table",
+  "pics": 1,
+  "tables": 0,
+  "chars": 381,
+  "visual": false
+ },
+ {
+  "n": 16,
+  "text": "Network Layer\n4-16\nLongest prefix matching\nDestination Address Range                        \n11001000 00010111 00010*** ********* \n11001000 00010111 00011000 *********\n11001000 00010111 00011*** *********\notherwise\nDA: 11001000  00010111  00011000  10101010\nexamples:\nDA: 11001000  00010111  00010110  10100001\nwhich interface?\nwhich interface?\nwhen looking for forwarding table entry for given destination address, use longest address prefix that matches destination address.\nlongest prefix matching\nLink interface\n0\n1\n2\n3",
+  "pics": 1,
+  "tables": 0,
+  "chars": 523,
+  "visual": false
+ },
+ {
+  "n": 17,
+  "text": "Network Layer\n4-17\nSwitching fabrics\ntransfer packet from input buffer to appropriate output buffer\nswitching rate: rate at which packets can be transfer from inputs to outputs\noften measured as multiple of input/output line rate\nthree types of switching fabrics…\nmemory\nmemory\nbus\ncrossbar",
+  "pics": 1,
+  "tables": 0,
+  "chars": 290,
+  "visual": false
+ },
+ {
+  "n": 18,
+  "text": "Network Layer\n4-18\nInput port queuing\nfabric slower than input ports combined -> queueing may occur at input queues \nqueueing delay and loss due to input buffer overflow!\nHead-of-the-Line (HOL) blocking: queued datagram at front of queue prevents others in queue from moving forward",
+  "pics": 1,
+  "tables": 0,
+  "chars": 282,
+  "visual": false
+ },
+ {
+  "n": 19,
+  "text": "Network Layer\n4-19\nOutput ports\nbuffering required when datagrams arrive from fabric faster than the transmission rate\nDatagram (packets) can be lost due to congestion, lack of buffers\nscheduling discipline chooses among queued datagrams for transmission\nPriority scheduling vs network neutrality\nline\ntermination\nlink \nlayer \nprotocol\n(send)\nswitch\nfabric",
+  "pics": 1,
+  "tables": 0,
+  "chars": 356,
+  "visual": false
+ },
+ {
+  "n": 20,
+  "text": "Network Layer\n4-20\nOutput port queueing\nbuffering when arrival rate via switch exceeds output line speed\nqueueing (delay) and loss due to output port buffer overflow!",
+  "pics": 1,
+  "tables": 0,
+  "chars": 166,
+  "visual": true
+ },
+ {
+  "n": 21,
+  "text": "Network Layer\n4-21\nHow much buffering?\nRFC 3439 rule of thumb: average buffering equal to “typical” RTT (say 250 msec) times link capacity C\ne.g., C = 10 Gbps link: 2.5 Gbit buffer\nrecent recommendation: with N TCP flows passing through a link, amount of buffering needed is equal to",
+  "pics": 1,
+  "tables": 0,
+  "chars": 283,
+  "visual": false
+ },
+ {
+  "n": 22,
+  "text": "Scheduling mechanisms\nscheduling: choose next packet to send on link\ndiscard policy: if packet arrives to full queue: who to discard?\ntail drop: drop arriving packet\npriority: drop/remove on priority basis\nrandom: drop/remove randomly\nFIFO (first in first out) scheduling: send in order of arrival to queue\nreal-world example?\n4-22\nNetwork Layer: Data Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 357,
+  "visual": false
+ },
+ {
+  "n": 23,
+  "text": "Scheduling mechanisms: FIFO\nE.g.: Each packet takes 3 units of time to be transmitted\n4-23\nNetwork Layer: Data Plane",
+  "pics": 2,
+  "tables": 0,
+  "chars": 116,
+  "visual": true
+ },
+ {
+  "n": 24,
+  "text": "Scheduling policies: Priority\nPriority scheduling: send highest priority queued packet \nmultiple classes, with different priorities\nclass may depend on marking or other header info, e.g. IP source/dest, port numbers, etc.\nreal world example?\n4-24\nNetwork Layer: Data Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 272,
+  "visual": false
+ },
+ {
+  "n": 25,
+  "text": "Scheduling policies: Priority\n4-25\nNetwork Layer: Data Plane",
+  "pics": 2,
+  "tables": 0,
+  "chars": 60,
+  "visual": true
+ },
+ {
+  "n": 26,
+  "text": "Scheduling policies: Round Robin\nRound Robin (RR) scheduling:\nmultiple classes\ncyclically scan class queues, sending one complete packet from each class (if available)\n4-26\nNetwork Layer: Data Plane",
+  "pics": 2,
+  "tables": 0,
+  "chars": 198,
+  "visual": true
+ },
+ {
+  "n": 27,
+  "text": "Weighted Fair Queuing (WFQ): \ngeneralized Round Robin\neach class gets weighted amount of service in each cycle\nScheduling policies: WFQ\n4-27\nNetwork Layer: Data Plane",
+  "pics": 2,
+  "tables": 0,
+  "chars": 166,
+  "visual": true
+ },
+ {
+  "n": 28,
+  "text": "4.1 Overview of Network layer\ndata plane\ncontrol plane\n4.2 What’s inside a router\n4.3 IP: Internet Protocol\ndatagram format\nfragmentation\nIPv4 addressing\nnetwork address translation\nIPv6\n4.4 Generalized Forward and SDN\nmatch\naction\nOpenFlow  examples of match-plus-action in action\nChapter 4: outline\n4-28\nNetwork Layer: Data Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 331,
+  "visual": false
+ },
+ {
+  "n": 29,
+  "text": "Network Layer\n4-29\nIP datagram format\nhow much overhead?\n20 bytes of TCP\n20 bytes of IP\n= 40 bytes + app layer overhead",
+  "pics": 0,
+  "tables": 0,
+  "chars": 119,
+  "visual": false
+ },
+ {
+  "n": 30,
+  "text": "Network Layer\n4-30\nIP fragmentation, reassembly\nMaximum transmission unit (MTU): largest possible link-layer frame\ndifferent link types, different MTUs \nlarge IP datagram divided (“fragmented”) within net\none datagram becomes several datagrams\n“reassembled” only at final destination:\nIP header bits used to identify, order related fragments\nfragmentation: \nin: one large datagram\nout: 3 smaller datagrams",
+  "pics": 1,
+  "tables": 0,
+  "chars": 405,
+  "visual": false
+ },
+ {
+  "n": 31,
+  "text": "Network Layer\n4-31\nexample:\n4000 byte datagram\nMTU = 1500 bytes\n1480 bytes in \u000bdata field\noffset =\n1480/8\nIP fragmentation, reassembly",
+  "pics": 1,
+  "tables": 0,
+  "chars": 134,
+  "visual": true
+ },
+ {
+  "n": 32,
+  "text": "Application Layer\n2-32\nIP fragmentation, reassembly (cont’d)",
+  "pics": 2,
+  "tables": 0,
+  "chars": 60,
+  "visual": true
+ },
+ {
+  "n": 33,
+  "text": "4.1 Overview of Network layer\ndata plane\ncontrol plane\n4.2 What’s inside a router\n4.3 IP: Internet Protocol\ndatagram format\nfragmentation\nIPv4 addressing\nnetwork address translation\nIPv6\n4.4 Generalized Forward and SDN\nmatch\naction\nOpenFlow  examples of match-plus-action in action\nChapter 4: outline\n4-33\nNetwork Layer: Data Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 331,
+  "visual": false
+ },
+ {
+  "n": 34,
+  "text": "34\nIPv4 Network Addresses\nIPv4 Address\nThe current addressing standard used in the Internet\n32 bits\nCommon representations:\nDot notation: 192.168.1.1\nBinary:\nAddress space: 4,294,967,296\nUSA (35.9%, 4.9 IP addresses per person) #\nHong Kong (0.3%, 1.6 IP addresses per person) #\nChina (7.7%, 0.25 IP addresses per person) #\n11000000\n10101000\n00000001\n00000001\nMSB\nLSB\n# Source: https://en.wikipedia.org/wiki/List_of_countries_by_IPv4_address_allocation",
+  "pics": 1,
+  "tables": 0,
+  "chars": 451,
+  "visual": false
+ },
+ {
+  "n": 35,
+  "text": "Hierarchical Architecture\nAn IP address is divided into a network and a host part.\nCompare this to telephone numbers (area code + number)\nThe original hierarchy for IP addresses (now obsolete!)\nClassful IP Address",
+  "pics": 1,
+  "tables": 0,
+  "chars": 213,
+  "visual": true
+ },
+ {
+  "n": 36,
+  "text": "Subnet Mask\nA bit mask for computing the network address from an IP address\n“255.255.0.0” or “/16” for a class B subnet mask\nNetwork Address Computation\n36\nClassful IP Address\n137\n189\n11\n73\n10001001\n10111101\n00001011\n01001001\n255\n255\n0\n0\n11111111\n11111111\n00000000\n00000000\n10001001\n10111101\n00000000\n00000000\nIP address (decimal):\nIP address (binary):\nSubnet mask (decimal):\nSubnet mask (binary):\nNetwork address (B):\nIP Address bitwise-AND subnet mask\n137\n189\n0\n0\nNetwork address (D):\nThe host bits are all set to 0.\n137\n189\n255\n255\nBroadcast address (D):\nThe host bits are all set to 1.\nNote: No host can use host address with all bits zero (‘this network’) or all bits one (‘broadcast’).\nThe prefix bits “10” tell this is a\nClass B address.",
+  "pics": 1,
+  "tables": 0,
+  "chars": 744,
+  "visual": false
+ },
+ {
+  "n": 37,
+  "text": "Relation to Routing/Forwarding\nHosts within the same subnet can reach one another directly via link layer, i.e., no need for routing.\nRouters forward packets using routing table which maps ranges of IP addresses to an output interface\nThe network address part in classful IP addresses serves as the range indicator. Note that the subnet mask is implicit to the IP address.\n37\nClassful Routing\n137.189.0.0\n(137=10001001b,\ni.e., Class B)\n137.189.0.1\n137.189.0.2\n137.190.0.0\n(137=10001001b,\ni.e., Class B)\n137.190.0.1\n137.190.0.2\nRouting Table\n137.189.0.0    e0/0\n137.190.0.0    e0/1\ne0/0\ne0/1\n.254\n.254\nA switch\n(link layer)\nA router\n(network layer)",
+  "pics": 8,
+  "tables": 0,
+  "chars": 647,
+  "visual": false
+ },
+ {
+  "n": 38,
+  "text": "Issues with Classful IP Addresses:\nA Class C network is often too small for a company (max 254 hosts) but a Class B network is likely too large (max 65534 hosts)\nClass B and Class A networks are not efficiently utilized, i.e., only a small subset of the address space is used by hosts, the rest wasted.\nNot enough flexibility in address allocation!\n38\nClassful Routing",
+  "pics": 1,
+  "tables": 0,
+  "chars": 368,
+  "visual": false
+ },
+ {
+  "n": 39,
+  "text": "Classless Inter-Domain Routing (CIDR)\nRemove the limitation of fixed number of network address bits in classful IP addresses\nClass prefix no longer represents the number of network address bits\nThe size of the network address part is explicitly indicated by a subnet mask, e.g., 255.255.128.0 or a length suffix, e.g., /17.\nUnlike classful routing, subnet masks will need to be exchanged between routers.\n39\nClassless IP Address",
+  "pics": 1,
+  "tables": 0,
+  "chars": 428,
+  "visual": false
+ },
+ {
+  "n": 40,
+  "text": "Classless Inter-Domain Routing (CIDR)\nExample: 137.189.178.73 /17\n40\nClassless IP Address\n137\n189\n178\n73\n10001001\n10111101\n10110010\n01001001\n255\n255\n128\n0\n11111111\n11111111\n10000000\n00000000\n10001001\n10111101\n10000000\n00000000\nIP address (decimal):\nIP address (binary):\nSubnet mask (decimal):\nSubnet mask (binary):\nNetwork address (B):\n137\n189\n128\n0\nNetwork address (D):\n137\n189\n255\n255\nBroadcast address (D):\n17 bits\n(network part)\n15 bits\n(host part)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 452,
+  "visual": false
+ },
+ {
+  "n": 41,
+  "text": "Network Layer\n4-41\nIP addresses: how to get one?\nQ: How does a host get IP address?\nhard-coded by system admin in a file\nWindows: control-panel->network->configuration->tcp/ip->properties\nUNIX: /etc/rc.config\nDHCP: Dynamic Host Configuration Protocol: dynamically get address from as server\n“plug-and-play”",
+  "pics": 1,
+  "tables": 0,
+  "chars": 306,
+  "visual": false
+ },
+ {
+  "n": 42,
+  "text": "Network Layer\n4-42\nDHCP: Dynamic Host Configuration Protocol\ngoal: allow host to dynamically obtain its IP address from network server when it joins network\ncan renew its lease on address in use\nallows reuse of addresses (only hold address while connected/“on”)\nsupport for mobile users who want to join network (more shortly)\nDHCP overview:\nhost broadcasts “DHCP discover” msg\nDHCP server responds with “DHCP offer” msg\nhost requests IP address: “DHCP request” msg\nDHCP server sends address: “DHCP ack” msg",
+  "pics": 1,
+  "tables": 0,
+  "chars": 507,
+  "visual": false
+ },
+ {
+  "n": 43,
+  "text": "Network Layer\n4-43\nDHCP client-server scenario\n223.1.1.0/24\n223.1.2.0/24\n223.1.3.0/24\n223.1.1.1\n223.1.1.3\n223.1.1.4\n223.1.2.9\n223.1.3.2\n223.1.3.1\n223.1.1.2\n223.1.3.27\n223.1.2.2\n223.1.2.1\nDHCP\nserver\narriving DHCP\nclient needs \naddress in this\nnetwork",
+  "pics": 1,
+  "tables": 0,
+  "chars": 250,
+  "visual": false
+ },
+ {
+  "n": 44,
+  "text": "Network Layer\n4-44\nDHCP server: 223.1.2.5\narriving\n client\nDHCP client-server scenario\n// yiaddr: IP address for client",
+  "pics": 1,
+  "tables": 0,
+  "chars": 119,
+  "visual": true
+ },
+ {
+  "n": 45,
+  "text": "Network Layer\n4-45\nDHCP client-server scenario",
+  "pics": 2,
+  "tables": 0,
+  "chars": 46,
+  "visual": true
+ },
+ {
+  "n": 46,
+  "text": "Network Layer\n4-46\nDHCP: more than IP addresses\nDHCP can return more than just allocated IP address on subnet:\naddress of first-hop router for client\nname and IP address of DNS sever\nnetwork mask (indicating network versus host portion of address)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 247,
+  "visual": false
+ },
+ {
+  "n": 47,
+  "text": "Network Layer\n4-47\nconnecting laptop needs its IP address, addr of first-hop router, addr of DNS server: use DHCP\nrouter with DHCP \nserver built into \nrouter\nDHCP request encapsulated in UDP, encapsulated in IP, encapsulated in 802.1 Ethernet\nEthernet frame broadcast (dest: FFFFFFFFFFFF) on LAN, received at router running DHCP server\nEthernet demuxed to IP demuxed, UDP demuxed to DHCP\n168.1.1.1\nDHCP: example",
+  "pics": 1,
+  "tables": 0,
+  "chars": 411,
+  "visual": false
+ },
+ {
+  "n": 48,
+  "text": "Network Layer\n4-48\nDCP server formulates DHCP ACK containing client’s IP address, IP address of first-hop router for client, name & IP address of DNS server\nencapsulation of DHCP server, frame forwarded to client, demuxing up to DHCP at client\nDHCP: example\nrouter with DHCP \nserver built into \nrouter\nclient now knows its IP address, name and IP address of DSN server, IP address of its first-hop router",
+  "pics": 1,
+  "tables": 0,
+  "chars": 404,
+  "visual": false
+ },
+ {
+  "n": 49,
+  "text": "Network Layer\n4-49\nDHCP: Wireshark output (home LAN)\nMessage type: Boot Reply (2)\nHardware type: Ethernet\nHardware address length: 6\nHops: 0\nTransaction ID: 0x6b3a11b7\nSeconds elapsed: 0\nBootp flags: 0x0000 (Unicast)\nClient IP address: 192.168.1.101 (192.168.1.101)\nYour (client) IP address: 0.0.0.0 (0.0.0.0)\nNext server IP address: 192.168.1.1 (192.168.1.1)\nRelay agent IP address: 0.0.0.0 (0.0.0.0)\nClient MAC address: Wistron_23:68:8a (00:16:d3:23:68:8a)\nServer host name not given\nBoot file name not given\nMagic cookie: (OK)\nOption: (t=53,l=1) DHCP Message Type = DHCP ACK\nOption: (t=54,l=4) Server Identifier = 192.168.1.1\nOption: (t=1,l=4) Subnet Mask = 255.255.255.0\nOption: (t=3,l=4) Router = 192.168.1.1\nOption: (6) Domain Name Server\n     Length: 12; Value: 445747E2445749F244574092; \n      IP Address: 68.87.71.226;\n      IP Address: 68.87.73.242; \n      IP Address: 68.87.64.146\nOption: (t=15,l=20) Domain Name = \"hsd1.ma.comcast.net.\"\nreply\nMessage type: Boot Request (1)\nHardware type: Ethernet\nHardware address length: 6\nHops: 0\nTransaction ID: 0x6b3a11b7\nSeconds elapsed: 0\nBootp flags: 0x0000 (Unicast)\nClient IP address: 0.0.0.0 (0.0.0.0)\nYour (client) IP address: 0.0.0.0 (0.0.0.0)\nNext server IP address: 0.0.0.0 (0.0.0.0)\nRelay agent IP address: 0.0.0.0 (0.0.0.0)\nClient MAC address: Wistron_23:68:8a (00:16:d3:23:68:8a)\nServer host name not given\nBoot file name not given\nMagic cookie: (OK)\nOption: (t=53,l=1) DHCP Message Type = DHCP Request\nOption: (61) Client identifier\n     Length: 7; Value: 010016D323688A; \n     Hardware type: Ethernet\n     Client MAC address: Wistron_23:68:8a (00:16:d3:23:68:8a)\nOption: (t=50,l=4) Requested IP Address = 192.168.1.101\nOption: (t=12,l=5) Host Name = \"nomad\"\nOption: (55) Parameter Request List\n     Length: 11; Value: 010F03062C2E2F1F21F92B\n     1 = Subnet Mask; 15 = Domain Name\n     3 = Router; 6 = Domain Name Server\n     44 = NetBIOS over TCP/IP Name Server\n     ……\nrequest",
+  "pics": 1,
+  "tables": 0,
+  "chars": 1942,
+  "visual": false
+ },
+ {
+  "n": 50,
+  "text": "Network Layer\n4-50\nIP addresses: how to get one?\nQ: How to obtain a block of IP addresses for use within an organization’s subnet?\nA: Contact the ISP → provide addresses from a larger block of addresses that had been allocated to it\nISP's block          11001000  00010111  00010000  00000000    200.23.16.0/20 \nOrganization 0    11001000  00010111  00010000  00000000    200.23.16.0/23 \nOrganization 1    11001000  00010111  00010010  00000000    200.23.18.0/23 \nOrganization 2    11001000  00010111  00010100  00000000    200.23.20.0/23 \n   ...                                          …..                                   ….                ….\nOrganization 7    11001000  00010111  00011110  00000000    200.23.30.0/23",
+  "pics": 1,
+  "tables": 0,
+  "chars": 721,
+  "visual": false
+ },
+ {
+  "n": 51,
+  "text": "Network Layer\n4-51\nHierarchical addressing: route aggregation\n“Send me anything\nwith addresses \nbeginning \n200.23.16.0/20”\nFly-By-Night-ISP\nOrganization 0\nOrganization 7\nInternet\nOrganization 1\nISPs-R-Us\n“Send me anything\nwith addresses \nbeginning \n199.31.0.0/16”\nOrganization 2\nRest of world need not know that within the address block 200.23.16.0/20 there are in fact eight other organizations, each with its own subnets.",
+  "pics": 1,
+  "tables": 0,
+  "chars": 423,
+  "visual": false
+ },
+ {
+  "n": 52,
+  "text": "Network Layer\n4-52\nHierarchical addressing: route aggregation\n“Send me anything\nwith addresses \nbeginning \n200.23.16.0/20”\nFly-By-Night-ISP\nOrganization 0\nOrganization 7\nInternet\nOrganization 1\nISPs-R-Us\n“Send me anything\nwith addresses \nbeginning \n199.31.0.0/16”\nOrganization 2\nQ. What would happen if Fly-By-Night-ISP acquires ISPs-R-Us and then has Organization 1 connect to the Internet through its subsidiary ISPs-R-Us?",
+  "pics": 1,
+  "tables": 0,
+  "chars": 424,
+  "visual": false
+ },
+ {
+  "n": 53,
+  "text": "Network Layer\n4-53\n“Send me anything\nwith addresses \nbeginning \n200.23.16.0/20”\nFly-By-Night-ISP\nOrganization 0\nOrganization 7\nInternet\nOrganization 1\nISPs-R-Us\n“Send me anything\nwith addresses \nbeginning \n199.31.0.0/16\nor 200.23.18.0/23”\nOrganization 2\nHierarchical addressing: more specific routes\nWhen other routers in the larger Internet want to route to an address in the block 200.23.18.0/23 for Organization 1 \n   → route toward ISPs-R-Us due to longest prefix matching",
+  "pics": 1,
+  "tables": 0,
+  "chars": 476,
+  "visual": false
+ },
+ {
+  "n": 54,
+  "text": "Matching Routing Table Entries\nThere can be more than one match due to subnetting or alternative paths\nAlways choose the one with the longest matching prefix in the network address, i.e., the most specific route\nExample: To route to destination IP 192.168.1.140\n54\nLongest Prefix Match\n192\n168\n1\n140\n11000000\n10101000\n00000001\n10001100\n11000000\n10101000\n00000001\n00000000\n11000000\n10101000\n00000001\n10000000\n11000000\n10101000\n00000000\n00000000\nIP address (decimal):\nIP address (binary):\n192.168.1.0/24:\n192.168.1.128/25:\n192.168.0.0/16:\nMatch 24 prefix bits\nMatch 25 prefix bits\nMatch 16 prefix bits\nRouting\ntable\nentries",
+  "pics": 1,
+  "tables": 0,
+  "chars": 621,
+  "visual": false
+ },
+ {
+  "n": 55,
+  "text": "Network Layer\n4-55\nIP addressing: the last word...\nQ: how does an ISP get block of addresses?\nA: ICANN: Internet Corporation for Assigned \n     Names and Numbers http://www.icann.org/\nallocates addresses\nmanages DNS\nassigns domain names, resolves disputes",
+  "pics": 1,
+  "tables": 0,
+  "chars": 255,
+  "visual": false
+ },
+ {
+  "n": 56,
+  "text": "IP Address Shortage:\nIPv4 address space has all been allocated\nIn many networks there are more hosts than the number of public IP addresses available\nThere are private IPv4 addresses (RFC1918)\nPackets with private IPs are dropped by ISPs\n56\nSource: http://en.wikipedia.org/wiki/Private_network#Private_IPv4_address_spaces\nNAT: network address translation",
+  "pics": 1,
+  "tables": 1,
+  "chars": 354,
+  "visual": true
+ },
+ {
+  "n": 57,
+  "text": "Network Layer\n4-57\nNAT: network address translation\n10.0.0.1\n10.0.0.2\n10.0.0.3\n10.0.0.4\n138.76.29.7\nlocal network\n(e.g., home network)\n10.0.0/24\nrest of\nInternet\ndatagrams with source or \ndestination in this network\nhave 10.0.0/24 address for \nsource, destination (as usual)\nall datagrams leaving local\nnetwork have:\n-same single source NAT IP address: 138.76.29.7, \n-different source port numbers",
+  "pics": 1,
+  "tables": 0,
+  "chars": 397,
+  "visual": false
+ },
+ {
+  "n": 58,
+  "text": "Network Layer\n4-58\nmotivation: local network uses just one IP address as far as outside world is concerned:\nrange of addresses not needed from ISP:  just one IP address for all devices\ncan change addresses of devices in local network without notifying outside world\ncan change ISP without changing addresses of devices in local network\ndevices inside local net not explicitly addressable, visible by outside world (a security plus)\nNAT: network address translation",
+  "pics": 1,
+  "tables": 0,
+  "chars": 464,
+  "visual": false
+ },
+ {
+  "n": 59,
+  "text": "Network Layer\n4-59\nimplementation: NAT router must:\u000b\nremember in NAT translation table every (source IP address, port #)  to (NAT IP address, new port #) translation pair\noutgoing datagrams: replace (source IP address, port #) of every outgoing datagram to (NAT IP address, new port #)\n. . . remote clients/servers will respond using (NAT IP address, new port #) as destination addr\nincoming datagrams: replace (NAT IP address, new port #) in dest fields of every incoming datagram with corresponding (source IP address, port #) stored in NAT table\nNAT: network address translation",
+  "pics": 1,
+  "tables": 0,
+  "chars": 581,
+  "visual": false
+ },
+ {
+  "n": 60,
+  "text": "Network Layer\n4-60\n10.0.0.1\n10.0.0.2\n10.0.0.3\n10.0.0.4\n138.76.29.7\nNAT translation table\nWAN side addr        LAN side addr\n138.76.29.7, 5001   10.0.0.1, 3345\n……                                         ……\n3: reply arrives\n dest. address:\n 138.76.29.7, 5001\n4: NAT router\nchanges datagram\ndest addr from\n138.76.29.7, 5001 to 10.0.0.1, 3345\nNAT: network address translation",
+  "pics": 1,
+  "tables": 0,
+  "chars": 371,
+  "visual": false
+ },
+ {
+  "n": 61,
+  "text": "Network Layer\n4-61\n16-bit port-number field: \n60,000 simultaneous connections with a single LAN-side address!\nNAT is controversial:\nrouters should only process up to layer 3\nviolates end-to-end argument\nNAT possibility must be taken into account by app designers, e.g., P2P applications\naddress shortage should instead be solved by IPv6\nNAT: network address translation",
+  "pics": 1,
+  "tables": 0,
+  "chars": 369,
+  "visual": false
+ },
+ {
+  "n": 62,
+  "text": "4.1 Overview of Network layer\ndata plane\ncontrol plane\n4.2 What’s inside a router\n4.3 IP: Internet Protocol\ndatagram format\nfragmentation\nIPv4 addressing\nnetwork address translation\nIPv6\n4.4 Generalized Forward and SDN\nmatch\naction\nOpenFlow  examples of match-plus-action in action\nChapter 4: outline\n4-62\nNetwork Layer: Data Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 331,
+  "visual": false
+ },
+ {
+  "n": 63,
+  "text": "Network Layer\n4-63\nIPv6: motivation\ninitial motivation: 32-bit address space soon to be completely allocated.  \nadditional motivation:\nheader format helps speed processing/forwarding\nheader changes to facilitate quality of service (QoS)\nIPv6 datagram format: \nfixed-length 40 byte header\nno fragmentation allowed\nExpanded addressing capabilities: \n32 bits (IPv4) → 128 bits (IPv6)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 380,
+  "visual": false
+ },
+ {
+  "n": 64,
+  "text": "64\nIPv6 Network Addresses\nIPv6 Address\n128 bits – no more IP address shortage!\nRepresentation: 8 sets of 2-byte hexadecimal blocks\u000b\u000b\u000b\u000b\nAddress space:\u000b340,282,366,920,938,463,463,374,607,431,768,211,456\nIn progress of roll-out, mostly regional or within an organization/ISP\nGoogle measured ~51% IPv6 users in Nov 2026, see http://www.google.com/intl/en/ipv6/statistics.html.\nNot compatible with IPv4\n2041:0000:140F:0000:0000:0000:005B:131B\n20H=00100000B",
+  "pics": 1,
+  "tables": 0,
+  "chars": 452,
+  "visual": false
+ },
+ {
+  "n": 65,
+  "text": "Network Layer\n4-65\nIPv6 datagram format\ntraffic class:  identify priority among datagrams in flow\nnext header: identify upper layer protocol for data\ndata\ndestination address\n(128 bits)\nsource address\n(128 bits)\npayload len\nnext hdr\nhop limit\nflow label\ntraffic class\nver\n32 bits",
+  "pics": 1,
+  "tables": 0,
+  "chars": 279,
+  "visual": false
+ },
+ {
+  "n": 66,
+  "text": "Network Layer\n4-66\nOther changes from IPv4\nICMPv6: new version of ICMP\nadditional message types, e.g. “Packet Too Big”\nmulticast group management functions\nchecksum: removed entirely to reduce processing time at each hop",
+  "pics": 1,
+  "tables": 0,
+  "chars": 220,
+  "visual": false
+ },
+ {
+  "n": 67,
+  "text": "Network Layer\n4-67\nTransition from IPv4 to IPv6\nnot all routers can be upgraded simultaneously\nno “flag days” (turn off all machines and upgrade)\nQ. How will network operate with mixed IPv4 and IPv6 routers? \nTunneling: IPv6 datagram carried as payload in IPv4 datagram among IPv4 routers\nIPv4 source, dest addr\nIPv4 header fields\nIPv4 datagram\nIPv6 datagram",
+  "pics": 1,
+  "tables": 0,
+  "chars": 358,
+  "visual": false
+ },
+ {
+  "n": 68,
+  "text": "Network Layer\n4-68\nTunneling\nphysical view:\nIPv4\nIPv4\nC\nD",
+  "pics": 1,
+  "tables": 0,
+  "chars": 57,
+  "visual": true
+ },
+ {
+  "n": 69,
+  "text": "Network Layer\n4-69\nphysical view:\nC\nD\nTunneling\nIPv4\nIPv4",
+  "pics": 1,
+  "tables": 0,
+  "chars": 57,
+  "visual": true
+ },
+ {
+  "n": 70,
+  "text": "4.1 Overview of Network layer\ndata plane\ncontrol plane\n4.2 What’s inside a router\n4.3 IP: Internet Protocol\ndatagram format\nfragmentation\nIPv4 addressing\nnetwork address translation\nIPv6\n4.4 Generalized Forward and SDN\nmatch\naction\nOpenFlow  examples of match-plus-action in action\nChapter 4: outline\n4-70\nNetwork Layer: Data Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 331,
+  "visual": false
+ },
+ {
+  "n": 71,
+  "text": "Generalized Forwarding and SDN\n2\n3\n0100 1101\nvalues in arriving\npacket’s header\n1\ncontrol plane\ndata plane\nEach router contains a flow table that is computed and distributed by a logically centralized routing controller\n4-71\nNetwork Layer: Data Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 250,
+  "visual": false
+ },
+ {
+  "n": 72,
+  "text": "Match-plus-action paradigm\nDestination-based forwarding:\nMatch: look up a destination IP address\nAction: send the packet into the switching fabric to the specified output port\nGeneralized forwarding:\nMatch: can be made over multiple header fields associated with different protocols at different layers in the protocol stack\nAction: E.g., \nforwarding the packet to one or more output ports (as in destination-based forwarding); \nrewriting header values (as in NAT),\n purposefully blocking/dropping a packet (as in a firewall)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 525,
+  "visual": false
+ },
+ {
+  "n": 73,
+  "text": "OpenFlow: Flow Table Entries\nFlow table in OpenFlow has the following entries:\nHeaders: match values in packet header fields\nActions for matched packet: drop, forward, modify, matched packet or send matched packet to controller \nCounters: Include #packets that have been matched by that table entry\n4-73\nNetwork Layer: Data Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 329,
+  "visual": false
+ },
+ {
+  "n": 74,
+  "text": "OpenFlow: Flow Table Entries\nSwitch\nPort\nMAC\nsrc\nMAC\ndst\nEth\ntype\nVLAN\nID\nIP\nSrc\nIP\nDst\nIP\nProt\nTCP\nsport\nTCP\ndport\nHeaders\nActions\nCounters\nForward packet to port(s)\nEncapsulate and forward to controller\nDrop packet\nSend to normal processing pipeline\nModify Fields\nLink layer\nNetwork layer\nTransport layer",
+  "pics": 1,
+  "tables": 0,
+  "chars": 306,
+  "visual": false
+ },
+ {
+  "n": 75,
+  "text": "Destination-based forwarding:\n*\n*\n*\n*\n*\n*\n51.6.0.8\n*\n*\n*\nport6\nExamples\nIP datagrams destined to IP address 51.6.0.8 should be forwarded to router output port 6\n*\n*\n*\n*\n*\n*\n*\n*\n*\n22\ndrop\nFirewall:\ndo not forward (block) all datagrams destined to TCP port 22\n*\n*\n*\n*\n*\n128.119.1.1\n*\n*\n*\n*\ndrop\ndo not forward (block) all datagrams sent by host 128.119.1.1",
+  "pics": 1,
+  "tables": 0,
+  "chars": 354,
+  "visual": false
+ },
+ {
+  "n": 76,
+  "text": "Destination-based layer 2 (switch) forwarding:\n*\n*\n*\n*\n*\n*\n*\n*\n*\nport3\nExamples\nlayer 2 frames from MAC address 22:A7:23:11:E1:02 should be forwarded to output port 3\n22:A7:23:\n11:E1:02\n4-76\nNetwork Layer: Data Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 216,
+  "visual": true
+ },
+ {
+  "n": 77,
+  "text": "OpenFlow abstraction\nRouter\nmatch: longest destination IP prefix\naction: forward out a link\nSwitch\nmatch: destination MAC address\naction: forward or flood\nFirewall\nmatch: IP addresses and TCP/UDP port numbers\naction: permit or deny \nNAT\nmatch: IP address and port\naction: rewrite address and port\nmatch+action: unifies different kinds of devices\n4-77\nNetwork Layer: Data Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 376,
+  "visual": false
+ },
+ {
+  "n": 78,
+  "text": "OpenFlow example\nHost h1\n10.1.0.1\nHost h2\n10.1.0.2\nHost h4\n10.2.0.4\nHost h3\n10.2.0.3\nHost h5\n10.3.0.5\ns1\ns2\ns3\n1\n2\n3\n4\n1\n2\n3\n4\n1\n2\n3\n4\nHost h6\n10.3.0.6\nExample: datagrams from hosts h5 & h6 -> s1 -> s2 -> h3 or h4",
+  "pics": 1,
+  "tables": 0,
+  "chars": 213,
+  "visual": true
+ },
+ {
+  "n": 79,
+  "text": "Chapter 4: done!\nQuestion: how do forwarding tables (destination-based forwarding) or flow tables (generalized forwarding) computed?\nAnswer: by the control plane (next chapter)\n4.1 Overview of Network layer: data plane and control plane\n4.2 What’s inside a router\n4.3 IP: Internet Protocol\ndatagram format\nfragmentation\nIPv4 addressing\nNAT\nIPv6\n4.4 Generalized Forward and SDN\nmatch plus action\nOpenFlow example\n4-79\nNetwork Layer: Data Plane",
+  "pics": 1,
+  "tables": 0,
+  "chars": 442,
+  "visual": false
+ }
+]

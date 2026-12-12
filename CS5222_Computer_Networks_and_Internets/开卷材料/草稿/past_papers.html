@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@page{size:A4 landscape;margin:8mm 7mm}
+*{box-sizing:border-box}
+body{font-family:"Songti SC","Times New Roman",serif;font-size:8.4pt;line-height:1.3;color:#000;margin:0}
+.cols{column-count:3;column-gap:6mm;column-rule:.5pt solid #000}
+h1{font-family:"Heiti SC";font-size:12pt;margin:0 0 .8mm}
+.meta{font-family:"Heiti SC";font-size:7.3pt;border-bottom:1.2pt solid #000;padding-bottom:1.2mm;margin-bottom:1.6mm}
+h2{font-family:"Heiti SC";font-size:9.8pt;margin:5mm 0 1.4mm;padding:1.2mm 0 .8mm;border-top:1.2pt solid #000;border-bottom:.5pt solid #000;break-after:avoid}
+h3{font-family:"Heiti SC";font-size:8.8pt;margin:3.2mm 0 1mm;padding-top:1mm;border-top:.5pt solid #999;break-after:avoid}
+p{margin:0 0 1mm}
+.t{break-inside:avoid}
+.q{font-family:"Times New Roman",serif}
+.k{font-family:"Heiti SC";font-weight:600;font-size:7.6pt}
+.ref{font-family:"Heiti SC";font-size:7.2pt;margin:.6mm 0 0}
+.ans{border-left:1.8pt solid #000;padding-left:1.8mm;margin:.8mm 0 1.2mm}
+table{border-collapse:collapse;width:100%;font-size:7.2pt;font-family:"Heiti SC";margin:1mm 0}
+td,th{border:.4pt solid #000;padding:.5mm .8mm;text-align:center}</style></head><body><div class="cols">
+<h1>CS5222 往年期末卷 · 卷面顺序精解</h1>
+<p class="meta">A：2021/22 SemA 官方卷（8 题，100 分，2 小时）｜B：2025Fall 考生回忆版（11 题，非官方）｜每题给“题面要点→解法→答案”，末尾标习题汇编卡号，细节翻卡 ｜ 2026-12-10</p>
+<h2>A 2021/22 官方卷（8 题 / 100 分）</h2>
+<h3>A1 时延计算（14 分：7+7）</h3>
+<p class="t"><span class="k">题面</span> (a) 1.5 GB 数据；56 kbps 拨号 vs 大巴（150 km、60 km/h、车上 100 Mbps WiFi 收、回城 1 Gbps 发，最坏等 1 天）哪个快？</p>
+<p class="t"><span class="k">算</span> 拨号：1.5×8×10⁹ = 1.2×10¹⁰ bit ÷ 56×10³ = 2.14×10⁵ s ≈ <b>59.5 h</b>。大巴：8.64×10⁴（等）+ 9000（2.5 h 路程）+ 120（100 Mbps 上传）+ 12（1 Gbps 回传）≈ 9.55×10⁴ s ≈ <b>26.5 h</b>。</p>
+<p class="ans"><span class="k">答</span> 大巴更快（约 26.5 h < 59.5 h）；瓶颈是等待时间，不是带宽。</p>
+<p class="t"><span class="k">题面</span> (b) 两主机各发 1500 B 给 Router A（4 Mbps，传播时延 6 ms / 2 ms），A→B 4 Mbps、10 ms。A 会排队吗？</p>
+<p class="t"><span class="k">算</span> 每个包传输 1500×8/4×10⁶ = 3 ms。到达 A：3+2 = 5 ms 与 3+6 = 9 ms。A 的服务占用 5–8 ms 与 9–12 ms，中间空 1 ms。</p>
+<p class="ans"><span class="k">答</span> <b>不会</b>排队；若两条入链路传播时延都 &lt; 3 ms，两包会重叠，那时才排队。</p>
+<p class="ref">详见 习题汇编 Q-05 · p1、Q-70 · p2</p>
+<h3>A2 协议识别（10 分，5 小问）</h3>
+<p class="t">a) IP→MAC 局域网内 → <b>ARP</b>；b) 新主机自动拿 IP → <b>DHCP</b>；c) 可靠文件传输的传输层 → <b>TCP</b>；d) 以太网 MAC 协议 → <b>CSMA/CD</b>；e) 邮件服务器之间传信 → <b>SMTP</b>。</p>
+<p class="ref">详见 Q-15 · p12（易错：DHCP 写成 DNS、SMTP 写成 POP3）</p>
+<h3>A3 P2P 分发（11 分：3+4+2+2）</h3>
+<p class="t"><span class="k">数据</span> F = 10 GB = 8×10⁴ Mbit，N = 10，u_s = 10 Mbps，d_i = 2 Mbps，u_i = 0.2 Mbps。</p>
+<p class="t"><span class="k">C/S</span> max(NF/u_s = 8×10⁵/10 = 8×10⁴ s，F/d_min = 8×10⁴/2 = 4×10⁴ s) = <b>8×10⁴ s ≈ 22.2 h</b>。</p>
+<p class="t"><span class="k">P2P</span> max(F/u_s = 8×10³，F/d_min = 4×10⁴，NF/(u_s+Σu_i) = 8×10⁵/12 = 6.67×10⁴) = <b>6.67×10⁴ s ≈ 18.5 h</b>。</p>
+<p class="t">c) 每个 peer 也贡献上传，服务器不是唯一源，故随 N 增大 C/S 线性变慢、P2P 只受下载与总上传限制。d) <b>Tracker</b>（或 DHT / peer exchange）返回 peer 列表。</p>
+<p class="ref">详见 Q-07 · p4、Q-71 · p6</p>
+<h3>A4 TCP 拥塞控制与序号（15 分：3+3+3+6）</h3>
+<p class="t"><span class="k">a</span> cwnd 1,2,4,8,16,32,64 → 累计 127 ≥ 70，用 <b>7 个 RTT</b>；加握手 1 个 → <b>8 RTT</b>。</p>
+<p class="t"><span class="k">b</span> 70×1024×8 = 5.7344×10⁵ bit ÷ (8×0.1 s) = <b>716.8 kbps</b>。</p>
+<p class="t"><span class="k">c</span> <b>Yes</b>：慢启动前期窗口小、平均吞吐低；大页面把更多数据放在高窗口阶段，平均吞吐更高。</p>
+<p class="t"><span class="k">d</span> B 已收到 77 字节 → 第一段 seq = 78；两段长 L₁、L₂ 时，ACK 依次为 78+L₁、78+L₁+L₂（本题 x,y,z 由图中 L₁、L₂ 决定）。</p>
+<p class="ref">详见 Q-09 · p7、Q-73 · p10、Q-72 · p10</p>
+<h3>A5 转发与路由（16 分：4+12）</h3>
+<p class="t"><span class="k">a</span> forwarding = 数据平面，按转发表把包从入端口送到出端口（局部、每包）；routing = 控制平面，运行路由协议算出转发表（全局、周期）。</p>
+<p class="t"><span class="k">b</span> 8 位地址，最长前缀优先：</p>
+<table><tr><th>前缀</th><th>接口</th><th>地址范围</th><th>数量</th></tr>
+<tr><td>111</td><td>2</td><td>224–255</td><td>32</td></tr>
+<tr><td>10</td><td>1</td><td>128–191</td><td>64</td></tr>
+<tr><td>1</td><td>0</td><td>192–223</td><td>32</td></tr>
+<tr><td>otherwise</td><td>3</td><td>0–127</td><td>128</td></tr></table>
+<p class="ref">详见 Q-12 · p12、Q-16 · p12、Q-45 · p13</p>
+<h3>A6 Dijkstra（14 分：10+4）</h3>
+<p class="t"><span class="k">步骤</span> N′={a}；每轮在未定节点里取 D 最小者加入 N′，用它松弛邻居，记录 D(v),p(v)；直到全部加入。</p>
+<p class="t"><span class="k">填表</span> 表头 Step / N′ / D(b),p(b) … 每行只写“本轮刚确定的节点”带来的更新；并列时顺序任意，最终距离一致。</p>
+<p class="t"><span class="k">画树</span> 按 p(v) 连边：每个节点连到它的前驱，得到以 a 为根的最短路树。</p>
+<p class="ref">本题图见原卷 p6；同法练 Q-25 · p12、Q-74 · p15</p>
+<h3>A7 ALOHA（8 分：2+2+4）</h3>
+<p class="t">四节点、每节点以概率 p 发送。全部不发的概率 (1−p)⁴；只有一个节点发的概率 4p(1−p)³；效率 = 4p(1−p)³，在 <b>p = 1/4</b> 时最大 = 0.25×0.75³×4 ≈ <b>0.42</b>。</p>
+<p class="t">pure ALOHA 的易损期是 2 个帧时，slotted 是 1 个，故 slotted 效率更高（≈1/e vs 1/2e）。</p>
+<p class="ref">详见 Q-13 · p18、Q-84 · p19</p>
+<h3>A8 无线 MAC（12 分：2+3+3+4）</h3>
+<p class="t"><span class="k">隐藏终端</span> A、C 都能到 B，但彼此听不到；同时发送时在 B 处碰撞 → 吞吐下降、重传增多。</p>
+<p class="t"><span class="k">判定</span> 对接收方 B：能听到 B、但听不到发送方的站，才是隐藏终端（收方邻居 − 发方邻居）。</p>
+<p class="t"><span class="k">802.11</span> CSMA/CA：先侦听，退避；可选 RTS/CTS 预约信道，其他站按 NAV 静默；DATA 后 ACK 确认。</p>
+<p class="ref">详见 Q-14 · p18、Q-31 · p19</p>
+<h2>B 2025Fall 考生回忆版（11 题，非官方）</h2>
+<p class="meta">来源：语雀 mjwade（2026-12-02 存档），凭记忆整理；第 3、4、6、7、10 题明确写“由 Tutorial / 21Fall 题改造”。数据缺失处只给方法与公式。</p>
+<h3>B1 传播时延</h3><p class="t"><span class="k">公式</span> d_prop = d/s（距离/传播速度）；若同时问传输时延：d_trans = L/R。总时延 = 排队 + 传输 + 传播 + 处理。回忆版没记是否要 trans，两种都写上更稳。</p><p class="ref">Q-40 · p1、Q-90 · p19</p>
+<h3>B2 邮件协议链（6 段）</h3><p class="t"><span class="k">链路</span> ① Alice 浏览器→她的邮件服务器：<b>HTTP</b>；② 她的服务器→Bob 的服务器：<b>SMTP</b>；③ Bob 的服务器→Bob 的 Outlook：<b>POP3/IMAP</b>；④ Bob→他的服务器：<b>SMTP</b>；⑤ 他的服务器→她的服务器：<b>SMTP</b>；⑥ 她的服务器→Alice：<b>HTTP</b>。</p><p class="t"><span class="k">考点</span> 网页邮箱的两端是 HTTP，不是 SMTP；SMTP 只管“服务器到服务器”和“客户端到服务器”。</p><p class="ref">Q-80 · p4</p>
+<h3>B3 Tutorial 1 Q1(b) 去数值版</h3><p class="t"><span class="k">通式</span> S 段链路、P 个包、每包 L bit、速率 R：首个包走 S 段用 S·L/R，之后每包再追加 L/R → 总时延 ≈ <b>(S + P − 1)·L/R</b>（忽略传播与处理）。</p><p class="ref">Q-91 · p20、Q-41 · p1</p>
+<h3>B4 Tutorial 3 Q3（8 个 object → 15 个）</h3><p class="t"><span class="k">三种口径</span> N 个对象：非持续 HTTP = <b>2 + 2N</b> RTT；持续、无流水线 = <b>2 + N</b>；持续、有流水线 = <b>2 + 1</b>（对象同批回来）。N=15 时分别 32、17、3 RTT。</p><p class="t"><span class="k">注意</span> 课程把 persistent 按“无流水线”处理，先看题干有没有 pipeline 字样。</p><p class="ref">Q-81 · p4、Q-06 · p4、Q-53 · p6</p>
+<h3>B5 TCP 16-bit checksum</h3><p class="t"><span class="k">四步</span> ① 按 16 bit 分组（奇数补 0）；② 全加，进位回卷加到低位（反码和）；③ 取反得 checksum；④ 接收方再算一次应为全 1。</p><p class="t"><span class="k">易错</span> 不是普通二进制和，是“进位回卷”的反码和。</p><p class="ref">Q-92 · p20</p>
+<h3>B6 IP 分片（2020 B，MTU 820）</h3><p class="t"><span class="k">算</span> 数据部分 2020−20 = 2000 B；每片数据 ≤ 820−20 = 800 B，且为 8 的倍数 → 800 + 800 + 400，共 <b>3 片</b>；offset 以 8 字节为单位：<b>0 / 100 / 200</b>；MF 位：前两片 1、最后 0。</p><p class="ref">Q-83 · p16、Q-10 · p11</p>
+<h3>B7 21Fall Q4（TCP）</h3><p class="t"><span class="k">同 A4</span> 70 MSS → 8 RTT（含握手）；716.8 kbps；大页面平均吞吐更高；seq/ACK 按“已收到的最后一个字节 +1”编号。</p><p class="ref">Q-09 · p7、Q-73 · p10</p>
+<h3>B8 子网划分（46 台 + ≤128 台）</h3><p class="t"><span class="k">选前缀</span> 46 台 → 需要 ≥48 地址 → <b>/26</b>（62 可用）；≤128 台 → 需要 ≥128 地址 → <b>/25</b>（126 可用）。</p><p class="t"><span class="k">连续分配</span> 例：192.168.23.0/25（.0–.127）与 192.168.23.128/26（.128–.191），两段连续、不重叠。</p><p class="t"><span class="k">公有/私有</span> 192.168/16 属<b>私有</b>地址，不能直接上公网，需 NAT。</p><p class="ref">Q-93 · p20、Q-11 · p12、Q-75 · p15</p>
+<h3>B9 Dijkstra（回忆版第 9 题）</h3><p class="t"><span class="k">两问</span> 填 D(v),p(v) 表；画 shortest-path tree。做法同 A6：每轮取最小、松弛、记前驱；画树时按前驱连边。</p><p class="t"><span class="k">提醒</span> 回忆版没给拓扑与边权，考场按卷面图算；表里并列值顺序不影响最终树。</p><p class="ref">Q-25 · p12、Q-74 · p15、Q-62 · p14</p>
+<h3>B10 21Fall Q7 改（p=0.3，删 a，加“效率最高时 p”）</h3><p class="t"><span class="k">算</span> 效率 = 4p(1−p)³；p=0.3 → 4×0.3×0.343 = <b>0.4116</b>；对 p 求导得 p = 1/4 时最大，最大效率 = 4×0.25×0.75³ ≈ <b>0.4219</b>。</p><p class="ref">Q-84 · p19、Q-13 · p18</p>
+<h3>B11 CRC（4-bit generator，8-bit data）</h3><p class="t"><span class="k">四步</span> ① 数据后补 3 个 0（生成多项式 4 位 → 补 r=3 位）；② 模 2 除法（异或），不借位；③ 余数即 3 位 CRC；④ 发送 = 数据 + 余数，接收端再除应余 0。</p><p class="t"><span class="k">易错</span> 补零个数 = 生成多项式位数 − 1；除法用 XOR 不是算术减。</p><p class="ref">Q-85 · p19、Q-18 · p18、Q-17 · p18</p>
+<h2>考前 30 分钟清单</h2>
+<p class="t">① 时延四件套公式与单位换算（1 G = 1000 M、1 B = 8 bit）；② C/S 与 P2P 的三个 max 项；③ 慢启动累计 1+2+4+… 与握手 +1 RTT；④ 最长前缀匹配：先长后短、区间相减；⑤ Dijkstra 填表模板；⑥ ALOHA 4p(1−p)³ 与 p=1/4；⑦ 分片：MTU−20、8 字节对齐、offset 单位；⑧ CRC 补零位数；⑨ checksum 进位回卷；⑩ 子网：主机数 → 2^k−2。</p>
+<p class="meta">说明：A 部分题面与分值取自官方卷 PDF；B 部分为考生回忆，第 8 题第二子网主机数与若干位串缺失，只保证方法正确。全卷详解见 CS5222_习题汇编（75 卡）。</p>
+<h2>C 公式与单位速查</h2>
+<h3>单位换算</h3><p class="t">1 G = 1000 M = 10⁶ K；1 M = 1000 K；1 Byte = 8 bit；1 s = 1000 ms。<b>套公式前先统一到 bit 与 s。</b></p>
+<h3>时延与吞吐</h3><p class="t">d_trans = L/R；d_prop = d/s；吞吐 = min(各段速率)；端到端时延 = 各段之和；排队时延看到达率与 1/μ。</p>
+<h3>分组与流水线</h3><p class="t">S 段链路、P 个包、每包 L bit：总时延 ≈ (S + P − 1)·L/R；单包走 S 段 = S·L/R。</p>
+<h3>P2P 与 C/S</h3><p class="t">C/S：max(NF/u_s, F/d_min)；P2P：max(F/u_s, F/d_min, NF/(u_s+Σu_i))。</p>
+<h3>TCP 慢启动</h3><p class="t">窗口 1,2,4,8,…；n 个 RTT 累计 2ⁿ−1 个 MSS；含握手再 +1 RTT；吞吐 = 总 bit / 总时间。</p>
+<h3>地址与分片</h3><p class="t">主机数 k → 需 2ᵏ−2 ≥ k；分片数据 ≤ MTU−20 且为 8 的倍数；offset 单位 8 字节；ALOHA 4p(1−p)³，p=1/4 最大。</p>
+</div></body></html>

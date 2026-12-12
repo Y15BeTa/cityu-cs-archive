@@ -1,0 +1,438 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@page{size:A4 landscape;margin:7mm}
+html,body{margin:0;padding:0}
+body{font-family:"Songti SC","Times New Roman",serif;font-size:8.35pt;line-height:1.335;color:#000}
+.page{position:relative;width:283mm;height:196mm;overflow:hidden;break-after:page;page-break-after:always}
+.page:last-child{break-after:auto;page-break-after:auto}
+h1{font-family:"Heiti SC";font-size:12pt;margin:0 0 .6mm}
+.meta{font-family:"Heiti SC";font-size:6.9pt;line-height:1.28;border-bottom:1.1pt solid #000;padding-bottom:1mm;margin:0 0 1.6mm}
+.cols{column-count:3;column-gap:5.2mm;column-rule:.4pt solid #000}
+h2{font-family:"Heiti SC";font-size:8.8pt;margin:2.25mm 0 .9mm;padding:.8mm 0 .6mm;border-top:1.1pt solid #000;border-bottom:.4pt solid #000;break-after:avoid}
+h2:first-child{margin-top:0}
+.b{margin:0 0 1.3mm;break-inside:avoid}
+p{margin:0 0 .8mm;break-inside:avoid}
+.lab{font-family:"Heiti SC";font-size:6.7pt;border:.4pt solid #000;padding:0 .55mm;margin-right:.7mm;white-space:nowrap}
+.en{font-family:"Times New Roman",serif;font-size:7.95pt}
+b{font-family:"Heiti SC";font-weight:normal}
+table{border-collapse:collapse;width:100%;font-size:7.15pt;font-family:"Heiti SC";margin:.7mm 0;break-inside:avoid}
+th,td{border:.4pt solid #000;padding:.45mm .7mm;text-align:left;vertical-align:top}
+th{background:#000;color:#fff}
+.tight td,.tight th{padding:.35mm .55mm}
+.lst p{margin:0 0 .55mm;padding-left:0;font-size:7.35pt;line-height:1.26}
+.lst b{font-size:7.0pt;border-bottom:.4pt solid #000}
+.foot{position:absolute;bottom:0;left:0;right:0;border-top:.4pt solid #000;padding-top:.8mm;font-family:"Heiti SC";font-size:6.4pt;display:flex;justify-content:space-between}
+
+.cols{display:flex;align-items:flex-start}
+.col{box-sizing:border-box;width:94.33mm;padding:0 1.86mm;border-left:.4pt solid #000}
+.col:first-child{border-left:none;padding-left:0}
+.col:last-child{padding-right:0}
+table.w td:nth-child(1),table.w th:nth-child(1){width:12%}
+table.w td:nth-child(2),table.w th:nth-child(2){width:15%}
+.page.big{font-size:9.55pt;line-height:1.46}
+.page.big .en{font-size:9.0pt}
+.page.big h2{font-size:9.6pt;margin:3mm 0 1.2mm}
+.page.big .lst p{font-size:8.65pt;line-height:1.4;margin:0 0 .9mm}
+.page.big .lst b{font-size:7.6pt}
+.page.big .lab{font-size:7.2pt}
+.page.big p{margin:0 0 1mm}
+.toc h2{margin:0 0 2mm}
+.toc-row{display:flex;align-items:baseline;justify-content:space-between;gap:2mm;font-size:8.5pt;line-height:1.25;padding:0 0 .8mm;margin:0 0 .8mm;border-bottom:.3pt dotted #555}
+.toc-row .p{font-family:"Times New Roman",serif;font-size:8.6pt}
+.toc-group{margin:0 0 2.4mm}
+.toc2 .col{width:50%}
+.toc2 .col + .col{padding-left:6mm}
+</style><body>
+<div class="page toc">
+<h1>CS5222 英文作答句型卡 · 目录</h1>
+<p class="meta">共 5 页：第 1 页目录，第 2–5 页正文。按题型查，不按章节；右边数字是正文页码，每页页脚也有「n / 5」。</p>
+<div class="cols toc2">
+<div class="col"><div class="toc-group"><h2>第 2 页 · 总则与计算题</h2>
+<div class="toc-row"><span>§0 万能三句式（任何解释题）</span><span class="p">2</span></div>
+<div class="toc-row"><span>§0.1 分值 → 写多少（推断）</span><span class="p">2</span></div>
+<div class="toc-row"><span>§0.2 写不出整句：关键词＋箭头</span><span class="p">2</span></div>
+<div class="toc-row"><span>§0.3 计算题四件套</span><span class="p">2</span></div>
+<div class="toc-row"><span>§0.5 层与数据单元（写错词会扣印象分）</span><span class="p">2</span></div>
+<div class="toc-row"><span>§C1 时延 / RTT / 吞吐</span><span class="p">2</span></div>
+<div class="toc-row"><span>§C2 分发时间：C/S vs P2P</span><span class="p">2</span></div>
+<div class="toc-row"><span>§C3 HTTP 的 RTT 计数</span><span class="p">2</span></div>
+<div class="toc-row"><span>§C4 校验和与 CRC</span><span class="p">2</span></div>
+<div class="toc-row"><span>§C5 IP 分片</span><span class="p">2</span></div>
+<div class="toc-row"><span>§C6 子网 / CIDR / 最长前缀</span><span class="p">2</span></div>
+<div class="toc-row"><span>§C7 ALOHA 概率与效率</span><span class="p">2</span></div>
+<div class="toc-row"><span>§C8 TCP 窗口 / 序号 / ACK</span><span class="p">2</span></div></div>
+<div class="toc-group"><h2>第 3 页 · 概念题：定义、原因、判断、对比、流程</h2>
+<div class="toc-row"><span>§P0 读题 30 秒：先圈三样</span><span class="p">3</span></div>
+<div class="toc-row"><span>§0.4 答不出来时先接一句</span><span class="p">3</span></div>
+<div class="toc-row"><span>§P1 定义：define / what is</span><span class="p">3</span></div>
+<div class="toc-row"><span>§P2 原因 / 机制：why / explain / account for</span><span class="p">3</span></div>
+<div class="toc-row"><span>§P3 判断＋理由：Will…? Is it possible…? True or false?</span><span class="p">3</span></div>
+<div class="toc-row"><span>§P4 对比：compare / difference / advantage</span><span class="p">3</span></div>
+<div class="toc-row"><span>§P5 流程 / 步骤：describe how … works</span><span class="p">3</span></div>
+<div class="toc-row"><span>§P6 列举 / 命名：name / list / state</span><span class="p">3</span></div>
+<div class="toc-row"><span>§P7 讨论 / 评价：discuss / comment / evaluate</span><span class="p">3</span></div>
+<div class="toc-row"><span>§P8 「更大 / 更快 / 更可扩展」类</span><span class="p">3</span></div>
+<div class="toc-row"><span>§P9 每章一句话（背下来当结论句）</span><span class="p">3</span></div>
+<div class="toc-row"><span>§P10 协议一句话（name / describe 直接用）</span><span class="p">3</span></div></div></div>
+<div class="col"><div class="toc-group"><h2>第 4 页 · 图表题、卷面操作与拼写</h2>
+<div class="toc-row"><span>§G1 填表与手算（Dijkstra / DV / 转发表）</span><span class="p">4</span></div>
+<div class="toc-row"><span>§G2 画图（树 / 时序 / FSM）</span><span class="p">4</span></div>
+<div class="toc-row"><span>§G3 识图（隐藏终端 / 拓扑 / 路径）</span><span class="p">4</span></div>
+<div class="toc-row"><span>§G4 读报文 / 字段</span><span class="p">4</span></div>
+<div class="toc-row"><span>§G5 图后的一句解释</span><span class="p">4</span></div>
+<div class="toc-row"><span>§E1 抄表到答题本</span><span class="p">4</span></div>
+<div class="toc-row"><span>§E2 数值与近似</span><span class="p">4</span></div>
+<div class="toc-row"><span>§E3 时间与篇幅</span><span class="p">4</span></div>
+<div class="toc-row"><span>§E4 动词与连接词</span><span class="p">4</span></div>
+<div class="toc-row"><span>§E5 结论句四选一</span><span class="p">4</span></div>
+<div class="toc-row"><span>§E6 易拼错术语</span><span class="p">4</span></div>
+<div class="toc-row"><span>§E7 完整示例：隐藏终端（12 分）</span><span class="p">4</span></div>
+<div class="toc-row"><span>§E7b 第二例：4 分对比题</span><span class="p">4</span></div>
+<div class="toc-row"><span>§E8 考前 10 分钟</span><span class="p">4</span></div>
+<div class="toc-row"><span>§X 题型索引</span><span class="p">4</span></div></div>
+<div class="toc-group"><h2>第 5 页 · 高频对比、判断陷阱与考场流程</h2>
+<div class="toc-row"><span>§X1 六组高频对比（一句一组）</span><span class="p">5</span></div>
+<div class="toc-row"><span>§X3 画图与标注清单</span><span class="p">5</span></div>
+<div class="toc-row"><span>§X2a 判断陷阱（1–5）</span><span class="p">5</span></div>
+<div class="toc-row"><span>§X2b 判断陷阱（6–10）</span><span class="p">5</span></div>
+<div class="toc-row"><span>§X4 考场流程（2 小时）</span><span class="p">5</span></div>
+<div class="toc-row"><span>§X6 术语英解（define 题直接用）</span><span class="p">5</span></div>
+<div class="toc-row"><span>§X5 本卡使用顺序</span><span class="p">5</span></div></div></div>
+</div>
+<div class="foot"><span>CS5222 · 英文作答句型卡（黑白·横版）</span><span>1 / 5</span></div>
+</div>
+<div class="page">
+<h1>CS5222 英文作答句型卡（一）· 总则与计算题</h1>
+<p class="meta">用法：考场上把「会的中文答案」翻成 2–3 句英文，先抄结论词再补理由。依据 2021/22 官方卷 8 题、2025Fall 回忆版 11 题、Tutorial 1–12 与习题汇编 75 卡整理；标「推断」处是我的估计，不是官方考纲。可与《PPT 逐页精讲》《往年卷精解·中英对照》同带。2026-12-11 版。</p>
+<div class="cols">
+<div class="col">
+<h2>§0 万能三句式（任何解释题）</h2>
+<div class="b">
+<p><span class="lab">1</span><b>结论/定义</b>：<span class="en">X is a ___ that ___ . / There is no queueing delay at A. / The answer is 26.5 hours.</span></p>
+<p><span class="lab">2</span><b>机制/理由</b>：<span class="en">This is because ___ . / X happens when ___ . / Since ___ , ___ .</span></p>
+<p><span class="lab">3</span><b>结果/代价</b>：<span class="en">Therefore, ___ . / As a result, ___ . / The trade-off is ___ .</span></p>
+<p><span class="lab">例</span><span class="en">There is no queueing delay at A. The first packet finishes transmission at 8 ms, and the second packet arrives at 9 ms, when the output link is already idle.</span>（Q1b）</p>
+<p><span class="lab">坑</span>首句先给 Yes/No 或数值；理由只讲一个机制，别把四种时延全抄。</p>
+</div>
+<h2>§0.1 分值 → 写多少（推断）</h2>
+<table class="tight w"><tr><th>分</th><th>句数</th><th>写什么</th></tr>
+<tr><td>2</td><td>1</td><td>结论或定义</td></tr>
+<tr><td>4</td><td>2</td><td>结论＋一个理由</td></tr>
+<tr><td>6–8</td><td>3</td><td>结论＋机制＋条件/代价</td></tr>
+<tr><td>10+</td><td>3–4 或分点</td><td>再加一个例子或对比</td></tr></table>
+<p><span class="lab">坑</span>2 分题写三句不加分，只挤后面的计算。2 小时 8 题 ≈ 每题 15 分钟，解释题控制在 20–40 词。</p>
+<h2>§0.2 写不出整句：关键词＋箭头</h2>
+<p><span class="en">queueing at A → busy output link → packets wait</span></p>
+<p>先写结论词（Yes/No＋关键名词），再补 <span class="en">because</span>；术语一律保留英文。不写整段中文——阅卷在英文环境，中文段基本不给分（推断）。</p>
+<h2>§0.3 计算题四件套</h2>
+<p><span class="lab">①</span>公式 <span class="lab">②</span>代入（数值＋单位）<span class="lab">③</span>结果（单位、≈）<span class="lab">④</span>一句结论</p>
+<p class="en">d_trans = L/R = (1500 × 8 bit) / (4 × 10^6 bit/s) = 3 ms</p>
+<p class="en">The bottleneck is the 100 Mbps modem, so the end-to-end throughput is 100 Mbps.</p>
+<p><span class="lab">单位</span>1 Byte = 8 bit；k = 10^3；Mbps = 10^6 bit/s；分片 offset 以 8 字节为单位；比率写 %。</p>
+<p><span class="lab">坑</span>只写数字、bit 与 Byte 混、漏 ×8；把 ms 写成 s 差 1000 倍。</p>
+<p><b>§0.4 单位补</b>　μs = 10⁻⁶ s；光纤传播 ≈ 2×10⁸ m/s；题目给 B 时先 ×8 再算。</p>
+</div>
+<div class="col">
+<h2>§0.5 层与数据单元（写错词会扣印象分）</h2>
+<table class="tight"><tr><th>层</th><th>PDU</th><th>典型协议</th></tr>
+<tr><td>application</td><td>message</td><td>HTTP, DNS, SMTP, IMAP</td></tr>
+<tr><td>transport</td><td>segment</td><td>TCP, UDP</td></tr>
+<tr><td>network</td><td>datagram / packet</td><td>IP, ICMP, OSPF, BGP</td></tr>
+<tr><td>link</td><td>frame</td><td>Ethernet, ARP, 802.11</td></tr>
+<tr><td>physical</td><td>bit</td><td>—</td></tr></table>
+<h2>§C1 时延 / RTT / 吞吐</h2>
+<p><span class="lab">识</span>How long does it take / propagation delay / end-to-end delay / throughput</p>
+<p><span class="lab">骨</span><span class="en">d = d_proc + d_queue + d_trans + d_prop</span>；<span class="en">d_trans = L/R</span>；<span class="en">d_prop = d/s</span></p>
+<p class="en">With S links and P packets, the last bit arrives after (S + P − 1) · L/R.</p>
+<p class="en">The throughput is min(R1, R2, …), so the bottleneck is ___.</p>
+<p><span class="lab">例</span><span class="en">Congestion increases queueing delay because packets must wait for a busy output link.</span>（Q-51）</p>
+<p><span class="lab">坑</span>RTT 是往返，问「发出到收到」要 ×2；传播时延只看距离与介质，与包长无关。</p>
+<h2>§C2 分发时间：C/S vs P2P</h2>
+<p class="en">t_cs = max(NF/u_s, F/d_min)&nbsp;&nbsp;;&nbsp;&nbsp;t_p2p = max(F/u_s, F/d_min, NF/(u_s + Σu_i))</p>
+<p class="en">P2P scales better because every peer also uploads, so the server is not the only source.</p>
+<p class="en">Peers are introduced by a tracker (or a DHT).</p>
+<p><span class="lab">坑</span>分母是服务器上传＋所有 peer 上传之和；N 是 peer 数不是文件数。</p>
+<h2>§C3 HTTP 的 RTT 计数</h2>
+<p class="en">Non-persistent: 2 + 2N RTTs; persistent without pipelining: 2 + N; with pipelining: 3.</p>
+<p class="en">With a cache hit, the DNS lookup is skipped; with M parallel connections, the objects are fetched M at a time.</p>
+<p><span class="lab">坑</span>先看 DNS 是否另算、并行连接数、有无缓存；题目给几个 object 就代 N。B4 的 15 个对象 = 32 / 17 / 3。</p>
+</div>
+<div class="col">
+<h2>§C4 校验和与 CRC</h2>
+<p><span class="lab">checksum</span><span class="en">Add the 16-bit words with end-around carry, then take the one's complement; the receiver's sum should be all ones.</span></p>
+<p><span class="lab">CRC</span><span class="en">Append r zeros (the generator has r + 1 bits), divide modulo 2, and the r-bit remainder is the CRC.</span></p>
+<p class="en">CRC detects all burst errors of length at most r, but it does not correct them. It is stronger than the 16-bit checksum, which can miss errors that cancel in the sum.</p>
+<p><span class="lab">坑</span>余数位数与前导 0；把 CRC 说成能纠错。</p>
+<h2>§C5 IP 分片</h2>
+<p>每片数据 ≤ MTU − 20，且为 8 的倍数；<span class="en">offset = 累计数据 / 8</span>；除最后一片 MF = 1。</p>
+<p class="en">Three fragments of 800, 800 and 400 bytes, with offsets 0, 100 and 200 (in 8-byte units).</p>
+<p class="en">Reassembly happens only at the destination; an IPv6 router does not fragment but returns ICMPv6 Packet Too Big.</p>
+<p><span class="lab">坑</span>offset 忘除 8；把 MTU 当数据部分（要减 20 字节首部）。</p>
+<h2>§C6 子网 / CIDR / 最长前缀</h2>
+<p class="en">A /26 block gives 62 usable addresses, which is enough for 46 hosts.</p>
+<p class="en">Both blocks are private addresses (192.168.0.0/16), so NAT is required for Internet access.</p>
+<p class="en">Interface 2 covers 224–255, interface 1 covers 128–191, and interface 0 covers 192–223.</p>
+<p><span class="lab">骨</span>主机数 → 位数 → 前缀长度 → 连续地址块 → 判公私网。最长前缀：从最长掩码往下试，先命中者胜。</p>
+<h2>§C7 ALOHA 概率与效率</h2>
+<p class="en">P(none transmits) = (1 − p)^N&nbsp;&nbsp;;&nbsp;&nbsp;efficiency = N p (1 − p)^(N−1)</p>
+<p class="en">The efficiency is 4p(1−p)³, maximized at p = 1/4 with about 0.42.</p>
+<p class="en">Pure ALOHA is less efficient because its vulnerable period is twice as long.</p>
+<p><span class="lab">坑</span>问「最优 p」要带一句求导或对称性，不只写 0.25。</p>
+<h2>§C8 TCP 窗口 / 序号 / ACK</h2>
+<p class="en">In slow start cwnd doubles every RTT, so after n RTTs the sender has sent 2^n − 1 MSS.</p>
+<p class="en">The ACK number is the next byte the receiver expects.</p>
+<p class="en">8 RTTs including the handshake; the average throughput is 716.8 kbps.</p>
+<p><span class="lab">坑</span>握手算 1 个 RTT；Reno 丢包后 cwnd 减半，不是归 1。</p>
+</div>
+</div>
+<div class="foot"><span>CS5222 · 英文作答句型卡（黑白·横版）</span><span>2 / 5</span></div>
+</div>
+<div class="page">
+<h1>（二）· 概念题：定义、原因、判断、对比、流程</h1>
+<p class="meta">概念题每题只有 2–12 分，但几乎每大题都带 1–2 个；阅卷先找结论词和术语，再看理由。<b>一句一个意思</b>，不用从句套从句。例句取自本课卡片与往年卷，背骨架后换名词即可。</p>
+<div class="cols">
+<div class="col">
+<h2>§P0 读题 30 秒：先圈三样</h2>
+<p><span class="lab">圈</span>① 指令词（define/explain/justify/compare/describe/state/list/discuss）② 限定条件（assuming、only、at most、no loss）③ 对象（哪个协议、哪一层、哪个站）。</p>
+<p>答法：define→类别＋特征；explain→机制；justify→证据；compare→两点式；describe→顺序；state→一句；list/name→只写术语。</p>
+<h2>§0.4 答不出来时先接一句</h2>
+<p class="en">In this topology, ___ . / For this question, assume ___ . / Note that ___ .</p>
+<p>接话比空着好：名词与方向写对就能拿步骤分；完全不会时写公式和已知量。</p>
+<h2>§P1 定义：define / what is</h2>
+<p><span class="lab">骨</span><span class="en">X is a ___ that ___ . It is used to ___ .</span></p>
+<p class="en">Forwarding is a data-plane action: a router uses its forwarding table to move a packet from an input link to an output link.</p>
+<p class="en">A hidden terminal can interfere with the receiver but cannot hear the sender.</p>
+<p><span class="lab">坑</span>同义反复（"NAT is a NAT"）；漏区别性特征（data plane vs control plane）。</p>
+<h2>§P2 原因 / 机制：why / explain / account for</h2>
+<p><span class="lab">骨</span><span class="en">X happens because ___ . / When ___ , ___ . / This is because ___ .</span></p>
+<p class="en">Congestion increases queueing delay because packets must wait for a busy output link.</p>
+<p class="en">Pure ALOHA is less efficient because its vulnerable period is twice as long.</p>
+<p><span class="lab">坑</span>只写现象不写机制；机制要落到具体队列、计时器或字段。</p>
+<h2>§P3 判断＋理由：Will…? Is it possible…? True or false?</h2>
+<p><span class="lab">骨</span><span class="en">Yes./No.</span> ＋ <span class="en">___ , because ___ .</span> ＋（必要时）<span class="en">A counterexample is ___ .</span></p>
+<p class="en">No. An old packet with sequence number 0 may be delayed until the receiver expects 0 again.</p>
+<p class="en">No. A timeout does not prove that a packet was lost. The data or ACK may be lost, or either may simply be delayed.</p>
+<p><span class="lab">坑</span>只给理由不给 Yes/No；反例题要写出「延迟第一份、先送重传」这类可执行步骤。</p>
+</div>
+<div class="col">
+<h2>§P4 对比：compare / difference / advantage</h2>
+<p><span class="lab">骨</span><span class="en">A is ___ , whereas B is ___ . / The difference is that A ___ , while B ___ .</span></p>
+<p class="en">Routing is a control-plane process: routing algorithms determine paths and build the forwarding tables.</p>
+<p class="en">SR avoids these extra transmissions, at the cost of buffering and per-packet timers.</p>
+<p><span class="lab">坑</span>只写 A 不写 B；用 whereas/while 一句带出差异，比两段省时间。</p>
+<h2>§P5 流程 / 步骤：describe how … works</h2>
+<p><span class="lab">骨</span><span class="en">First, ___ . Then, ___ . After that, ___ . Finally, ___ .</span></p>
+<p class="en">A new client broadcasts DHCP Discover; the server offers an address; the client sends a Request; the server acknowledges with ACK.</p>
+<p class="en">A switch learns the source MAC address and the incoming port, and forwards using the destination MAC address.</p>
+<p><span class="lab">坑</span>漏「谁发给谁」和「地址怎么变」；DHCP 初始 DORA 里的 Request 也是广播（Q-63）。</p>
+<h2>§P6 列举 / 命名：name / list / state</h2>
+<p><span class="lab">骨</span>直接列表：<span class="en">(a) ARP (b) DHCP (c) TCP (d) CSMA/CD (e) SMTP.</span></p>
+<p class="en">Three mechanisms: CSMA/CA, RTS/CTS, and ACK.</p>
+<p><span class="lab">坑</span>多写解释反而出错；CSMA/CD 与 CSMA/CA 别混（有线用 CD，无线用 CA）。</p>
+<h2>§P7 讨论 / 评价：discuss / comment / evaluate</h2>
+<p><span class="lab">骨</span><span class="en">The main advantage is ___ . However, ___ . Overall, ___ .</span></p>
+<p class="en">GBN wastes more transmissions on packets that arrived earlier. SR avoids these extra transmissions, at the cost of buffering and per-packet timers.</p>
+<p><span class="lab">坑</span>只罗列不结论；三件套＝好处＋代价＋一句判断。</p>
+<h2>§P8 「更大 / 更快 / 更可扩展」类</h2>
+<p><span class="lab">骨</span><span class="en">Yes, because ___ .</span> ＋ 一个数值或机制 ＋ <span class="en">, but only when ___ .</span></p>
+<p class="en">In slow start a larger page has a higher average throughput because more data is sent at a large window.</p>
+<p><span class="lab">坑</span>漏条件（assuming no loss / no congestion）；比较题要说明比较的是哪个量。</p>
+</div>
+<div class="col">
+<h2>§P9 每章一句话（背下来当结论句）</h2>
+<div class="lst">
+<p><b>1 分层</b> <span class="en">Each layer offers a service to the layer above and uses the service below; encapsulation adds a header at each layer.</span></p>
+<p><b>1 交换</b> <span class="en">Circuit switching reserves bandwidth for the whole call, while packet switching shares links and queues packets.</span></p>
+<p><b>2 HTTP</b> <span class="en">Non-persistent HTTP opens a new TCP connection per object, so it costs two RTTs per object.</span></p>
+<p><b>2 DNS</b> <span class="en">DNS is a hierarchical, distributed database; caching reduces latency but may return stale records.</span></p>
+<p><b>3 TCP</b> <span class="en">TCP provides reliable, in-order byte streaming with flow control and congestion control.</span></p>
+<p><b>3 拥塞</b> <span class="en">Slow start doubles cwnd each RTT until the threshold; congestion avoidance then adds one MSS per RTT.</span></p>
+<p><b>4 转发</b> <span class="en">A router forwards each datagram independently using the destination address and the longest matching prefix.</span></p>
+<p><b>4 NAT</b> <span class="en">NAT rewrites private addresses and ports into one public address and keeps a mapping table.</span></p>
+<p><b>5 路由</b> <span class="en">Link-state routing floods link costs and runs Dijkstra; distance-vector routing exchanges neighbour estimates and can count to infinity.</span></p>
+<p><b>6 链路</b> <span class="en">The link layer frames datagrams, detects errors, and arbitrates access to a shared medium.</span></p>
+<p><b>6 ALOHA</b> <span class="en">Slotted ALOHA doubles the maximum efficiency of pure ALOHA because its vulnerable period is halved.</span></p>
+<p><b>7 无线</b> <span class="en">Wireless links suffer hidden terminals and fading, so 802.11 uses CSMA/CA with ACKs instead of collision detection.</span></p>
+</div>
+<h2>§P10 协议一句话（name / describe 直接用）</h2>
+<div class="lst">
+<p><b>ARP</b> <span class="en">maps an IP address to a MAC address within a LAN.</span></p>
+<p><b>DHCP</b> <span class="en">gives a new host its IP address, mask, gateway and DNS server.</span></p>
+<p><b>NAT</b> <span class="en">maps many private addresses to one public address.</span></p>
+<p><b>ICMP</b> <span class="en">reports errors such as destination unreachable or packet too big.</span></p>
+<p><b>DNS</b> <span class="en">resolves host names to IP addresses.</span></p>
+<p><b>SMTP</b> <span class="en">pushes mail from client to server and between mail servers.</span></p>
+<p><b>IMAP</b> <span class="en">lets a client read mail kept on the server.</span></p>
+<p><b>HTTP</b> <span class="en">requests and returns web objects.</span></p>
+<p><b>TCP</b> <span class="en">reliable, in-order byte stream with flow and congestion control.</span></p>
+<p><b>UDP</b> <span class="en">unreliable datagrams with no handshake.</span></p>
+<p><b>OSPF</b> <span class="en">link-state routing inside an autonomous system.</span></p>
+<p><b>BGP</b> <span class="en">path-vector routing between autonomous systems, driven by policy.</span></p>
+</div>
+<p><span class="lab">坑</span>写全称或缩写都可，别写错层（ARP 属链路层，DNS 属应用层）。</p>
+</div>
+</div>
+<div class="foot"><span>CS5222 · 英文作答句型卡（黑白·横版）</span><span>3 / 5</span></div>
+</div>
+<div class="page">
+<h1>（三）· 图表题、卷面操作与拼写</h1>
+<p class="meta">这一页是「不会写句子也能拿分」的部分：表格、画图、识图、读报文只需要标签与短句；末尾给一个 12 分完整答案的逐句拆解和拼写表。</p>
+<div class="cols">
+<div class="col">
+<h2>§G1 填表与手算（Dijkstra / DV / 转发表）</h2>
+<p class="en">At each step, add the unsettled node with the smallest D, relax its neighbours, and record the predecessor; the tree is obtained by joining every node to its predecessor.</p>
+<p class="en">DV update: D_x(y) = min over neighbours v of { c(x,v) + D_v(y) }.</p>
+<p><span class="lab">坑</span>漏一轮；p(v) 不更新；并列时不说 tie 规则。</p>
+<p><span class="lab">Dijkstra</span>表头 <span class="en">Step | N' | D(b),p(b) | D(c),p(c) | …</span>；每轮先选最小，再松弛，p(v) 写前驱。</p>
+<p><span class="lab">转发表</span><span class="en">Prefix | Interface</span>；<span class="lab">交换机</span><span class="en">MAC | Port</span>；<span class="lab">NAT</span><span class="en">Private IP:port | Public IP:port</span>。</p>
+
+<h2>§G2 画图（树 / 时序 / FSM）</h2>
+<p><span class="lab">树</span><span class="en">Join every node to its predecessor p(v); the root is a.</span></p>
+<p><span class="lab">时序</span>竖线＝主机/服务器，斜箭头＝报文，标 <span class="en">SYN, ACK, seq, RTT</span>。</p>
+<p><span class="lab">FSM</span>两个状态对称 <span class="en">Wait for 0 / Wait for 1</span>，箭头标「事件 / 动作」。</p>
+<p><span class="lab">坑</span>图不标数值与方向；树画成带环的图；时序图把 RTT 画成单向。</p>
+<h2>§G3 识图（隐藏终端 / 拓扑 / 路径）</h2>
+<p><span class="lab">判据</span>能听到接收方、却听不到发送方的站，才是隐藏终端。</p>
+<p><span class="lab">做法</span>先圈接收方的邻居，再减掉发送方的邻居，差集就是答案。</p>
+
+<p><span class="lab">坑</span>只写编号不写判据；把「听不到接收方」误当隐藏。</p>
+<h2>§G4 读报文 / 字段</h2>
+<p><span class="lab">HTTP</span><span class="en">GET /cs453/index.html HTTP/1.1</span>、<span class="en">Host:</span>、<span class="en">User-Agent:</span>、<span class="en">Connection: keep-alive</span>。</p>
+<p><span class="lab">TCP</span><span class="en">source port, destination port, seq, ack, flags, window, checksum</span>。</p>
+<p><span class="lab">traceroute</span><span class="en">An asterisk means that no reply was received before the timeout.</span></p>
+<p class="en">The client IP address is not in this HTTP message; it is in the IP header.</p>
+<h2>§G5 图后的一句解释</h2>
+<p class="en">The shortest path from a to d is a–c–d with cost 5. / The tree is rooted at a. / Only interface 2 receives this prefix.</p>
+<p>图或表后面补这一句，能证明结果不是抄的；分值 2 分也常给。</p>
+<h2>§E1 抄表到答题本</h2>
+<p>先画格子再填，保留表头与单位；一次填一列，填完对行数。卷面常写「copy the table into your answer book」，不抄题给的表格可能直接 0 分。</p>
+</div>
+<div class="col">
+<h2>§E2 数值与近似</h2>
+<p><span class="en">approximately</span> 可近似，<span class="en">exact</span> 不行；<span class="en">respectively</span> 要一一对应；结果写 <span class="en">≈</span> 或保留 3 位有效数字。</p>
+<h2>§E3 时间与篇幅</h2>
+<p>先做会算的，解释题最后补；每题先写题号与 (a)(b)；解释题 2–3 句、20–40 词；写不完也要留结论句。</p>
+<h2>§E4 动词与连接词</h2>
+<table class="tight"><tr><th>动词</th><th>连接词</th></tr>
+<tr><td>is defined as / consists of</td><td>because / since / so</td></tr>
+<tr><td>causes / results in / leads to</td><td>therefore / thus / as a result</td></tr>
+<tr><td>increases / reduces / limits</td><td>whereas / while / however</td></tr>
+<tr><td>requires / ensures / allows</td><td>in contrast / for example</td></tr>
+<tr><td>depends on / is responsible for</td><td>that is / assuming</td></tr>
+<tr><td>is identified by / is equivalent to</td><td>otherwise / respectively</td></tr></table>
+<h2>§E5 结论句四选一</h2>
+<p class="en">Therefore, ___ . / The bottleneck is ___ . / This is because ___ . / Note that ___ .</p>
+<p>写完检查三样：有没有 Yes/No；有没有单位；术语拼写对不对。</p>
+<h2>§E6 易拼错术语</h2>
+<table class="tight"><tr><th>术语</th><th>术语</th></tr>
+<tr><td>checksum</td><td>acknowledgement</td></tr>
+<tr><td>fragmentation</td><td>retransmission</td></tr>
+<tr><td>offset</td><td>congestion window</td></tr>
+<tr><td>subnet mask</td><td>slow start</td></tr>
+<tr><td>longest prefix</td><td>forwarding table</td></tr>
+<tr><td>encapsulation</td><td>routing table</td></tr>
+<tr><td>multiplexing</td><td>collision</td></tr>
+<tr><td>demultiplexing</td><td>vulnerable period</td></tr>
+<tr><td>queueing</td><td>hidden terminal</td></tr>
+<tr><td>throughput</td><td>propagation delay</td></tr></table>
+</div>
+<div class="col">
+<h2>§E7 完整示例：隐藏终端（12 分）</h2>
+<p><span class="lab">a</span><span class="en">In the hidden terminal problem, two stations can reach the receiver but cannot hear each other, so their frames collide at the receiver. This wastes bandwidth and causes retransmissions.</span>（定义＋后果，2 分）</p>
+<p><span class="lab">b c</span><span class="en">A station is hidden if it can hear the receiver but cannot hear the sender. For 1 to 4, station 3 is hidden; for 1 to 5, there is none in this topology.</span>（判据＋答案，3+3 分）</p>
+<p><span class="lab">d</span><span class="en">IEEE 802.11 avoids this with RTS/CTS: the sender sends a short RTS, the receiver replies with CTS, and stations that hear the CTS stay silent for the NAV period, so the long DATA frame is not collided.</span>（机制＋结果，4 分）</p>
+<p><span class="lab">法</span>每问一句；先判据后结论；最后一句回到「所以不会碰撞」。</p>
+<h2>§E7b 第二例：4 分对比题</h2>
+<p><span class="lab">问</span>What is the difference between forwarding and routing?</p>
+<p><span class="lab">答</span><span class="en">Forwarding is a per-packet, data-plane action that moves a packet from an input link to an output link, whereas routing is a control-plane process that computes the paths and builds the forwarding table.</span></p>
+<p><span class="lab">法</span>一句两个分句（… whereas …）就够 4 分；不需要各写一段。</p>
+<h2>§E8 考前 10 分钟</h2>
+<p>① 过 §0 三句式；② 记四个式子：<span class="en">L/R</span>、<span class="en">d/s</span>、<span class="en">2+2N / 2+N / 3</span>、<span class="en">4p(1−p)³</span>；③ 看拼写表；④ 答题本先写题号。</p>
+<h2>§X 题型索引</h2>
+<table class="tight"><tr><th>题型</th><th>小节</th></tr>
+<tr><td>时延/RTT/吞吐</td><td>C1</td></tr>
+<tr><td>C/S 与 P2P 分发</td><td>C2</td></tr>
+<tr><td>HTTP RTT 计数</td><td>C3</td></tr>
+<tr><td>checksum / CRC</td><td>C4</td></tr>
+<tr><td>IP 分片 / IPv6</td><td>C5</td></tr>
+<tr><td>子网 / 最长前缀</td><td>C6</td></tr>
+<tr><td>ALOHA 概率效率</td><td>C7</td></tr>
+<tr><td>TCP 窗口/序号</td><td>C8</td></tr>
+<tr><td>Dijkstra / DV</td><td>G1</td></tr>
+<tr><td>定义 / 原因 / 判断</td><td>P1–P3</td></tr>
+<tr><td>对比 / 流程 / 列举</td><td>P4–P6</td></tr>
+<tr><td>讨论 / 规模判断</td><td>P7–P8</td></tr>
+<tr><td>一句话结论库</td><td>P9</td></tr>
+<tr><td>画图 / 识图 / 读报文</td><td>G2–G4</td></tr></table>
+</div>
+</div>
+<div class="foot"><span>CS5222 · 英文作答句型卡（黑白·横版）</span><span>4 / 5</span></div>
+</div>
+<div class="page big">
+<h1>（四）· 高频对比、判断陷阱与考场流程</h1>
+<p class="meta">这一页用来「一眼定答案」：对比题照抄一句，判断题先定真假再补一句纠正，画图题照清单标全。全部为课程内的标准结论，例句可直接改写。</p>
+<div class="cols">
+<div class="col">
+<h2>§X1 六组高频对比（一句一组）</h2>
+<div class="lst">
+<p><b>电路 vs 分组</b> <span class="en">Circuit switching reserves a fixed rate for the whole call, while packet switching shares links and may queue, so it suits bursty traffic better.</span></p>
+<p><b>TCP vs UDP</b> <span class="en">TCP offers reliable, in-order delivery with flow and congestion control; UDP offers a minimal, unreliable datagram service with no handshake.</span></p>
+<p><b>LS vs DV</b> <span class="en">Link-state floods the whole topology and runs Dijkstra; distance-vector exchanges only neighbour estimates and may count to infinity.</span></p>
+<p><b>CSMA/CD vs CA</b> <span class="en">Ethernet detects collisions after they happen; 802.11 avoids them by reserving the channel with RTS/CTS and acknowledging every frame.</span></p>
+<p><b>hub vs switch</b> <span class="en">A hub repeats bits to all ports in one collision domain; a switch forwards frames by MAC address and gives each port its own collision domain.</span></p>
+<p><b>persistent vs not</b> <span class="en">Non-persistent HTTP opens a new TCP connection per object (2 RTTs each); persistent reuses one connection (2 + N RTTs, or 3 with pipelining).</span></p>
+</div>
+<p><span class="lab">用法</span>题干出现 compare / difference / advantage，就挑对应一组，整句抄下再补题目条件。</p>
+<h2>§X3 画图与标注清单</h2>
+<p><span class="lab">树</span>标根；每个节点连到 p(v)；边上写代价；不画环。</p>
+<p><span class="lab">时序</span>两条竖线（client / server）；箭头写报文名（SYN、ACK、GET）；右侧标 RTT 段。</p>
+<p><span class="lab">FSM</span>状态画圈，箭头标「事件 / 动作」，起始状态用无源箭头。</p>
+<p><span class="lab">拓扑</span>标 host / router / switch；子网写 /x；接口写编号。</p>
+<p><span class="lab">表</span>表头照抄，单位写在右上角，行列对齐。</p>
+</div>
+<div class="col">
+<h2>§X2a 判断陷阱（1–5）</h2>
+<div class="lst">
+<p><b>1</b> <span class="en">TCP guarantees delivery.</span> False: it retransmits until acknowledged, but data is lost if the connection breaks.</p>
+<p><b>2</b> <span class="en">A switch needs IP addresses to forward.</span> False: it forwards by MAC address; IP is for routing between subnets.</p>
+<p><b>3</b> <span class="en">Routers forward ARP requests.</span> False: the ARP broadcast stays inside the subnet.</p>
+<p><b>4</b> <span class="en">The checksum catches every error.</span> False: errors that cancel in the sum can pass.</p>
+<p><b>5</b> <span class="en">CRC corrects errors.</span> False: it only detects them.</p>
+</div>
+<h2>§X2b 判断陷阱（6–10）</h2>
+<div class="lst">
+<p><b>6</b> <span class="en">Slotted ALOHA reaches 1/e.</span> True, about 0.37; pure ALOHA is 1/(2e), about 0.18.</p>
+<p><b>7</b> <span class="en">NAT gives every host a public address.</span> False: many hosts share one address through port mapping.</p>
+<p><b>8</b> <span class="en">Routers reassemble fragments.</span> False: only the destination reassembles.</p>
+<p><b>9</b> <span class="en">IPv6 routers fragment large packets.</span> False: they drop them and return ICMPv6 Packet Too Big.</p>
+<p><b>10</b> <span class="en">Flow control and congestion control are the same.</span> False: the first protects the receiver, the second protects the network.</p>
+</div>
+<h2>§X4 考场流程（2 小时）</h2>
+<p><b>前 5 分钟</b>：通读 8 题，在题号旁标「算 / 写 / 没把握」，先做会算的。</p>
+<p><b>每题 15 分钟</b>：先写结论句，再补理由；计算题四件套；表格先画格子。</p>
+<p><b>最后 10 分钟</b>：查单位、查 Yes/No、查表格行数、查题号是否漏小问。</p>
+<p><b>卡住时</b>：写定义、写公式、写方向，拿步骤分；不要空题。</p>
+</div>
+<div class="col">
+<h2>§X6 术语英解（define 题直接用）</h2>
+<div class="lst">
+<p><b>encapsulation</b> <span class="en">each layer adds its own header to the data from the layer above.</span></p>
+<p><b>multiplexing</b> <span class="en">many sockets share one link, each identified by port numbers.</span></p>
+<p><b>flow control</b> <span class="en">the receiver advertises a window so the sender does not overflow it.</span></p>
+<p><b>congestion control</b> <span class="en">the sender adapts its rate to the network, not to the receiver.</span></p>
+<p><b>collision domain</b> <span class="en">the set of nodes whose frames can collide with each other.</span></p>
+<p><b>broadcast domain</b> <span class="en">the set of nodes reached by one broadcast frame; routers bound it.</span></p>
+<p><b>vulnerable period</b> <span class="en">the time in which another transmission would collide with this frame.</span></p>
+<p><b>NAV</b> <span class="en">a timer set from RTS/CTS that tells other stations to stay silent.</span></p>
+<p><b>autonomous system</b> <span class="en">a network under one administrative control, routed by one IGP.</span></p>
+<p><b>longest prefix match</b> <span class="en">the router picks the most specific matching prefix.</span></p>
+<p><b>socket</b> <span class="en">an IP address plus a port number that identifies an endpoint.</span></p>
+<p><b>handoff</b> <span class="en">a mobile node changes its serving base station or network.</span></p>
+</div>
+<h2>§X5 本卡使用顺序</h2>
+<p><b>现在 → 考前</b>：先过 §0 三句式与 §P9 一句话，再遮住例句自测 5 题（C1、C4、P3、P5、G1）。</p>
+<p><b>考前 1 小时</b>：只看 §X1 六组对比、§X2 陷阱、§E8 清单。</p>
+<p><b>考场</b>：先翻 §X 索引找题型，再翻对应小节抄骨架。</p>
+</div>
+</div>
+<div class="foot"><span>CS5222 · 英文作答句型卡（黑白·横版）</span><span>5 / 5</span></div>
+</div>
+</body></html>

@@ -1,0 +1,626 @@
+[
+ {
+  "n": 1,
+  "text": "Introduction\n1-1\nChapter 1\u000bIntroduction\nA note on the use of these ppt slides:\nWe’re making these slides freely available to all (faculty, students, readers). They’re in PowerPoint form so you see the animations; and can add, modify, and delete slides  (including this one) and slide content to suit your needs. They obviously represent a lot of work on our part. In return for use, we only ask the following:\nIf you use these slides (e.g., in a class) that you mention their source (after all, we’d like people to use our book!)\nIf you post any slides on a www site, that you note that they are adapted from (or perhaps identical to) our slides, and note our copyright of this material.\nThanks and enjoy!  JFK/KWR\n     All material copyright 1996-2012\n     J.F Kurose and K.W. Ross, All Rights Reserved\nModified by Man Hon Cheung",
+  "pics": 2,
+  "tables": 0,
+  "chars": 830,
+  "visual": false
+ },
+ {
+  "n": 2,
+  "text": "Introduction\nChapter 1: introduction\nour goal: \nget “feel” and terminology\nmore depth, detail later in course\noverview:\nwhat’s the Internet?\nwhat’s a protocol?\nnetwork edge; hosts, access net, physical media\nnetwork core: packet/circuit switching, Internet structure\nperformance: loss, delay, throughput\nsecurity\nprotocol layers, service models\nhistory\n1-2",
+  "pics": 1,
+  "tables": 0,
+  "chars": 356,
+  "visual": false
+ },
+ {
+  "n": 3,
+  "text": "Introduction\nChapter 1: roadmap\n1.1 what is the Internet?\n1.2 network edge\n end systems, access networks, links\n1.3 network core\npacket switching, circuit switching, network structure\n1.4 delay, loss, throughput in networks\n1.5 protocol layers, service models\n1.6 networks under attack: security\n1.7 history\n1-3",
+  "pics": 1,
+  "tables": 0,
+  "chars": 311,
+  "visual": false
+ },
+ {
+  "n": 4,
+  "text": "Introduction\nWhat’s the Internet: “nuts and bolts” view\nmillions of connected computing devices: \nhosts = end systems \nrunning network apps\ncommunication links\nfiber, copper, radio, satellite\nPacket switches: forward packets (chunks of data)\nrouters and switches\n1-4",
+  "pics": 1,
+  "tables": 0,
+  "chars": 266,
+  "visual": false
+ },
+ {
+  "n": 5,
+  "text": "Introduction\n“Fun” internet appliances\nIP picture frame\nhttp://www.ceiva.com/\nWeb-enabled toaster +\nweather forecaster\nInternet phones\nInternet \nrefrigerator\nSlingbox: watch,\ncontrol cable TV remotely\n1-5\nTweet-a-watt: \nmonitor energy use",
+  "pics": 6,
+  "tables": 0,
+  "chars": 238,
+  "visual": false
+ },
+ {
+  "n": 6,
+  "text": "Introduction\nInternet  standards\nDocuments are called request for comments (RFC)\nDeveloped by Internet Engineering Task Force (IETF)\nWhat’s the Internet: “nuts and bolts” view\n1-6",
+  "pics": 1,
+  "tables": 0,
+  "chars": 179,
+  "visual": true
+ },
+ {
+  "n": 7,
+  "text": "What’s the Internet: a service view\nInfrastructure that provides services to applications:\nWeb, VoIP, email, games, e-commerce, social nets, …\nQ: How does one program running on one end system instruct the Internet to deliver data to another program running on another end system?\nA: Internet application programming interface (API): a set of rules that the sending program must follow so that the Internet can deliver the data to the destination\nAnalogous to postal service API: Write address, put a stamp,…\nIntroduction\n1-7",
+  "pics": 1,
+  "tables": 0,
+  "chars": 525,
+  "visual": false
+ },
+ {
+  "n": 8,
+  "text": "Introduction\nWhat’s a protocol?\nhuman protocols:\n“what’s the time?”\n“I have a question”\nintroductions\nnetwork protocols:\nmachines rather than humans\nall communication activity in Internet governed by protocols\nProtocols define format and order of messages sent and received among network entities, and actions taken on message transmission and receipt.\n1-8",
+  "pics": 1,
+  "tables": 0,
+  "chars": 356,
+  "visual": false
+ },
+ {
+  "n": 9,
+  "text": "Introduction\na human protocol and a computer network protocol:\nHi\nHi\nTCP connection\nresponse\n<file>\nTCP connection\nrequest\nWhat’s a protocol?\n1-9",
+  "pics": 3,
+  "tables": 0,
+  "chars": 145,
+  "visual": true
+ },
+ {
+  "n": 10,
+  "text": "Introduction\nChapter 1: roadmap\n1.1 what is the Internet?\n1.2 network edge\n end systems, access networks, links\n1.3 network core\npacket switching, circuit switching, network structure\n1.4 delay, loss, throughput in networks\n1.5 protocol layers, service models\n1.6 networks under attack: security\n1.7 history\n1-10",
+  "pics": 1,
+  "tables": 0,
+  "chars": 312,
+  "visual": false
+ },
+ {
+  "n": 11,
+  "text": "Introduction\nA closer look at network structure:\nnetwork edge:\nhosts: clients and servers\nservers often in data centers\nnetwork core: \ninterconnected routers\nnetwork of networks\n1-11",
+  "pics": 1,
+  "tables": 0,
+  "chars": 182,
+  "visual": true
+ },
+ {
+  "n": 12,
+  "text": "Introduction\nAccess networks and physical media\nDifferent types of access networks:\nresidential access networks\ninstitutional access networks (school, company)\nmobile access networks\nkeep in mind: \nbandwidth (bits per second) of access network?\nshared or dedicated?\n1-12",
+  "pics": 12,
+  "tables": 0,
+  "chars": 270,
+  "visual": false
+ },
+ {
+  "n": 13,
+  "text": "Introduction\nHome access net: digital subscriber line (DSL)\ncentral office (CO)\ntelephone\nnetwork\nDSLAM\nDSL modem: takes digital data & translates it to high frequency tones for transmission over telephone wires.\nuse existing telephone line by frequency division multiplexing\nvoice over DSL phone line goes to telephone net\ndata over DSL phone line goes to Internet\nDSL access multiplexer (DSLAM): Translate analog signals from many such houses into digital format.\nDSL\nmodem\nsplitter\n1-13",
+  "pics": 1,
+  "tables": 0,
+  "chars": 489,
+  "visual": false
+ },
+ {
+  "n": 14,
+  "text": "Introduction\nAccess net: home network\nto/from head end or central office\nwireless\ndevices\n1-14",
+  "pics": 1,
+  "tables": 0,
+  "chars": 94,
+  "visual": true
+ },
+ {
+  "n": 15,
+  "text": "Introduction\nEnterprise access networks (Ethernet)\nEthernet is by far the most prevalent access technology in corporate, university, and home networks\n10 Mbps, 100Mbps, 1Gbps, 10Gbps transmission rates\ntoday, end systems typically connect into Ethernet switch\nEthernet \nswitch\ninstitutional mail,\nweb servers\ninstitutional router\ninstitutional link to \nISP (Internet)\n1-15",
+  "pics": 1,
+  "tables": 0,
+  "chars": 372,
+  "visual": false
+ },
+ {
+  "n": 16,
+  "text": "Introduction\nWireless access networks\nshared wireless access network connects end system to router\nvia base station aka “access point”\nwireless LANs:\nwithin building (100 ft.)\n802.11b/g/n/ac (Wi-Fi): 11, 54, 450 Mbps, and around 1 Gbps transmission rate\nwide-area wireless access\nprovided by telco (cellular) operator, 10’s km\nbetween 1 and 10 Mbps \n3G, 4G: LTE\nto Internet\nto Internet\n1-16",
+  "pics": 1,
+  "tables": 0,
+  "chars": 390,
+  "visual": false
+ },
+ {
+  "n": 17,
+  "text": "Introduction\nPhysical media\nphysical link: what lies between transmitter & receiver\nTwo categories of physical media:\nguided media: \nsignals propagate in solid media: copper, fiber, coax\nunguided media: \nsignals propagate freely, e.g., radio\ntwisted pair (TP)\nleast expensive and most commonly used guided transmission medium\ntwo insulated copper wires\nCategory 5: 100 Mbps, 1 Gbps Ethernet\nCategory 6: 10Gbps\n1-17",
+  "pics": 2,
+  "tables": 0,
+  "chars": 414,
+  "visual": false
+ },
+ {
+  "n": 18,
+  "text": "Introduction\nPhysical media: coax, fiber\ncoaxial cable:\ntwo concentric copper conductors => achieve high data transmission rates\nbidirectional\nbroadband:\n multiple channels on cable\n Hybrid fiber coax (HFC)\nfiber optic cable:\nglass fiber carrying light pulses, each pulse a bit\nhigh-speed operation:\nhigh-speed point-to-point transmission (e.g., 10’s-100’s Gbps transmission rate)\nlow error rate: \nrepeaters spaced far apart \nimmune to electromagnetic noise\n1-18",
+  "pics": 3,
+  "tables": 0,
+  "chars": 462,
+  "visual": false
+ },
+ {
+  "n": 19,
+  "text": "Introduction\nPhysical media: radio\nsignal carried in electromagnetic spectrum\nno physical “wire”\nbidirectional\npropagation environment effects:\nreflection \nobstruction by objects\ninterference\nradio link types:\nLAN (e.g., Wi-Fi)\n54 Mbps\nwide-area (e.g., cellular)\n4G cellular: ~ 10 Mbps\nsatellite\nKbps to 45Mbps channel (or multiple smaller channels)\n270 msec end-end delay\ngeosynchronous versus low altitude\n1-19",
+  "pics": 1,
+  "tables": 0,
+  "chars": 412,
+  "visual": false
+ },
+ {
+  "n": 20,
+  "text": "Introduction\nChapter 1: roadmap\n1.1 what is the Internet?\n1.2 network edge\n end systems, access networks, links\n1.3 network core\npacket switching vs circuit switching\nnetwork structure\n1.4 delay, loss, throughput in networks\n1.5 protocol layers, service models\n1.6 networks under attack: security\n1.7 history\n1-20",
+  "pics": 1,
+  "tables": 0,
+  "chars": 313,
+  "visual": false
+ },
+ {
+  "n": 21,
+  "text": "Introduction\nTwo fundamental approaches to moving data through a network: packet switching and circuit switching.\nThe network core\n1-21",
+  "pics": 2,
+  "tables": 0,
+  "chars": 135,
+  "visual": true
+ },
+ {
+  "n": 22,
+  "text": "Introduction\nCircuit switching\nCircuit switching: end-end resources are reserved for communication between source & dest:\nIn diagram, each link has four circuits. \ncall gets 2nd circuit in top link and 1st circuit in right link.\ncircuit segment idle if not used by call (no sharing)\nCommonly used in traditional telephone networks\n1-22",
+  "pics": 1,
+  "tables": 0,
+  "chars": 335,
+  "visual": false
+ },
+ {
+  "n": 23,
+  "text": "Introduction\nCircuit switching: FDM versus TDM\n1-23",
+  "pics": 1,
+  "tables": 0,
+  "chars": 51,
+  "visual": true
+ },
+ {
+  "n": 24,
+  "text": "Introduction\nPacket-switching: hosts break application-layer messages into packets\nforward packets from one router to the next, across links on path from source to destination\neach packet transmitted at full link capacity\nPacket-switching\n1-24",
+  "pics": 1,
+  "tables": 0,
+  "chars": 243,
+  "visual": false
+ },
+ {
+  "n": 25,
+  "text": "Host: sends packets of data\nhost sending function:\ntakes application message\nbreaks into smaller chunks, known as packets, of length L bits\ntransmits packet into access network at transmission rate R\nlink transmission rate, aka link capacity, aka link bandwidth\nR: link transmission rate\nhost\n1\n2\ntwo packets, \nL bits each\npacket\ntransmission\ndelay\ntime needed to\ntransmit L-bit\npacket into link\nL (bits)\nR (bits/sec)\n=\n=\n1-25",
+  "pics": 1,
+  "tables": 0,
+  "chars": 426,
+  "visual": false
+ },
+ {
+  "n": 26,
+  "text": "Introduction\nPacket-switching: store-and-forward\ntakes L/R seconds to transmit (push out) L-bit packet into link at R bps\nstore and forward: entire packet must  arrive at router before it can be transmitted on next link\nmore on delay shortly …\n1-26\nsource\nR bps\ndestination\n1\n2\n3\nL bits\nper packet\nR bps\nend-end delay = 2L/R (assuming zero propagation delay)",
+  "pics": 1,
+  "tables": 0,
+  "chars": 358,
+  "visual": false
+ },
+ {
+  "n": 27,
+  "text": "Introduction\nPacket Switching: queueing delay, loss\nA\nB\nC\nR = 100 Mb/s\nR = 1.5 Mb/s\nD\nE\nqueue of packets\nwaiting for output link\n1-27\nIf arrival rate (in bits) to link exceeds transmission rate of link for a period of time:\nqueuing delay: packets will queue, wait to be transmitted on link \nPacket loss: packets can be dropped (lost) if memory (buffer) fills up",
+  "pics": 1,
+  "tables": 0,
+  "chars": 361,
+  "visual": false
+ },
+ {
+  "n": 28,
+  "text": "Network Layer\n4-28\nTwo key network-core functions\nforwarding: move packets from router’s input to appropriate router output\nrouting: determines source-destination route taken by packets\nrouting algorithms",
+  "pics": 1,
+  "tables": 0,
+  "chars": 204,
+  "visual": true
+ },
+ {
+  "n": 29,
+  "text": "Introduction\nPacket switching versus circuit switching\nexample:\n1 Mb/s link\neach user: \n100 kb/s when “active”\nactive 10% of time\ncircuit-switching: \n10 users\npacket switching: \nwith 35 users, probability > 10 active at same time is less than .0004 *\npacket switching allows more users to use network!\nN \nusers\n1 Mbps link\n…..\n1-29\n* Check out the online interactive exercises for more examples",
+  "pics": 1,
+  "tables": 0,
+  "chars": 394,
+  "visual": false
+ },
+ {
+  "n": 30,
+  "text": "Introduction\nBinomial distribution\n1-30",
+  "pics": 1,
+  "tables": 0,
+  "chars": 39,
+  "visual": true
+ },
+ {
+  "n": 31,
+  "text": "Introduction\nFor packet switching:\nAdv: great for bursty data\nresource sharing\nsimpler, no call setup\nDis: excessive congestion possible → packet delay and loss\nprotocols needed for reliable data transfer, congestion control\nIs packet switching a “slam dunk winner?”\nreserved resources (circuit switching) versus on-demand allocation (packet switching)\nPacket switching versus circuit switching\n1-31",
+  "pics": 1,
+  "tables": 0,
+  "chars": 399,
+  "visual": false
+ },
+ {
+  "n": 32,
+  "text": "Introduction\nCircuit switching versus Packet switching\n1-32\ncircuit switching\npacket switching",
+  "pics": 2,
+  "tables": 0,
+  "chars": 94,
+  "visual": true
+ },
+ {
+  "n": 33,
+  "text": "Internet structure\nIntroduction\n1-33",
+  "pics": 0,
+  "tables": 0,
+  "chars": 36,
+  "visual": false
+ },
+ {
+  "n": 34,
+  "text": "Internet structure: network of networks\nEnd systems connect to Internet via access ISPs (Internet Service Providers)\nResidential, company and university ISPs\nAccess ISPs in turn must be interconnected. \nSo that any two hosts can send packets to each other\nResulting network of networks is very complex\nEvolution was driven by economics and national policies\nLet’s take a stepwise approach to describe current Internet structure",
+  "pics": 1,
+  "tables": 0,
+  "chars": 427,
+  "visual": false
+ },
+ {
+  "n": 35,
+  "text": "Internet structure: network of networks\nQuestion: given millions of access ISPs, how to connect them together?",
+  "pics": 1,
+  "tables": 0,
+  "chars": 110,
+  "visual": true
+ },
+ {
+  "n": 36,
+  "text": "Internet structure: network of networks\nOption: connect each access ISP to every other access ISP?\nconnecting each access ISP to each other directly doesn’t scale: O(N2) connections.",
+  "pics": 1,
+  "tables": 0,
+  "chars": 182,
+  "visual": true
+ },
+ {
+  "n": 37,
+  "text": "Internet structure: network of networks\nOption: connect each access ISP to a global transit ISP? Customer and provider ISPs have economic agreement.\nglobal\u000bISP",
+  "pics": 1,
+  "tables": 0,
+  "chars": 159,
+  "visual": true
+ },
+ {
+  "n": 38,
+  "text": "Internet structure: network of networks\nBut if one global ISP is viable business, there will be competitors ….",
+  "pics": 1,
+  "tables": 0,
+  "chars": 110,
+  "visual": true
+ },
+ {
+  "n": 39,
+  "text": "Internet structure: network of networks\nBut if one global ISP is viable business, there will be competitors ….  which must be interconnected",
+  "pics": 1,
+  "tables": 0,
+  "chars": 140,
+  "visual": true
+ },
+ {
+  "n": 40,
+  "text": "Internet structure: network of networks\n… and regional networks may arise to connect access nets to ISPs\nregional net",
+  "pics": 1,
+  "tables": 0,
+  "chars": 117,
+  "visual": true
+ },
+ {
+  "n": 41,
+  "text": "Internet structure: network of networks\n… and content provider networks  (e.g., Google, Microsoft,   Akamai ) may run their own network, to bring services, content close to end users\nregional net\nContent provider network",
+  "pics": 1,
+  "tables": 0,
+  "chars": 220,
+  "visual": false
+ },
+ {
+  "n": 42,
+  "text": "Introduction\nInternet structure: network of networks!\nSmall # of well-connected large networks\n“tier-1” commercial ISPs (e.g., Level 3, Sprint, AT&T, NTT), national & international coverage\ncontent provider network (e.g, Google): private network that connects it data centers to Internet, often bypassing tier-1, regional ISPs\n1-42",
+  "pics": 1,
+  "tables": 0,
+  "chars": 331,
+  "visual": false
+ },
+ {
+  "n": 43,
+  "text": "Introduction\nChapter 1: roadmap\n1.1 what is the Internet?\n1.2 network edge\n end systems, access networks, links\n1.3 network core\n packet switching, circuit switching, network structure\n1.4 delay, loss, throughput in networks\n1.5 protocol layers, service models\n1.6 networks under attack: security\n1.7 history\n1-43",
+  "pics": 1,
+  "tables": 0,
+  "chars": 313,
+  "visual": false
+ },
+ {
+  "n": 44,
+  "text": "Introduction\nHow do loss and delay occur?\npackets queue in router buffers \npacket arrival rate to link (temporarily) exceeds output link capacity\npackets queue, wait for turn\nA\nB\n1-44",
+  "pics": 1,
+  "tables": 0,
+  "chars": 183,
+  "visual": true
+ },
+ {
+  "n": 45,
+  "text": "Introduction\nFour sources of packet delay\ndproc: nodal processing \ncheck bit errors\ndetermine output link\ntypically < msec\nA\nB\npropagation\ntransmission\nnodal\nprocessing\nqueueing\ndqueue: queueing delay\ntime waiting at output link for transmission \ndepends on congestion level of router\ndnodal = dproc + dqueue + dtrans +  dprop\n1-45",
+  "pics": 1,
+  "tables": 0,
+  "chars": 331,
+  "visual": false
+ },
+ {
+  "n": 46,
+  "text": "Introduction\ndtrans: transmission delay:\nL: packet length (bits) \nR: link bandwidth (bps)\ndtrans = L/R\ndprop: propagation delay:\nd: length of physical link\ns: propagation speed in medium (~2x108 m/sec)\ndprop = d/s\nFour sources of packet delay\npropagation\nnodal\nprocessing\nqueueing\ndnodal = dproc + dqueue + dtrans +  dprop\n1-46\nA\nB\ntransmission\n* Check out the Java applet for an interactive animation on trans vs. prop delay:  https://wps.pearsoned.com/ecs_kurose_compnetw_6/216/55463/14198702.cw/index.html",
+  "pics": 1,
+  "tables": 0,
+  "chars": 508,
+  "visual": false
+ },
+ {
+  "n": 47,
+  "text": "Introduction\nCaravan analogy\ncars “propagate” at \u000b100 km/hr\ntoll booth takes 12 sec to service car (bit transmission time)\ncar~bit; caravan ~ packet\nQ: How long until caravan is lined up before 2nd toll booth?\ntime to “push” entire caravan through toll booth onto highway = 12*10 = 120 sec = 2 min\ntime for last car to propagate from 1st to 2nd toll both: 100km/(100km/hr)= 1 hr\nA: 62 minutes\n1-47",
+  "pics": 1,
+  "tables": 0,
+  "chars": 397,
+  "visual": false
+ },
+ {
+  "n": 48,
+  "text": "Introduction\nCaravan analogy (more)\nsuppose cars now “propagate” at 1000 km/hr\nand suppose toll booth now takes 1 min to service a car\nQ: Will cars arrive to 2nd booth before all cars serviced at first booth?\n1-48",
+  "pics": 1,
+  "tables": 0,
+  "chars": 213,
+  "visual": true
+ },
+ {
+  "n": 49,
+  "text": "Introduction\nR: link bandwidth (bps = bits/sec)\nL: packet length (bits/packet)\na: average packet arrival rate (packets/sec)\ntraffic intensity \n= La/R\nLa/R ~ 0: avg. queueing delay small\nLa/R -> 1: avg. queueing delay large\nLa/R > 1: more “work” arriving \n    than can be serviced, average delay infinite!\naverage  queueing delay\nLa/R ~ 0\nQueueing delay (revisited)\nLa/R -> 1\n1-49\ntraffic intensity = La/R",
+  "pics": 4,
+  "tables": 0,
+  "chars": 404,
+  "visual": false
+ },
+ {
+  "n": 50,
+  "text": "Introduction\n“Real” Internet delays and routes\nwhat do “real” Internet delay & loss look like? \ntraceroute program: provides delay measurement from source to router along end-end Internet path towards destination.  For all i:\nsends three packets that will reach router i on path towards destination\nrouter i will return packets to sender\nsender times interval between transmission and reply.\n3 probes\n3 probes\n3 probes\n1-50",
+  "pics": 1,
+  "tables": 0,
+  "chars": 423,
+  "visual": false
+ },
+ {
+  "n": 51,
+  "text": "Introduction\n“Real” Internet delays, routes\n1  cs-gw (128.119.240.254)  1 ms  1 ms  2 ms\n2  border1-rt-fa5-1-0.gw.umass.edu (128.119.3.145)  1 ms  1 ms  2 ms\n3  cht-vbns.gw.umass.edu (128.119.3.130)  6 ms 5 ms 5 ms\n4  jn1-at1-0-0-19.wor.vbns.net (204.147.132.129)  16 ms 11 ms 13 ms \n5  jn1-so7-0-0-0.wae.vbns.net (204.147.136.136)  21 ms 18 ms 18 ms \n6  abilene-vbns.abilene.ucaid.edu (198.32.11.9)  22 ms  18 ms  22 ms\n7  nycm-wash.abilene.ucaid.edu (198.32.8.46)  22 ms  22 ms  22 ms\n8  62.40.103.253 (62.40.103.253)  104 ms 109 ms 106 ms\n9  de2-1.de1.de.geant.net (62.40.96.129)  109 ms 102 ms 104 ms\n10  de.fr1.fr.geant.net (62.40.96.50)  113 ms 121 ms 114 ms\n11  renater-gw.fr1.fr.geant.net (62.40.103.54)  112 ms  114 ms  112 ms\n12  nio-n2.cssi.renater.fr (193.51.206.13)  111 ms  114 ms  116 ms\n13  nice.cssi.renater.fr (195.220.98.102)  123 ms  125 ms  124 ms\n14  r3t2-nice.cssi.renater.fr (195.220.98.110)  126 ms  126 ms  124 ms\n15  eurecom-valbonne.r3t2.ft.net (193.48.50.54)  135 ms  128 ms  133 ms\n16  194.214.211.25 (194.214.211.25)  126 ms  128 ms  126 ms\n17  * * *\n18  * * *\n19  fantasia.eurecom.fr (193.55.113.142)  132 ms  128 ms  136 ms\ntraceroute: gaia.cs.umass.edu to www.eurecom.fr\n3 delay measurements from \ngaia.cs.umass.edu to cs-gw.cs.umass.edu\n* means no response (probe lost, router not replying)\ntrans-oceanic\nlink\n1-51",
+  "pics": 1,
+  "tables": 0,
+  "chars": 1349,
+  "visual": false
+ },
+ {
+  "n": 52,
+  "text": "Introduction\nPacket loss\nqueue (aka buffer) preceding link in buffer has finite capacity\npacket arriving to full queue dropped (aka lost)\nlost packet may be retransmitted by previous node, by source end system, or not at all\nA\nB\npacket being transmitted\npacket arriving to\nfull buffer is lost\nbuffer \n(waiting area)\n1-52\n* Check out the Java applet for an interactive animation on queuing and loss",
+  "pics": 1,
+  "tables": 0,
+  "chars": 397,
+  "visual": false
+ },
+ {
+  "n": 53,
+  "text": "Introduction\nThroughput\nthroughput: rate (bits/time unit) at which bits transferred between sender/receiver\ninstantaneous: rate at given point in time\naverage: rate over longer period of time\nserver, with\nfile of F bits \nto send to client\nlink capacity\n Rs bits/sec\nlink capacity\n Rc bits/sec\n1-53",
+  "pics": 1,
+  "tables": 0,
+  "chars": 297,
+  "visual": false
+ },
+ {
+  "n": 54,
+  "text": "Introduction\nThroughput (more)\nRs < Rc  What is average end-end throughput?\nRs bits/sec\nRs > Rc  What is average end-end throughput?\n1-54",
+  "pics": 1,
+  "tables": 0,
+  "chars": 137,
+  "visual": true
+ },
+ {
+  "n": 55,
+  "text": "Introduction\nThroughput: Internet scenario\n10 connections (fairly) share backbone bottleneck link R bits/sec\nRs\nRs\nRs\nRc\nRc\nRc\nR\nper-connection end-end throughput: min(Rc,Rs,R/10)\nin practice: Rc or Rs is often bottleneck\n1-55",
+  "pics": 0,
+  "tables": 0,
+  "chars": 226,
+  "visual": false
+ },
+ {
+  "n": 56,
+  "text": "Introduction\nChapter 1: roadmap\n1.1 what is the Internet?\n1.2 network edge\n end systems, access networks, links\n1.3 network core\n packet switching, circuit switching, network structure\n1.4 delay, loss, throughput in networks\n1.5 protocol layers, service models\n1.6 networks under attack: security\n1.7 history\n1-56",
+  "pics": 1,
+  "tables": 0,
+  "chars": 313,
+  "visual": false
+ },
+ {
+  "n": 57,
+  "text": "Introduction\nProtocol “layers”\nNetworks are complex,\nwith many “pieces”:\nhosts\nrouters\nlinks of various media\napplications\nprotocols\nhardware, software\nQuestion: \nis there any hope of organizing structure of network?\n…. or at least our discussion of networks?\n1-57",
+  "pics": 1,
+  "tables": 0,
+  "chars": 264,
+  "visual": false
+ },
+ {
+  "n": 58,
+  "text": "Introduction\nOrganization of air travel\na series of steps\n1-58",
+  "pics": 1,
+  "tables": 0,
+  "chars": 62,
+  "visual": true
+ },
+ {
+  "n": 59,
+  "text": "Introduction\nLayering of airline functionality\nlayers: each layer implements a service\nvia its own internal-layer actions\nrelying on services provided by layer below\nE.g., At the ticketing layer and below: airline-counter-to-airline-counter transfer of a person\n1-59",
+  "pics": 1,
+  "tables": 0,
+  "chars": 266,
+  "visual": false
+ },
+ {
+  "n": 60,
+  "text": "Introduction\nWhy layering?\nDealing with complex systems:\nmodularization eases maintenance and updating of system\nchange of implementation of layer’s service transparent to rest of system\ne.g., change in gate procedure doesn’t affect rest of system\nexplicit structure allows identification of relationship among complex system’s pieces\nlayered reference model for discussion\n1-60",
+  "pics": 1,
+  "tables": 0,
+  "chars": 378,
+  "visual": false
+ },
+ {
+  "n": 61,
+  "text": "Introduction\nInternet protocol stack\napplication: supporting network applications\nFTP, SMTP, HTTP\ntransport: process-process data transfer\nTCP, UDP\nnetwork: routing of datagrams from source to destination\nIP, routing protocols\nlink: data transfer between neighboring network elements\nEthernet, 802.11 (Wi-Fi), PPP\nphysical: bits “on the wire”\napplication\ntransport\nnetwork\nlink\nphysical\n1-61",
+  "pics": 1,
+  "tables": 0,
+  "chars": 391,
+  "visual": false
+ },
+ {
+  "n": 62,
+  "text": "Introduction\nISO/OSI reference model\npresentation: allow applications to interpret meaning of data, e.g., encryption, compression, machine-specific conventions\nsession: synchronization, checkpointing, recovery of data exchange\nInternet stack “missing” these layers!\nthese services, if needed, must be implemented in application\nSummary: \nOSI model: An idealized model\nInternet protocol stack: A practical implementation\napplication\npresentation\nsession\ntransport\nnetwork\nlink\nphysical\n1-62",
+  "pics": 1,
+  "tables": 0,
+  "chars": 489,
+  "visual": false
+ },
+ {
+  "n": 63,
+  "text": "Introduction\nEncapsulation\nEncapsulation takes information from a higher layer and adds a header to it, treating the higher layer information as data.[\n1-63",
+  "pics": 2,
+  "tables": 0,
+  "chars": 156,
+  "visual": true
+ },
+ {
+  "n": 64,
+  "text": "Introduction\nsource\napplication\ntransport\nnetwork\nlink\nphysical\nsegment\ndatagram\ndestination\napplication\ntransport\nnetwork\nlink\nphysical\nrouter\nswitch\nEncapsulation\nmessage\nframe\n1-64",
+  "pics": 1,
+  "tables": 0,
+  "chars": 183,
+  "visual": true
+ },
+ {
+  "n": 65,
+  "text": "Introduction\n“Packet” at different layers\n1-65\napplication\ntransport\nnetwork\nlink\nphysical\nsegment\ndatagram\nmessage\nframe",
+  "pics": 1,
+  "tables": 0,
+  "chars": 121,
+  "visual": true
+ },
+ {
+  "n": 66,
+  "text": "Introduction\nChapter 1: roadmap\n1.1 what is the Internet?\n1.2 network edge\n end systems, access networks, links\n1.3 network core\npacket switching, circuit switching, network structure\n1.4 delay, loss, throughput in networks\n1.5 protocol layers, service models\n1.6 networks under attack: security\n1.7 history\n1-66",
+  "pics": 1,
+  "tables": 0,
+  "chars": 312,
+  "visual": false
+ },
+ {
+  "n": 67,
+  "text": "Introduction\nNetwork security\nfield of network security:\nhow bad guys can attack computer networks\nhow we can defend networks against attacks\nhow to design architectures that are immune to attacks\nInternet not originally designed with (much) security in mind!!\noriginal vision: “a group of mutually trusting users attached to a transparent network” \nInternet protocol designers playing “catch-up”\nsecurity considerations in all layers!\n1-67",
+  "pics": 1,
+  "tables": 0,
+  "chars": 441,
+  "visual": false
+ },
+ {
+  "n": 68,
+  "text": "Introduction\nBad guys: put malware into hosts via Internet\nmalware can get in host from:\nvirus: self-replicating infection by receiving/executing  object (e.g., e-mail attachment)\nworm: self-replicating infection by passively receiving object that gets itself executed\nspyware can record keystrokes, web sites visited, upload info to collection site\ninfected host can be enrolled in  botnet, used for spam → DDoS attacks\n1-68",
+  "pics": 1,
+  "tables": 0,
+  "chars": 425,
+  "visual": false
+ },
+ {
+  "n": 69,
+  "text": "Introduction\nDenial of Service (DoS): attackers make resources (server, bandwidth) unavailable to legitimate traffic by overwhelming resource with bogus traffic\n1. select target\n2. break into hosts around the network\n3. send packets to target from compromised hosts\nBad guys: attack server, network infrastructure\n1-69",
+  "pics": 1,
+  "tables": 0,
+  "chars": 318,
+  "visual": false
+ },
+ {
+  "n": 70,
+  "text": "Introduction\nBad guys can sniff packets\nPacket sniffing: \nbroadcast media (shared ethernet, wireless)\npromiscuous network interface reads/records all packets (e.g., including passwords!) passing by\nA\nB\nC\nwireshark software used for end-of-chapter labs is a (free) packet-sniffer\n1-70",
+  "pics": 2,
+  "tables": 0,
+  "chars": 283,
+  "visual": false
+ },
+ {
+  "n": 71,
+  "text": "Introduction\nBad guys can use fake addresses\nIP spoofing: send packet with false source IP address\nA\nB\nC\n1-71\n… lots more on security (throughout, Chapter 8)",
+  "pics": 2,
+  "tables": 0,
+  "chars": 157,
+  "visual": true
+ },
+ {
+  "n": 72,
+  "text": "Introduction\nChapter 1: roadmap\n1.1 what is the Internet?\n1.2 network edge\n end systems, access networks, links\n1.3 network core\n packet switching, circuit switching, network structure\n1.4 delay, loss, throughput in networks\n1.5 protocol layers, service models\n1.6 networks under attack: security\n1.7 history\n1-72",
+  "pics": 1,
+  "tables": 0,
+  "chars": 313,
+  "visual": false
+ },
+ {
+  "n": 73,
+  "text": "Introduction\nInternet history\n1961: Kleinrock - queueing theory shows effectiveness of packet-switching\n1964: Baran - packet-switching in military nets\n1967: ARPAnet conceived by Advanced Research Projects Agency\n1969: first ARPAnet node operational\n1972: \nARPAnet public demo\nNCP (Network Control Protocol) first host-host protocol \nfirst e-mail program\nARPAnet has 15 nodes\n1961-1972: Early packet-switching principles\n1-73",
+  "pics": 2,
+  "tables": 0,
+  "chars": 425,
+  "visual": false
+ },
+ {
+  "n": 74,
+  "text": "Introduction\n1970: ALOHAnet satellite network in Hawaii\n1974: Cerf and Kahn - architecture for interconnecting networks\n1976: Ethernet at Xerox PARC\nlate70’s: proprietary architectures: DECnet, SNA, XNA\nlate 70’s: switching fixed length packets (ATM precursor)\n1979: ARPAnet has 200 nodes\nCerf and Kahn’s internetworking principles:\nminimalism, autonomy - no internal changes required to interconnect networks\nbest effort service model\nstateless routers\ndecentralized control\ndefine today’s Internet architecture\n1972-1980: Internetworking, new and proprietary nets\nInternet history\n1-74",
+  "pics": 1,
+  "tables": 0,
+  "chars": 587,
+  "visual": false
+ },
+ {
+  "n": 75,
+  "text": "Introduction\n1983: deployment of TCP/IP\n1982: smtp e-mail protocol defined \n1983: DNS defined for name-to-IP-address translation\n1985: ftp protocol defined\n1988: TCP congestion control\nnew national networks: Csnet, BITnet, NSFnet, Minitel\n100,000 hosts connected to confederation of networks\n1980-1990: new protocols, a proliferation of networks\nInternet history\n1-75",
+  "pics": 1,
+  "tables": 0,
+  "chars": 367,
+  "visual": false
+ },
+ {
+  "n": 76,
+  "text": "Introduction\nearly 1990’s: ARPAnet decommissioned\n1991: NSF lifts restrictions on commercial use of NSFnet (decommissioned, 1995)\nearly 1990s: Web\nhypertext [Bush 1945, Nelson 1960’s]\nHTML, HTTP: Berners-Lee\n1994: Mosaic, later Netscape\nlate 1990’s: commercialization of the Web\nlate 1990’s – 2000’s:\nmore killer apps: instant messaging, P2P file sharing\nnetwork security to forefront\nest. 50 million host, 100 million+ users\nbackbone links running at Gbps\n1990, 2000’s: commercialization, the Web, new apps\nInternet history\n1-76",
+  "pics": 1,
+  "tables": 0,
+  "chars": 529,
+  "visual": false
+ },
+ {
+  "n": 77,
+  "text": "Introduction\n2005-present\n~5B devices attached to Internet (2016)\nsmartphones and tablets\naggressive deployment of broadband access\nincreasing ubiquity of high-speed wireless access\nemergence of online social networks: \nFacebook: ~ one billion users\nservice providers (Google, Microsoft) create their own networks\nbypass  Internet, providing “instantaneous” access to search, video content, email, etc.\ne-commerce, universities, enterprises running their services in “cloud” (e.g., Amazon EC2)\nInternet history\n1-77",
+  "pics": 1,
+  "tables": 0,
+  "chars": 515,
+  "visual": false
+ },
+ {
+  "n": 78,
+  "text": "Introduction\nIntroduction: summary\ncovered a “ton” of material!\nInternet overview\nwhat’s a protocol?\nnetwork edge, core, access network\npacket-switching versus circuit-switching\nInternet structure\nperformance: loss, delay, throughput\nlayering, service models\nsecurity\nhistory\nyou now have: \ncontext, overview, “feel” of networking\nmore depth, detail to follow!\n1-78",
+  "pics": 1,
+  "tables": 0,
+  "chars": 365,
+  "visual": false
+ }
+]
