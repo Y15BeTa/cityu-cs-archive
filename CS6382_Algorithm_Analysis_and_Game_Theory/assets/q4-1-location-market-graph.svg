@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="326" viewBox="0 0 720 326" role="img" aria-labelledby="title desc">
+  <title id="title">第四题第 1 小问：玩家、可选地点与市场</title>
+  <desc id="desc">玩家 1 可选 ℓ₁ 或 ℓ₂，玩家 2 可选 ℓ₂ 或 ℓ₃。ℓ₁ 到 M₁ 的成本为 2，ℓ₂ 到 M₁ 为 1，ℓ₂ 到 M₂ 为 3，ℓ₃ 到 M₂ 为 1。未连接的地点与市场之间成本为正无穷。两个市场的价值都为 4。数值按考后回忆。</desc>
+  <rect x="1" y="1" width="718" height="324" rx="17" fill="#fff" stroke="#d5dde6" stroke-width="2"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <g fill="#263b50" font-size="18" font-weight="600">
+      <text x="116" y="39">玩家 N</text>
+      <text x="355" y="39">地点 L</text>
+      <text x="599" y="39">市场 M</text>
+    </g>
+    <g fill="none" stroke="#7a8999" stroke-width="2.4" stroke-linecap="round">
+      <path d="M185 114 L319 82 M185 114 L319 163 M185 223 L319 169 M185 223 L319 249"/>
+    </g>
+    <g fill="none" stroke="#32608e" stroke-width="2.7" stroke-linecap="round">
+      <path d="M391 81 L522 110 M391 162 L522 122 M391 169 L522 216 M391 250 L522 227"/>
+    </g>
+    <g fill="#173b5c" font-size="18" font-weight="600">
+      <text x="458" y="87">2</text>
+      <text x="458" y="135">1</text>
+      <text x="458" y="185">3</text>
+      <text x="458" y="258">1</text>
+    </g>
+    <g fill="#f7f9fc" stroke="#a8b7c6" stroke-width="1.5">
+      <rect x="47" y="92" width="138" height="44" rx="10"/>
+      <rect x="47" y="201" width="138" height="44" rx="10"/>
+    </g>
+    <g fill="#edf4fc" stroke="#8ba7c2" stroke-width="1.5">
+      <rect x="319" y="57" width="72" height="48" rx="11"/>
+      <rect x="319" y="142" width="72" height="48" rx="11"/>
+      <rect x="319" y="227" width="72" height="48" rx="11"/>
+    </g>
+    <g fill="#f7f9fc" stroke="#a8b7c6" stroke-width="1.5">
+      <rect x="522" y="87" width="154" height="60" rx="11"/>
+      <rect x="522" y="193" width="154" height="60" rx="11"/>
+    </g>
+    <g fill="#162b3e" font-size="19" font-weight="600">
+      <text x="116" y="121">玩家 1</text>
+      <text x="116" y="230">玩家 2</text>
+      <text x="355" y="88">ℓ₁</text>
+      <text x="355" y="173">ℓ₂</text>
+      <text x="355" y="258">ℓ₃</text>
+      <text x="599" y="112">M₁</text>
+      <text x="599" y="218">M₂</text>
+    </g>
+    <g fill="#41556a" font-size="15">
+      <text x="599" y="134">价值 v₁ = 4</text>
+      <text x="599" y="240">价值 v₂ = 4</text>
+      <text x="360" y="303">左侧连线表示可选地点；右侧连线标 cost / c<tspan baseline-shift="sub" font-size="11">lj</tspan>，未连线的 cost 为 +∞。</text>
+    </g>
+  </g>
+</svg>
